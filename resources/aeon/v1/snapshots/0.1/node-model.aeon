@@ -1,0 +1,179 @@
+schemaVersion:string = "1"
+id:string = "aeon-node-model-specs-v1-snapshot-0.1"
+title:string = "AEON Tagged Node Model Snapshot 0.1"
+description:string = "Frozen draft v1 amendment for tagged node bindings, shared reference paths, portable AES and SANSA."
+created:date = 2026-11-27
+modified:date = 2026-11-30
+family:string = "aeon"
+group:string = "Core References"
+standing:string = "official"
+lifecycle:string = "draft"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aeon-v1-documentation/node-model-snapshot-0.1"
+order:number = 42
+publish:boolean = false
+keywords:list<string> = ["AEON", "node", "AES", "SANSA", "reference"]
+related:list<string> = ["aeon-core-v1", "aeon-core-v1-structure-syntax", "aes-events-v1", "telex-aes-v1", "film-aes-v1", "sansa-v1-property-selectors"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # AEON Tagged Node Model Snapshot 0.1 [# node-model-revision]
+
+  This snapshot defines the tagged-node amendment to AEON v1. It applies
+  when a reader, writer or conformance target explicitly selects this snapshot.
+  The inherited specification revision is
+  [$ ed6639b38bcffb1b538f9715c0a696c0172e4a8a]. Within the selected snapshot, the
+  rules below govern tagged node declaration, addressing, canonical source,
+  projection, carrier encoding and selector semantics. Inherited rules govern
+  other behavior. Interpret historical snapshots and signed streams under
+  their producing contract. The v1 language, event and wire identifiers are
+  shared across these revisions and do not select the amendment.
+
+  ## Node declarations [# declarations]
+
+  A node is one binding with an intrinsic tag and an ordered child collection.
+  Its declaration begins with an angle bracket, then a nonempty bare or quoted
+  tag, an optional structural identity, an optional attribute block, an optional
+  datatype descriptor and optional parenthesised children. The closing angle
+  bracket completes the node. An empty child collection may omit its parentheses.
+  The children belong directly to the node. An explicit tuple among the children
+  uses its own parentheses.
+
+  In a document body, object or attribute block, the decoded node tag is the
+  binding key. Compare decoded keys. Two declarations with the same key in
+  one named scope conflict, including a node and an ordinary entry. Attribute blocks supply their own named scope. Header recognition
+  follows the header grammar. A quoted node tag such as [$ <"aeon:header">]
+  declares an ordinary body binding.
+
+  In a list, tuple or node child collection, the node occupies a regular
+  positional slot. The index supplies its address. Repeated intrinsic tags
+  are valid in indexed scopes. Container nesting counts a node as one level.
+  Attributes and their traversal use the ordinary attribute-depth rules.
+
+  An explicitly keyed assignment to a node literal, or an anonymous wrapper
+  giving it external identity, attributes or type, is invalid in the revised
+  grammar. Use the node declaration to carry these properties. A typed
+  assignment to a reference remains an ordinary reference binding. Structural
+  identities use the current alphabet and document-wide uniqueness rules.
+
+  The node delimiter establishes its kind in strict mode. An optional inline
+  datatype in strict mode shall use [$ node] with any admitted generic arguments.
+  Other inline datatypes follow transport/custom admission. Core preserves
+  generic descriptors in node declarations. The selected profile determines
+  whether it admits them. For example, the AEON General Purpose profile admits
+  inline generic arguments only on [$ node]. This profile-owned admission
+  governs the revised node declaration in place of the inherited unconditional
+  restriction. An inline [$ node<T>] declares a domain for the direct children.
+  A descriptor on an assignment to a whole-node reference annotates that
+  reference binding. An inline datatype denied by the strict node rule reports
+  [$ INVALID_NODE_DATATYPE].
+
+  ## Structural paths and reference availability [# structural-paths]
+
+  An exact AEON reference path and an exact SANSA structural path over the
+  corresponding portable AES document shall identify the same occurrence in
+  the same scope, provided the selected projection includes that occurrence.
+  This applies to quoted keys, positional children and explicit
+  attribute traversal. Top-level named nodes use their decoded tags in the path
+  and indexed nodes use their positions.
+
+  The following fragment illustrates the tagged-node syntax.
+
+  ~~~$ text
+  <tag("Hello", "World")>
+  first = ~tag[0]
+  second = ~>tag[1]
+  copy:node = ~tag
+  ~~~$
+
+  The clone and pointer target payloads are [$ $.tag\\[0\\]], [$ $.tag\\[1\\]]
+  and [$ $.tag] respectively. The occurrence at [$ $.copy] is a symbolic clone
+  reference. A reference written in a node's child collection takes one slot.
+  Source write-back after whole-node materialisation requires a separate
+  consumer decision.
+
+  A node's attached attributes are available to its children under the same
+  ordering rules as other bindings. References within its attribute block
+  obey ordinary sibling availability, so earlier attributes can be targeted
+  and a reference to a later sibling is rejected. Reference syntax admits
+  only fixed structural paths.
+
+  ## Portable AES node records [# portable-records]
+
+  The portable record uses [$ kind=NodeLiteral] and a required nonempty
+  Unicode string [$ tag]. Use the tag's decoded spelling and the existing tag
+  length policy. This field carries the intrinsic tag even for a positional
+  node. A named node's tag equals the decoded terminal key in its record address.
+  Node records carry identity and datatype metadata and use ordinary attribute
+  descendant records. Emit attribute records before ordered child records.
+  The complete profile validates direct indexed children and their ordinary
+  positions beneath the node. A [$ NodeHead] record is invalid under the
+  revised model.
+
+  Telex v1 writes a distinct [$ tag] field using ordinary payload escaping.
+  Canonical Telex writes it immediately after [$ kind]. The
+  [@ document:film-aes-v1#tagged-node-development-mapping | pinned Film mapping]
+  encodes the tag as a UTF-8 length-prefixed string after optional identity
+  and before provenance. The revised mapping assigns hexadecimal [$ 19] to
+  the tagged node. Hexadecimal [$ 14] and [$ 15] are invalid kind codes in
+  this mapping. The tag string decodes to [$ tag], and the logical node record
+  has no [$ value] field.
+
+  At the logical AES boundary, a missing or empty tag, an ill-formed Unicode
+  string, or a tag that differs from the decoded terminal key of a named node
+  uses [$ AES_INVALID_TAG]. A tag on another recognized kind uses
+  [$ AES_UNEXPECTED_TAG]. These rules apply to complete and partial streams.
+  Tag length counts Unicode code points against [$ max_key_segment_codepoints].
+  Telex counts the decoded tag bytes in its decoded payload allowance.
+  Film applies [$ max_field_bytes] to the encoded tag. Film reports
+  [$ FILM_INVALID_KIND] at the retired kind byte, [$ FILM_TRUNCATED] for a
+  missing or truncated tag string and [$ FILM_INVALID_UTF8] for ill-formed
+  UTF-8. A well-framed empty tag reaches logical AES validation.
+
+  Use the entire source node declaration as the node record's provenance
+  span when source-backed. Preserve independent spans for attributes and
+  children. Integrity and canonical byte mappings shall include the
+  intrinsic tag. Verification of historical signed bytes uses the contract
+  that produced them.
+
+  ## SANSA and AEOS consumers [# consumers]
+
+  The node is selected directly by its path. Its children are direct
+  positional descendants and its attributes use the ordinary attribute-space
+  transition. SANSA [$ &tag()] filters the current occurrence using its
+  intrinsic node tag. [$ &key()] uses the incoming named key where the
+  scope admits it. Indexed nodes expose a tag and position. A scoped root
+  exposes its intrinsic tag and hides its incoming key.
+
+  [$ &tag("text")] compares the requested Unicode scalar string exactly
+  with the current node's intrinsic tag. It preserves matching input
+  occurrences and their order. Other kinds miss. The predicate reads the
+  current occurrence's kind and intrinsic tag without inspecting children.
+  Navigation following the filter starts at the matched node. The revised
+  grammar rejects [$ &headTag()]. The revised tag facet requires callable
+  [$ scope], [$ nodeKind] and [$ nodeTag]. This replaces the inherited
+  head-enumeration requirement. Tag capability has no [$ nodeHeads] callback.
+  The kind accessor reports [$ NodeLiteral] or [$ Other], and tag access takes
+  the current node occurrence. The key facet keeps its existing capability
+  requirements. Preflight, scope checks, metadata validation and
+  per-inspection accounting apply to the revised occurrences. An AEOS rule
+  that admits the selector uses the same topology and tag semantics. Each
+  consumer's existing admission controls apply.
+
+  ## Canonical source and migration [# canonical-source]
+
+  Canonical source emits an empty node as [$ <tag>] and preserves ordered
+  children. Named nodes participate in normal reference-safe key ordering.
+  Canonical spelling of a quoted tag uses the decoded tag and the existing
+  quoting rules. The parser and canonical emitter preserve node identity,
+  metadata and direct reference paths.
+
+  A same-key collapse can keep its authored AEON reference paths. In portable
+  AES and SANSA, the same index can select a different occurrence after
+  cutover. Migrate different-key bindings, tag domain claims and separately
+  meaningful metadata case by case. Keep revisions coordinated across producers
+  and consumers because the v1 identifiers are shared by both revisions.
+`
