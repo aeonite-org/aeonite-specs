@@ -1,0 +1,9 @@
+{
+  "spec_snapshot_id": "aeon-node-model-specs-v1-snapshot-0.1",
+  "lifecycle": "draft",
+  "base_specification_revision": "ed6639b38bcffb1b538f9715c0a696c0172e4a8a",
+  "artifact": {
+    "file": "node-model.aeon",
+    "content_sha256": "471334b7a5d8f96c785f821340655b756c99532329a39c91747b1cad3f0d6575"
+  }
+}
