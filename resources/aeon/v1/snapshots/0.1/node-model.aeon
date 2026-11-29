@@ -61,11 +61,13 @@ body:prose = >`
 
   The node delimiter establishes its kind in strict mode. An optional inline
   datatype in strict mode shall use [$ node] with any admitted generic arguments.
-  Other inline datatypes without generic arguments follow transport/custom
-  admission. Only the inline [$ node] family admits generic arguments. An
-  inline [$ node<T>] declares a domain for the direct children. Core preserves
-  the descriptor, and profile-owned admission governs enforcement. A
-  descriptor on an assignment to a whole-node reference annotates that
+  Other inline datatypes follow transport/custom admission. Core preserves
+  generic descriptors in node declarations. The selected profile determines
+  whether it admits them. For example, the AEON General Purpose profile admits
+  inline generic arguments only on [$ node]. This profile-owned admission
+  governs the revised node declaration in place of the inherited unconditional
+  restriction. An inline [$ node<T>] declares a domain for the direct children.
+  A descriptor on an assignment to a whole-node reference annotates that
   reference binding. An inline datatype denied by the strict node rule reports
   [$ INVALID_NODE_DATATYPE].
 
@@ -151,10 +153,15 @@ body:prose = >`
   occurrences and their order. Other kinds miss. The predicate reads the
   current occurrence's kind and intrinsic tag without inspecting children.
   Navigation following the filter starts at the matched node. The revised
-  grammar rejects [$ &headTag()]. Capability preflight, scope checks,
-  metadata validation and per-inspection accounting apply to the revised
-  occurrences. An AEOS rule that admits the selector uses the same topology
-  and tag semantics. Each consumer's existing admission controls apply.
+  grammar rejects [$ &headTag()]. The revised tag facet requires callable
+  [$ scope], [$ nodeKind] and [$ nodeTag]. This replaces the inherited
+  head-enumeration requirement. Tag capability has no [$ nodeHeads] callback.
+  The kind accessor reports [$ NodeLiteral] or [$ Other], and tag access takes
+  the current node occurrence. The key facet keeps its existing capability
+  requirements. Preflight, scope checks, metadata validation and
+  per-inspection accounting apply to the revised occurrences. An AEOS rule
+  that admits the selector uses the same topology and tag semantics. Each
+  consumer's existing admission controls apply.
 
   ## Canonical source and migration [# canonical-source]
 
