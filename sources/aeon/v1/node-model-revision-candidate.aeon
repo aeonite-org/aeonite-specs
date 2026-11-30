@@ -3,7 +3,7 @@ id:string = "aeon-v1-node-model-revision"
 title:string = "AEON Node Model Revision Candidate"
 description:string = "Draft v1 contract for tagged node bindings, shared reference paths, portable AES and SANSA."
 created:date = 2026-11-27
-modified:date = 2026-11-28
+modified:date = 2026-12-01
 family:string = "aeon"
 group:string = "Core References"
 standing:string = "official"
@@ -28,21 +28,28 @@ body:prose = >`
   exact revision of the source contract, wire mapping and fixtures together
   when publishing the revised v1 contract and its implementations.
 
+  Empty quoted node tags are a follow-up candidate for AEON 0.18.1. For that
+  candidate, the rules below permit a present empty string wherever the tagged
+  node contract previously required a nonempty tag. The frozen AEON 0.18.0
+  tagged-node snapshot continues to require a nonempty tag.
+
   ## Node declarations [# declarations]
 
   A node is one binding with an intrinsic tag and an ordered child collection.
-  Its declaration begins with an angle bracket, then a nonempty bare or quoted
+  Its declaration begins with an angle bracket, then a required bare or quoted
   tag, an optional structural identity, an optional attribute block, an optional
-  datatype descriptor and optional parenthesised children. The closing angle
-  bracket completes the node. An empty child collection may omit its parentheses.
-  The children belong directly to the node. An explicit tuple among the children
-  uses its own parentheses.
+  datatype descriptor and optional parenthesised children. A single- or
+  double-quoted tag may decode to the empty string. Bare tags follow the
+  identifier grammar. A missing tag and a backtick-quoted tag are syntax
+  errors. The closing angle bracket completes the node. An empty child
+  collection may omit its parentheses. The children belong directly to the node.
+  An explicit tuple among the children uses its own parentheses.
 
   In a document body, object or attribute block, the decoded node tag is the
-  binding key. A node and an ordinary entry with that key in the same scope
-  conflict. Attribute blocks supply their own named scope. Header recognition
-  follows the header grammar. A quoted node tag such as [$ <"aeon:header">]
-  declares an ordinary body binding.
+  binding key, including the empty string. Two nodes, or a node and an ordinary
+  entry, with the same key in one scope conflict. Attribute blocks supply their
+  own named scope. Header recognition follows the header grammar. A quoted
+  node tag such as [$ <"aeon:header">] declares an ordinary body binding.
 
   In a list, tuple or node child collection, the node occupies a regular
   positional slot. The index supplies its address. Repeated intrinsic tags
@@ -94,10 +101,11 @@ body:prose = >`
 
   ## Portable AES node records [# portable-records]
 
-  The development record uses [$ kind=NodeLiteral] and a required nonempty
-  Unicode string [$ tag]. Use the tag's decoded spelling and the existing tag
-  length policy. This field carries the intrinsic tag even for a positional
-  node. A named node's tag equals the decoded terminal key in its record address.
+  The development record uses [$ kind=NodeLiteral] and a required Unicode scalar
+  string [$ tag]. Use the tag's decoded spelling, including a present empty
+  string, and the existing tag length policy. This field carries the intrinsic
+  tag even for a positional node. A named node's tag equals the decoded terminal
+  key in its record address.
   Node records carry identity and datatype metadata and use ordinary attribute
   descendant records. Emit attribute records before ordered child records.
   The complete profile validates direct indexed children and their ordinary
@@ -111,11 +119,12 @@ body:prose = >`
   [@ document:film-aes-v1#tagged-node-development-mapping | Film development mapping]
   assigns [$ 19] to the tagged node and retires the former [$ 14] and [$ 15]
   codes. The Film kind-dependent string maps to [$ tag], with no [$ value]
-  field in the decoded logical record.
+  field in the decoded logical record. Encode an empty tag as [$ tag=] in Telex
+  and as a present zero-length tag string in Film, using the existing framing.
 
-  At the logical AES boundary, a missing or empty tag, an ill-formed Unicode
-  string, or a tag that differs from the decoded terminal key of a named node
-  uses [$ AES_INVALID_TAG]. A tag on another recognized kind uses
+  At the logical AES boundary, a missing tag, an ill-formed Unicode string, or
+  a tag that differs from the decoded terminal key of a named node uses
+  [$ AES_INVALID_TAG]. A tag on another recognized kind uses
   [$ AES_UNEXPECTED_TAG]. These rules apply to complete and partial streams.
   Tag length counts Unicode code points against [$ max_key_segment_codepoints].
   Telex counts the decoded tag bytes in its decoded payload allowance.
@@ -135,7 +144,9 @@ body:prose = >`
   transition. SANSA [$ &tag()] filters the current occurrence using its
   intrinsic node tag. [$ &key()] uses the incoming named key where the
   scope admits it. Indexed nodes expose a tag and position. A scoped root
-  exposes its intrinsic tag and hides its incoming key.
+  exposes its intrinsic tag and hides its incoming key. An empty tag matches
+  [$ &tag("")]. An empty key matches [$ &key("")] only when scope exposes
+  that incoming key. Host projections carry the empty string in the tag field.
 
   Remove [$ &headTag()] from selector grammar and head enumeration from
   the node property facet. Retain capability preflight, scope checks,
@@ -148,8 +159,9 @@ body:prose = >`
   Canonical source emits an empty node as [$ <tag>] and preserves ordered
   children. Named nodes participate in normal reference-safe key ordering.
   Canonical spelling of a quoted tag uses the decoded tag and the existing
-  quoting rules. The parser and canonical emitter preserve node identity,
-  metadata and direct reference paths.
+  quoting rules. Use [$ <"">] for a childless node with an empty tag. The parser
+  and canonical emitter preserve node identity, metadata and direct reference
+  paths.
 
   A same-key collapse can keep its authored AEON reference paths. In portable
   AES and SANSA, the same index can select a different occurrence after
