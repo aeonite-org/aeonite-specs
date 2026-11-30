@@ -1,0 +1,75 @@
+schemaVersion:string = "1"
+id:string = "aeos-v1-selector-presence"
+title:string = "AEOS Selector Presence and Match Bounds"
+description:string = "Unpublished AEOS contract for required fields on selected objects and explicit match bounds."
+created:date = 2026-12-01
+modified:date = 2026-12-01
+family:string = "aeos"
+group:string = "AEOS"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aeos/v1/proposals/selector-presence"
+order:number = 138
+publish:boolean = false
+keywords:list<string> = ["AEOS", "SANSA", "presence", "cardinality", "selector", "candidate"]
+related:list<string> = ["aeos-v1", "sansa-v1-resolve"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # AEOS Selector Presence and Match Bounds [# selector-presence-next]
+
+  Candidate extension for independent AEOS 0.19.0 qualification. The published
+  AEOS v1 rules remain the default for schemas without an explicit selection.
+
+  In the outer constraints of a selector rule, [$ selector_contract:string = "aeos.selector-required.v1"]
+  selects per-parent presence. Validators that do not support the contract MUST
+  reject this constraint. A rule can select the contract without changing other
+  rules in the schema.
+
+  Exact path rules keep their existing presence behavior and reject selector-only keys.
+
+  With this contract and [$ required: true], split the selector after its last
+  non-exact selection step. Require a nonempty exact structural suffix. Resolve
+  the prefix under the existing selector admission rules. Append the suffix to
+  each selected binding's canonical path and require the resulting AES event.
+  A missing event reports [$ missing_required_field] at the expected exact path
+  with a null span. With no prefix matches there are no field obligations. Value
+  constraints continue to apply to the existing field bindings.
+
+  For example, [$ $.contacts.*.email] requires an email for each selected contact.
+  If only Alice has an email, report [$ $.contacts[1].email] for Bob. A selector
+  such as [$ $.contacts.*] ends in a wildcard and rejects per-parent required
+  presence. Use a match-count constraint to require a nonempty list.
+
+  Optional [$ find_at_least] and [$ find_at_most] constrain the number of distinct
+  existing matched paths before applying value constraints. They are admitted
+  only in the outer constraints of selector rules. Bounds must be integers
+  from 0 through 2147483647 inclusive. Reject inverted ranges. When only one
+  bound is present, the other defaults to the corresponding endpoint. Report
+  [$ selector_cardinality_mismatch] at the selector with a null span when the
+  observed count is outside the range. [$ find_at_least: 1] expresses the
+  former one-match check independently of per-parent presence.
+
+  Charge each candidate path checked for presence to the selector-expansion
+  budget, including absent paths. Reject incomplete selection under the
+  existing selector or resource failure rules.
+
+  ## Qualification and release [# qualification]
+
+  Qualify this contract in a dedicated CTS target. A frozen AEOS v1 target
+  continues to exercise the one-match behavior without a contract marker.
+  Qualify schema loading and validation separately for every runtime that
+  advertises the contract.
+
+  Target AEOS 0.19.0 for this contract. Version AEOS packages and conformance
+  claims independently of AEON Core releases, with explicit compatible
+  Core and SANSA ranges for each runtime. Before publishing the AEOS release,
+  decouple its package and artifact version selection from the synchronized
+  AEON release configuration. The schema's own version field remains a schema
+  revision identifier. Qualification and versioning changes precede any
+  playground advertisement.
+`
