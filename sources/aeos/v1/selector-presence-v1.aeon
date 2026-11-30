@@ -41,7 +41,7 @@ body:prose = >`
   constraints continue to apply to the existing field bindings.
 
   For example, [$ $.contacts.*.email] requires an email for each selected contact.
-  If only Alice has an email, report [$ $.contacts[1].email] for Bob. A selector
+  If only Alice has an email, report [$ $.contacts\\[1\\].email] for Bob. A selector
   such as [$ $.contacts.*] ends in a wildcard and rejects per-parent required
   presence. Use a match-count constraint to require a nonempty list.
 
