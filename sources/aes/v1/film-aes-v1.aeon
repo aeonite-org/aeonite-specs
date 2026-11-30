@@ -3,7 +3,7 @@ id:string = "film-aes-v1"
 title:string = "film.aes v1"
 description:string = "Canonical binary v1 encoding for portable AES event streams."
 created:date = 2026-09-12
-modified:date = 2026-11-28
+modified:date = 2026-12-01
 family:string = "aes"
 group:string = "Encodings"
 standing:string = "official"
@@ -367,12 +367,14 @@ body:prose = >`
 
   The Film field byte limit applies to the encoded tag. A missing or truncated
   tag string is [$ FILM_TRUNCATED] and ill-formed UTF-8 is [$ FILM_INVALID_UTF8].
-  Both are Film syntax-stage failures. A well-framed empty tag is accepted by
-  syntax-only decoding and rejected by logical AES validation.
+  Both are Film syntax-stage failures. A well-framed zero-length string carries
+  a present empty tag. The AEON 0.18.0 snapshot rejects it during logical AES
+  validation. The AEON 0.18.1 node model candidate admits the empty tag under
+  its ordinary named and indexed node rules.
 
-  Logical AES validation requires a nonempty Unicode scalar string within the decoded key code-point
-  limit and checks the decoded terminal key of a named node. Indexed nodes
-  supply their own tag independently of the index. Completeness uses direct
+  Logical AES validation applies the selected tag contract and the decoded key
+  code-point limit, and checks the decoded terminal key of a named node.
+  Indexed nodes supply their own tag independently of the index. Completeness uses direct
   attribute and indexed paths beneath the node. In provenance, the node
   record's span covers the entire declaration. Transcoding preserves the
   logical [$ tag] and writes it immediately after [$ kind] in canonical Telex.
