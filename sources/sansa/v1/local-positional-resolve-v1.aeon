@@ -1,0 +1,72 @@
+schemaVersion:string = "1"
+id:string = "sansa-v1-local-positional-resolve"
+title:string = "SANSA Local Positional Resolve Candidate"
+description:string = "Unpublished standalone Resolve contract for ordered per-parent ranks and bounded traversal."
+created:date = 2026-12-02
+modified:date = 2026-12-02
+family:string = "sansa"
+group:string = "SANSA"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/sansa/v1/proposals/local-positional-resolve"
+order:number = 137
+publish:boolean = false
+keywords:list<string> = ["SANSA", "Resolve", "local rank", "position", "bounded traversal"]
+related:list<string> = ["sansa-v1-addressing", "sansa-v1-resolve", "sansa-v1-query", "sansa-v1-conformance"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # SANSA Local Positional Resolve Candidate [# local-positional-resolve]
+
+  This unpublished proposal defines a separate, read-only standalone Resolve operation. Hosts opt in to bounded ordered traversal. The published Addressing and Resolve contracts retain their existing grammar and behavior. The proposal reflects the initial JavaScript pilot and leaves provider, conformance and performance qualification open.
+
+  ## Rank syntax and validated addresses [# ranks]
+
+  The positional parser accepts case-sensitive suffixes [$ &first], [$ &last], [$ &fromFirst(n)] and [$ &fromLast(n)] without a preceding dot. The bare forms mean rank one. A parameter is an unsigned, one-based decimal integer from 1 through 1,000,000. Require at least one digit, with no sign, leading zero or surrounding layout. Reject an out-of-range rank before integer conversion. The configured Addressing index ceiling also applies to the rank minus one. Ordinary position indexes remain zero-based.
+
+  Resolve accepts source or a distinct validated positional AST. A local rank step carries a direction and finite rank. Rank-bearing expressions are non-exact, including a rank applied to a single root. Rendering canonicalizes rank-one aliases to the bare suffix. Validate roots, steps, qualifier data and rank placement before acquiring a namespace. Canonical text and exactness flags supplied by callers do not authorize execution. Plain-data AST validation rejects accessors on consumed fields without invoking them. Arbitrary Proxy behavior belongs to the host.
+
+  The JavaScript pilot exposes parsePositionalAddress, renderPositionalAddress and resolvePositionalAddress. Its preparation bounds are 131,072 source UTF-16 code units, 256 selector steps, 4,096 decoded scalars per property argument and 65,536 canonical scalars. These bounds describe the pilot. Other provider representations and resource measurements require their own qualification.
+
+  ## Groups, order and scope [# groups]
+
+  Start with one singleton group at the effective root. Each navigation creates an ordered group per input binding occurrence. Include empty groups and repeated occurrences of the same handle. Use the adapter's declared structural order. A ranked expression retains the selected binding handles and canonical structural addresses through subsequent navigation.
+
+  Apply property, semantic-type and representation-kind filters in authored order to the entire stage. Keep group boundaries across filters. A rank then retains at most one occurrence per group. An absent rank yields no binding for that group. Reject a second rank or a following filter until a navigation starts new groups. Recursive expansion groups cannot be ranked directly, including when the group is empty or filtered. Subsequent supported navigation may create new rankable groups after bounded recursive traversal.
+
+  A bounded single-result member lookup creates a singleton on success. The bounded child-scan member fallback retains each authorized matching occurrence in declared order, including duplicate names. An ordinal named-member rank can therefore select a later matching occurrence in the scan. Existing exact Resolve retains its multiplicity checks.
+
+  The pilot admits [$ &key("text")] and [$ &tag("text")] through the authoritative property facet in the effective root's scope. Key matching uses the exposed incoming key under the existing root-hiding rule. Tag matching tests the current NodeLiteral's intrinsic tag and retains that same container on a match. Other binding kinds miss. The tag filter performs no owned-head enumeration, and [$ &headTag("text")] is outside this pilot. The separate property-selector proposal's owned-head semantics are outside this operation. Grouping and ranking grant no metadata access. Property scope, traversal order and original handle identity remain independent of canonical address spelling.
+
+  ## Bounded adapter capabilities [# adapter]
+
+  The operation requires an explicit, ordered and cooperative traversal capability. The current pilot supports member navigation, zero-based index or range navigation, direct expansion and bounded recursive expansion for subsequent navigation. Parent, attribute and local spaces, child identity and name-pattern navigation are outside the ranked pilot.
+
+  Snapshot required traversal callbacks after effective-root acquisition, before dependent traversal. When needed, the host supplies an incremental child iterator. Each advance offers one opaque binding. A returned iterator value is read once, after candidate admission. The one allowed boundary offer distinguishes exhaustion from an excess candidate without dependent metadata reads. Adapters may expose bounded single-result member and position hooks and checked metadata hooks. An existing ordered snapshot can supply a cursor over its storage. Snapshot creation is separate from traversal accounting.
+
+  Use cooperative synchronous cancellation between host interactions. A getter that signals cancellation cannot cause a dependent callback or metadata read to run. Cleanup releases iterators that were opened, including on early rejection. Preserve an already recorded cancellation, limit or policy failure if cleanup also fails.
+
+  ## Accounting and precedence [# accounting]
+
+  The candidate defaults are 10,000 candidate inspections, 1,000 groups and 8,192 live retained binding occurrences. Each accepts a finite integer between zero and 1,000,000 inclusive. Charge each offered binding before inspecting its metadata, including a scan offer that does not match, and each candidate considered by each filter before matching. Absence from an explicit single-result member or position lookup contributes no candidate charge. Charge every group before creating it, including the root, empty groups and repeats. Charge current and next-stage bindings while both are live, including retained scratch or saved selections. Existing binding and property inspection limits remain separate.
+
+  First validate source or AST, then positional options. Check initial cancellation before root acquisition. With a ranked expression, acquire the effective root before checking capabilities, so a missing root precedes a missing namespace capability. Preflight the complete address's required capabilities before visiting dependent bindings. Admit the root against group and retention limits. For a position-free expression, validated positional options and initial cancellation precede delegation to ordinary Resolve. Positional stage budgets apply to the ranked path.
+
+  Complete navigation and then each authored filter stage before applying a rank. A front rank cannot suppress a later failure in an earlier stage. Check cancellation before group creation, iterator acquisition and advance, metadata access and output. Apply the candidate guard before metadata reads and the intermediate binding limit before retaining a matched output. A failed call exposes an empty binding set. Logical limits do not certify whole-host CPU use, allocation, latency or retained heap.
+
+  ## Diagnostic and consumer boundaries [# boundaries]
+
+  New rank diagnostics include SANSA_POSITION_INVALID_RANK, SANSA_POSITION_RANK_LIMIT_EXCEEDED and SANSA_POSITION_INVALID_COMBINATION. Ordinary lexical errors retain their existing codes. Invalid caller ASTs may use SANSA_RESOLVE_INVALID_ADDRESS. The pilot uses SANSA_RESOLVE_INVALID_POSITION_LIMIT and SANSA_RESOLVE_INVALID_POSITION_CANCELLATION for malformed options, SANSA_RESOLVE_UNSUPPORTED_POSITION for absent capability or excluded ranked navigation, SANSA_RESOLVE_POSITION_CANCELLED for cancellation, and SANSA_RESOLVE_POSITION_ADAPTER_ERROR for a checked adapter failure without a more specific existing diagnostic.
+
+  The three execution limits report SANSA_RESOLVE_POSITION_CANDIDATE_LIMIT_EXCEEDED, SANSA_RESOLVE_POSITION_GROUP_LIMIT_EXCEEDED or SANSA_RESOLVE_POSITION_BUFFER_LIMIT_EXCEEDED. Include the option name, declared limit and observed attempt. Report selectorIndex when execution has reached a specific step. Preserve existing root, property and intermediate binding diagnostics.
+
+  Only the standalone opt-in Resolve path admits these ranks. Legacy Addressing and Resolve, Query, activation, references, Graph, Instruction, Mutate, SO, AEOS and event or storage addresses keep their existing admission behavior. A consumer rejects the rank-bearing address before traversing that address. Query admission would require its own row-scope, cancellation and shared-budget contract.
+
+  ## Development evidence [# verification]
+
+  The development CTS lane is explicitly selected and excluded by default. Verify source and AST parity, filters before ranking, ordering and multiplicity, capability denial, effective root precedence, independent budgets, bounded cancellation and cleanup. Any executable comparison must assert each authored expected field. Released conformance, installed host and native or WASM adoption, and 1.15× latency and 1.20× memory qualification remain separate decisions.
+`

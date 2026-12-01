@@ -194,6 +194,13 @@ and bounded experimental verification. They add no runtime support or released
 conformance claim. Positions and broader consumer admission remain separate;
 publication, implementation adoption and release/deployment are not implied.
 
+## Local positional Resolve candidate
+
+The unpublished [standalone positional Resolve proposal](sources/sansa/v1/local-positional-resolve-v1.aeon)
+defines local ranks, ordered occurrence groups and the bounded traversal
+contract for an opt-in Resolve operation. Performance qualification and
+additional consumer admission remain separate.
+
 ## Civil date-time snapshot 0.1
 
 The [snapshot record](docs/aeonic-temporal-civil-datetime-snapshot-0.1.md) identifies
