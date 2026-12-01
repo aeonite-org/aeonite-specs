@@ -30,8 +30,9 @@ body:prose = >`
 
   ## Eligible parents [# eligible-parents]
 
-  For a selector with [$ required: true], split after its last non-exact
-  selection step. Require a nonempty exact structural suffix that ends at a
+  A selector with [$ required: true] must contain a non-exact step. Use a
+  [$ path] rule for an entirely exact address. Split a required selector after
+  its last non-exact selection step. Require a nonempty exact structural suffix that ends at a
   binding. An attribute namespace is virtual, so it cannot end the suffix.
   An invalid suffix reports [$ invalid_schema_policy]. Resolve the prefix
   under the existing selector admission rules. Determine eligibility from the
@@ -39,9 +40,11 @@ body:prose = >`
   selected path and the first step of the suffix:
 
   - A named member requires an object binding ([$ ObjectNode]).
-  - An index requires a list, tuple, or node binding ([$ ListNode],
-    [$ TupleLiteral], or [$ NodeLiteral]). The legacy [$ ListLiteral]
-    representation also admits indices where exposed by an adapter.
+  - An index requires an indexed child space in the active AES carrier. This
+    includes [$ ListNode], [$ TupleLiteral], and [$ NodeLiteral]. In carriers
+    that expose a [$ NodeHead] binding, the head also owns indexed content.
+    The legacy [$ ListLiteral] representation admits indices where exposed
+    by an adapter.
   - An attribute step can start at any actual binding, including a scalar.
     The binding does not need to have any attributes yet.
 
