@@ -3,7 +3,7 @@ id:string = "appendix-canonical-form-v1"
 title:string = "Appendix — Canonical AEON Form"
 description:string = "Canonicalization conventions and normalization outputs for stable interchange."
 created:date = 2026-03-25
-modified:date = 2026-11-15
+modified:date = 2026-12-01
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/appendices/appendix-canonical-form-v1"
 order:number = 10
 publish:boolean = true
 keywords:list<string> = ["AEON", "canonical form", "canonicalization", "normalization", "stable interchange"]
-related:list<string> = ["aeon-core-v1", "aeon-core-v1-value-types", "aeon-v1-supersession-table"]
+related:list<string> = ["aeon-core-v1", "aeon-core-v1-value-types", "aeon-v1-supersession-table", "aeon-v1-string-newline-convention"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -65,6 +65,9 @@ body:prose = >`
   - Object keys use reference-safe key order
   - Attribute keys use reference-safe key order
   - One key per line in multi-line objects
+
+  Canonical layout uses LF (U+000A) for generated line separators. Literal
+  payload characters are governed by the string rules below.
 
   Canonical layout is structure-sensitive:
 
@@ -198,10 +201,10 @@ body:prose = >`
 
   ### Strings [# strings]
 
-  - Always double quotes ([$ "])
-  - Minimal escaping
-  - Raw line breaks → [$ \\\\n]
-  - Non-ASCII preserved as UTF-8
+  - Ordinary strings use double quotes ([$ "]) and minimal escaping.
+  - Encode decoded LF and CR with their respective escapes. Encode CRLF with
+    the CR escape followed by the LF escape, preserving both code points.
+  - Preserve non-ASCII characters as UTF-8.
 
   Canonical strings preserve their literal family:
 
@@ -211,6 +214,22 @@ body:prose = >`
   - canonical equality is determined by the literal family and the resulting decoded or trimmed string value
   - one-line trimticks use the compact trimtick form, including inside inline containers
   - multiline trimticks rendered inside inline object or attribute forms remain compact trimticks with escaped line breaks rather than collapsing to ordinary strings
+  - preserve decoded carriage returns and the value after trimtick processing, including any retained indentation. Replaying canonical text must reproduce the same value and canonical bytes.
+
+  See [@ document:aeon-v1-string-newline-convention | AEON v1 String Newlines]
+  for source layout, decoded string values and trimtick behavior.
+
+  ### Newline Advisories [# newline-advisories]
+
+  A canonicalization implementation MAY offer a configurable advisory on
+  decoded string values or string datatype clarifiers containing CRLF or bare CR.
+  LF-only values, literal backslash text, and physical CRLF used solely for
+  source layout do not trigger this advisory. Document the default and how to
+  suppress it. Include a source location or value path when available.
+
+  Report the advisory separately from canonical text, including through a CLI
+  diagnostic channel. It is non-fatal and MUST preserve canonical text, values,
+  validation results, exit status, and any integrity input derived from them.
 
   ### Separator Literals [# separator-literals]
 
