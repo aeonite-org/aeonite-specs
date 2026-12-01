@@ -1,0 +1,75 @@
+schemaVersion:string = "1"
+id:string = "aeon-v1-string-newline-convention"
+title:string = "AEON v1 String Newlines"
+description:string = "Draft clarification for source layout, decoded string newlines, trimtick processing, and portable text."
+created:date = 2026-12-01
+modified:date = 2026-12-01
+family:string = "aeon"
+group:string = "Proposals"
+standing:string = "official"
+lifecycle:string = "draft"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aeon-v1-documentation/proposals/string-newline-convention"
+order:number = 145
+publish:boolean = true
+keywords:list<string> = ["AEON", "Core", "strings", "newlines", "trimticks", "canonicalization"]
+related:list<string> = ["aeon-core-v1-structure-syntax", "aeon-core-v1-value-types", "appendix-canonical-form-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # AEON v1 String Newlines [# string-newline-convention]
+
+  This draft clarifies the newline rules in the
+  [@ document:aeon-core-v1-structure-syntax#newline-rules | structure syntax]
+  and [@ document:aeon-core-v1-value-types#string-2 | value-types reference].
+  It describes the current decoding behavior, including the LF-based trimtick
+  algorithm. A change to the decoded value of a trimtick requires its own
+  compatibility review.
+
+  ## Source layout [# source-layout]
+
+  LF (U+000A) supplies a physical newline in layout, including the LF in
+  CRLF. A standalone CR (U+000D) is layout whitespace and cannot supply a
+  newline separator. The surrounding grammar determines where the separator
+  is allowed. Literal payloads follow their own decoding rules.
+
+  ## String values [# string-values]
+
+  AEON recommends LF for portable text. Decoded LF, CRLF (CR followed by LF),
+  and bare CR are distinct sequences. A producer MAY explicitly normalize
+  text before encoding it.
+
+  Single- and double-quoted strings reject physical LF and CR inside the
+  delimiters. Escapes can encode either code point. Ordinary backtick strings
+  admit physical LF, CR and CRLF as payload and retain those code points
+  through escape decoding. An escaped backslash followed by the letter
+  [$ r] or [$ n] is ordinary string data.
+
+  ## Trimticks [# trimticks]
+
+  Apply the trimtick rules to the decoded backtick payload. If the payload
+  contains LF (including LF produced by an escape), split on LF and rejoin on
+  LF after trimming. A line is blank when it is empty or contains only space
+  (U+0020) and tab (U+0009). Drop the first line if it is blank, remove
+  trailing blank lines, and apply the existing common-gutter rule. A line
+  containing CR is nonblank and participates in gutter analysis. If the
+  payload has no LF, the trimtick step returns it verbatim.
+
+  For example, consider an opening line break, two payload lines with four
+  spaces before each of [$ a] and [$ b], and a line break before the closer.
+  With LF throughout, the resulting value is [$ a LF b]. With CRLF
+  throughout, the resulting value is [$ CR LF SPACE SPACE SPACE SPACE a CR LF SPACE SPACE SPACE SPACE b CR].
+  The first CR makes the opening line nonblank and fixes the common gutter
+  at zero.
+
+  ## Canonical output [# canonical-output]
+
+  A canonical emitter uses LF for generated layout and MUST preserve decoded
+  string values and the trimtick literal family. Host adapters that explicitly
+  translate line endings before parsing supply different source text to the
+  parser. See the [@ document:appendix-canonical-form-v1#strings | canonical form]
+  for escaping, replay, and the optional newline advisory.
+`
