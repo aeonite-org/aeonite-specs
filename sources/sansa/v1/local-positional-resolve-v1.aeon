@@ -40,7 +40,7 @@ body:prose = >`
 
   A bounded single-result member lookup creates a singleton on success. The bounded child-scan member fallback retains each authorized matching occurrence in declared order, including duplicate names. An ordinal named-member rank can therefore select a later matching occurrence in the scan. Existing exact Resolve retains its multiplicity checks.
 
-  Property predicates use the authoritative property facet in the effective root's scope. Grouping and ranking grant no metadata access. Property scope, traversal order and original handle identity remain independent of canonical address spelling.
+  The pilot admits [$ &key("text")] and [$ &tag("text")] through the authoritative property facet in the effective root's scope. Key matching uses the exposed incoming key under the existing root-hiding rule. Tag matching tests the current NodeLiteral's intrinsic tag and retains that same container on a match. Other binding kinds miss. The tag filter performs no owned-head enumeration, and [$ &headTag("text")] is outside this pilot. The separate property-selector proposal's owned-head semantics are outside this operation. Grouping and ranking grant no metadata access. Property scope, traversal order and original handle identity remain independent of canonical address spelling.
 
   ## Bounded adapter capabilities [# adapter]
 
@@ -52,7 +52,7 @@ body:prose = >`
 
   ## Accounting and precedence [# accounting]
 
-  The candidate defaults are 10,000 candidate inspections, 1,000 groups and 8,192 live retained binding occurrences. Each accepts a finite integer between zero and 1,000,000 inclusive. Charge navigation offers, including misses, and each candidate considered by each filter before matching. Charge every group before creating it, including the root, empty groups and repeats. Charge current and next-stage bindings while both are live, including retained scratch or saved selections. Existing binding and property inspection limits remain separate.
+  The candidate defaults are 10,000 candidate inspections, 1,000 groups and 8,192 live retained binding occurrences. Each accepts a finite integer between zero and 1,000,000 inclusive. Charge each offered binding before inspecting its metadata, including a scan offer that does not match, and each candidate considered by each filter before matching. Absence from an explicit single-result member or position lookup contributes no candidate charge. Charge every group before creating it, including the root, empty groups and repeats. Charge current and next-stage bindings while both are live, including retained scratch or saved selections. Existing binding and property inspection limits remain separate.
 
   First validate source or AST, then positional options. Check initial cancellation before root acquisition. With a ranked expression, acquire the effective root before checking capabilities, so a missing root precedes a missing namespace capability. Preflight the complete address's required capabilities before visiting dependent bindings. Admit the root against group and retention limits. For a position-free expression, validated positional options and initial cancellation precede delegation to ordinary Resolve. Positional stage budgets apply to the ranked path.
 
