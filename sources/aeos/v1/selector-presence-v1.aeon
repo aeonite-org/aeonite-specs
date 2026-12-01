@@ -22,28 +22,54 @@ body:prose = >`
 
   # AEOS Selector Presence and Match Bounds [# selector-presence-next]
 
-  Candidate extension for independent AEOS 0.19.0 qualification. The published
-  AEOS v1 rules remain the default for schemas without an explicit selection.
-
-  In the outer constraints of a selector rule, [$ selector_contract:string = "aeos.selector-required.v1"]
-  selects per-parent presence. Validators that do not support the contract MUST
-  reject this constraint. A rule can select the contract without changing other
-  rules in the schema.
+  AEOS 0.19.0 changes the meaning of selector presence. The requirement
+  applies without an opt-in and the preview selector_contract key is rejected
+  as an unknown constraint. There is no compatibility mode in AEOS 0.19.0.
 
   Exact path rules keep their existing presence behavior and reject selector-only keys.
 
-  With this contract and [$ required: true], split the selector after its last
-  non-exact selection step. Require a nonempty exact structural suffix. Resolve
-  the prefix under the existing selector admission rules. Append the suffix to
-  each selected binding's canonical path and require the resulting AES event.
-  A missing event reports [$ missing_required_field] at the expected exact path
-  with a null span. With no prefix matches there are no field obligations. Value
-  constraints continue to apply to the existing field bindings.
+  ## Eligible parents [# eligible-parents]
 
-  For example, [$ $.contacts.*.email] requires an email for each selected contact.
-  If only Alice has an email, report [$ $.contacts\\[1\\].email] for Bob. A selector
-  such as [$ $.contacts.*] ends in a wildcard and rejects per-parent required
-  presence. Use a match-count constraint to require a nonempty list.
+  A selector with [$ required: true] must contain a non-exact step. Use a
+  [$ path] rule for an entirely exact address. Split a required selector after
+  its last non-exact selection step. Require a nonempty exact structural suffix that ends at a
+  binding. An attribute namespace is virtual, so it cannot end the suffix.
+  An invalid suffix reports [$ invalid_schema_policy]. Resolve the prefix
+  under the existing selector admission rules. Determine eligibility from the
+  original AES event at each
+  selected path and the first step of the suffix:
+
+  - A named member requires an object binding ([$ ObjectNode]).
+  - An index requires an indexed child space in the active AES carrier. This
+    includes [$ ListNode], [$ TupleLiteral], and [$ NodeLiteral]. In carriers
+    that expose a [$ NodeHead] binding, the head also owns indexed content.
+    The legacy [$ ListLiteral] representation admits indices where exposed
+    by an adapter.
+  - An attribute step can start at any actual binding, including a scalar.
+    The binding does not need to have any attributes yet.
+
+  Eligibility uses the binding's own representation kind. Datatype labels and
+  reference targets do not grant child spaces. An inferred parent with no
+  original event creates no presence obligation.
+
+  Append the entire suffix to each eligible parent's canonical path. If the
+  resulting event is absent, report [$ missing_required_field] at that exact
+  path with a null span. A missing or incompatible intermediate binding does
+  not cancel the obligation. With no eligible parents, [$ required] succeeds
+  without an obligation.
+
+  Eligibility creates missing-field obligations only. An existing full-selector
+  match still counts and receives its value constraints, including a recorded
+  leaf below an inferred parent in a partial event stream. Count each distinct
+  existing match or missing eligible target once against the expansion budget.
+  Skipped ineligible parents without a matching field use no expansion allowance.
+
+  For Alice and Bob, [$ $.contacts.*.email] requires a direct email member on
+  each contact object. If Bob has no email, report [$ $.contacts\\[1\\].email].
+  [$ $.contacts.**.email] additionally requires an email on every nested
+  object it selects. A name or email scalar creates no child-member obligation.
+  A selector ending in a wildcard, such as [$ $.contacts.*], has no exact
+  suffix. Use [$ find_at_least: 1] to require a nonempty selection.
 
   Optional [$ find_at_least] and [$ find_at_most] constrain the number of distinct
   existing matched paths before applying value constraints. They are admitted
@@ -54,14 +80,13 @@ body:prose = >`
   observed count is outside the range. [$ find_at_least: 1] expresses the
   former one-match check independently of per-parent presence.
 
-  Charge each candidate path checked for presence to the selector-expansion
-  budget, including absent paths. Reject incomplete selection under the
-  existing selector or resource failure rules.
+  Reject incomplete selection under the existing selector or resource failure rules.
 
   ## Qualification and release [# qualification]
 
   Qualify this contract in a dedicated CTS target. A frozen AEOS v1 target
-  continues to exercise the one-match behavior without a contract marker.
+  records the previous release behavior. The 0.19.0 validator does not run
+  that behavior as a compatibility mode.
   Qualify schema loading and validation separately for every runtime that
   advertises the contract.
 
