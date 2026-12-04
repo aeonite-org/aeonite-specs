@@ -194,12 +194,12 @@ and bounded experimental verification. They add no runtime support or released
 conformance claim. Positions and broader consumer admission remain separate;
 publication, implementation adoption and release/deployment are not implied.
 
-## Local positional Resolve candidate
+## Local ranks in direct Resolve
 
-The unpublished [standalone positional Resolve proposal](sources/sansa/v1/local-positional-resolve-v1.aeon)
-defines local ranks, ordered occurrence groups and the bounded traversal
-contract for an opt-in Resolve operation. Performance qualification and
-additional consumer admission remain separate.
+The unpublished [direct Resolve rank proposal](sources/sansa/v1/local-positional-resolve-v1.aeon)
+defines ordered local ranks for read-only Resolve with bounded traversal.
+The JavaScript provider admits them through its direct Resolve entry point.
+Other consumers and providers have their own admission contracts.
 
 ## Civil date-time snapshot 0.1
 
