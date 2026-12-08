@@ -265,3 +265,11 @@ Mutable next advances to 0.2. Complete genuine execution against the matching
 recognized immutable CTS target is required for a stable implementation claim;
 artifact validation, native capacities, consumer adoption and releases remain
 separate. Existing profiles and frozen snapshots retain their bytes and meanings.
+
+The [known-offset arithmetic proposal](sources/aes/v1/aeonic-temporal-known-offset-arithmetic-v1.aeon)
+and [closed schema](resources/aeonic-operations/v1/known-offset-arithmetic-contract.schema.json)
+define the separate explicitly selected `aeonic.operations.temporal.known-offset-arithmetic.v1`
+profile. Its complete Arithmetic capability requires exact frame-preserving shifts
+and singleton coordinate differences, with portable work/workspace guards and
+no-value diagnostics. It is mutable proposal work, not a snapshot or physical
+elapsed-time capability; existing frozen targets and defaults remain unchanged.

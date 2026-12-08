@@ -1,0 +1,492 @@
+schemaVersion:string = "1"
+id:string = "aeonic-temporal-known-offset-arithmetic-v1"
+title:string = "Aeonic Known-Offset Coordinate Arithmetic v1 Working Contract"
+description:string = "Exact frame-preserving coordinate shifts and singleton differences with portable numerical guards."
+created:date = 2026-12-09
+modified:date = 2026-12-09
+family:string = "aes"
+group:string = "Semantic Language"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aes/v1/proposals/aeonic-temporal-known-offset-arithmetic"
+order:number = 50
+publish:boolean = false
+keywords:list<string> = ["AEON", "temporal", "known offsets", "arithmetic", "exact sets", "proposal"]
+related:list<string> = ["aeonic-temporal-known-offset-v1", "aeonic-temporal-civil-clock-v1", "aeonic-arithmetic-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Aeonic Known-Offset Coordinate Arithmetic v1 Working Contract [# known-offset-arithmetic-1]
+
+  Status: normative proposal-stage mutable working contract, 2026-12-09.
+  Publication is disabled. Implementations MUST satisfy both the
+  [@ /artifacts/assets/aeonic-operations/v1/known-offset-arithmetic-contract.schema.json | closed schema]
+  and the operational rules here. Schema validity alone is insufficient.
+  This new surface leaves all existing frozen sources, schemas, CTS targets,
+  profiles, capabilities and defaults unchanged. No stable conformance claim,
+  package release, deployment or authority-backed time resolution follows.
+
+  ## 1. Domain, capability and selection [# known-offset-arithmetic-2]
+
+  Profile: [$ aeonic.operations.temporal.known-offset-arithmetic.v1]. The single
+  complete capability [$ Aeonic.Operations.Temporal.KnownOffset.Arithmetic]
+  requires both [$ shiftClock] and [$ difference], with no semantic case opt-outs.
+  It does not require Conversion, Relations, a numerical arithmetic API or another
+  temporal producer. Trusted availability cannot be enabled through logical input.
+
+  Coordinates use the proleptic Gregorian calendar and ordinary 86,400-second
+  days. This model asserts neither physical UTC alignment nor exact elapsed SI
+  time. Do not infer host timezone, database, clock realization or current date.
+  Offset conversion remains separate; calendar arithmetic, materialization,
+  timezone/WTC authority and difference sets remain deferred.
+
+  Select the profile explicitly in [$ input.policy.profile] or
+  [$ input.context.profile]. Validate both supplied objects and profile fields;
+  policy overrides context, and only the effective well-formed identifier must
+  resolve. A malformed overridden setting still fails. Missing selection yields
+  [$ invalid_policy] at [$ /input/policy/profile]. A well-formed unavailable
+  identifier yields [$ unsupported_profile] at the selected field. Context and
+  policy contain only optional [$ profile]; no destination or output selectors.
+
+  Requests contain exactly [$ operation] and [$ input]. Shift input requires
+  [$ value] then [$ amount], optionally [$ context] then [$ policy]. Difference
+  input requires [$ left] then [$ right], optionally context then policy. Objects
+  are closed. Return the result envelope, not a bare value. To chain, pass its
+  complete [$ value] bundle; an entire response envelope is not an operand.
+
+  ## 2. Authored admission and deferred claims [# known-offset-arithmetic-3]
+
+  An authored bundle contains required [$ temporal] and optional
+  [$ originDateGranularity], [$ originClockForm], [$ history], [$ clockModel],
+  [$ timescale]. Its descriptor has exactly [$ category: "knownOffsetDateTime"]
+  and scalar-string [$ value]. This category is a nominal admission envelope:
+  recognized unknown/unqualified/context-bearing forms are not silently stripped
+  or relabeled malformed merely because the category's name includes known offset.
+
+  A dated value has date then [$ T] then clock, optional offset, then optional
+  [$ &] context. Date shapes are [$ YYYY-], [$ YYYY-MM], [$ YYYY-MM-DD]. Year is
+  0001–9999; validate Gregorian dates, including leap days. Dated clocks are [$ HH],
+  [$ HH:], [$ HH:MM], [$ HH:MM:SS] with an optional ASCII decimal fraction on seconds.
+  A date-less nominal clock is [$ HH:], [$ HH:MM] or [$ HH:MM:SS] with optional
+  fraction and offset, without a leading T or an & context. Both dated hour forms
+  have hour origin. Fields have stated widths, hours 00–23, minutes 00–59 and
+  nominal seconds 00–60. Fraction has one or more ASCII digits. A context is one
+  or more ASCII letters/digits or slash, underscore, hyphen, plus, dot. No whitespace,
+  decimal comma, overflow normalization or [$ 24:00] is admitted.
+
+  Offsets are [$ Z] or signed whole-minute [$ HH:MM], with hours 00–23 and minutes
+  00–59. [$ -00:00] is the recognized unknown-offset form; it is not known zero.
+  No civil-zone whitelist or offset seconds is admitted. These admission rules are
+  contract-local and do not change Core syntax/preservation or assert validity in
+  an authority-backed UTC model.
+
+  At stage 4 validate the complete nominal text, intrinsic Gregorian/clock ranges
+  and supplied metadata. Before any completion expansion, remember whether the
+  value is deferred: missing date, missing/unknown offset, second 60, any & context,
+  or supplied clockModel/timescale. At stage 5 any such operand returns
+  [$ unsupported_domain] at its temporal category path. No completion pieces are
+  constructed or charged for a deferred authored form; text/fraction/request guards
+  still apply. Validating right input still precedes a deferred left result.
+  Malformed nominal text is [$ invalid_operand] at stage 4, not a deferred success.
+
+  If supplied, clockModel/timescale must each be nonempty scalar strings, checked
+  at stage 4, then rejected as explicit deferred claims at stage 5. This holds for
+  known vocabulary and unknown future declarations alike: this profile assesses
+  neither. Missing declarations mean undeclared realization, never verified direct
+  UTC. Adapter authors MUST NOT omit supplied extra claims to manufacture eligibility.
+
+  Eligible authored hour/minute forms cover a half-open hour/minute on every
+  compatible date; explicit seconds cover one exact coordinate on every compatible
+  date, not a measurement bin. Keep all dates of a reduced month/year, never fill
+  missing fields or substitute a continuous hull. Preserve authored spelling at
+  admission, including fractional trailing zeroes. Fraction digits are exact.
+
+  ## 3. Derived sets and metadata [# known-offset-arithmetic-4]
+
+  ~~~$ json
+  {
+    "temporal": {
+      "category": "knownOffsetDateTimeSet",
+      "offset": "Z",
+      "pieces": [{ "kind": "point", "at": "2024-03-01T09:00:00" }]
+    },
+    "originDateGranularity": "day",
+    "originClockForm": "second",
+    "history": { "clamping": "none-declared", "approximation": "none-declared" },
+    "originalOffset": "+01:00"
+  }
+  ~~~$
+
+  Derived bundles require every field shown; optional clockModel/timescale use the
+  same validate-then-defer rule. Descriptor fields are exactly category, offset,
+  pieces. Input offset admits unknown -00:00 structurally, then rejects it at stage
+  5; successful bundles always have a known frame. Pieces describe local coordinates
+  in that one frame. All ordinary coordinates are canonical full
+  [$ YYYY-MM-DDTHH:MM:SS] with optional nonzero fraction ending in a nonzero digit.
+  Seconds are 00–59. Derived second 60 is malformed canonical coordinate input, unlike
+  a nominal authored second-60 admission. Validate actual dates. Trim fractional
+  trailing zeroes and omit a zero fraction in produced coordinates; incoming derived
+  text must already be canonical. Never round or establish a fixed temporal grid.
+
+  A point has exactly [$ kind: "point"] and [$ at]. An interval has exactly
+  [$ kind: "interval"], [$ start], [$ end], [$ includeStart], [$ includeEnd]. Flags
+  are Boolean endpoint membership, not predicate outputs. Start is strictly before
+  end. Singletons use points; all zero-width intervals are invalid. The sole special
+  endpoint is [$ {"boundary":"endOfDomain"}], permitted only as an excluded interval
+  end, denoting the start of year 10000 in this set's own frame. It cannot be an
+  included end, point, start, infinity or authored literal.
+
+  Pieces are nonempty, ascending, nonoverlapping, without redundant points or
+  exactly mergeable neighbors. Compare coordinates exactly by date, clock and
+  fraction with virtual zero padding. Adjacent pieces are separate only when their
+  touching coordinate is excluded by both. Never sort/repair incoming sets or fill
+  a missing point. Validate a piece completely before cross-piece canonicality;
+  reject overlap/unsorted/mergeable input at the offending at/start, nonpositive
+  width at end, and an included upper marker at includeEnd.
+
+  Origins use year/month/day/undeclared and hour/minute/second/undeclared.
+  History is the closed object with clamping none-declared/clamping-declared and
+  approximation none-declared/approximation-declared. Authored omitted origins
+  are inferred independently from shape; omitted history defaults both markers
+  to none-declared. Derived markers are required and never inferred from endpoints.
+  Valid explicit origins remain descriptive history even when differing from the
+  current shape. No marker selects coverage or implies an uncertainty interval.
+
+  originalOffset is a known offset string or [$ "undeclared"]. For authored input
+  initialize from the eligible suffix; authored bundles do not admit a separate
+  originalOffset override. For derived input require it explicitly. Undeclared
+  source history can coexist with a required known current frame. A historical
+  known offset need not match that frame. It does not reinterpret current coverage
+  or authenticate provenance. Repeated shifts preserve it unchanged, retaining
+  original Z versus +00:00 identity. Detailed source literals/logs remain application
+  provenance rather than a required standard operation log.
+
+  Other recognized descriptor categories are civilDate, civilDateSet, civilDateTime,
+  civilDateTimeSet, civilClock, civilClockSet, finiteNumber, exactNumber, exactRational,
+  string, boolean, symbol, positiveInfinity, negativeInfinity, nan, explicitNull,
+  explicitAbsence, toggle, hex, radix, encoding, separator, sansaAddress, referenceForm,
+  temporal, container. Validate their containing bundle/supplied origins, history
+  and claim strings; their descriptor payload is opaque after a present recognized
+  string category. Stage 5 rejects at category. Unknown categories are invalid.
+  These deferred bundles allow the authored optional fields but not originalOffset.
+  Opaque payloads still pay request admission. No tag can opt out of required cases.
+
+  ## 4. Numerical amounts and exact results [# known-offset-arithmetic-5]
+
+  A finite amount is [$ {"number":{"category":"finiteNumber","value":"0.2"}}],
+  with optional [$ history] equal to [$ "none-declared"] or
+  [$ "approximation-declared"]. Omitted finite history defaults to none-declared.
+  Derived amounts require number and history, for example:
+
+  ~~~$ json
+  {"number":{"category":"exactNumber","coefficient":"2","exponent":"-1"},"history":"none-declared"}
+  ~~~$
+
+  The exact value is coefficient times ten to exponent. Finite Number text uses
+  the complete-string grammar below; preserve its supplied spelling:
+
+  ~~~$ text
+  [+-]?(?:(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?
+  ~~~$
+
+  Derived coefficient is canonical integer text: no plus or leading zeroes,
+  no trailing zeroes for nonzero values, sign only on nonzero coefficient. Exponent
+  is canonical signed integer text without plus/leading zeroes/negative zero.
+  Coefficient zero requires exponent zero. Reject rather than repair derived input.
+  Numbers are exact for their supplied values; spelling never infers approximation.
+  Recognized deferred number categories in the closed schema (including exactRational)
+  have opaque payloads after containing bundle/category/history validation.
+  Non-terminating amounts require explicit numerical quantization before this API;
+  never round, materialize or coerce them automatically. Unknown categories are
+  malformed. Supplied null history is malformed. Additional fields are rejected.
+
+  Difference returns the existing exactNumber/history bundle, with no temporal
+  fields in that closed value. Normalize by removing coefficient factors of ten;
+  all computed zeros use coefficient 0 and exponent 0. This bundle feeds numerical
+  arithmetic or a shift directly. AEON Number materialization remains explicit.
+
+  ## 5. Operations and history [# known-offset-arithmetic-6]
+
+  For [$ shiftClock], add the signed finite-decimal amount, in coordinate seconds,
+  to every covered coordinate. Keep the current offset spelling unchanged,
+  including Z versus +00:00; offset conversion is a separate operation. Translate
+  every point/interval exactly, preserving all endpoint flags, gaps and piece
+  count. Never replace a reduced-date completion with its hull. An amount of zero
+  preserves exact coverage but is still a normal guarded operation.
+
+  Let B = 315537897600 denote the excluded start of year 10000 in the set's local
+  frame, using seconds since 0001-01-01T00:00:00 only as an algorithm origin.
+  All covered results MUST stay within local years 0001–9999. Reject the whole
+  shift with [$ unrepresentable_result] if any covered coordinate leaves the
+  domain. Do not clip or return a partial set. The endOfDomain marker translates
+  as its exact endpoint position: render an ordinary endpoint if it moves inside,
+  or the marker if it remains exactly B and excluded. Only excluded interval ends
+  may equal B. Equal-to-zero lower endpoints may be either included or excluded.
+
+  For [$ difference], each operand MUST cover exactly one coordinate: exactly
+  one canonical point, including an eligible authored full-date explicit-second
+  value. Any other valid coverage yields [$ incompatible_operand], left first.
+  Origin metadata never changes eligibility. Subtract right from left after
+  accounting for both known offsets. If local coordinates are xL/xR and signed
+  whole-second offsets oL/oR, the result is (xL-oL) minus (xR-oR), in exact signed
+  coordinate seconds. Internal common positions may lie outside local date bounds;
+  scalar differences have no temporal stored-result bound. Difference sets and
+  representative/end-point subtraction are not provided.
+
+  Example: 10:00:00+01:00 and 09:00:00Z on the same date differ by zero.
+  10:00:00Z minus 09:00:00Z gives 3600, with -3600 in reverse. A difference of
+  0.125 returns coefficient 125, exponent -3. These are coordinate results, never
+  asserted elapsed physical durations.
+
+  Shift output preserves date/clock origins, originalOffset and clamping history.
+  Its approximation marker is the union of temporal and numerical histories:
+  approximation-declared if either input declares it, otherwise none-declared.
+  Difference numeric history is the corresponding union of both temporal inputs.
+  Markers remain sticky even for zero shifts/differences and exact cancellation;
+  clamping stays separate from approximation. All operations report current
+  evaluation [$ exact-for-policy] and current clamping [$ not-applied]. No current
+  rounding or new clamping occurs. Metadata implies no measurement interval.
+
+  ## 6. Closed result envelopes [# known-offset-arithmetic-7]
+
+  A shift success has exactly outcome, value and metadata. Value is the complete
+  output knownOffsetDateTimeSet bundle defined above. Metadata has exactly:
+
+  ~~~$ json
+  {"evaluation":"exact-for-policy","clamping":"not-applied","effectivePolicy":{"profile":"aeonic.operations.temporal.known-offset-arithmetic.v1"}}
+  ~~~$
+
+  Difference has the same outer fields and base metadata, plus exactly
+  operandHistory, operandOrigin, operandOffset and operandOriginalOffset.
+  Each is a closed object requiring left then right. History entries use the
+  temporal clamping/approximation object; origins use the closed
+  dateGranularity/clockForm summary; current offsets use each input frame; original
+  offsets use each authored suffix or supplied derived originalOffset. Preserve
+  both operands separately even when their extents compare equal. No full log is
+  required. Passing only the numerical value into later arithmetic preserves its
+  numeric history, not the separate temporal summaries in this envelope.
+
+  Diagnostics have exactly outcome diagnostic, reason and context (stage and
+  path), with optional non-normative scalar message. There is no value, partial
+  result, automatic null or fallback success. Reuse invalid_operand,
+  unsupported_operation, invalid_policy, unsupported_profile, unsupported_domain,
+  incompatible_operand, unrepresentable_result and resource_limit. Context paths
+  are operation-local JSON Pointers or null, never outer CTS pointers.
+
+  ## 7. Portable work and numerical guards [# known-offset-arithmetic-8]
+
+  Expanded input-piece allowance covers the whole request. Charge a shift P work
+  units and P intermediate candidates, including zero amounts; successful output
+  has P temporal pieces. Charge a difference L+R work units before singleton
+  eligibility. It has no temporal intermediate candidates or output pieces.
+  No operation enumerates dates/seconds inside an interval or constructs a Cartesian
+  product. Optimized implementations use these same charges.
+
+  Input amount text is bounded before grammar; authored exponent magnitude is
+  bounded before normalization even for zero. Normalize using bounded text
+  operations, then guard normalized coefficient digits and exponent magnitude.
+  No scale factor or exponent-sized padding may be constructed before admission.
+
+  Twelve whole-second digits cover local coordinates and common positions after
+  any admitted offset (at most 86,340 seconds magnitude). Let f be the largest
+  canonical fractional digit count of ordinary input points/endpoints; B has f=0.
+  For a normalized NONZERO shift amount c times ten to e, let k be digits(abs(c)):
+
+  ~~~$ text
+  q = max(f, max(0, -e))
+  A = k + e + q
+  W = max(12 + q, A) + 1
+  ~~~$
+
+  For a singleton difference let fL/fR be its coordinate fraction lengths:
+
+  ~~~$ text
+  q = max(fL, fR)
+  W = 13 + q
+  ~~~$
+
+  After work/candidate and eligibility guards, check W against maxWorkspaceDigits,
+  then q against maxFractionDigits, before decimal alignment or exact calculation.
+  The last digit reserves carry. Use bounded/saturating length arithmetic for W/q
+  themselves. Private cancellation or representation choices never lower this
+  mandatory charge. Even an equal-coordinate difference pays 13+q. Zero shifts
+  pay zero numerical workspace, with all other guards and history unchanged.
+  Fraction admission on supplied text still counts authored trailing zeroes.
+
+  With adequate guards use exact integers/rationals; no binary-float conversion.
+  For shifts check result domain after numerical admission. Compact preflight
+  may avoid construction but cannot change failure precedence. For example, a
+  whole-second input plus 1e1000000 charges W=1000002; plus 1e-1000000 charges
+  W=1000013. Insufficient workspace fails before domain, without expanding either.
+  Neither is rounded into capacity. Existing civil profiles keep their own order.
+
+  Finally guard normalized difference coefficient digits, then exponent magnitude,
+  then complete result-envelope bytes. Use the SAME maxCoefficientDigits and
+  maxExponentMagnitude selected for shift amount admission; zero costs one
+  coefficient digit. Shift output guards are temporal pieces, then envelope bytes;
+  generated fractional capacity was already guarded through q. Diagnostics are
+  never recursively suppressed by successful-output byte limits.
+
+  ## 8. Deterministic validation and paths [# known-offset-arithmetic-9]
+
+  Stop at the first failed substep:
+
+  1. Scalar text, logical JSON bytes and per-path depth before deeper decoding:
+     invalid_operand or reached resource_limit, null path.
+  2. Strict JSON and duplicate keys; required operation then input; unknown request
+     fields; input object and unknown generic fields (value, amount, left, right,
+     context, policy); operation availability; required arity then unexpected known
+     fields. Duplicate keys use invalid_operand, null path. Unknown nonempty
+     operation uses unsupported_operation at /operation. Missing/type/empty operation
+     is invalid_operand at /operation.
+  3. Context object then policy object and their closure; context profile then policy
+     profile; effective selection. Use invalid_policy for malformed/missing selection
+     and unsupported_profile only for a well-formed unavailable effective identifier.
+  4. Validate temporal value then amount for shift, left then right for difference.
+     All supported operand validation precedes deferred-domain rejection. Reached
+     text/precision/input capacities use resource_limit; malformed data use
+     invalid_operand. Apply the exact traversal below.
+  5. Reject valid deferred operands in operand order with unsupported_domain at
+     temporal/category or number/category. A malformed second operand therefore
+     beats a valid but deferred first operand.
+  6. Full work, then shift candidates, then difference singleton eligibility (left
+     before right), then numerical workspace, generated fraction, exact calculation,
+     then shifted-result bounds. Limits use resource_limit; non-singletons use
+     incompatible_operand; shifted-domain failures use unrepresentable_result.
+  7. Final result guards: shift piece count, or difference normalized coefficient
+     then exponent; then successful compact envelope bytes. All use resource_limit.
+
+  Within closed objects required fields precede unknown names. Required fields
+  follow the schema required-array order; unknown names follow decoded Unicode-
+  scalar order, independent of host maps. JSON Pointer escaping is standard; a
+  non-scalar unknown key has null path. A missing arity field names that input field.
+  After arity, unexpected known input fields are selected in generic vocabulary
+  order value, amount, left, right, context, policy. Context/policy fields are closed;
+  unknown configuration names yield invalid_policy at that field.
+
+  Temporal validation is the snapshot-0.1 known-offset order: require temporal
+  object/string category; required bundle metadata then closure; history (clamping
+  then approximation), date origin, clock origin, originalOffset, clockModel,
+  timescale; descriptor required fields and closure before payload; offset before
+  pieces. Empty arrays fail before length capacity. Charge full array length to
+  remaining request-wide allowance before contents. Each piece checks required
+  fields/closure, at or start, end, inclusion flags, boundary placement, width,
+  then cross-piece canonicality. Guard decoded text length before parse and
+  supplied fraction length before conversion or derived trailing-zero checks.
+  Intrinsic nominal validity precedes eligible completion count, which is guarded
+  before expansion. Derived arrays pay their full length even when later deferred.
+  Existing authored defaults apply only after valid nominal parsing.
+
+  Amount bundle requires number, and history for exactNumber, before closure;
+  check supplied history before descriptor required fields/closure. Require a
+  string category first. Supported descriptor checks follow number value for
+  finiteNumber, coefficient then exponent for exactNumber. Guard numeric-character
+  count before detailed grammar (full finite text or coefficient+exponent text),
+  then authored exponent, normalization, normalized coefficient, normalized exponent.
+  Exact zero exponent must be canonical 0. A malformed history/type/canonical form
+  never becomes a default or a deferred success. Deferred payloads remain opaque,
+  but containing bundle/category/history and whole-request admission still apply.
+
+  Operand failures name the reached field. Temporal input-array limits use that
+  operand's temporal/pieces; authored expansion uses temporal. Amount text uses
+  number/value, or number for the combined coefficient+exponent allowance; normalized
+  coefficient/exponent limits use their own fields (finite normalization guards use
+  number/value). Singleton ineligibility uses the first non-singleton operand's
+  temporal path. Stage-5 rejection uses its temporal/category or number/category.
+  Work/candidates, workspace/generated fraction, result-domain and stage-7 output
+  failures have null path. Earlier operand/substep failures precede unvisited errors.
+
+  ## 9. Resource settings and transport [# known-offset-arithmetic-10]
+
+  The complete explicit CTS test map is below. These settings are not native
+  defaults, measured capacities or minimum implementation floors. Native defaults
+  require separate capacity evidence; smaller explicit limits are valid tests.
+
+  ~~~$ json
+  {"maxRequestBytes":65536,"maxRequestDepth":32,"maxTemporalCharacters":1024,
+   "maxInputPieces":1024,"maxIntermediatePieces":1024,"maxOutputPieces":1024,
+   "maxWork":2048,"maxFractionDigits":256,"maxNumericCharacters":4096,
+   "maxCoefficientDigits":1024,"maxExponentMagnitude":1000000,
+   "maxWorkspaceDigits":4096,"maxResultBytes":262144}
+  ~~~$
+
+  Numeric characters cover the full finite spelling or coefficient+exponent text,
+  signs included. Coefficient digits exclude sign. Exponent magnitude covers
+  authored/normalized amounts and normalized difference results, even authored
+  zero exponents before normalization. maxNumericCharacters is input-only.
+  All temporal fractions count supplied digits including trailing zeroes; generated
+  fractional precision follows q. Output pieces apply only to shifts. No literal
+  materialization or output-character selector is present. Each individual maximum
+  fitting does not promise their Cartesian product fits request/result bytes.
+
+  Character limits count decoded Unicode scalars; byte limits count logical UTF-8.
+  For structured logical requests, maxRequestBytes measures compact JSON with no
+  insignificant whitespace and minimal string escaping. Surround each key/string
+  with quotes; escape quotation mark and reverse solidus; use the two-character
+  JSON escapes for backspace, form feed, newline, carriage return and tab. Encode
+  other U+0000–U+001F controls as six ASCII characters using a lowercase hexadecimal
+  Unicode escape. Emit every other Unicode scalar as its literal UTF-8 bytes,
+  including non-ASCII, non-BMP, U+2028 and U+2029; do not ASCII-escape these or escape
+  solidus. Reject unpaired surrogates rather than replacing them. Use one colon
+  between each key/value and one comma between members/elements; container braces,
+  brackets and literal tokens contribute their actual bytes. Key order does not
+  affect byte count. Preserve supplied raw numerical token spellings in structured
+  CTS requests, including -0 and large exponents; a native API documents its mapping
+  of host numbers to logical token values before this measurement and cannot recover
+  source spellings already lost by a caller.
+
+  Raw requestText instead pays its supplied UTF-8 bytes verbatim, including
+  whitespace, escape spellings and numerical tokens. Never parse and compact it
+  before measuring. For both forms, container depth counts the logical root object
+  or array as one, each directly nested object/array adds one, and scalar children
+  add nothing. Do not count outer CTS envelopes, raw-string wrapping or implementation
+  token wrappers as logical containers. Guard bytes and depth incrementally before
+  deep decoding/materialization; a deep raw fixture must reach its stage-1 limit
+  diagnostic without relying on the host JSON decoder's recursion capacity.
+
+  Fractions count supplied ASCII digits including trailing zeroes. Input arrays
+  and eligible literal expansions pay the full count. Result bytes use the same
+  minimal escaping and compact encoding for the entire successful logical envelope,
+  including all metadata. Piece maxima do not guarantee every precision/metadata
+  combination fits the byte limit. Use bounded/saturating arithmetic before
+  allocations. Structured and raw representations of the same logical value may
+  therefore have different byte counts, but each has one defined counting recipe.
+
+  All limits are per operation; applications manage chain budgets. Trusted limits
+  are outside logical policy/context and must be an object of known nonnegative
+  safe integers. Explicit null, arrays, booleans, fractional/unsafe values and
+  unknown names are harness errors, not defaults or operation diagnostics. Omitted
+  known fields may use documented native defaults; CTS supplies complete maps.
+
+  Raw JSON admission preserves numeric token spelling and duplicate-key evidence
+  inside opaque payloads, including negative zero and oversized exponents. Native
+  structured admission handles cycles/depth/shared graphs in bounded work without
+  exponentially re-expanding shared subtrees. Document host-specific unsupported
+  getters/proxies/subclasses as host boundaries, not semantic opt-outs. Unknown
+  logical fields never raise trusted capacities. No timeout or private optimization
+  changes the portable admission recipe.
+
+  ## 10. Mutable conformance boundary [# known-offset-arithmetic-11]
+
+  A complete Arithmetic claim requires both operations, all supported finite forms,
+  exact cross-offset singleton differences, non-singleton rejection, framed complete
+  set shifts, endpoint flags/gaps, reduced-date completions, metadata/history, zeros,
+  domain edges, every guard and competing-failure stage/path. No semantic case opt-out.
+  Actual returned bundles MUST feed shift-to-shift and difference-to-shift chains;
+  expected bundles may check fixtures but cannot replace the SUT result at execution.
+  Cover direct numerical value reuse and supplied approximation history without
+  requiring this capability to expose a numerical arithmetic operation.
+
+  Difference laws MUST have three distinct common positions and exercise nonzero
+  subtraction, reflexive zero, antisymmetry and additive composition on actual SUT
+  numbers. Removing required chains/laws must prevent a complete execution report.
+  Deliberately wrong number, frame, flag, history, metadata and diagnostic outputs
+  must be rejected. Artifact validation, response doubles, fixture replay and native
+  capacities are separate from genuine provider semantic verification. Mutable next
+  cannot establish an immutable/stable snapshot conformance claim. Any later freeze
+  or consumer adoption requires separate explicit work.
+`
