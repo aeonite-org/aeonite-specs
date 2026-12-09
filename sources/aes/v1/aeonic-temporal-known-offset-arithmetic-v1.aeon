@@ -22,13 +22,16 @@ body:prose = >`
 
   # Aeonic Known-Offset Coordinate Arithmetic v1 Working Contract [# known-offset-arithmetic-1]
 
-  Status: normative proposal-stage mutable working contract, 2026-12-09.
-  Publication is disabled. Implementations MUST satisfy both the
+  Status: normative proposal-stage mutable next 0.2 working contract, 2026-12-09.
+  Publication is disabled. Immutable compatibility snapshot
+  [$ aeonic-temporal-known-offset-arithmetic-specs-v1-snapshot-0.1] is retained separately as
+  [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/aeonic-temporal-known-offset-arithmetic-v1.aeon | frozen source]
+  and [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/known-offset-arithmetic-contract.schema.json | frozen schema].
+  This mutable surface cannot establish a stable snapshot claim. Implementations
+  MUST satisfy both the
   [@ /artifacts/assets/aeonic-operations/v1/known-offset-arithmetic-contract.schema.json | closed schema]
   and the operational rules here. Schema validity alone is insufficient.
-  This new surface leaves all existing frozen sources, schemas, CTS targets,
-  profiles, capabilities and defaults unchanged. No stable conformance claim,
-  package release, deployment or authority-backed time resolution follows.
+  Existing profiles, capabilities, defaults and frozen artifacts remain unchanged.
 
   ## 1. Domain, capability and selection [# known-offset-arithmetic-2]
 

@@ -271,5 +271,9 @@ and [closed schema](resources/aeonic-operations/v1/known-offset-arithmetic-contr
 define the separate explicitly selected `aeonic.operations.temporal.known-offset-arithmetic.v1`
 profile. Its complete Arithmetic capability requires exact frame-preserving shifts
 and singleton coordinate differences, with portable work/workspace guards and
-no-value diagnostics. It is mutable proposal work, not a snapshot or physical
+no-value diagnostics. The [snapshot record](docs/aeonic-temporal-known-offset-arithmetic-snapshot-0.1.md)
+identifies `aeonic-temporal-known-offset-arithmetic-specs-v1-snapshot-0.1` and isolated
+source/schema resources. Mutable next advances to 0.2. Stable claims require
+complete genuine execution against the recognized matching immutable CTS target;
+native capacity and consumer adoption remain separate. This is no physical
 elapsed-time capability; existing frozen targets and defaults remain unchanged.
