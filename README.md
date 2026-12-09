@@ -64,6 +64,10 @@ an implementation beta/RC does not publish or rename a specification snapshot.
 Retain historical snapshot bytes and distinguish proposed contracts from adopted
 ones. Run this repository's validation and consuming publisher checks for changes.
 
+## Archival releases
+
+See [Archival releases](docs/archival-releases.md) for repository editions and Zenodo citations.
+
 ## Validation
 
 Before committing, run:
