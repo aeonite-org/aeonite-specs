@@ -17,6 +17,11 @@ This changelog follows the release-governance sections used by the AEON v1 draft
 
 ## Unreleased
 
+- Capture known-offset coordinate arithmetic specification snapshot 0.1 with an
+  isolated source and schema; advance mutable next to 0.2. Reviewed operation
+  semantics, closed definitions, capability boundaries and resource allowances
+  remain unchanged. Consumer adoption follows owning specification/CTS merge.
+
 - Record profile-owned generic admission in `aeon.gp.profile.v1` artifact
   version `1.1.0`. Trusted GP selection admits `symbol<time>` and applies
   position-specific and custom collection rules to generic claims. Symbolic

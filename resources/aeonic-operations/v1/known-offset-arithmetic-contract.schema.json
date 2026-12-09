@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:aeonic-operations:temporal:known-offset-arithmetic:contract:v1:working",
   "title": "Aeonic known-offset coordinate arithmetic working contract",
-  "description": "Closed requests/results; semantics, canonicality, admission guards and deterministic diagnostics require the owning source. Mutable, no snapshot claim.",
+  "description": "Closed requests/results; semantics, canonicality, admission guards and deterministic diagnostics require the owning source. Mutable next 0.2, no stable snapshot claim.",
   "$ref": "#/$defs/request",
   "$defs": {
     "coordinate": {
