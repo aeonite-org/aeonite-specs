@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you cite this corpus, use the Zenodo DOI for the repository release you used."
+title: "Aeonite Specifications"
+type: software
+authors:
+  - family-names: Fagard
+    given-names: Patrik
+repository-code: "https://github.com/aeonite-org/aeonite-specs"
+url: "https://aeonite.org/"
+abstract: >-
+  Canonical AEON-family specification sources and versioned normative resources.
+  The archive includes published and draft documents. Artifact-specific licenses
+  are declared in the source files and LICENSE.md.
