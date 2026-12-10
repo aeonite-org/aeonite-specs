@@ -52,4 +52,4 @@ body:prose = >`
   member's presence alone conveys no authentication, authorization, or admission
   authority. Field definitions, policy semantics, transport bindings, and a
   wire contract freeze belong to the POEM specification.
-  `
+`
