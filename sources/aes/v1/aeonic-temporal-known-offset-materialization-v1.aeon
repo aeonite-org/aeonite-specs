@@ -84,7 +84,7 @@ body:prose = >`
   or supplied clockModel/timescale. At stage 5 any such operand returns
   [$ unsupported_domain] at its temporal category path. No completion pieces are
   constructed or charged for a deferred authored form; text/fraction/request guards
-  still apply. Validating right input still precedes a deferred left result.
+  still apply. This operation has one temporal operand.
   Malformed nominal text is [$ invalid_operand] at stage 4, not a deferred success.
 
   If supplied, clockModel/timescale must each be nonempty scalar strings, checked
