@@ -1,0 +1,55 @@
+schemaVersion:string = "1"
+id:string = "aeon-poem-header-name-v1"
+title:string = "AEON Header Name Assignment for POEM"
+description:string = "Assignment of the AEON document header name aeon:poem and its address under the existing AES document projection."
+created:date = 2026-12-10
+modified:date = 2026-12-10
+family:string = "contracts"
+group:string = "Contracts Overview"
+standing:string = "official"
+lifecycle:string = "draft"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/contracts/poem-header-name-v1"
+order:number = 30
+publish:boolean = false
+keywords:list<string> = ["AEON", "AES", "POEM", "aeon:poem", "header"]
+related:list<string> = ["aeon-core-v1", "aeon-v1-contracts", "aes-events-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # AEON Header Name Assignment for POEM [# aeon-poem-header-name]
+
+  ## Assigned name [# assigned-name]
+
+  The exact lowercase AEON document header name [$ aeon:poem] is assigned to POEM.
+  Its shorthand spelling is [$ aeon:poem] in the initial header block. Its
+  structured spelling is the top-level member [$ poem] inside the initial
+  [$ aeon:header]. Both spellings name the same normalized header member.
+  [@ document:aeon-core-v1#phase-boundaries | AEON Core header placement]
+  applies to both. A quoted body key whose decoded spelling is [$ aeon:poem]
+  remains application data in the body plane.
+
+  ## AES document projection [# aes-document-projection]
+
+  The [@ document:aes-events-v1 | Portable AES Event Contract] defines the
+  explicit [$ aeon.document.v1] projection in section 10. Under that projection,
+  both source spellings have this canonical root address in the header plane:
+
+  ~~~$ text
+  $.["aeon:poem"]
+  ~~~$
+
+  The default body-only projection omits the header. The existing projection
+  rules govern header completeness, record ordering, and integrity scope.
+
+  ## Interpretation [# interpretation]
+
+  POEM owns the member's contents and their interpretation. A consumer interprets
+  the member only in a context that explicitly selects a POEM contract. The
+  member's presence alone conveys no authentication, authorization, or admission
+  authority. Field definitions, policy semantics, transport bindings, and a
+  wire contract freeze belong to the POEM specification.
+  `
