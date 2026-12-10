@@ -1,0 +1,120 @@
+schemaVersion:string = "1"
+id:string = "aeon-v1-header-address-space"
+title:string = "AEON Header Address Space Candidate"
+description:string = "Core address identity, reference isolation, migration, and the AES v1 header projection."
+created:date = 2026-12-10
+modified:date = 2026-12-10
+family:string = "aeon"
+group:string = "Core References"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aeon-v1-documentation/header-address-space"
+order:number = 43
+publish:boolean = false
+keywords:list<string> = ["AEON", "header", "SANSA", "references", "AES", "Telex"]
+related:list<string> = ["aeon-core-v1", "aeon-core-v1-addressing-references", "aes-events-v1", "telex-aes-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # AEON Header Address Space Candidate [# header-address-space]
+
+  This candidate defines the header address and reference contract for the
+  next Core v1 conformance target. Released Core and CTS snapshots remain
+  immutable.
+
+  ## Header identity [# header-identity]
+
+  The document header occupies the SANSA local address space [$ $.<"aeon">].
+  The space is selected immediately after [$ $] and is an implicit root with
+  no assignment of its own. Root members are the decoded header field names.
+  Structured and shorthand declarations of the same field have the same
+  address. Descendants extend that address using the ordinary member, index,
+  and attribute address rules.
+
+  | Binding | Core address |
+  | --- | --- |
+  | Header field [$ poem] | [$ $.<"aeon">.poem] |
+  | Body key [$ "aeon:poem"] | [$ $.\\["aeon:poem"\\]] |
+  | Member [$ poem] of body object [$ aeon] | [$ $.aeon.poem] |
+  |~ Canonical addresses of header and body bindings
+
+  For example, [$ aeon:poem = {parts = {title = "Page"}}] and
+  [$ aeon:header = {poem = {parts = {title = "Page"}}}] both place
+  [$ title] at [$ $.<"aeon">.poem.parts.title]. Neither declaration
+  creates a body binding.
+
+  ## Source reference legality [# source-reference-legality]
+
+  Clone and pointer references address the body and may occur only in the
+  body. A reference authored inside the header, including one in a descendant
+  or metadata, reports [$ MISSING_REFERENCE_TARGET]. Core source reference
+  paths have no local-space transition. [$ ~<"aeon">.version] and
+  [$ ~>$.<"aeon">.version] are invalid source reference syntax. The same
+  address may be carried as a SANSA value for a consumer.
+
+  Body reference lookup considers only actual body occurrences. The following
+  spellings target three distinct body paths.
+
+  ~~~$ aeon
+  ~aeon.version
+  ~["aeon:header"].version
+  ~["aeon:version"]
+  ~~~$
+
+  Implementations must apply ordinary body lookup to all spellings, including
+  any name that resembles a header field, a quoted local-space marker, or a
+  projected header address. A missing body occurrence reports
+  [$ MISSING_REFERENCE_TARGET]. A later body occurrence reports
+  [$ FORWARD_REFERENCE]. Adding, omitting, or changing the header leaves the
+  identity, existence, and authored order of every body reference target
+  unchanged. A protocol that requires header presence checks that requirement
+  directly.
+
+  The same rules apply to both reference kinds and to descendant and
+  attribute targets. Datatype following, clone materialization, pointer
+  linking, and reference-safe canonical ordering use the same target identity.
+
+  ## Compatibility and migration [# compatibility-and-migration]
+
+  Adopt this candidate in the next breaking pre-1.0 implementation release
+  and its corresponding Core conformance target. Existing runtime releases
+  retain their behavior. The isolated contract applies to every document
+  processed under the new target and does not use a header field to opt into
+  implicit lookup.
+
+  When migrating a legacy body clone that obtained a header value, replace
+  it with that value or author a prior body binding for the intended value
+  and reference it. For a legacy pointer, author and target a prior body
+  binding to retain pointer intent. Expand legacy references inside the
+  header into explicit header values. When an intended body key already
+  exists, verify the reference against that key under the new contract.
+
+  Native assignment and annotation paths use the local-space prefix.
+  Consumers of native paths distinguish header occurrences from quoted body
+  members. In legacy events, use the source-plane discriminator to recover
+  the namespace when it is available.
+  A legacy bare path string alone is ambiguous.
+
+  ## AES v1 and Telex v1 [# aes-and-telex]
+
+  The [@ document:aes-events-v1 | AES v1] body projection excludes the header.
+  The [$ aeon.document.v1] projection translates native header addresses
+  into the existing [$ header] field and its legacy leading member spelling.
+  For example, [$ $.<"aeon">.poem.parts.title] projects to
+  [$ header=$.\\["aeon:poem"\\].parts.title]. The body occurrence still
+  uses [$ path=$.\\["aeon:poem"\\]]. A projected header record is mapped
+  back to its Core address by using the header discriminator and removing
+  exactly one leading [$ aeon:] from the first decoded member.
+
+  This translation preserves the existing [@ document:telex-aes-v1 | Telex v1]
+  encoding and does not require a wire-version transition. Complete-stream
+  symbolic references still target only body records. Partial streams retain
+  their allowance for external body targets. Body integrity covers only
+  body records and document integrity includes the header plane under the
+  existing scope rules. Legacy AEON integrity envelope and receipt payloads
+  continue to use their historical serialized assignment-path spelling.
+`
