@@ -30,6 +30,6 @@ does not independently verify this new snapshot capture or runner changes.
 Fresh frozen and mutable provider executions are recorded separately in CTS.
 
 The freeze changes identities, references and conformance gates; the operational
-body, schema definitions, fixture expectations, capability boundary and ten
+rules, schema definitions, fixture expectations, capability boundary and ten
 explicit CTS allowances retain their bytes or meanings. Consumer command/claim
 adoption follows owning snapshot merge. No package release or deployment follows.

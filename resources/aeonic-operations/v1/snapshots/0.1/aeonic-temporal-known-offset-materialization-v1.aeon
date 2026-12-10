@@ -477,8 +477,9 @@ body:prose = >`
   fallback values. Ignore only optional diagnostic message text and JSON object key
   order. Raw fixture replay is not implementation qualification. Full manifest coverage,
   chains and complete capability assertions must be mandatory rather than silently
-  removed to obtain a complete-pass report. These mutable fixtures cannot establish immutable conformance. Artifact/schema
+  removed to obtain a complete-pass report. Immutable conformance requires complete
+  genuine execution against the recognized matching frozen target. Artifact/schema
   validation is not implementation execution; genuine source-bound qualification
   and independently declared native capacities remain separate. No package release
-  or deployment follows from this working contract.
+  or deployment follows from this snapshot.
 `
