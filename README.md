@@ -281,3 +281,17 @@ source/schema resources. Mutable next advances to 0.2. Stable claims require
 complete genuine execution against the recognized matching immutable CTS target;
 native capacity and consumer adoption remain separate. This is no physical
 elapsed-time capability; existing frozen targets and defaults remain unchanged.
+
+
+## Exact known-offset materialization working contract
+
+The unpublished [materialization source](sources/aes/v1/aeonic-temporal-known-offset-materialization-v1.aeon)
+and [closed schema](resources/aeonic-operations/v1/known-offset-materialization-contract.schema.json)
+own explicitly selected `aeonic.operations.temporal.known-offset-materialization.v1`.
+The complete independent Materialization capability requires `materialize` with
+both date and clock selectors. Success preserves a canonical reusable framed
+bundle in `value` and returns a sibling exact `literal`, with original/current
+offsets, origins and sticky histories retained. Matching guards precede exact
+representability; output limits follow it. Conversion and authority-backed time
+resolution remain separate. This proposal-stage mutable surface has no snapshot
+or implementation qualification; predecessor frozen assets remain unchanged.

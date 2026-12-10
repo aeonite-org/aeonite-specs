@@ -1,0 +1,477 @@
+schemaVersion:string = "1"
+id:string = "aeonic-temporal-known-offset-materialization-v1"
+title:string = "Aeonic Exact Known-Offset Materialization v1 Working Contract"
+description:string = "Exact complete-extent materialization with preserved framed bundles, explicit selectors and portable matching guards."
+created:date = 2026-12-10
+modified:date = 2026-12-10
+family:string = "aes"
+group:string = "Semantic Language"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aes/v1/proposals/aeonic-temporal-known-offset-materialization"
+order:number = 51
+publish:boolean = false
+keywords:list<string> = ["AEON", "temporal", "known offsets", "materialization", "exact sets", "proposal"]
+related:list<string> = ["aeonic-temporal-known-offset-v1", "aeonic-temporal-civil-datetime-v1", "aeonic-temporal-known-offset-arithmetic-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Aeonic Exact Known-Offset Materialization v1 Working Contract [# known-offset-materialization-1]
+
+  Status: normative proposal-stage mutable next 0.1 working contract, 2026-12-10.
+  Publication is disabled. This surface has no immutable snapshot. Implementations
+  MUST satisfy the [@ /artifacts/assets/aeonic-operations/v1/known-offset-materialization-contract.schema.json | closed schema]
+  and the operational rules here; schema validity alone is insufficient. Existing
+  frozen contracts, profiles, defaults and capability requirements are unchanged.
+
+  ## 1. Domain, capability and selection [# known-offset-materialization-2]
+
+  Profile: [$ aeonic.operations.temporal.known-offset-materialization.v1].
+  Complete capability: [$ Aeonic.Operations.Temporal.KnownOffset.Materialization],
+  requiring the single operation [$ materialize]. This profile is distinct from every existing frozen profile.
+  Claiming the capability requires all nine date/clock selector combinations and
+  all admitted semantic cases, without case opt-outs. Native capacity is separate.
+  No Conversion, Relations or Arithmetic producer is required to consume a valid
+  external bundle. Requests cannot grant trusted capability availability.
+
+  The following admission and bundle definitions preserve known-offset 0.1 rules.
+  Local years are 0001–9999; days have 86,400 ordinary coordinate seconds. Known
+  frames are [$ Z] or whole-minute offsets through ±23:59, excluding unknown [$ -00:00].
+  Do not infer physical UTC alignment, elapsed SI time, zones or a host default.
+  Only an excluded interval end may use [$ { "boundary": "endOfDomain" }], meaning
+  the start of year 10000 in that set's own frame.
+
+  Authored [$ knownOffsetDateTime] nominal envelopes can preserve valid but deferred
+  missing dates/offsets, unknown [$ -00:00], second 60, [$ &] contexts and explicit
+  clockModel/timescale claims. Validate them fully at stage 4 and reject at stage 5.
+  Derived seconds must already be ordinary canonical coordinates; a derived second
+  60 is malformed at stage 4. Other recognized categories have the same opaque
+  payload/metadata handling as frozen known-offset 0.1. Unrecognized categories are
+  malformed, not deferred. No new date-less or contextual interpretation is added.
+
+  ## 2. Authored admission and deferred claims [# known-offset-materialization-3]
+  An authored bundle contains required [$ temporal] and optional
+  [$ originDateGranularity], [$ originClockForm], [$ history], [$ clockModel],
+  [$ timescale]. Its descriptor has exactly [$ category: "knownOffsetDateTime"]
+  and scalar-string [$ value]. This category is a nominal admission envelope:
+  recognized unknown/unqualified/context-bearing forms are not silently stripped
+  or relabeled malformed merely because the category's name includes known offset.
+
+  A dated value has date then [$ T] then clock, optional offset, then optional
+  [$ &] context. Date shapes are [$ YYYY-], [$ YYYY-MM], [$ YYYY-MM-DD]. Year is
+  0001–9999; validate Gregorian dates, including leap days. Dated clocks are [$ HH],
+  [$ HH:], [$ HH:MM], [$ HH:MM:SS] with an optional ASCII decimal fraction on seconds.
+  A date-less nominal clock is [$ HH:], [$ HH:MM] or [$ HH:MM:SS] with optional
+  fraction and offset, without a leading T or an & context. Both dated hour forms
+  have hour origin. Fields have stated widths, hours 00–23, minutes 00–59 and
+  nominal seconds 00–60. Fraction has one or more ASCII digits. A context is one
+  or more ASCII letters/digits or slash, underscore, hyphen, plus, dot. No whitespace,
+  decimal comma, overflow normalization or [$ 24:00] is admitted.
+
+  Offsets are [$ Z] or signed whole-minute [$ HH:MM], with hours 00–23 and minutes
+  00–59. [$ -00:00] is the recognized unknown-offset form; it is not known zero.
+  No civil-zone whitelist or offset seconds is admitted. These admission rules are
+  contract-local and do not change Core syntax/preservation or assert validity in
+  an authority-backed UTC model.
+
+  At stage 4 validate the complete nominal text, intrinsic Gregorian/clock ranges
+  and supplied metadata. Before any completion expansion, remember whether the
+  value is deferred: missing date, missing/unknown offset, second 60, any & context,
+  or supplied clockModel/timescale. At stage 5 any such operand returns
+  [$ unsupported_domain] at its temporal category path. No completion pieces are
+  constructed or charged for a deferred authored form; text/fraction/request guards
+  still apply. Validating right input still precedes a deferred left result.
+  Malformed nominal text is [$ invalid_operand] at stage 4, not a deferred success.
+
+  If supplied, clockModel/timescale must each be nonempty scalar strings, checked
+  at stage 4, then rejected as explicit deferred claims at stage 5. This holds for
+  known vocabulary and unknown future declarations alike: this profile assesses
+  neither. Missing declarations mean undeclared realization, never verified direct
+  UTC. Adapter authors MUST NOT omit supplied extra claims to manufacture eligibility.
+
+  Eligible authored hour/minute forms cover a half-open hour/minute on every
+  compatible date; explicit seconds cover one exact coordinate on every compatible
+  date, not a measurement bin. Keep all dates of a reduced month/year, never fill
+  missing fields or substitute a continuous hull. Preserve authored spelling at
+  admission, including fractional trailing zeroes. Fraction digits are exact.
+
+
+  ## 3. Derived sets and metadata [# known-offset-materialization-4]
+  ~~~$ json
+  {
+    "temporal": {
+      "category": "knownOffsetDateTimeSet",
+      "offset": "Z",
+      "pieces": [{ "kind": "point", "at": "2024-03-01T09:00:00" }]
+    },
+    "originDateGranularity": "day",
+    "originClockForm": "second",
+    "history": { "clamping": "none-declared", "approximation": "none-declared" },
+    "originalOffset": "+01:00"
+  }
+  ~~~$
+
+  Derived bundles require every field shown; optional clockModel/timescale use the
+  same validate-then-defer rule. Descriptor fields are exactly category, offset,
+  pieces. Input offset admits unknown -00:00 structurally, then rejects it at stage
+  5; successful bundles always have a known frame. Pieces describe local coordinates
+  in that one frame. All ordinary coordinates are canonical full
+  [$ YYYY-MM-DDTHH:MM:SS] with optional nonzero fraction ending in a nonzero digit.
+  Seconds are 00–59. Derived second 60 is malformed canonical coordinate input, unlike
+  a nominal authored second-60 admission. Validate actual dates. Trim fractional
+  trailing zeroes and omit a zero fraction in produced coordinates; incoming derived
+  text must already be canonical. Never round or establish a fixed temporal grid.
+
+  A point has exactly [$ kind: "point"] and [$ at]. An interval has exactly
+  [$ kind: "interval"], [$ start], [$ end], [$ includeStart], [$ includeEnd]. Flags
+  are Boolean endpoint membership, not predicate outputs. Start is strictly before
+  end. Singletons use points; all zero-width intervals are invalid. The sole special
+  endpoint is [$ {"boundary":"endOfDomain"}], permitted only as an excluded interval
+  end, denoting the start of year 10000 in this set's own frame. It cannot be an
+  included end, point, start, infinity or authored literal.
+
+  Pieces are nonempty, ascending, nonoverlapping, without redundant points or
+  exactly mergeable neighbors. Compare coordinates exactly by date, clock and
+  fraction with virtual zero padding. Adjacent pieces are separate only when their
+  touching coordinate is excluded by both. Never sort/repair incoming sets or fill
+  a missing point. Validate a piece completely before cross-piece canonicality;
+  reject overlap/unsorted/mergeable input at the offending at/start, nonpositive
+  width at end, and an included upper marker at includeEnd.
+
+  Origins use year/month/day/undeclared and hour/minute/second/undeclared.
+  History is the closed object with clamping none-declared/clamping-declared and
+  approximation none-declared/approximation-declared. Authored omitted origins
+  are inferred independently from shape; omitted history defaults both markers
+  to none-declared. Derived markers are required and never inferred from endpoints.
+  Valid explicit origins remain descriptive history even when differing from the
+  current shape. No marker selects coverage or implies an uncertainty interval.
+
+  originalOffset is a known offset string or [$ "undeclared"]. For authored input
+  initialize from the eligible suffix; authored bundles do not admit a separate
+  originalOffset override. For derived input require it explicitly. Undeclared
+  source history can coexist with a required known current frame. A historical
+  known offset need not match that frame. It does not reinterpret current coverage
+  or authenticate provenance. Repeated conversion preserves it unchanged, retaining
+  original Z versus +00:00 identity. Detailed source literals/logs remain application
+  provenance rather than a required standard operation log.
+
+  Other recognized descriptor categories are civilDate, civilDateSet, civilDateTime,
+  civilDateTimeSet, civilClock, civilClockSet, finiteNumber, exactNumber, exactRational,
+  string, boolean, symbol, positiveInfinity, negativeInfinity, nan, explicitNull,
+  explicitAbsence, toggle, hex, radix, encoding, separator, sansaAddress, referenceForm,
+  temporal, container. Validate their containing bundle/supplied origins, history
+  and claim strings; their descriptor payload is opaque after a present recognized
+  string category. Stage 5 rejects at category. Unknown categories are invalid.
+  These deferred bundles allow the authored optional fields but not originalOffset.
+  Opaque payloads still pay request admission. No tag can opt out of required cases.
+
+
+  ## 4. Closed logical request [# known-offset-materialization-5]
+
+  ~~~$ json
+  {
+    "operation": "materialize",
+    "input": {
+      "value": {
+        "temporal": {
+          "category": "knownOffsetDateTime",
+          "value": "2024-03-01T09:30+01:00"
+        }
+      },
+      "context": {
+        "profile": "aeonic.operations.temporal.known-offset-materialization.v1"
+      },
+      "policy": { "dateGranularity": "day", "clockForm": "minute" }
+    }
+  }
+  ~~~$
+
+  Request has exactly [$ operation], [$ input]. Materialize input requires [$ value];
+  [$ context] is optional. Policy presence is a stage-3 requirement. The successful
+  input vocabulary is exactly [$ value], [$ context], [$ policy]. Context is a closed
+  object with optional [$ profile]. Policy is closed, requiring [$ dateGranularity]
+  then [$ clockForm], and allowing optional [$ profile]. Date choices are [$ year],
+  [$ month], [$ day]; clock choices are [$ hour], [$ minute], [$ second]. None has a default.
+  Contexts do not supply selectors, a destination or trusted resource overrides.
+
+  Validate both supplied configurations even when one profile overrides the other.
+  Policy profile overrides context profile; only the effective well-formed profile
+  needs availability resolution. Missing effective selection is [$ invalid_policy]
+  at [$ /input/policy/profile]. A nonempty scalar but unavailable selected profile
+  is [$ unsupported_profile] at its selected field. Origins never supply selectors.
+
+  ## 5. Deterministic complete form and literal [# known-offset-materialization-6]
+
+  Take the first canonical piece's lower coordinate, including when excluded. Its
+  local date selects one requested day/month/year. Its clock selects the containing
+  hour/minute, or the exact second coordinate including fraction. Build that same
+  clock constraint on each compatible date. Compare the entire candidate extent
+  with the complete input; do not search alternatives, choose a representative,
+  fill a gap or widen to a containing period. An excluded lower bound fails an
+  otherwise coincident complete-form match. Origin metadata does not participate.
+
+  Hour/minute constraints are half-open one-hour/one-minute intervals. A full-date
+  second form is one point; reduced-date second forms are one point per compatible
+  date. Positive-width intervals cannot become second points. The candidate has
+  S = 1, 28–31 or 365–366 canonical pieces for day/month/year. Count them from the
+  Gregorian period before constructing them; no enumeration of interval interiors
+  or fractional grids is required.
+
+  On an exact match emit [$ YYYY-Tclock], [$ YYYY-MMTclock] or [$ YYYY-MM-DDTclock], then
+  the unchanged current known-offset suffix. Hour emits [$ HH] (not the admitted
+  alternative [$ HH:]); minute emits [$ HH:MM]; second emits [$ HH:MM:SS] and the exact
+  canonical nonzero fraction, if any. Trim fractional trailing zeroes; omit an
+  all-zero fraction, retaining seconds when selected. Keep fixed component widths.
+  No rounding, truncation, offset conversion or original-offset substitution occurs.
+  The year-9999 final minute/hour may use the excluded boundary in its bundle and
+  materialize normally. This operation creates no new coverage outside validated
+  input bounds and performs no common-frame result-domain translation.
+
+  ## 6. Closed results and continuation [# known-offset-materialization-7]
+
+  A success requires exactly [$ outcome], [$ value], [$ literal], [$ metadata]:
+
+  ~~~$ json
+  {
+    "outcome": "value",
+    "value": {
+      "temporal": {
+        "category": "knownOffsetDateTimeSet",
+        "offset": "+01:00",
+        "pieces": [{
+          "kind": "interval",
+          "start": "2024-03-01T09:30:00",
+          "end": "2024-03-01T09:31:00",
+          "includeStart": true,
+          "includeEnd": false
+        }]
+      },
+      "originDateGranularity": "day",
+      "originClockForm": "minute",
+      "history": { "clamping": "none-declared", "approximation": "none-declared" },
+      "originalOffset": "+01:00"
+    },
+    "literal": "2024-03-01T09:30+01:00",
+    "metadata": {
+      "evaluation": "exact-for-policy",
+      "clamping": "not-applied",
+      "effectivePolicy": {
+        "profile": "aeonic.operations.temporal.known-offset-materialization.v1",
+        "dateGranularity": "day",
+        "clockForm": "minute"
+      }
+    }
+  }
+  ~~~$
+
+  [$ value] is the reusable bundle; [$ literal] is a sibling scalar string, so adding
+  materialization does not change existing [$ .value] continuation paths. Metadata
+  and effectivePolicy have exactly the fields shown. All required semantic fields
+  are asserted; object key order is not semantic. No optional success messages or
+  unrecognized success fields are admitted. Logical value equality, rather than host object identity, governs result assertions.
+
+  Preserve both sticky histories, current/original offsets and date/clock origins.
+  Materialization is exact and applies no new clamping or approximation. Selectors
+  record output precision; they do not rewrite origins. Pass the complete [$ value]
+  into materialization, conversion, arithmetic or relations under each receiving
+  operation's explicit profile and guards. Retaining only [$ literal] preserves
+  coverage/current suffix but loses descriptive origins, original-offset history
+  and clamping/approximation annotations. Saving them into documents is an explicit
+  application concern, not a newly standardized AEON attribute.
+
+  A diagnostic has exactly [$ outcome: "diagnostic"], [$ reason], and
+  [$ context: {stage, path}], with optional non-normative scalar [$ message]. Both
+  context fields are required; path is an operation-local escaped JSON Pointer or
+  null. It has neither [$ value] nor [$ literal] nor success metadata. There is no partial
+  bundle, automatic null, empty success or fallback. The possible reasons in this
+  surface are [$ invalid_operand], [$ unsupported_operation], [$ invalid_policy],
+  [$ unsupported_profile], [$ unsupported_domain], [$ unrepresentable_result],
+  [$ resource_limit]. The capability has no operation requiring [$ incompatible_operand].
+
+  ## 7. Ordered validation and diagnostic paths [# known-offset-materialization-8]
+
+  Stop at the first failing substep, independent of JSON member insertion order.
+  Within any closed object, check missing required fields in the order below,
+  then unknown keys in decoded Unicode-scalar order, before field payloads.
+  Null or explicit invalid values never alias omission. Escape [$ ~] as [$ ~0] and
+  [$ /] as [$ ~1] in pointer segments. Missing fields point at the missing child.
+
+  1. **Stage 1:** reuse known-offset bounded scalar/byte/depth admission. Reached
+     byte/depth guards are [$ resource_limit]; invalid logical scalar text is
+     [$ invalid_operand], with null path. Unsupported native host objects use the
+     documented host API rejection boundary rather than becoming logical values
+     through serialization hooks. Reuse bounded cycle/shared-graph admission and
+     distinguish host configuration errors from operation diagnostics. Raw requests are measured
+     verbatim; structured JSON follows the exact compact/minimal-escape recipe.
+  2. **Stage 2:** strict JSON including preserved duplicate evidence; duplicates
+     are [$ invalid_operand], null path. Require request operation then input, reject
+     unknown request keys, require input object. Reject generic input unknown keys
+     using the existing [$ left], [$ right], [$ value], [$ context], [$ policy] vocabulary.
+     Validate nonempty scalar operation, check availability, then require [$ value]
+     and reject unexpected known input keys ([$ left]/[$ right]) in scalar-key order.
+     Policy presence is deferred to stage 3. Payload failures use the reached path;
+     non-object root uses null. Unsupported operation points at [$ /operation].
+  3. **Stage 3:** validate context object and its closure first, then required
+     policy object, required dateGranularity then clockForm, and policy closure.
+     Check supplied context profile shape, supplied policy profile shape, date enum,
+     clock enum, then effective profile selection/availability. Missing policy is
+     [$ /input/policy]; missing selectors use their policy child paths. Context object/closure
+     errors beat missing policy; policy required fields/closure beat supplied profile
+     payload validation. Selectors cannot be overridden or inferred from context/origins.
+     A malformed selector beats an unavailable selected profile. Profile type errors
+     are invalid_policy; unknown well-formed selected identifier is unsupported_profile.
+  4. **Stage 4:** require value object, temporal object and recognized string
+     category. For a derived set require date origin, clock origin, history,
+     originalOffset, then reject bundle unknown fields. Validate history object
+     required clamping then approximation, closure, then those payloads; date origin,
+     clock origin, originalOffset, clockModel, timescale follow. Authored/deferred
+     optional metadata use that same order. Descriptor required fields and closure
+     precede payload: authored value; derived offset then pieces. Empty arrays fail
+     before capacity; charge full array length before visiting elements. Each piece
+     checks kind and kind-specific required fields/closure; at/start then end,
+     includeStart then includeEnd, marker placement, strict width, then cross-piece
+     canonicality. Text scalar count precedes grammar; fraction digit guard precedes
+     fractional conversion and derived trailing-zero canonicality. Eligible authored
+     full expansion is counted after nominal validity, before allocation; deferred
+     authored forms do not consume completion pieces. Derived arrays consume their
+     length even if stage 5 will defer them.
+  5. **Stage 5:** reject valid deferred nominal forms, recognized opaque categories
+     or supplied extra claims with unsupported_domain at
+     [$ /input/value/temporal/category]. Supported shape errors remain stage 4.
+  6. **Stage 6:** compute P and S compactly; check P + S work then S intermediate
+     candidates. A failure is resource_limit with null path, before matching.
+  7. **Stage 7:** compare the full exact candidate. Failed equality is
+     unrepresentable_result with null path. After equality, check final semantic
+     pieces P, literal decoded scalar characters, then complete successful compact
+     envelope bytes. Each exceeded output guard is resource_limit with null path.
+     Required diagnostics are not subject to successful-output guards.
+
+  For stage-4 details, descriptor fields are required in order category/value for
+  an authored descriptor and category/offset/pieces for a set (category was already
+  checked first). Point order is kind/at; interval order kind/start/end/includeStart/
+  includeEnd; a marker object requires boundary and is closed. Input count failures
+  use [$ /input/value/temporal] for an eligible authored expansion or
+  [$ /input/value/temporal/pieces] for a derived array. Coordinate errors use the
+  reached at/start/end; invalid marker inclusion uses includeEnd; nonpositive width
+  uses end; invalid ordering/overlap/mergeability uses the offending lower coordinate.
+  Malformed metadata/claims point at their reached fields. No outer CTS path is used.
+
+  ## 8. Portable resources and harness boundary [# known-offset-materialization-9]
+
+  The explicit ten-field CTS baseline is specified below.
+  P is admitted canonical expanded input pieces; S is the selected complete-form
+  candidate pieces. Charge P + S work, S intermediate references, and on success P
+  semantic output pieces once, despite the literal and bundle covering them twice
+  as representations. Charge all literal characters and all envelope bytes separately.
+  These are portable logical counts, independent of early equality answers, actual
+  allocation, ordering shortcuts or template caching. Use bounded/saturating
+  arithmetic and guard before constructing the template or successful serialization.
+
+  Use the exact structured JSON minimal escaping/UTF-8 recipe below,
+  raw-byte counting, per-path root-at-one depth, Unicode-scalar text accounting and
+  fraction counting including authored trailing zeroes. Preserve duplicate-key and
+  raw numerical-token evidence even inside opaque payloads. Native providers must
+  document host-number mapping before structured logical byte measurement; source
+  spellings already lost in host values cannot be reconstructed. Avoid repeated
+  expansion of shared object graphs and invoking unsupported host serialization hooks.
+
+  Trusted resourceLimits is a closed object of the ten known nonnegative safe
+  integer fields. Null/arrays/booleans/fractions/unsafe values/unknown fields are
+  harness or host configuration errors, never operation diagnostics or defaults.
+  Omitted fields may use documented native defaults; CTS semantic cases provide a
+  complete map. Limits cannot be raised by logical context/policy. Native capability
+  configuration likewise uses documented validated trusted host settings; a claimed
+  capability must be complete. All limits are per operation, not shared chain budgets.
+
+  CTS framing and extensions keep their existing independent transport rules.
+  Operation requests, bundles, configuration, success results and diagnostics stay
+  closed. Artifact/schema validation, protocol execution, source-bound qualification
+  and native capacity remain separate kinds of evidence. A mutable target always
+  remains development evidence, never an immutable snapshot qualification.
+
+  | Limit | CTS baseline | Counting scope |
+  | <-- | --> | <-- |
+  | [$ maxRequestBytes] | 65,536 | Logical request JSON UTF-8, excluding CTS transport framing; reuse known-offset text/structured admission recipes. |
+  | [$ maxRequestDepth] | 32 | Per-path container depth; object/array root at one. |
+  | [$ maxTemporalCharacters] | 1,024 | Each supplied literal or ordinary coordinate before detailed grammar; decoded Unicode scalar values. |
+  | [$ maxInputPieces] | 1,024 | Complete authored expansion or supplied canonical derived set array. |
+  | [$ maxIntermediatePieces] | 1,024 | S reference candidates, even if not physically allocated. |
+  | [$ maxOutputPieces] | 1,024 | Successful exact canonical semantic extent, counted once. |
+  | [$ maxWork] | 2,048 | P + S, independent of early answers or allocation. |
+  | [$ maxFractionDigits] | 256 | Supplied fractions including trailing zeroes, and canonical generated fractions. |
+  | [$ maxOutputCharacters] | 1,024 | Bare materialized literal including its known-offset suffix. |
+  | [$ maxResultBytes] | 262,144 | Complete successful compact envelope, including literal, canonical bundle and all metadata. |
+  |~ Explicit per-operation CTS resource settings, not native defaults
+
+  Character limits count decoded Unicode scalars; byte limits count logical UTF-8.
+  For structured logical requests, maxRequestBytes measures compact JSON with no
+  insignificant whitespace and minimal string escaping. Surround each key/string
+  with quotes; escape quotation mark and reverse solidus; use the two-character
+  JSON escapes for backspace, form feed, newline, carriage return and tab. Encode
+  other U+0000–U+001F controls as six ASCII characters using a lowercase hexadecimal
+  Unicode escape. Emit every other Unicode scalar as its literal UTF-8 bytes,
+  including non-ASCII, non-BMP, U+2028 and U+2029; do not ASCII-escape these or escape
+  solidus. Reject unpaired surrogates rather than replacing them. Use one colon
+  between each key/value and one comma between members/elements; container braces,
+  brackets and literal tokens contribute their actual bytes. Key order does not
+  affect byte count. Preserve supplied raw numerical token spellings in structured
+  CTS requests, including -0 and large exponents; a native API documents its mapping
+  of host numbers to logical token values before this measurement and cannot recover
+  source spellings already lost by a caller.
+
+  Raw requestText instead pays its supplied UTF-8 bytes verbatim, including
+  whitespace, escape spellings and numerical tokens. Never parse and compact it
+  before measuring. For both forms, container depth counts the logical root object
+  or array as one, each directly nested object/array adds one, and scalar children
+  add nothing. Do not count outer CTS envelopes, raw-string wrapping or implementation
+  token wrappers as logical containers. Guard bytes and depth incrementally before
+  deep decoding/materialization; a deep raw fixture must reach its stage-1 limit
+  diagnostic without relying on the host JSON decoder's recursion capacity.
+
+  Fractions count supplied ASCII digits including trailing zeroes. Input arrays
+  and eligible literal expansions pay the full count. Result bytes use the same
+  minimal escaping and compact encoding for the entire successful logical envelope,
+  including all metadata. Piece maxima do not guarantee every precision/metadata
+  combination fits the byte limit. Use bounded/saturating arithmetic before
+  allocations. Structured and raw representations of the same logical value may
+  therefore have different byte counts, but each has one defined counting recipe.
+
+  ## 9. Mutable conformance boundary [# known-offset-materialization-10]
+
+  The target must cover all nine selector combinations, full/reduced authored forms,
+  canonical derived inputs, fractional/zero spelling, original versus current offset,
+  Z versus +00:00, origins distinct from selectors, sticky history, 0001/9999 edges,
+  excluded boundary markers, points versus positive-width intervals, gaps, excluded
+  lower bounds and canonical incoming piece errors. Cover every guard at its reached
+  stage, each order-sensitive competing failure, raw/structured byte/depth differences,
+  duplicate keys and opaque token evidence. Add raw positives to capability coverage.
+
+  Require actual-returned-value chains using only this capability: materialize →
+  materialize with unchanged selectors is idempotent in complete value, literal
+  and metadata. Also feed an actual returned value to an incompatible selector
+  choice and assert unrepresentable_result without mutating the retained bundle.
+  Reparse each produced literal with an independent reference parser to verify the
+  same extent/frame; bare text does not round-trip historical metadata. Require all
+  nine selectors non-vacuously without requiring another public capability.
+
+  Cross-surface chains through explicit conversion/arithmetic are separate optional
+  integration checks when those capabilities are available, not requirements of
+  this independently claimable capability. External derived bundles and source
+  history examples still exercise frames and arithmetic-produced extents without
+  requiring local producers.
+
+  Harness negative controls must reject wrong literal/suffix/fraction, altered or
+  truncated bundles, rewritten origins/histories/originalOffset, wrong effective
+  policy, omitted fields, extra fields, incorrect diagnostic stage/path and automatic
+  fallback values. Ignore only optional diagnostic message text and JSON object key
+  order. Raw fixture replay is not implementation qualification. Full manifest coverage,
+  chains and complete capability assertions must be mandatory rather than silently
+  removed to obtain a complete-pass report. These mutable fixtures cannot establish immutable conformance. Artifact/schema
+  validation is not implementation execution; genuine source-bound qualification
+  and independently declared native capacities remain separate. No package release
+  or deployment follows from this working contract.
+`
