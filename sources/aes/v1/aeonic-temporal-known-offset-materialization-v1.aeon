@@ -22,8 +22,12 @@ body:prose = >`
 
   # Aeonic Exact Known-Offset Materialization v1 Working Contract [# known-offset-materialization-1]
 
-  Status: normative proposal-stage mutable next 0.1 working contract, 2026-12-10.
-  Publication is disabled. This surface has no immutable snapshot. Implementations
+  Status: normative proposal-stage mutable next 0.2 working contract, 2026-12-10.
+  Publication is disabled. Immutable compatibility snapshot
+  [$ aeonic-temporal-known-offset-materialization-specs-v1-snapshot-0.1] is retained as
+  [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/aeonic-temporal-known-offset-materialization-v1.aeon | frozen source]
+  and [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/known-offset-materialization-contract.schema.json | frozen schema].
+  This mutable surface cannot establish a stable snapshot claim. Implementations
   MUST satisfy the [@ /artifacts/assets/aeonic-operations/v1/known-offset-materialization-contract.schema.json | closed schema]
   and the operational rules here; schema validity alone is insufficient. Existing
   frozen contracts, profiles, defaults and capability requirements are unchanged.

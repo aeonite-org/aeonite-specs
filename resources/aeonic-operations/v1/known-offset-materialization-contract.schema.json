@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:aeonic-operations:temporal:known-offset-materialization:contract:v1:working",
   "title": "Aeonic exact known-offset materialization v1 working contract",
-  "description": "Closed requests/results. Exact extents, canonicality, staged guards, diagnostics and result/literal correspondence additionally require the owning operational source.",
+  "description": "Closed requests/results. Exact extents, canonicality, staged guards, diagnostics and result/literal correspondence additionally require the owning operational source. Mutable next 0.2, no stable snapshot claim.",
   "$ref": "#/$defs/request",
   "$defs": {
     "coordinate": {
