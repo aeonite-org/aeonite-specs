@@ -17,6 +17,11 @@ This changelog follows the release-governance sections used by the AEON v1 draft
 
 ## Unreleased
 
+- Capture exact known-offset materialization specification snapshot 0.1 with
+  isolated source/schema resources, preserving the reviewed operational body,
+  complete capability, all nine selectors and resource allowances. Advance
+  mutable next to 0.2; consumer adoption follows owning specification/CTS merge.
+
 - Capture known-offset coordinate arithmetic specification snapshot 0.1 with an
   isolated source and schema; advance mutable next to 0.2. Reviewed operation
   semantics, closed definitions, capability boundaries and resource allowances

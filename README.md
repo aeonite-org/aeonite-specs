@@ -283,7 +283,7 @@ native capacity and consumer adoption remain separate. This is no physical
 elapsed-time capability; existing frozen targets and defaults remain unchanged.
 
 
-## Exact known-offset materialization working contract
+## Exact known-offset materialization snapshot 0.1
 
 The unpublished [materialization source](sources/aes/v1/aeonic-temporal-known-offset-materialization-v1.aeon)
 and [closed schema](resources/aeonic-operations/v1/known-offset-materialization-contract.schema.json)
@@ -293,5 +293,7 @@ both date and clock selectors. Success preserves a canonical reusable framed
 bundle in `value` and returns a sibling exact `literal`, with original/current
 offsets, origins and sticky histories retained. Matching guards precede exact
 representability; output limits follow it. Conversion and authority-backed time
-resolution remain separate. This proposal-stage mutable surface has no snapshot
-or implementation qualification; predecessor frozen assets remain unchanged.
+resolution remain separate. The [snapshot record](docs/aeonic-temporal-known-offset-materialization-snapshot-0.1.md)
+identifies isolated source/schema resources and matching immutable CTS 0.1. Mutable
+next advances to 0.2. Complete genuine frozen execution, native capacity and
+consumer adoption remain separate; predecessor frozen assets are unchanged.
