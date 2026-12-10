@@ -1,0 +1,732 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aeonic-operations:temporal:known-offset-materialization:contract:v1:working",
+  "title": "Aeonic exact known-offset materialization v1 working contract",
+  "description": "Closed requests/results. Exact extents, canonicality, staged guards, diagnostics and result/literal correspondence additionally require the owning operational source.",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "coordinate": {
+      "type": "string",
+      "pattern": "^(?!0000)[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]*[1-9])?$(?![\\s\\S])"
+    },
+    "endBoundary": {
+      "type": "object",
+      "properties": {
+        "boundary": {
+          "const": "endOfDomain"
+        }
+      },
+      "required": [
+        "boundary"
+      ],
+      "additionalProperties": false
+    },
+    "point": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "point"
+        },
+        "at": {
+          "$ref": "#/$defs/coordinate"
+        }
+      },
+      "required": [
+        "kind",
+        "at"
+      ],
+      "additionalProperties": false
+    },
+    "interval": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "interval"
+        },
+        "start": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "end": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/coordinate"
+            },
+            {
+              "$ref": "#/$defs/endBoundary"
+            }
+          ]
+        },
+        "includeStart": {
+          "type": "boolean"
+        },
+        "includeEnd": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end",
+        "includeStart",
+        "includeEnd"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "end": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "end"
+            ]
+          },
+          "then": {
+            "properties": {
+              "includeEnd": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "piece": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/point"
+        },
+        {
+          "$ref": "#/$defs/interval"
+        }
+      ]
+    },
+    "dateOrigin": {
+      "enum": [
+        "year",
+        "month",
+        "day",
+        "undeclared"
+      ]
+    },
+    "clockOrigin": {
+      "enum": [
+        "hour",
+        "minute",
+        "second",
+        "undeclared"
+      ]
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "clamping": {
+          "enum": [
+            "none-declared",
+            "clamping-declared"
+          ]
+        },
+        "approximation": {
+          "enum": [
+            "none-declared",
+            "approximation-declared"
+          ]
+        }
+      },
+      "required": [
+        "clamping",
+        "approximation"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:[^\\uD800-\\uDFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF])*$(?![\\s\\S])"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "diagnostic": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "const": "diagnostic"
+        },
+        "reason": {
+          "enum": [
+            "invalid_operand",
+            "unsupported_operation",
+            "invalid_policy",
+            "unsupported_profile",
+            "unsupported_domain",
+            "unrepresentable_result",
+            "resource_limit"
+          ]
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "stage": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            },
+            "path": {
+              "oneOf": [
+                {
+                  "allOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^(?:[^\\uD800-\\uDFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF])*$(?![\\s\\S])"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^(?:/(?:[^~/]|~[01])*)*$(?![\\s\\S])"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "stage",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "message": {
+          "type": "string",
+          "pattern": "^(?:[^\\uD800-\\uDFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF])*$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "outcome",
+        "reason",
+        "context"
+      ],
+      "additionalProperties": false
+    },
+    "knownOffset": {
+      "type": "string",
+      "pattern": "^(?:Z|\\+(?:[01][0-9]|2[0-3]):[0-5][0-9]|-(?!(?:00:00))(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]))$(?![\\s\\S])"
+    },
+    "inputOffset": {
+      "type": "string",
+      "pattern": "^(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$(?![\\s\\S])"
+    },
+    "originalOffset": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/knownOffset"
+        },
+        {
+          "const": "undeclared"
+        }
+      ]
+    },
+    "knownOffsetDateTime": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "const": "knownOffsetDateTime"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^(?:(?!0000)[0-9]{4}-(?:(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01]))?)?T(?:[01][0-9]|2[0-3])(?::(?:[0-5][0-9](?::(?:[0-5][0-9]|60)(?:\\.[0-9]+)?)?)?)?(?:(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9]))?(?:&[A-Za-z0-9/_+.-]+)?|(?:[01][0-9]|2[0-3]):(?:[0-5][0-9](?::(?:[0-5][0-9]|60)(?:\\.[0-9]+)?)?)?(?:(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9]))?)$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "knownOffsetDateTimeSet": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "const": "knownOffsetDateTimeSet"
+        },
+        "offset": {
+          "$ref": "#/$defs/inputOffset"
+        },
+        "pieces": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/piece"
+          }
+        }
+      },
+      "required": [
+        "category",
+        "offset",
+        "pieces"
+      ],
+      "additionalProperties": false
+    },
+    "authoredBundle": {
+      "type": "object",
+      "properties": {
+        "temporal": {
+          "$ref": "#/$defs/knownOffsetDateTime"
+        },
+        "originDateGranularity": {
+          "$ref": "#/$defs/dateOrigin"
+        },
+        "originClockForm": {
+          "$ref": "#/$defs/clockOrigin"
+        },
+        "history": {
+          "$ref": "#/$defs/history"
+        },
+        "clockModel": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:[^\\uD800-\\uDFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF])*$(?![\\s\\S])"
+        },
+        "timescale": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:[^\\uD800-\\uDFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF])*$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "temporal"
+      ],
+      "additionalProperties": false
+    },
+    "derivedBundle": {
+      "type": "object",
+      "properties": {
+        "temporal": {
+          "$ref": "#/$defs/knownOffsetDateTimeSet"
+        },
+        "originDateGranularity": {
+          "$ref": "#/$defs/dateOrigin"
+        },
+        "originClockForm": {
+          "$ref": "#/$defs/clockOrigin"
+        },
+        "history": {
+          "$ref": "#/$defs/history"
+        },
+        "originalOffset": {
+          "$ref": "#/$defs/originalOffset"
+        },
+        "clockModel": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:[^\\uD800-\\uDFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF])*$(?![\\s\\S])"
+        },
+        "timescale": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:[^\\uD800-\\uDFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF])*$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "temporal",
+        "originDateGranularity",
+        "originClockForm",
+        "history",
+        "originalOffset"
+      ],
+      "additionalProperties": false
+    },
+    "outputSet": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "const": "knownOffsetDateTimeSet"
+        },
+        "offset": {
+          "$ref": "#/$defs/knownOffset"
+        },
+        "pieces": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/piece"
+          }
+        }
+      },
+      "required": [
+        "category",
+        "offset",
+        "pieces"
+      ],
+      "additionalProperties": false
+    },
+    "outputBundle": {
+      "type": "object",
+      "properties": {
+        "temporal": {
+          "$ref": "#/$defs/outputSet"
+        },
+        "originDateGranularity": {
+          "$ref": "#/$defs/dateOrigin"
+        },
+        "originClockForm": {
+          "$ref": "#/$defs/clockOrigin"
+        },
+        "history": {
+          "$ref": "#/$defs/history"
+        },
+        "originalOffset": {
+          "$ref": "#/$defs/originalOffset"
+        }
+      },
+      "required": [
+        "temporal",
+        "originDateGranularity",
+        "originClockForm",
+        "history",
+        "originalOffset"
+      ],
+      "additionalProperties": false
+    },
+    "deferredTemporal": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "enum": [
+            "civilDate",
+            "civilDateSet",
+            "civilDateTime",
+            "civilDateTimeSet",
+            "civilClock",
+            "civilClockSet",
+            "finiteNumber",
+            "exactNumber",
+            "exactRational",
+            "string",
+            "boolean",
+            "symbol",
+            "positiveInfinity",
+            "negativeInfinity",
+            "nan",
+            "explicitNull",
+            "explicitAbsence",
+            "toggle",
+            "hex",
+            "radix",
+            "encoding",
+            "separator",
+            "sansaAddress",
+            "referenceForm",
+            "temporal",
+            "container"
+          ]
+        }
+      },
+      "required": [
+        "category"
+      ],
+      "additionalProperties": true
+    },
+    "deferredBundle": {
+      "type": "object",
+      "properties": {
+        "temporal": {
+          "$ref": "#/$defs/deferredTemporal"
+        },
+        "originDateGranularity": {
+          "$ref": "#/$defs/dateOrigin"
+        },
+        "originClockForm": {
+          "$ref": "#/$defs/clockOrigin"
+        },
+        "history": {
+          "$ref": "#/$defs/history"
+        },
+        "clockModel": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:[^\\uD800-\\uDFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF])*$(?![\\s\\S])"
+        },
+        "timescale": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:[^\\uD800-\\uDFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF])*$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "temporal"
+      ],
+      "additionalProperties": false
+    },
+    "bundle": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/authoredBundle"
+        },
+        {
+          "$ref": "#/$defs/derivedBundle"
+        },
+        {
+          "$ref": "#/$defs/deferredBundle"
+        }
+      ]
+    },
+    "resourceLimits": {
+      "type": "object",
+      "properties": {
+        "maxRequestBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxRequestDepth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxTemporalCharacters": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxInputPieces": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxIntermediatePieces": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxOutputPieces": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxWork": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxFractionDigits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxOutputCharacters": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxResultBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "dateGranularity": {
+          "enum": [
+            "year",
+            "month",
+            "day"
+          ]
+        },
+        "clockForm": {
+          "enum": [
+            "hour",
+            "minute",
+            "second"
+          ]
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:[^\\uD800-\\uDFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF])*$(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "dateGranularity",
+        "clockForm"
+      ],
+      "additionalProperties": false
+    },
+    "effectivePolicy": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "aeonic.operations.temporal.known-offset-materialization.v1"
+        },
+        "dateGranularity": {
+          "enum": [
+            "year",
+            "month",
+            "day"
+          ]
+        },
+        "clockForm": {
+          "enum": [
+            "hour",
+            "minute",
+            "second"
+          ]
+        }
+      },
+      "required": [
+        "profile",
+        "dateGranularity",
+        "clockForm"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "$ref": "#/$defs/materializeRequest"
+    },
+    "result": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/materializeSuccess"
+        },
+        {
+          "$ref": "#/$defs/diagnostic"
+        }
+      ]
+    },
+    "materializeRequest": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "materialize"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/bundle"
+            },
+            "context": {
+              "$ref": "#/$defs/context"
+            },
+            "policy": {
+              "$ref": "#/$defs/policy"
+            }
+          },
+          "required": [
+            "value",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "policy": {
+                    "required": [
+                      "profile"
+                    ]
+                  }
+                },
+                "required": [
+                  "policy"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "policy": {
+                    "properties": {
+                      "profile": {
+                        "const": "aeonic.operations.temporal.known-offset-materialization.v1"
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "required": [
+                  "context"
+                ],
+                "properties": {
+                  "context": {
+                    "required": [
+                      "profile"
+                    ],
+                    "properties": {
+                      "profile": {
+                        "const": "aeonic.operations.temporal.known-offset-materialization.v1"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "operation",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "materializeMetadata": {
+      "type": "object",
+      "properties": {
+        "evaluation": {
+          "const": "exact-for-policy"
+        },
+        "clamping": {
+          "const": "not-applied"
+        },
+        "effectivePolicy": {
+          "$ref": "#/$defs/effectivePolicy"
+        }
+      },
+      "required": [
+        "evaluation",
+        "clamping",
+        "effectivePolicy"
+      ],
+      "additionalProperties": false
+    },
+    "materializeSuccess": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "const": "value"
+        },
+        "value": {
+          "$ref": "#/$defs/outputBundle"
+        },
+        "literal": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:[^\\uD800-\\uDFFF]|[\\uD800-\\uDBFF][\\uDC00-\\uDFFF])*$(?![\\s\\S])"
+        },
+        "metadata": {
+          "$ref": "#/$defs/materializeMetadata"
+        }
+      },
+      "required": [
+        "outcome",
+        "value",
+        "literal",
+        "metadata"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
