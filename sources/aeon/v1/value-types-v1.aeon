@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-value-types"
 title:string = "AEON v1 Value Types Reference"
 description:string = "Reference for AEON value kinds, reserved datatype names, literal families, container forms, and reference-bearing values."
 created:date = 2026-03-25
-modified:date = 2026-11-21
+modified:date = 2026-12-17
 family:string = "aeon"
 group:string = "Core References"
 standing:string = "official"
@@ -811,11 +811,11 @@ body:prose = >`
 
   ### 3.9.1 Year Range and Future Expansion [# temporal-year-range-and-future-expansion]
 
-  Core v1 date-bearing temporal literals use exactly four unsigned year digits. Negative years, signed years, and expanded years beyond [$ 9999] are not Core v1 syntax.
+  Core v1 date-bearing temporal literals use exactly four unsigned year digits, from [$ 0001] through [$ 9999]. Year [$ 0000] is invalid. Negative years, signed years, and expanded years beyond [$ 9999] are not Core v1 syntax.
 
-  Expanded-year support remains an explicit future Core requirement rather than an abandoned proposal detail, but it is not part of the planned [$ 0.14.0] implementation line. The future revision that introduces expanded years will select its exact width and ordering rules at that compatibility boundary. It MUST NOT reinterpret an existing four-digit year token or introduce a second spelling for an already representable four-digit year.
+  Expanded-year support remains an explicit future Core requirement beyond the [$ 0.14.0] implementation line. The future revision that introduces expanded years will select its exact width and ordering rules at that compatibility boundary. It MUST NOT reinterpret an existing four-digit year token or introduce a second spelling for an already representable four-digit year.
 
-  The planned [$ 0.14.0] temporal grammar remains exactly four digits, begins at [$ 0001], and excludes year [$ 0000], negative years, BCE dates, and years beyond [$ 9999]. Because current recognizers may admit [$ 0000], that restriction is a compatibility change. The specification maintainers MUST retain the future expanded-year requirement, or replace it with an adopted successor specification and migration path, before removing any associated proposal document.
+  The [$ 0.14.0] compatibility boundary excludes year [$ 0000], which earlier recognizers could admit. The specification maintainers MUST retain the future expanded-year requirement, or replace it with an adopted successor specification and migration path, before removing any associated proposal document.
 
   ## 3.10 Separator Literal ([$ ^...]) [# separator-literal]
 

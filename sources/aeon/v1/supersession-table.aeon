@@ -3,7 +3,7 @@ id:string = "aeon-v1-supersession-table"
 title:string = "v1 Supersession Table"
 description:string = "Shows which v1 documents are canonical for each topic and how appendices relate to the main specification set."
 created:date = 2026-08-21
-modified:date = 2026-09-29
+modified:date = 2026-12-17
 family:string = "aeon"
 group:string = "Publication"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/aeon-v1-documentation/supersession-table"
 order:number = 100
 publish:boolean = true
 keywords:list<string> = ["AEON", "supersession", "precedence", "appendices", "canonical documents"]
-related:list<string> = ["aeon-v1-official-index", "aeon-v1-consolidation-source-map", "aeon-core-v1-compliance", "aes-events-v1"]
+related:list<string> = ["aeon-v1-official-index", "aeon-v1-consolidation-source-map", "aeon-core-v1-compliance", "aes-events-v1", "aeon-gp-temporal-v1", "aeos-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -49,6 +49,67 @@ body:prose = >`
   | [$ annotation-binding.md] | [$ comments-annotations-v1.md] | Removed from canonical v1 surface |
   |~ Superseded top-level document replacements
 
+  ## Adopted Temporal Clauses [# adopted-temporal-clauses]
+
+  The following claims are adopted at clause level. The owning sections
+  define the behavior within the scope named here. The Core and GP document
+  envelopes retain their draft lifecycle. Other claims in those drafts
+  retain their existing standing.
+
+  ### Core Temporal Literals [# adopted-core-temporal-literals]
+
+  [@ document:aeon-core-v1-compliance#temporal-literal-requirements | Temporal Literal Requirements]
+  and [@ document:aeon-core-v1-value-types#date-time-datetime-wtc | Date, Time, DateTime and WTC]
+  govern literal recognition and preservation. The adopted scope covers
+  intrinsic Gregorian field validity, four-digit years [$ 0001–9999],
+  structural seconds [$ 00–60], fractions after complete seconds with
+  authored scale and trailing zeroes preserved within resource limits,
+  reduced date and clock precision without zero fill, and minute-resolution
+  numeric offsets. It also covers the distinct authored forms [$ Z],
+  [$ +00:00] and [$ -00:00], opaque WTC context preservation, and exact
+  lowercase [$ local]. The [@ document:aeon-core-v1-value-types#temporal-year-range-and-future-expansion | Value Types year range] records the adopted bound and the future expanded-year requirement.
+
+  ### GP Anchors, Classification, and Admission [# adopted-gp-temporal-admission]
+
+  [@ document:aeon-gp-temporal-v1#anchoring-invariants | Anchors],
+  [@ document:aeon-gp-temporal-v1#utc-and-zero-offset-claims | Unknown offsets],
+  [@ document:aeon-gp-temporal-v1#wtc-context-classification | WTC classification]
+  and [@ document:aeon-gp-temporal-v1#timescale | Timescales] govern the
+  adopted preservation and admission rules. Preserve authored anchor
+  distinctions and leave the instant unresolved by default for [$ -00:00].
+  Use exact lowercase [$ local], the exact recognized uppercase timescale
+  labels, the [$ +/] named-place marker and the geographic payload category.
+  Recognize a timezone only under a trusted authority and preserve
+  unrecognized payloads as unresolved. Known UTC-relative anchors paired
+  with recognized non-UTC timescales are rejected under GP admission.
+
+  ### GP Precision and Result Vocabulary [# adopted-gp-temporal-vocabulary]
+
+  [@ document:aeon-gp-temporal-v1#reduced-precision-and-relations | Reduced Precision and Relations]
+  and [@ document:aeon-gp-temporal-v1#admission-authority-and-mapping | Admission, Authority Assessment and Mapping]
+  govern the adopted vocabulary. Omitted month, day, minute and second fields
+  remain unasserted. When seconds are present, an omitted fractional part
+  means an exact zero fractional coefficient. Where a comparison profile
+  supplies a supported completion-set domain,
+  equality requires identical completion sets and containment does not
+  establish chronology. Distinguish admission, authority assessment and
+  mapping cardinality. Any reported authority-backed result remains separate
+  from the authored claim.
+
+  ### AEOS Temporal Admission [# adopted-aeos-temporal-admission]
+
+  [@ document:aeos-v1#temporal-field-constraints | AEOS §5.14a]
+  adopts field bounds, context policy and diagnostics. The existing GP
+  schema admits seconds through [$ 59] and at most nine authored fractional
+  digits where represented, and applies the supported bounds to typed and
+  untyped temporal literals.
+
+  Authority-backed WTC resolution, production resolver profiles, registered
+  context extensions, clock-realization and smear transformations,
+  calendar-object validation, geographic authority, and expanded years
+  remain outside this adoption. The WTC zone-resolution appendix retains
+  its own qualification and adoption gate.
+
   ## Appendix Status [# appendix-status]
 
   | Appendix | Status | Canonical topic owner |
@@ -79,7 +140,7 @@ body:prose = >`
   | [$ appendix-tonic.md] | informative appendix | downstream processor guidance |
   | [$ appendix-transport.md] | informative appendix | transport/framing guidance |
   | [$ appendix-validator-conformance.md] | decision-needed | validator boundary wording still under cleanup |
-  | [$ appendix-wtc-zone-resolution-v1] | implementation-gated draft | [$ aeon.gp.temporal.v1] and the temporal claims proposal own current vocabulary |
+  | [$ appendix-wtc-zone-resolution-v1] | implementation-gated draft with separate resolver qualification | The Adopted Temporal Clauses section identifies the GP preservation and admission scope. The appendix owns the proposed resolver behavior. |
   |~ Appendix publication status and canonical topic ownership
 
   ## Use Guidance [# use-guidance]
