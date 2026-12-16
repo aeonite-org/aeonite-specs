@@ -32,13 +32,13 @@ body:prose = >`
 
   The versioned bundle contains:
 
-  - [@ assets/grammar/aeon/v1/0.6/aeon.abnf | AEON ABNF]: the grammar, with entry rule [$ aeon];
-  - [@ assets/grammar/aeon/v1/0.6/manifest.json | source and constraint manifest]: exact source revision and hashes, production-to-source section mappings, additional constraints and unresolved discrepancies;
-  - [@ assets/grammar/aeon/v1/0.6/cts-expectations.json | CTS classifications]: exact CTS files and per-case explanations for every recognition disagreement;
-  - [@ assets/grammar/aeon/v1/0.6/cts-inputs.json | exact CTS input evidence]: read-only, licensed source bytes for offline replay; conformance authorship remains in the CTS repository;
-  - [@ assets/grammar/aeon/v1/0.6/boundary-cases.json | focused boundary cases]: expected grammar recognition, including intentional over-acceptance;
-  - [@ assets/grammar/aeon/v1/0.6/runtime-evidence.json | scoped runtime observations]: TypeScript and Python probes, with artifact hashes and verification limits;
-  - [@ assets/grammar/aeon/v1/0.6/validation-report.json | validation report]: reproducible recognition counts, exclusions and verification limits.
+  - [@ /artifacts/assets/grammar/aeon/v1/0.6/aeon.abnf | AEON ABNF]: the grammar, with entry rule [$ aeon];
+  - [@ /artifacts/assets/grammar/aeon/v1/0.6/manifest.json | source and constraint manifest]: exact source revision and hashes, production-to-source section mappings, additional constraints and unresolved discrepancies;
+  - [@ /artifacts/assets/grammar/aeon/v1/0.6/cts-expectations.json | CTS classifications]: exact CTS files and per-case explanations for every recognition disagreement;
+  - [@ /artifacts/assets/grammar/aeon/v1/0.6/cts-inputs.json | exact CTS input evidence]: read-only, licensed source bytes for offline replay; conformance authorship remains in the CTS repository;
+  - [@ /artifacts/assets/grammar/aeon/v1/0.6/boundary-cases.json | focused boundary cases]: expected grammar recognition, including intentional over-acceptance;
+  - [@ /artifacts/assets/grammar/aeon/v1/0.6/runtime-evidence.json | scoped runtime observations]: TypeScript and Python probes, with artifact hashes and verification limits;
+  - [@ /artifacts/assets/grammar/aeon/v1/0.6/validation-report.json | validation report]: reproducible recognition counts, exclusions and verification limits.
 
   Revisions [$ 0.1] through [$ 0.4] are retained byte for byte. Revision [$ 0.3] adopted the working normative amendment that physical LF/CRLF inside completed block comments counts wherever newline separators are permitted. Empty, whitespace-only and comment-only documents remain accepted. Bare years and hours remain numbers; trailing hyphen and colon markers distinguish reduced-precision date and time values.
 
