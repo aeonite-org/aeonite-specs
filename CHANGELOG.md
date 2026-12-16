@@ -17,6 +17,12 @@ This changelog follows the release-governance sections used by the AEON v1 draft
 
 ## Unreleased
 
+- Adopt the bounded Core temporal literal clauses, GP preservation and
+  admission clauses, and AEOS §5.14a. The supersession table identifies the
+  exact adopted scope. Core and GP retain their document-level draft status,
+  and WTC resolver qualification remains separate. Existing contract
+  artifacts and CTS snapshots retain their bytes.
+
 - Capture exact known-offset materialization specification snapshot 0.1 with
   isolated source/schema resources, preserving the reviewed operational body,
   complete capability, all nine selectors and resource allowances. Advance

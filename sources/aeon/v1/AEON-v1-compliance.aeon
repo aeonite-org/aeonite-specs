@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-compliance"
 title:string = "AEON Core v1 Compliance Specification"
 description:string = "Conformance requirements for implementations, including required syntax support, reference legality, policy controls, and canonical rendering rules."
 created:date = 2026-03-25
-modified:date = 2026-11-22
+modified:date = 2026-12-17
 family:string = "aeon"
 group:string = "Core Specifications"
 standing:string = "official"
@@ -282,6 +282,9 @@ body:prose = >`
   9. reject explicit [$ :symbol] clarifiers under [$ aeon.gp.profile.v1].
 
   ## 10. Temporal Literal Requirements [# temporal-literal-requirements]
+
+  The literal recognition and preservation requirements below are adopted within
+  the Core scope listed in [@ document:aeon-v1-supersession-table#adopted-temporal-clauses | Adopted Temporal Clauses].
 
   Implementations MUST:
 

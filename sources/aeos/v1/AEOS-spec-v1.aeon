@@ -3,7 +3,7 @@ id:string = "aeos-v1"
 title:string = "AEOS Specification v1"
 description:string = "Validation-layer specification for AEOS, covering schema authority, active-schema evaluation, diagnostics, and result-envelope rules."
 created:date = 2026-03-25
-modified:date = 2026-09-30
+modified:date = 2026-12-17
 family:string = "aeos"
 group:string = "Core Specifications"
 standing:string = "official"
@@ -660,7 +660,9 @@ body:prose = >`
 
   ### 5.14a Temporal Field Constraints [# temporal-field-constraints]
 
-  This subsection is a draft [$ 0.14.0] addition. It remains subject to final specification review even though implementations and conformance fixtures are available.
+  This subsection is adopted as part of AEOS v1. Its scope is admission and
+  validation of represented fields under the selected schema. Authority-backed
+  interpretation and resolution belong to downstream consumers.
 
   Temporal field constraints operate on preserved temporal literal structure:
 

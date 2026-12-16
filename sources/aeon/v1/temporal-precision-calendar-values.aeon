@@ -3,7 +3,7 @@ id:string = "aeon-v1-temporal-precision-calendar-values"
 title:string = "Proposal: Temporal Claims, Precision, Calendars, and Runtime Boundaries"
 description:string = "Proposal for temporal claims and anchors, fractional-second Core literals, structurally representable leap seconds, ISO-anchored dates, calendar-native objects, authority provenance, and explicit runtime boundaries."
 created:date = 2026-09-28
-modified:date = 2026-09-29
+modified:date = 2026-12-17
 family:string = "aeon"
 group:string = "Proposals"
 standing:string = "official"
@@ -50,7 +50,10 @@ body:prose = >`
   - calendar-native dates and datetimes use convention-defined structured objects such as [$ calendarDate] and [$ calendarDateTime];
   - a compact clarifier form such as [$ calendarDateTime\\["gregory"\\]] remains profile-defined rather than convention-defined.
 
-  This is an implementation-gated draft. It remains non-authoritative until the proposed behavior has been exercised by implementations, dedicated temporal test profiles, and conformance fixtures, and is then adopted by the applicable Core and convention specifications. Current conformance requirements remain authoritative in the meantime.
+  This draft retains the design and implementation history. The bounded
+  adoption is recorded in [@ document:aeon-v1-supersession-table#adopted-temporal-clauses | Adopted Temporal Clauses]
+  and governed by the owning Core, GP and AEOS specifications. The wider
+  proposal and the WTC zone-resolution appendix retain their draft standing.
 
   ## 2. Motivation [# motivation]
 
