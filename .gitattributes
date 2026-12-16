@@ -9,3 +9,6 @@ resources/aeonic-operations/v1/known-offset-materialization-contract.schema.json
 # Immutable exact known-offset materialization resources.
 resources/aeonic-operations/v1/snapshots/0.1/aeonic-temporal-known-offset-materialization-v1.aeon -text
 resources/aeonic-operations/v1/snapshots/0.1/known-offset-materialization-contract.schema.json -text
+
+# Preserve the reviewed POEM import bytes in checkouts.
+sources/poem/v1/poem-wire-v1.aeon text eol=lf
