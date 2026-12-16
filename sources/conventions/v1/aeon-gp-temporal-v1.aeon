@@ -3,7 +3,7 @@ id:string = "aeon-gp-temporal-v1"
 title:string = "AEON GP Temporal v1"
 description:string = "Draft temporal convention for interpreting Core temporal and WTC literals with explicit reference, timescale, timezone database, calendar, clock-realization, smear-provenance, ambiguity, and conflict policy."
 created:date = 2026-05-13
-modified:date = 2026-09-29
+modified:date = 2026-12-17
 family:string = "conventions"
 group:string = "General-Purpose Conventions"
 standing:string = "official"
@@ -190,7 +190,9 @@ body:prose = >`
 
   An authored instant anchor is not an authority-backed resolved instant. Lexical [$ Z] asserts a UTC anchor but does not prove that the source clock was aligned exactly with unsmeared UTC. A confirmed leap second may also be projected through a known numeric offset or named zone, so the same instant can carry second [$ 60] at a local hour, minute, or date other than UTC [$ 23:59] on the announced UTC date.
 
-  A named-zone context does not override [$ -00:00]. For example, [$ 2026-01-01T09:10:10-00:00&Australia/Melbourne] preserves both an unknown-offset claim and a Melbourne-zone claim. A downstream consumer may validate the civil fields against selected Melbourne rules, but it MUST NOT infer and substitute a known numeric offset or a particular daylight-saving branch merely from the zone. A result requiring one exact offset or instant remains unresolved unless explicit trusted policy supplies and records the missing knowledge.
+  Under the general-purpose default, a consumer MUST leave the instant unresolved when the authored offset is [$ -00:00], even if the civil fields are complete and the value supplies a named zone. For example, [$ 2025-04-06T02:30:00-00:00&Australia/Melbourne] preserves the civil reading, the unknown-offset claim, and the Melbourne-zone claim.
+
+  A trusted consumer policy MAY explicitly select a separate zone-resolution operation using the civil fields, named zone, and selected authority data. That operation MAY report its derived mapping and candidates under [@ document:appendix-wtc-zone-resolution-v1#unknown-offset | the WTC zone-resolution model]. Any derived offset or instant MUST be reported separately from the authored claim, with the authority used, and the consumer MUST preserve the original [$ -00:00] value.
 
   ### 2.4 Named-Place Contexts [# named-place-contexts]
 
