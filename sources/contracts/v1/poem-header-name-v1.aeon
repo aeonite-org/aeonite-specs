@@ -1,9 +1,9 @@
 schemaVersion:string = "1"
 id:string = "aeon-poem-header-name-v1"
 title:string = "AEON Header Name Assignment for POEM"
-description:string = "Assignment of the AEON document header name aeon:poem and its address under the existing AES document projection."
+description:string = "Assignment of the AEON document header name aeon:poem, its next Core address, and its existing AES document projection."
 created:date = 2026-12-10
-modified:date = 2026-12-10
+modified:date = 2026-12-16
 family:string = "contracts"
 group:string = "Contracts Overview"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/contracts/poem-header-name-v1"
 order:number = 30
 publish:boolean = false
 keywords:list<string> = ["AEON", "AES", "POEM", "aeon:poem", "header"]
-related:list<string> = ["aeon-core-v1", "aeon-v1-contracts", "aes-events-v1"]
+related:list<string> = ["aeon-core-v1", "aeon-v1-contracts", "aeon-v1-header-address-space", "aes-events-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -32,11 +32,18 @@ body:prose = >`
   applies to both. A quoted body key whose decoded spelling is [$ aeon:poem]
   remains application data in the body plane.
 
+  ## Core header address [# core-header-address]
+
+  Under the next Core v1 target described by the AEON Header Address Space
+  Candidate, both spellings address the normalized header member at
+  [$ $.<"aeon">.poem].
+
   ## AES document projection [# aes-document-projection]
 
   The [@ document:aes-events-v1 | Portable AES Event Contract] defines the
   explicit [$ aeon.document.v1] projection in section 10. Under that projection,
-  both source spellings have this canonical root address in the header plane:
+  both source spellings produce a record with this root address in its
+  [$ header] field.
 
   ~~~$ text
   $.["aeon:poem"]
