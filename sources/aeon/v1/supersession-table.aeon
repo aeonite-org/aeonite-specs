@@ -67,8 +67,7 @@ body:prose = >`
   reduced date and clock precision without zero fill, and minute-resolution
   numeric offsets. It also covers the distinct authored forms [$ Z],
   [$ +00:00] and [$ -00:00], opaque WTC context preservation, and exact
-  lowercase [$ local]. The year bound is in effect; descriptions of it as
-  planned in the Value Types companion are historical.
+  lowercase [$ local]. The [@ document:aeon-core-v1-value-types#temporal-year-range-and-future-expansion | Value Types year range] records the adopted bound and the future expanded-year requirement.
 
   ### GP Anchors, Classification, and Admission [# adopted-gp-temporal-admission]
 
@@ -88,8 +87,10 @@ body:prose = >`
 
   [@ document:aeon-gp-temporal-v1#reduced-precision-and-relations | Reduced Precision and Relations]
   and [@ document:aeon-gp-temporal-v1#admission-authority-and-mapping | Admission, Authority Assessment and Mapping]
-  govern the adopted vocabulary. Omitted subordinate fields remain unasserted.
-  Where a comparison profile supplies a supported completion-set domain,
+  govern the adopted vocabulary. Omitted month, day, minute and second fields
+  remain unasserted. When seconds are present, an omitted fractional part
+  means an exact zero fractional coefficient. Where a comparison profile
+  supplies a supported completion-set domain,
   equality requires identical completion sets and containment does not
   establish chronology. Distinguish admission, authority assessment and
   mapping cardinality. Any reported authority-backed result remains separate
