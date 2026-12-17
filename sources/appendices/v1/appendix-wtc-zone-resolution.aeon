@@ -380,7 +380,7 @@ body:prose = >`
 
   ## 19. Canonicalization and Preservation [# canonicalization]
 
-  Canonicalization must not perform authority-backed resolution unless a selected profile explicitly makes resolution part of that canonical form. A representation-preserving canonicalizer must retain:
+  Canonicalization of an authored WTC claim MUST NOT invoke authority-backed resolution. An explicitly selected operation may produce a separate resolved result that its own profile can canonicalize. A representation-preserving canonicalizer must retain:
 
   - [$ Z], [$ +00:00], and [$ -00:00] as distinct authored forms;
   - the named zone text;
@@ -430,8 +430,7 @@ body:prose = >`
 
   - temporal arithmetic and recurrence semantics across gaps and overlaps;
   - duration-preserving gap shifts, if any, and their policy names;
-  - the exact result object or event shape used to expose candidates and provenance;
-  - production profile identifiers and versioning;
+  - native result object or event representations of the semantic fields defined by the Sun-dial profile;
   - canonical resolved-result serialization;
   - retention duration and trust rules for historical timezone authority data;
   - interaction with any future dedicated zoned-datetime transport type.
