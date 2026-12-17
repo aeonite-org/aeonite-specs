@@ -3,7 +3,7 @@ id:string = "appendix-wtc-zone-resolution-v1"
 title:string = "Appendix — WTC Zone, Offset, Overlap, and Gap Resolution"
 description:string = "Draft resolution model for WTC named-zone claims, explicit offsets, timezone overlaps and gaps, authority drift, and profile-controlled conflict handling."
 created:date = 2026-09-29
-modified:date = 2026-09-29
+modified:date = 2026-12-18
 family:string = "appendices"
 group:string = "Temporal"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/appendices/appendix-wtc-zone-resolution-v1"
 order:number = 260
 publish:boolean = true
 keywords:list<string> = ["AEON", "WTC", "temporal", "timezone", "offset", "overlap", "gap", "tzdb", "ambiguity", "resolution", "profiles"]
-related:list<string> = ["aeon-gp-temporal-v1", "aeon-v1-temporal-precision-calendar-values", "appendix-temporal-ticks-resolution-extent-v1", "aeon-core-v1-value-types", "aeos-v1", "aeonic-semantic-language-v1", "appendix-profiles-framework-v1", "appendix-tonic-v1"]
+related:list<string> = ["aeon-gp-temporal-v1", "aeon-v1-temporal-precision-calendar-values", "appendix-temporal-ticks-resolution-extent-v1", "aeon-core-v1-value-types", "aeos-v1", "aeonic-semantic-language-v1", "appendix-profiles-framework-v1", "appendix-tonic-v1", "appendix-sun-dial-profile-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -411,6 +411,8 @@ body:prose = >`
   15. two distinct zone identifiers that are aliases or rule-equivalent under pinned authority data, verifying identical resolved candidates where applicable while preserving representation and zone-anchor identity, plus a non-equivalent control case that merely shares the same offset.
 
   ## 21. Adoption Gate [# adoption-gate]
+
+  The [@ document:appendix-sun-dial-profile-v1 | Sun-dial WTC Resolution Profile] specifies the draft portable operation and production policy under qualification.
 
   This appendix remains draft until:
 

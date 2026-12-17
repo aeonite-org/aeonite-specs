@@ -1,0 +1,100 @@
+schemaVersion:string = "1"
+id:string = "appendix-sun-dial-profile-v1"
+title:string = "Appendix — Sun-dial WTC Resolution Profile"
+description:string = "Draft portable sun-dial contract and production profile for explicitly selected WTC resolution."
+created:date = 2026-12-18
+modified:date = 2026-12-18
+family:string = "appendices"
+group:string = "Temporal"
+standing:string = "official"
+lifecycle:string = "draft"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/appendices/appendix-sun-dial-profile-v1"
+order:number = 261
+publish:boolean = true
+keywords:list<string> = ["AEON", "WTC", "sun-dial", "timezone", "tzdb", "temporal", "profile"]
+related:list<string> = ["appendix-wtc-zone-resolution-v1", "aeon-gp-temporal-v1", "aeon-core-v1-value-types", "appendix-profiles-framework-v1", "appendix-tonic-v1", "aeos-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Appendix — Sun-dial WTC Resolution Profile [# sun-dial-profile]
+
+  This draft specifies [$ sun-dial], the portable interface for explicit WTC resolution, and its production profile [$ aeon.wtc.zone-resolution.v1]. Use the state model and terminology in the [@ document:appendix-wtc-zone-resolution-v1 | WTC resolution appendix]. When this draft is adopted, aeonite-specs owns the contract and versioned profile. Aeonite-cts owns shared cases and authority fixtures. Aeonic Operations and Tonics supply independent bindings.
+
+  ## 1. Invocation and authority boundary [# invocation]
+
+  The caller MUST explicitly invoke [$ sun-dial] and select a profile. Core parsing and preservation, AES transport, and ordinary AEOS validation MUST NOT invoke it. The operation MUST preserve the authored WTC datatype and exact payload. An authored claim may supply evidence for assessment. It cannot authorize execution, select a timezone provider, or permit a transformation or loss.
+
+  The resolver MUST classify the authored context under [@ document:aeon-gp-temporal-v1 | GP Temporal] before consulting the named-zone provider. In particular, exact [$ &UTC] is a timescale context and MUST make zero timezone authority calls in this operation. [$ &Etc/UTC] is a named-zone context and MAY be looked up when the configured authority is available. An IANA alias cannot override a previously classified GP context. If the context is outside the named-zone operation, return an unresolved result with [$ context_not_named_zone] for a well-formed claim. Retain any independently representable intrinsic instant.
+
+  ## 2. Production profile [# production-profile]
+
+  [$ aeon.wtc.zone-resolution.v1] accepts complete Gregorian civil fields, unsigned years [$ 0001] through [$ 9999], seconds [$ 00] through [$ 59], and zero through nine fractional digits. The authority's declared coverage further limits assessment. Retain Core's minute-resolution authored offset syntax. An authority-derived offset with nonzero seconds MUST retain those seconds in result metadata. Reject unsupported civil precision, leap-second inputs, and unsupported clock realizations at admission. An authored [$ Z] is interpreted as a direct UTC coordinate under this profile. A source-clock attestation requires separately trusted evidence.
+
+  ### 2.1 Authority selection and coverage [# authority-selection]
+
+  Trusted deployment configuration MUST select the provider, release, verified artifact digest, and coverage. At provisioning or explicit update, the default release choice is the latest available IANA release that the deployment can verify, subject to stricter profile requirements. A verified release remains pinned until explicit reconfiguration. Resolving a claim MUST NOT read the system clock or select the host timezone or host timezone database implicitly.
+
+  The deployment MUST declare the range for which the provider supplies the necessary rules and transition data, including data needed to map candidates or project across a date boundary. A profile MAY require a release or digest, a minimum supported range, or a narrower effective range. Fail closed when the deployment cannot satisfy the profile's authority requirements. Missing or unusable authority produces [$ authority_unavailable]. A known configured authority with an unrecognized named zone produces [$ zone_unavailable]. A claim outside the effective range produces [$ authority_outside_coverage]. These cases leave the assessment unresolved and preserve the claim.
+
+  Coverage uses half-open calendar dates. Compare the authored civil date for local mapping and the UTC date for [$ Z&Zone] projection. A derived coordinate may fall on a different date from the covered input coordinate. The upper bound may denote the exclusive end of the supported calendar domain, so declared coverage can include the last day of [$ 9999] without introducing an extended-year literal.
+
+  ### 2.2 Policy and precedence [# policies]
+
+  | Axis | Default | Explicit trusted choices |
+  | <-- | <-- | <-- |
+  | [$ conflictAuthority] | [$ reject] | [$ temporal] keeps the intrinsic instant and may project it. [$ reference] selects the reference interpretation subject to the subsequent overlap or gap policy and records displacement. [$ preserve] retains both anchors without selecting either. |
+  | [$ disambiguation] | [$ preserve] | [$ earlier], [$ later], or [$ reject]. Select an occurrence matched by an authored known offset before applying fallback overlap policy. |
+  | [$ gapPolicy] | [$ preserveClaim] | [$ reject], a reason-bearing typed [$ null], [$ previousValid], or [$ nextValid]. Boundary shifts require an authority-confirmed gap, explicit authorization, and a target fractional scale. |
+  |~ Trusted resolution policies
+
+  Assess the raw mapping before applying policy. An unmatched known offset enters conflict handling before overlap or gap policy. A conflict under [$ reject] retains the raw assessment and any representable intrinsic instant. If mapping is unavailable, leave the assessment unresolved without asserting a conflict. If an authorized reference decision displaces an intrinsic anchor, retain the representable intrinsic instant and record [$ disregardedByReference], including when the subsequent result is a typed null.
+
+  ## 3. Portable request semantics [# request]
+
+  | Field | Contract |
+  | <-- | <-- |
+  | [$ claim] | Required authored WTC datatype and exact payload. |
+  | [$ profile] | Required explicit profile identifier. |
+  | [$ authority] | Trusted provider selection or handle. It supplies the configured identity, release, verified digest and coverage independently of the claim. |
+  | [$ clockInterpretation] | Trusted clock interpretation setting. This profile accepts direct UTC interpretation. |
+  | [$ policies] | Trusted overrides for [$ conflictAuthority], [$ disambiguation] and [$ gapPolicy]. Unspecified policies use profile defaults. |
+  |~ Semantic resolution request fields
+
+  If materialization or export is requested, the caller MUST explicitly select the operation and its target policy. A binding MAY offer an explicit combined call or a follow-on call that consumes an assessed result. A follow-on call MUST bind the assessment to its original claim, authority identity, release and digest, and enforce the selected coverage. A new authority release requires reassessment. The target request declares the target representation, fractional scale when required, and any permitted loss.
+
+  ## 4. Portable result semantics [# result]
+
+  | Field | Contract |
+  | <-- | <-- |
+  | [$ claim], [$ profile] | Echo the authored claim and the selected profile. |
+  | [$ profileStatus], [$ authorityAssessment] | Independent admission and evidence outcomes using the WTC resolution state model. |
+  | [$ authority] | Identity, release, digest and effective coverage of the authority used. Where applicable, expose the zone evaluated and any confirmed link target separately from the authored context. |
+  | [$ zoneMapping] | Raw cardinality and ordered candidate list before policy. Each candidate carries a UTC instant and exact derived offset. Keep [$ zero] distinct from [$ unresolved]. Use null when local mapping does not apply, including for [$ Z&Zone]. |
+  | [$ offsetAgreement], [$ disposition] | Separate comparison of the authored offset and action taken. Use [$ unknown] for an authored [$ -00:00] and null when comparison has not been evaluated. |
+  | [$ selected], [$ intrinsicInstant], [$ projection] | Separate optional values. Selection identifies the chosen result. The intrinsic instant comes from the authored UTC or known-offset coordinate. A projection carries the local reading, derived offset and zone. |
+  | [$ effectivePolicies], [$ intrinsicDisposition], [$ diagnostics] | Governing policy, any displacement of an intrinsic anchor, and stable reasons for the assessment or disposition. |
+  | [$ materialization] | Optional outcome of an explicit target operation, carrying any produced value or typed null, effective policy, target scale when applicable, and transformation and loss records. |
+  |~ Semantic resolution result fields
+
+  A calculation that would derive an instant outside [$ 0001] through [$ 9999] MUST preserve the claim, report [$ target_year_out_of_range], and omit the out-of-range instant. If only a local projection is out of range, retain the representable instant and omit the projection, with [$ target_year_out_of_range] attributed to the projection. A target that cannot represent an authority-derived offset or precision exactly MUST report the representation limit.
+
+  Inline and follow-on materialization MUST carry equivalent provenance. Preserve the original claim, assessed authority, effective policy, and any representable displaced intrinsic instant, including on a typed null. Derive [$ previousValid] or [$ nextValid] at the requested fractional scale on the appropriate side of an authority-confirmed gap. Contradicted leap claims do not authorize gap movement. Export MAY discard authored offset, zone or authority provenance only with explicit permission for the loss. Record each discarded fact and retain the source claim in the result envelope.
+
+  ## 5. Example [# example]
+
+  The authored claim arrives with an unknown offset.
+
+  ~~~$ aeon
+  time:wtc = 2025-04-06T02:30:00-00:00&Australia/Melbourne
+  ~~~$
+
+  Under the pinned IANA 2025b fixture, explicit [$ sun-dial] resolution reports the Melbourne overlap. In instant order the candidates are [$ 2025-04-05T15:30:00Z] with [$ +11:00] and [$ 2025-04-05T16:30:00Z] with [$ +10:00]. With trusted [$ earlier], the result selects the first candidate and still reports offset agreement as [$ unknown]. The authored payload continues to contain [$ -00:00]. Both candidates and the authority pin remain available with the selection.
+
+  ## 6. Qualification [# qualification]
+
+  The field names describe a shared semantic contract. Runtime bindings MAY use native types or field layouts with equivalent semantics. A wire format or canonical result serialization requires a separate contract. Before adoption, the independent resolvers must replay the shared conformance cases, including year limits, context precedence and materialization provenance. The specification owner records the qualified scope and adoption decision alongside the WTC appendix lifecycle.
+`
