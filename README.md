@@ -15,7 +15,7 @@ corpus.
 
 This repository is authoritative for:
 
-- AEON, AES, AEOS, SANSA, NEON, and &ND specifications;
+- AEON, AES, AEOS, SANSA, NEON, &ND, and POEM specifications. [POEM v1 wire contract](sources/poem/v1/poem-wire-v1.aeon)
 - appendices, conventions, proposals, drafts, and publication metadata;
 - versioned contract registries, profiles, schemas, and other normative resources.
 
@@ -31,6 +31,7 @@ sources/
   aeos/v1/
   sansa/v1/
   neon/v1/
+  poem/v1/
   and/v1/
   and/v2/
   appendices/v1/
