@@ -1,0 +1,291 @@
+schemaVersion:string = "1"
+id:string = "aes-header-projection-cutover-v1"
+title:string = "AES Header Projection v1 Cutover"
+description:string = "Unpublished coordinated AES, Telex, and Film v1 revision for plane-relative header addresses."
+created:date = 2026-12-18
+modified:date = 2026-12-18
+family:string = "aes"
+group:string = "AES v1"
+standing:string = "official"
+lifecycle:string = "draft"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aes/v1/proposals/header-projection-cutover"
+order:number = 52
+publish:boolean = false
+keywords:list<string> = ["AES", "AEON", "Telex", "Film", "header", "mapping", "conformance"]
+related:list<string> = ["aes-events-v1", "aes-compatibility-v1", "aes-integrity-v1", "telex-aes-v1", "film-aes-v1", "aeon-v1-header-address-space"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # AES Header Projection v1 Cutover [# header-projection-cutover]
+
+  ## Status and scope [# scope]
+
+  This coordinated draft specifies the revised mapping of [$ aeon.document.v1]
+  under [$ aes.events.v1], [$ telex.aes=1], and Film format version [$ 1].
+  The revised mapping applies only to a deployment that explicitly adopts its
+  pinned specification revision. Historical specifications, immutable CTS
+  snapshots, and the published POEM v1 bindings retain their original mapping.
+  The draft establishes no default selection, implementation conformance claim,
+  durable writer approval, or ADTP adoption.
+
+  ## Mapping selection [# mapping-selection]
+
+  The identifiers [$ aes.events.v1] and [$ aeon.document.v1] are identical
+  for the legacy and revised mappings. A participant on the coordinated cutover
+  MUST resolve the exact specification revision for the document projection
+  before exposing decoded records as a semantically validated AES stream.
+  For Film it also MUST select the exact binary record mapping before decoding
+  record payloads. A project can bind these pins in a provisioned exchange,
+  versioned storage context, immutable manifest, or trusted API configuration.
+  The selected context MUST identify the mapping used to produce the input,
+  as well as the mapping the recipient expects. A consumer's preferred
+  revision alone is insufficient for an unclassified input.
+
+  Missing, unrecognized, or mismatched mapping commitments MUST fail before
+  header interpretation. Use [$ AES_COMPAT_CONTEXT_REQUIRED] for absent
+  trusted context or a required pin, [$ AES_COMPAT_UNSUPPORTED_CONTRACT] for an
+  unrecognized pin or carrier mapping, and [$ AES_COMPAT_MAPPING_MISMATCH]
+  for distinct supported pins that the selected route does not permit together.
+  This last diagnostic is defined by this draft. These checks are distinct from
+  the ordinary syntax and AES validation diagnostics.
+  [@ document:aes-compatibility-v1 | Portable AES Compatibility Contract v1]
+
+  A reader MUST NOT infer a revision from an address, tag, preamble, projection
+  identifier, signature, or whether a trial parse succeeds. In the legacy
+  mapping, the wire header address in the next example denotes native member
+  [$ mode]. In the revised mapping it denotes the literal native member
+  [$ aeon:mode]. Both readings can have identical bytes.
+
+  ~~~$ text
+  header=$.["aeon:mode"]
+  kind=StringLiteral
+  value=strict
+  ~~~$
+
+  A syntax decoder or opaque relay MAY preserve bounded syntax without
+  certifying the content as an accepted semantic stream. An omitted projection
+  continues to select the existing body-only mapping when the enclosing
+  contract permits it. A route that requires a document projection MUST
+  enforce that requirement. Keep historical readers and stored data in
+  explicitly pinned legacy contexts.
+
+  ## AES event mapping [# aes-event-mapping]
+
+  This section replaces the header address transformation in section 10 of
+  the [@ document:aes-events-v1 | Portable AES Event Contract v1] for the
+  revised pin. Keep the existing rules for exclusive header/body fields,
+  header-before-body order, record identities, canonical record fields, and
+  plane-local ancestry and uniqueness. The header plane remains complete
+  independently of the selected body profile. Body references resolve only
+  against body records.
+
+  The [$ header] field selects the header plane. Its address begins at
+  [$ $] and has a nonempty decoded first member of the implicit root. Apply
+  the ordinary canonical member, index, and attribute rules after that member.
+  The implicit root has no record. A native AEON header occurrence is projected
+  by removing the native header-space selector and preserving its decoded
+  members. Reverse projection adds the native header-space selector to those
+  same members. A body occurrence uses [$ path] and the existing body mapping.
+
+  ~~~$ text
+  Native AEON                  Revised AES
+  $.<"aeon">.poem              header=$.poem
+  $.<"aeon">.["aeon:poem"]     header=$.["aeon:poem"]
+  $.["aeon:poem"]              path=$.["aeon:poem"]
+  ~~~$
+
+  Address construction MUST use decoded segments and canonical rendering.
+  The revised mapping preserves a literal [$ aeon:] prefix in any member name
+  where Core permits that name. The legacy inverse removes one synthetic
+  [$ aeon:] prefix from the first decoded member only. Qualified native
+  header addresses, a header root alone, empty first members, and
+  noncanonical paths fail with [$ AES_INVALID_HEADER_PATH] under the revised
+  mapping. Equal address text in [$ header] and [$ path] denotes two
+  different occurrences.
+
+  When the selected mapping supports tagged [$ NodeLiteral] records, a named
+  node directly under the header root MUST carry a tag equal to the decoded
+  terminal key of the projected address. Reprojection MUST change both that
+  address member and tag. Descendant node tags follow their own terminal
+  keys. Indexed node tags remain independent of their index. Preserve body
+  paths, body node tags, and scalar SANSA address values under this header
+  reprojection.
+
+  ~~~$ text
+  Decoded native member   Legacy projected root                 Revised projected root
+  extra                   header=$.["aeon:extra"] tag=aeon:extra header=$.extra tag=extra
+  aeon:extra              header=$.["aeon:aeon:extra"] tag=aeon:aeon:extra header=$.["aeon:extra"] tag=aeon:extra
+  ~~~$
+
+  A reprojector MUST read with the pinned source rule and write with the pinned
+  target rule. An address-only conversion that leaves a stale tag fails the
+  selected tag validation. Treat each logical record's [$ origin] and [$ span]
+  as source evidence. Preserve them only when they still attest the original
+  occurrence in the identified artifact. Semantically equivalent source
+  spellings can have different exact source digests and spans.
+
+  ## Telex v1 cutover [# telex-cutover]
+
+  This draft defines a coordinated exception for the incompatible header
+  mapping change under the version policy in section 10 of
+  [@ document:telex-aes-v1 | Telex v1].
+  A revised implementation uses the existing preamble, profile and projection
+  declarations, canonical escaping, field order, and record grammar. The
+  [$ header] field carries the revised AES address. The explicit
+  [$ projection=aeon.document.v1] declaration selects the document projection
+  within the trusted mapping revision described above. A syntactically decoded
+  Telex stanza may be preserved for relay, while complete validation under the
+  selected AES mapping is required before semantic use or canonical
+  transcoding.
+
+  ## Film v1 cutover [# film-cutover]
+
+  This draft defines a separate coordinated exception under the lifecycle
+  policy in section 19 of [@ document:film-aes-v1 | Film v1].
+  The exception is to pair the Film v1 framing with the revised AES header
+  mapping at an explicitly pinned specification revision. It is independent
+  of the existing tagged-node cutover, which selects its own pinned kind and
+  record mapping out of band. A projection declaration and the Film v1
+  preamble do not select tagged-node payload layout.
+
+  Use the preamble [$ 4F 5F 5F FF 01]. An explicit projection uses the
+  existing stream-context control bit 1 and length-prefixed projection
+  string. Record-control bit 0 selects the header plane. The address field
+  contains the canonical AES address as the existing length-prefixed UTF-8
+  string. A changed address or tag changes the corresponding string length
+  and can change the record payload length. Use the selected pinned record and
+  kind codes and apply all Film and AES limits at their existing layers.
+  Validate the complete stream under the selected AES mapping before
+  transcoding or delivering it as valid. Qualify and deploy revised readers
+  before enabling any writer under that mapping.
+
+  ## Integrity and migration [# integrity-migration]
+
+  The [@ document:aes-integrity-v1 | Portable AES Integrity Contract v1]
+  binds the projection identifier, which the two mappings share. Identical
+  covered records can have identical digests with distinct native meanings.
+  For claims used across the cutover, a verifier MUST require authenticated
+  evidence binding the exact mapping revision to the same stream or integrity
+  claim. An unbound digest, content signature, or separately authenticated but
+  unrelated revision label is insufficient. This draft specifies no new
+  integrity serialization. A deployment MAY supply the binding in an
+  authenticated envelope that covers both the revision and the protected
+  bytes or verified claim. Keep historical evidence in its pinned verification
+  context. Issue any migrated claims under the target context.
+
+  ## Candidate conformance vectors [# conformance-vectors]
+
+  These test descriptions are candidate specification examples for CTS intake.
+  Each source is a complete AEON document. The [$ native] array lists ordered
+  native addresses. The [$ legacy] and [$ revised] arrays list exact ordered
+  portable records. Use explicit [$ aes.complete.v1] and [$ aeon.document.v1],
+  each under its matching out-of-band mapping, and omit source provenance.
+  Encode and decode the expected records in both Telex and Film. Each carrier
+  MUST retain the address field as well as its value. Compare the
+  [$ unquoted-shorthand] and [$ structured-shorthand-equivalent] cases for
+  canonical byte equality within each carrier and mapping.
+
+  ~~~$ json
+  [
+    {
+      "id": "structured-literal-prefix",
+      "source": "aeon:header = { \\"aeon:poem\\" = 1 }",
+      "native": ["$.<\\"aeon\\">.[\\"aeon:poem\\"]"],
+      "legacy": [{"header":"$.[\\"aeon:aeon:poem\\"]","kind":"NumberLiteral","value":"1"}],
+      "revised": [{"header":"$.[\\"aeon:poem\\"]","kind":"NumberLiteral","value":"1"}]
+    },
+    {
+      "id": "quoted-body-key",
+      "source": "\\"aeon:poem\\" = {}",
+      "native": ["$.[\\"aeon:poem\\"]"],
+      "legacy": [{"path":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}],
+      "revised": [{"path":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}]
+    },
+    {
+      "id": "unquoted-shorthand",
+      "source": "aeon:poem = {}",
+      "native": ["$.<\\"aeon\\">.poem"],
+      "legacy": [{"header":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}],
+      "revised": [{"header":"$.poem","kind":"ObjectNode"}]
+    },
+    {
+      "id": "structured-shorthand-equivalent",
+      "source": "aeon:header = { poem = {} }",
+      "native": ["$.<\\"aeon\\">.poem"],
+      "legacy": [{"header":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}],
+      "revised": [{"header":"$.poem","kind":"ObjectNode"}]
+    },
+    {
+      "id": "quoted-body-header",
+      "source": "\\"aeon:header\\" = { poem = 2 }",
+      "native": ["$.[\\"aeon:header\\"]","$.[\\"aeon:header\\"].poem"],
+      "legacy": [{"path":"$.[\\"aeon:header\\"]","kind":"ObjectNode"},{"path":"$.[\\"aeon:header\\"].poem","kind":"NumberLiteral","value":"2"}],
+      "revised": [{"path":"$.[\\"aeon:header\\"]","kind":"ObjectNode"},{"path":"$.[\\"aeon:header\\"].poem","kind":"NumberLiteral","value":"2"}]
+    },
+    {
+      "id": "literal-header-and-body",
+      "source": "aeon:header = { \\"aeon:poem\\" = 1 }\\n\\"aeon:poem\\" = {}",
+      "native": ["$.<\\"aeon\\">.[\\"aeon:poem\\"]","$.[\\"aeon:poem\\"]"],
+      "legacy": [{"header":"$.[\\"aeon:aeon:poem\\"]","kind":"NumberLiteral","value":"1"},{"path":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}],
+      "revised": [{"header":"$.[\\"aeon:poem\\"]","kind":"NumberLiteral","value":"1"},{"path":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}]
+    },
+    {
+      "id": "shorthand-and-body",
+      "source": "aeon:poem = {}\\n\\"aeon:poem\\" = {}",
+      "native": ["$.<\\"aeon\\">.poem","$.[\\"aeon:poem\\"]"],
+      "legacy": [{"header":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"},{"path":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}],
+      "revised": [{"header":"$.poem","kind":"ObjectNode"},{"path":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}]
+    }
+  ]
+  ~~~$
+
+  For the revised [$ literal-header-and-body] case, the canonical Telex text
+  below ends with LF after the last value-less record.
+
+  ~~~$ text
+  telex.aes=1
+  profile=aes.complete.v1
+  projection=aeon.document.v1
+
+  header=$.["aeon:poem"]
+  kind=NumberLiteral
+  value=1
+
+  path=$.["aeon:poem"]
+  kind=ObjectNode
+  ~~~$
+
+  With both declarations physically present, the matching Film bytes for
+  this case are:
+
+  ~~~$ text
+  4f5f5fff01030f6165732e636f6d706c6574652e76311061656f6e2e646f63756d656e742e76311401020f242e5b2261656f6e3a706f656d225d01311200110f242e5b2261656f6e3a706f656d225d
+  ~~~$
+
+  ## Required rejection and overlap controls [# negative-controls]
+
+  | Input or condition | Expected outcome |
+  | --- | --- |
+  | Document projection on the cutover route with no trusted mapping pin | [$ AES_COMPAT_CONTEXT_REQUIRED] before header interpretation |
+  | Document projection with an unknown mapping pin | [$ AES_COMPAT_UNSUPPORTED_CONTRACT] before header interpretation |
+  | Input pin and route pin name different supported mappings | [$ AES_COMPAT_MAPPING_MISMATCH] before interpreting overlapping header bytes |
+  | Revised shorthand record interpreted under the legacy mapping | [$ AES_INVALID_HEADER_PATH] for the bare header member |
+  | Identical prefixed address bytes under their respective pinned contexts | Legacy inverse removes one prefix; revised inverse preserves the literal member |
+  | Two header records with the same address | [$ AES_DUPLICATE_PATH] within the header plane |
+  | A header record following a body record | [$ AES_HEADER_ORDER] |
+  | Named root tagged node with the old tag retained after address reprojection | [$ AES_INVALID_TAG] under the supporting mapping |
+  | Integrity evidence for an overlapping stream with no authenticated mapping binding across the cutover | Reject the cross-cutover claim even if its digest matches |
+  | Header record supplied without a document projection | [$ AES_HEADER_REQUIRES_PROJECTION] |
+  | Canonical legacy Film header bytes under the frozen mapping | Preserve the frozen decoding and exact canonical bytes |
+  |~ Candidate mapping selection, overlap, and rejection checks
+
+  A CTS candidate MUST pin the exact applicable source revision and Film
+  binary mapping and include both standalone and mixed-plane cases. Test
+  historical fixtures against their own pins and keep their manifests and
+  results available separately. Complete independent implementation runs
+  and reader-first qualification before promotion or durable adoption.
+`

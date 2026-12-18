@@ -69,6 +69,13 @@ ones. Run this repository's validation and consuming publisher checks for change
 
 See [Archival releases](docs/archival-releases.md) for repository editions and Zenodo citations.
 
+## AES header projection cutover draft
+
+The [AES, Telex, and Film v1 cutover draft](sources/aes/v1/aes-header-projection-cutover-v1.aeon)
+defines the proposed plane-relative header mapping, revision selection, and
+candidate conformance cases. Adoption requires matched revisions and conformance
+evidence. POEM v1 retains its frozen mapping, and ADTP stays on hold.
+
 ## Validation
 
 Before committing, run:
@@ -77,7 +84,7 @@ Before committing, run:
 bash ./scripts/pre-commit-check.sh
 ```
 
-This checks portable paths, the 100-document source inventory, required envelope declarations,
+This checks portable paths, the canonical source inventory, required envelope declarations,
 identifier uniqueness, date ordering, related-document IDs, publication links and anchors, referenced
 publication assets, and the contract-resource bundle. Full AEON and &ND parsing, projection tests, and
 website checks run in the consuming publication build. That build validates every
