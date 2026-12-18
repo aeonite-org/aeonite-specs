@@ -1,13 +1,13 @@
 schemaVersion:string = "1"
 id:string = "appendix-sun-dial-profile-v1"
 title:string = "Appendix — Sun-dial WTC Resolution Profile"
-description:string = "Draft portable sun-dial contract and production profile for explicitly selected WTC resolution."
+description:string = "Portable Sun-dial contract and production profile for explicitly selected WTC resolution."
 created:date = 2026-12-18
 modified:date = 2026-12-18
 family:string = "appendices"
 group:string = "Temporal"
 standing:string = "official"
-lifecycle:string = "draft"
+lifecycle:string = "published"
 normativity:string = "normative"
 license:string = "CC-BY-4.0"
 path:string = "specification/appendices/appendix-sun-dial-profile-v1"
@@ -22,7 +22,7 @@ body:prose = >`
 
   # Appendix — Sun-dial WTC Resolution Profile [# sun-dial-profile]
 
-  This draft specifies [$ sun-dial], the portable interface for explicit WTC resolution, and its production profile [$ aeon.wtc.zone-resolution.v1]. Use the state model and terminology in the [@ document:appendix-wtc-zone-resolution-v1 | WTC resolution appendix]. Aeonite-specs owns the contract and versioned profile. Aeonite-cts owns shared cases and authority fixtures. Aeonic Operations and Tonics supply independent bindings.
+  This profile specifies [$ sun-dial], the portable interface for explicit WTC resolution, and its production profile [$ aeon.wtc.zone-resolution.v1]. Use the state model and terminology in the [@ document:appendix-wtc-zone-resolution-v1 | WTC resolution appendix]. Aeonite-specs owns the contract and versioned profile. Aeonite-cts owns shared cases and authority fixtures. Aeonic Operations and Tonics supply independent bindings.
 
   ## 1. Invocation and authority boundary [# invocation]
 
@@ -96,5 +96,5 @@ body:prose = >`
 
   ## 6. Qualification [# qualification]
 
-  The field names describe a shared semantic contract. Runtime bindings MAY use native types or field layouts with equivalent semantics. A wire format or canonical result serialization requires a separate contract. Before adoption, the independent resolvers must replay the shared conformance cases, including year limits, context precedence and materialization provenance. The specification owner records the qualified scope and adoption decision alongside the WTC appendix lifecycle.
+  The field names describe a shared semantic contract. Runtime bindings MAY use native types or field layouts with equivalent semantics. A wire format or canonical result serialization requires a separate contract. The [@ document:appendix-wtc-zone-resolution-v1#adoption-gate | WTC appendix records the adopted scope and landed qualification evidence]. Each deployment remains responsible for verifying its selected authority and declaring the coverage for which it can supply the necessary rules.
 `
