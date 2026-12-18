@@ -318,9 +318,15 @@ body:prose = >`
   without its body parent. This distinguishes the profile for the body from
   the complete header plane.
 
-  Exercise the legacy and tagged-node Film layouts in separately pinned
-  contexts using node records that distinguish the two layouts. In the
-  supporting tagged mapping, round-trip named root header nodes in both
+  In the [@ https://github.com/aeonite-org/aeonite-cts/blob/f06b626fc4e5c94afe3a0fc12b84d181ed0414e5/cts/film/v1/suites/02-records-and-transcoding.json | frozen legacy Film suite],
+  [$ film-record-002-node-without-value] MUST pass with the legacy Film
+  mapping and fail with [$ FILM_INVALID_KIND] under the tagged mapping.
+  In the [@ https://github.com/aeonite-org/aeonite-cts/blob/f06b626fc4e5c94afe3a0fc12b84d181ed0414e5/cts/film/v1/snapshots/0.2/tagged-node-carriers.json | tagged-node Film suite],
+  [$ film-tagged-node-empty-golden] MUST pass with the tagged mapping and
+  fail with [$ FILM_INVALID_KIND] under the legacy mapping. These controls
+  select the binary mapping independently of the header revision.
+
+  In the supporting tagged mapping, round-trip named root header nodes in both
   reprojection directions, including a literal decoded [$ aeon:extra] key.
   Verify that address-only changes with stale tags fail. Verify that
   descendant, indexed, and body node tags follow their own rules in both
