@@ -1,13 +1,13 @@
 schemaVersion:string = "1"
 id:string = "appendix-wtc-zone-resolution-v1"
 title:string = "Appendix — WTC Zone, Offset, Overlap, and Gap Resolution"
-description:string = "Draft resolution model for WTC named-zone claims, explicit offsets, timezone overlaps and gaps, authority drift, and profile-controlled conflict handling."
+description:string = "Resolution model for WTC named-zone claims, explicit offsets, timezone overlaps and gaps, authority drift, and profile-controlled conflict handling."
 created:date = 2026-09-29
 modified:date = 2026-12-18
 family:string = "appendices"
 group:string = "Temporal"
 standing:string = "official"
-lifecycle:string = "draft"
+lifecycle:string = "published"
 normativity:string = "mixed"
 license:string = "CC-BY-4.0"
 path:string = "specification/appendices/appendix-wtc-zone-resolution-v1"
@@ -24,9 +24,9 @@ body:prose = >`
 
   ## Status [# status]
 
-  This is an implementation-gated draft. It consolidates the WTC named-zone resolution model proposed for the broader AEON temporal work. It is not yet an adopted Core rule or a production resolver profile.
+  This appendix establishes the shared WTC named-zone resolution model for the explicit operation defined by the [@ document:appendix-sun-dial-profile-v1 | Sun-dial WTC Resolution Profile]. Core, AES, and ordinary AEOS processing preserve the claim under their own specifications. A caller selects Sun-dial and its trusted authority and policy before resolution.
 
-  The appendix refines [@ document:aeon-gp-temporal-v1 | [$ aeon.gp.temporal.v1]] and [@ document:aeon-v1-temporal-precision-calendar-values | the temporal claims proposal]. Where this appendix conflicts with an adopted canonical specification, the adopted specification controls until the draft is promoted.
+  The appendix refines [@ document:aeon-gp-temporal-v1 | [$ aeon.gp.temporal.v1]] and carries forward the relevant resolution model from [@ document:aeon-v1-temporal-precision-calendar-values | the temporal claims proposal]. The current appendix and profile identifiers carry the adoption.
 
   ## 1. Purpose [# purpose]
 
@@ -410,19 +410,17 @@ body:prose = >`
   14. stable diagnostics for rejected cases;
   15. two distinct zone identifiers that are aliases or rule-equivalent under pinned authority data, verifying identical resolved candidates where applicable while preserving representation and zone-anchor identity, plus a non-equivalent control case that merely shares the same offset.
 
-  ## 21. Adoption Gate [# adoption-gate]
+  ## 21. Adoption and Qualification [# adoption-gate]
 
-  The [@ document:appendix-sun-dial-profile-v1 | Sun-dial WTC Resolution Profile] specifies the draft portable operation and production policy under qualification.
+  The adopted scope is the explicit Sun-dial operation under [$ aeon.wtc.zone-resolution.v1]. The [@ document:appendix-sun-dial-profile-v1#production-profile | production profile] defines input and output bounds, trusted authority selection, declared coverage, policy defaults, and explicit overrides. The identifier and result semantics are portable across the independent native bindings.
 
-  This appendix remains draft until:
+  The accepted evidence records clean replays of both landed resolver revisions. Each passed all 21 Sun-dial cases and all 69 legacy WTC cases with agreement on every asserted field. The legacy replay includes six AES and AEOS transport cases. The Sun-dial replays used the pinned IANA 2025b archive and produced identical results under UTC and Pacific/Honolulu within each binding.
 
-  - the consolidated vocabulary is exercised by the timezone-transition test profile and CTS fixtures;
-  - fixtures use pinned timezone authority data and do not vary with the host environment;
-  - resolver behavior distinguishes admission, authority assessment, mapping, agreement, and disposition;
-  - AEOS and AES preservation boundaries are verified;
-  - Tonic materialization exposes every transformation and loss;
-  - at least two implementations agree on overlap, gap, unknown-offset, and dual-anchor conflict cases;
-  - the resulting behavior is promoted into the appropriate canonical specification and production profile documents.
+  - [@ https://github.com/AltoPelago/aeonic/commit/d198588cccd5b2fb5205ce5cf6206b6ab4f1b289 | Aeonic Operations d198588].
+  - [@ https://github.com/AltoPelago/aeon-tonics/commit/ac2391c5cf5c076a2c28ce6f49b575c216fad3ae | AEON Tonics ac2391c].
+  - [@ https://github.com/aeonite-org/aeonite-cts/commit/8d03cebf232d5c4fd37bdc4cceac7541d17f4a5c | Sun-dial CTS and authority pins 8d03ceb].
+
+  [@ https://github.com/AltoPelago/roadmap/issues/193 | Roadmap #193] records the owner decision, exact replay pins, and report digests. The replay evidence covers the pinned fixtures and exercised policies. Deployments verify their own selected authority and coverage under the profile.
 
   ## 22. Deferred Questions [# deferred-questions]
 
