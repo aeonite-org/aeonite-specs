@@ -626,4 +626,22 @@ body:prose = >`
   authority evidence is established, retain the full pin even on policy rejection.
   Unresolved outcome does not mean that its original context may be silently
   replaced: the same semantic compatibility rules apply before reuse.
+
+  ## 14. Complete candidate order evidence [# wtc-omitted-evidence]
+
+  A successful logical mapping response additionally requires omittedOffsets,
+  a unique array of canonical exact signed offset-seconds text. Its length equals
+  mapping.omittedOutOfRange. For each offset, subtract it from the queried local
+  coordinate using exact extended arithmetic and verify that the instant is
+  outside years 0001–9999. No out-of-domain instant is serialized as a value.
+  Combine those virtual positions with the listed candidates, require distinct
+  instants, and order all candidates by instant before matching an authored offset
+  or applying earlier/later policy. The omittedOffsets array itself uses that
+  increasing-instant order. Candidate/response guards count this evidence too.
+
+  A bare omitted count cannot authorize ordering or substitute an in-range choice.
+  The assessment retains the count and decision provenance, not a public extended-
+  year value; changing selection policy on a reused assessment requires Q7's
+  explicit reassessment path. An external resolver returning a completed assessment
+  must establish equivalent complete-order provenance through its trusted producer.
 `

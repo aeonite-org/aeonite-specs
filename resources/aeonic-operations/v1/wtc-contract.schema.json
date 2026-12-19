@@ -1272,12 +1272,20 @@
             },
             "mapping": {
               "$ref": "#/$defs/mapping"
+            },
+            "omittedOffsets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/integer"
+              },
+              "uniqueItems": true
             }
           },
           "required": [
             "kind",
             "status",
-            "mapping"
+            "mapping",
+            "omittedOffsets"
           ],
           "additionalProperties": false
         },
