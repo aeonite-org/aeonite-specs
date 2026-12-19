@@ -130,3 +130,13 @@ test('open rows never allocate unused final-column padding', () => {
     assert.ok(formatSpec(source).formatted.includes('| x   | y\n'));
   });
 });
+
+test('aligns quoted rows without removing nested quote markers', () => {
+  for (const prefix of ['> ', '> > ']) {
+    const source = spec(prefix + '|A|B|', prefix + ' |---|---|', prefix + '|x|yy|', prefix + '|~ Cap');
+    const expected = spec(prefix + '| A   | B   |', prefix + '| --- | --- |',
+      prefix + '| x   | yy  |', prefix + '|~ Cap');
+    assert.equal(formatSpec(source).formatted, expected);
+    assert.equal(formatSpec(expected).formatted, expected);
+  }
+});

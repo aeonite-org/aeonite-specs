@@ -88,12 +88,11 @@ function planTable(rows, columns) {
       widths[part.column + part.colSpan - 1] += Math.max(0, part.width - available(part));
     }
   }
-  // Only plain indentation is interchangeable. Preserve list and quote markers.
-  const plain = rows.every(row => /^ *$/.test(row.prefix));
+  // Remove only surplus ASCII spaces after any list or quote markers.
   const margin = rows.reduce((min, row) => Math.min(min, row.prefix.length), Infinity);
   let growth = 0;
   for (const row of rows) {
-    if (plain) row.prefix = row.prefix.slice(0, margin);
+    if (/^ *$/.test(row.prefix.slice(margin))) row.prefix = row.prefix.slice(0, margin);
     growth += row.prefix.length + Number(row.closed) - row.length;
     for (const [i, part] of row.parts.entries()) {
       const openEnd = !row.closed && i === row.parts.length - 1;
