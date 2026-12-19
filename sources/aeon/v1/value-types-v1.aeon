@@ -94,226 +94,226 @@ body:prose = >`
 
   ### [$ string] [# string]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ string] |
-  | Alternative names | none |
-  | Reserved | none |
+  | Field             | Names      |
+  | <--               | <--        |
+  | Type              | [$ string] |
+  | Alternative names | none       |
+  | Reserved          | none       |
   |~ String value-type names
 
   ### [$ trimtick] [# trimtick]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ trimtick] |
-  | Alternative names | none |
-  | Reserved | [$ prose] |
+  | Field             | Names        |
+  | <--               | <--          |
+  | Type              | [$ trimtick] |
+  | Alternative names | none         |
+  | Reserved          | [$ prose]    |
   |~ Trimtick value-type names
 
   [$ prose] is a reserved compatibility label for formatted trimtick text, such as Markdown or other application-level prose formats. Core treats [$ prose] as the same literal family as [$ trimtick]; richer format semantics belong to profiles or application contracts.
 
   ### [$ number] [# number]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ number] |
-  | Alternative names | [$ n] |
-  | Reserved | [$ int], [$ int8], [$ int16], [$ int32], [$ int64], [$ uint], [$ uint8], [$ uint16] |
-  |  | [$ uint32], [$ uint64], [$ float], [$ float32], [$ float64] |
+  | Field             | Names                                                                               |
+  | <--               | <--                                                                                 |
+  | Type              | [$ number]                                                                          |
+  | Alternative names | [$ n]                                                                               |
+  | Reserved          | [$ int], [$ int8], [$ int16], [$ int32], [$ int64], [$ uint], [$ uint8], [$ uint16] |
+  |                   | [$ uint32], [$ uint64], [$ float], [$ float32], [$ float64]                         |
   |~ Number value-type names
 
   ### [$ infinity] [# infinity]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ infinity] |
-  | Alternative names | none |
-  | Reserved | none |
+  | Field             | Names        |
+  | <--               | <--          |
+  | Type              | [$ infinity] |
+  | Alternative names | none         |
+  | Reserved          | none         |
   |~ Infinity value-type names
 
   ### [$ nan] [# nan]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ nan] |
-  | Alternative names | none |
-  | Reserved | none |
+  | Field             | Names   |
+  | <--               | <--     |
+  | Type              | [$ nan] |
+  | Alternative names | none    |
+  | Reserved          | none    |
   |~ NaN value-type names
 
   ### [$ boolean] [# boolean]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ boolean] |
-  | Alternative names | [$ bool] |
-  | Reserved | none |
+  | Field             | Names       |
+  | <--               | <--         |
+  | Type              | [$ boolean] |
+  | Alternative names | [$ bool]    |
+  | Reserved          | none        |
   |~ Boolean value-type names
 
   ### [$ toggle] [# toggle]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ toggle] |
-  | Alternative names | none |
-  | Reserved | none |
+  | Field             | Names      |
+  | <--               | <--        |
+  | Type              | [$ toggle] |
+  | Alternative names | none       |
+  | Reserved          | none       |
   |~ Toggle value-type names
 
   ### [$ hex] [# hex]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ hex] |
-  | Alternative names | none |
-  | Reserved | none |
+  | Field             | Names   |
+  | <--               | <--     |
+  | Type              | [$ hex] |
+  | Alternative names | none    |
+  | Reserved          | none    |
   |~ Hex value-type names
 
   ### [$ radix] [# radix]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ radix] |
-  | Alternative names | none |
-  | Reserved | [$ decimal], [$ radix2], [$ radix6], [$ radix8], [$ radix12], [$ radix16] |
+  | Field             | Names                                                                     |
+  | <--               | <--                                                                       |
+  | Type              | [$ radix]                                                                 |
+  | Alternative names | none                                                                      |
+  | Reserved          | [$ decimal], [$ radix2], [$ radix6], [$ radix8], [$ radix12], [$ radix16] |
   |~ Radix value-type names
 
   ### [$ encoding] [# encoding]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ encoding] |
-  | Alternative names | none |
-  | Reserved | [$ base64], [$ embed], [$ inline] |
+  | Field             | Names                             |
+  | <--               | <--                               |
+  | Type              | [$ encoding]                      |
+  | Alternative names | none                              |
+  | Reserved          | [$ base64], [$ embed], [$ inline] |
   |~ Encoding value-type names
 
   ### [$ date] [# date]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ date] |
-  | Alternative names | none |
-  | Reserved | none |
+  | Field             | Names    |
+  | <--               | <--      |
+  | Type              | [$ date] |
+  | Alternative names | none     |
+  | Reserved          | none     |
   |~ Date value-type names
 
   ### [$ time] [# time]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ time] |
-  | Alternative names | none |
-  | Reserved | none |
+  | Field             | Names    |
+  | <--               | <--      |
+  | Type              | [$ time] |
+  | Alternative names | none     |
+  | Reserved          | none     |
   |~ Time value-type names
 
   ### [$ datetime] [# datetime]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ datetime] |
-  | Alternative names | none |
-  | Reserved | [$ wtc] |
+  | Field             | Names        |
+  | <--               | <--          |
+  | Type              | [$ datetime] |
+  | Alternative names | none         |
+  | Reserved          | [$ wtc]      |
   |~ Datetime value-type names
 
   ### [$ sep] [# sep]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ sep] |
-  | Alternative names | none |
-  | Reserved | [$ kadot] |
+  | Field             | Names     |
+  | <--               | <--       |
+  | Type              | [$ sep]   |
+  | Alternative names | none      |
+  | Reserved          | [$ kadot] |
   |~ Separator value-type names
 
   ### [$ symbol] [# symbol]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ symbol] |
-  | Alternative names | none |
-  | Reserved | none |
+  | Field             | Names      |
+  | <--               | <--        |
+  | Type              | [$ symbol] |
+  | Alternative names | none       |
+  | Reserved          | none       |
   |~ Symbol value-type names
 
   ### [$ sansa] [# sansa]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ sansa] |
-  | Alternative names | none |
-  | Reserved | none |
+  | Field             | Names     |
+  | <--               | <--       |
+  | Type              | [$ sansa] |
+  | Alternative names | none      |
+  | Reserved          | none      |
   |~ SANSA value-type names
 
   [$ sansa] is the reserved datatype label for SANSA address literals. SANSA means Semantic Address NameSpace Abstraction. In strict mode, SANSA address literal values are written with the [$ :sansa] datatype annotation. Core validates and preserves the accepted literal surface; resolution, selector expansion, authorization, and qualifier meaning belong to consumers.
 
   ### [$ object] [# object]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ object] |
+  | Field             | Names          |
+  | <--               | <--            |
+  | Type              | [$ object]     |
   | Alternative names | [$ obj], [$ o] |
-  | Reserved | [$ envelope] |
+  | Reserved          | [$ envelope]   |
   |~ Object value-type names
 
   ### [$ list] [# list]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ list] |
-  | Alternative names | none |
-  | Reserved | none |
+  | Field             | Names    |
+  | <--               | <--      |
+  | Type              | [$ list] |
+  | Alternative names | none     |
+  | Reserved          | none     |
   |~ List value-type names
 
   ### [$ tuple] [# tuple]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ tuple] |
-  | Alternative names | none |
-  | Reserved | [$ triple] |
+  | Field             | Names      |
+  | <--               | <--        |
+  | Type              | [$ tuple]  |
+  | Alternative names | none       |
+  | Reserved          | [$ triple] |
   |~ Tuple value-type names
 
   ### [$ node] [# node]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ node] |
-  | Alternative names | none |
-  | Reserved | none |
+  | Field             | Names    |
+  | <--               | <--      |
+  | Type              | [$ node] |
+  | Alternative names | none     |
+  | Reserved          | none     |
   |~ Node value-type names
 
   ### [$ null] [# null]
 
-  | Field | Names |
-  | <-- | <-- |
-  | Type | [$ null] |
-  | Alternative names | none |
-  | Reserved | [$ !none], [$ !notSet], [$ !notApplicable], [$ !tombstone] |
+  | Field             | Names                                                      |
+  | <--               | <--                                                        |
+  | Type              | [$ null]                                                   |
+  | Alternative names | none                                                       |
+  | Reserved          | [$ !none], [$ !notSet], [$ !notApplicable], [$ !tombstone] |
   |~ Null value-type names
 
   ## 2. Value Kind Catalog [# value-kind-catalog]
 
-  | Family | Surface | Transport Example | Strict Example | AES [$ value.type] |
-  | <-- | <-- | <-- | <-- | <-- |
-  | String | [$ "..."], [$ '...'], [$ \`...\`] | [$ name = "John"] | [$ name:string = "John"] | [$ StringLiteral] |
-  | Trimtick | [$ >\`...\`] | [$ note = >\`...\`] | [$ note:trimtick = >\`...\`] | [$ StringLiteral] |
-  | Number | [$ 42],[.] [$ 3.14],[.] [$ .5],[.] [$ 1e3],[.] [$ 1_000] | [$ count = 42] | [$ count:number = 42] | [$ NumberLiteral] |
-  | Infinity | [$ Infinity], [$ -Infinity] | [$ top = Infinity] | [$ top:infinity = Infinity] | [$ InfinityLiteral] |
-  | NaN | [$ NaN], [$ -NaN] | [$ bad = NaN] | [$ bad:nan = NaN] | [$ NaNLiteral] |
-  | Null | [$ !none],[.] [$ !notSet],[.] [$ !"..."] | [$ missing = !none] | [$ missing:null = !none] | [$ NullLiteral] |
-  | Boolean | [$ true], [$ false] | [$ flag = true] | [$ flag:boolean = true] | [$ BooleanLiteral] |
-  | Toggle | [$ yes], [$ no], [$ on], [$ off] | [$ state = on] | [$ state:toggle = on] | [$ ToggleLiteral] |
-  | Hex | [$ #ff00aa] | [$ color = #ff00aa] | [$ color:hex = #ff00aa] | [$ HexLiteral] |
-  | Radix | [$ %1011],[.] [$ %19.9900] | [$ bits = %1011] | [$ bits:radix\\[2\\] = %1011] or [$ price:decimal = %19.9900] | [$ RadixLiteral] |
-  | Encoding | [$ &QmFzZTY0IQ==] | [$ payload = &QmFzZTY0IQ==] | [$ payload:base64 = &QmFzZTY0IQ==] | [$ EncodingLiteral] |
-  | Date | [$ 2025-],[.] [$ 2025-01],[.] [$ 2025-01-01],[.] [$ 2024-02-29] | [$ d = 2025-01-01] | [$ d:date = 2025-01-01] | [$ DateLiteral] |
-  | Time | [$ 09:],[.] [$ 09:30],[.] [$ 09:30Z],[.] [$ 09:+02:00],[.] [$ 09:30+02:00],[.] [$ 09:30:00],[.] [$ 09:30:00Z] | [$ t = 09:30:00] | [$ t:time = 09:30:00Z] | [$ DateTimeLiteral] |
-  | DateTime | [$ 2025-T09:30],[.] [$ 2025-01T09Z],[.] [$ 2025-01-01T09],[.] [$ 2025-01-01T09+02:00],[.] [$ 2025-01-01T09:30:00Z] | [$ ts = 2025-01-01T09:30:00Z] | [$ ts:datetime = 2025-01-01T09:30:00Z] | [$ DateTimeLiteral] |
-  | WTC | [$ 2025-T09:30&Europe],[.] [$ 2025-01T09&Europe/Belgium/Brussels],[.] [$ 2025-01-01T00:00:00Z&Australia/Sydney],[.] [$ 2025-01-01T09:30Z&local],[.] [$ 2035-01-01T09:00&-36.7590183/144.2826718] | [$ z = 2025-01-01T00:00:00Z&Australia/Sydney] | [$ z:wtc = 2025-01-01T00:00:00Z&Australia/Sydney] | [$ DateTimeLiteral] |
-  | Separator Literal | [$ ^300x250] | [$ size = ^300x250] | [$ size:sep\\["x"\\] = ^300x250] | [$ SeparatorLiteral] |
-  | Symbolic Literal | [$ \\|approved\\|],[.] [$ \\|in review\\|] | [$ stage = \\|approved\\|] | [$ stage:symbol = \\|approved\\|] | [$ SymbolicLiteral] |
-  | SANSA Address | [$ $.path],[.] [$ ?.path],[.] [$ $.items.*.sku] | [$ path:sansa = $.contact.name] | [$ selector:sansa = $.inventory.items.*.sku] | [$ SansaAddressLiteral] |
-  | Object | [$ { ... }] | [$ user = { name = "John" }] | [$ user:object = { name:string = "John" }] | [$ ObjectNode] |
-  | List | [$ \\[ ... \\]] | [$ arr = \\[1,2,3\\]] | [$ arr:list = \\[1,2,3\\]] or [$ arr:list<number> = \\[1,2,3\\]] | [$ ListNode] |
-  | Tuple | [$ ( ... )] | [$ point = (10,20)] | [$ point:tuple = (10,20)], [$ edge:triple<string,string,string> = ("a","b","c")] | [$ TupleLiteral] |
-  | Node | [$ <tag(...)>] / [$ <tag>] | [$ view = <div("hello")>] | [$ view:node = <div("hello")>] | [$ NodeLiteral] |
-  | Clone Ref | [$ ~path] | [$ b = ~a] | [$ b:number = ~a] | [$ CloneReference] |
-  | Pointer Ref | [$ ~>path] | [$ alias = ~>a] | [$ alias:object = ~>a] | [$ PointerReference] |
+  | Family            | Surface                                                                                                                                                                                          | Transport Example                             | Strict Example                                                                   | AES [$ value.type]      |
+  | <--               | <--                                                                                                                                                                                              | <--                                           | <--                                                                              | <--                     |
+  | String            | [$ "..."], [$ '...'], [$ \`...\`]                                                                                                                                                                | [$ name = "John"]                             | [$ name:string = "John"]                                                         | [$ StringLiteral]       |
+  | Trimtick          | [$ >\`...\`]                                                                                                                                                                                     | [$ note = >\`...\`]                           | [$ note:trimtick = >\`...\`]                                                     | [$ StringLiteral]       |
+  | Number            | [$ 42],[.] [$ 3.14],[.] [$ .5],[.] [$ 1e3],[.] [$ 1_000]                                                                                                                                         | [$ count = 42]                                | [$ count:number = 42]                                                            | [$ NumberLiteral]       |
+  | Infinity          | [$ Infinity], [$ -Infinity]                                                                                                                                                                      | [$ top = Infinity]                            | [$ top:infinity = Infinity]                                                      | [$ InfinityLiteral]     |
+  | NaN               | [$ NaN], [$ -NaN]                                                                                                                                                                                | [$ bad = NaN]                                 | [$ bad:nan = NaN]                                                                | [$ NaNLiteral]          |
+  | Null              | [$ !none],[.] [$ !notSet],[.] [$ !"..."]                                                                                                                                                         | [$ missing = !none]                           | [$ missing:null = !none]                                                         | [$ NullLiteral]         |
+  | Boolean           | [$ true], [$ false]                                                                                                                                                                              | [$ flag = true]                               | [$ flag:boolean = true]                                                          | [$ BooleanLiteral]      |
+  | Toggle            | [$ yes], [$ no], [$ on], [$ off]                                                                                                                                                                 | [$ state = on]                                | [$ state:toggle = on]                                                            | [$ ToggleLiteral]       |
+  | Hex               | [$ #ff00aa]                                                                                                                                                                                      | [$ color = #ff00aa]                           | [$ color:hex = #ff00aa]                                                          | [$ HexLiteral]          |
+  | Radix             | [$ %1011],[.] [$ %19.9900]                                                                                                                                                                       | [$ bits = %1011]                              | [$ bits:radix\\[2\\] = %1011] or [$ price:decimal = %19.9900]                    | [$ RadixLiteral]        |
+  | Encoding          | [$ &QmFzZTY0IQ==]                                                                                                                                                                                | [$ payload = &QmFzZTY0IQ==]                   | [$ payload:base64 = &QmFzZTY0IQ==]                                               | [$ EncodingLiteral]     |
+  | Date              | [$ 2025-],[.] [$ 2025-01],[.] [$ 2025-01-01],[.] [$ 2024-02-29]                                                                                                                                  | [$ d = 2025-01-01]                            | [$ d:date = 2025-01-01]                                                          | [$ DateLiteral]         |
+  | Time              | [$ 09:],[.] [$ 09:30],[.] [$ 09:30Z],[.] [$ 09:+02:00],[.] [$ 09:30+02:00],[.] [$ 09:30:00],[.] [$ 09:30:00Z]                                                                                    | [$ t = 09:30:00]                              | [$ t:time = 09:30:00Z]                                                           | [$ DateTimeLiteral]     |
+  | DateTime          | [$ 2025-T09:30],[.] [$ 2025-01T09Z],[.] [$ 2025-01-01T09],[.] [$ 2025-01-01T09+02:00],[.] [$ 2025-01-01T09:30:00Z]                                                                               | [$ ts = 2025-01-01T09:30:00Z]                 | [$ ts:datetime = 2025-01-01T09:30:00Z]                                           | [$ DateTimeLiteral]     |
+  | WTC               | [$ 2025-T09:30&Europe],[.] [$ 2025-01T09&Europe/Belgium/Brussels],[.] [$ 2025-01-01T00:00:00Z&Australia/Sydney],[.] [$ 2025-01-01T09:30Z&local],[.] [$ 2035-01-01T09:00&-36.7590183/144.2826718] | [$ z = 2025-01-01T00:00:00Z&Australia/Sydney] | [$ z:wtc = 2025-01-01T00:00:00Z&Australia/Sydney]                                | [$ DateTimeLiteral]     |
+  | Separator Literal | [$ ^300x250]                                                                                                                                                                                     | [$ size = ^300x250]                           | [$ size:sep\\["x"\\] = ^300x250]                                                 | [$ SeparatorLiteral]    |
+  | Symbolic Literal  | [$ \\|approved\\|],[.] [$ \\|in review\\|]                                                                                                                                                       | [$ stage = \\|approved\\|]                    | [$ stage:symbol = \\|approved\\|]                                                | [$ SymbolicLiteral]     |
+  | SANSA Address     | [$ $.path],[.] [$ ?.path],[.] [$ $.items.*.sku]                                                                                                                                                  | [$ path:sansa = $.contact.name]               | [$ selector:sansa = $.inventory.items.*.sku]                                     | [$ SansaAddressLiteral] |
+  | Object            | [$ { ... }]                                                                                                                                                                                      | [$ user = { name = "John" }]                  | [$ user:object = { name:string = "John" }]                                       | [$ ObjectNode]          |
+  | List              | [$ \\[ ... \\]]                                                                                                                                                                                  | [$ arr = \\[1,2,3\\]]                         | [$ arr:list = \\[1,2,3\\]] or [$ arr:list<number> = \\[1,2,3\\]]                 | [$ ListNode]            |
+  | Tuple             | [$ ( ... )]                                                                                                                                                                                      | [$ point = (10,20)]                           | [$ point:tuple = (10,20)], [$ edge:triple<string,string,string> = ("a","b","c")] | [$ TupleLiteral]        |
+  | Node              | [$ <tag(...)>] / [$ <tag>]                                                                                                                                                                       | [$ view = <div("hello")>]                     | [$ view:node = <div("hello")>]                                                   | [$ NodeLiteral]         |
+  | Clone Ref         | [$ ~path]                                                                                                                                                                                        | [$ b = ~a]                                    | [$ b:number = ~a]                                                                | [$ CloneReference]      |
+  | Pointer Ref       | [$ ~>path]                                                                                                                                                                                       | [$ alias = ~>a]                               | [$ alias:object = ~>a]                                                           | [$ PointerReference]    |
   |~ AEON value-kind catalog
 
   ## 3. Literal Details [# literal-details]

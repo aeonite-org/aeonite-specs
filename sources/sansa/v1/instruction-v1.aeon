@@ -522,15 +522,15 @@ body:prose = >`
   structured operation intent. These examples omit plan metadata, frozen binding
   identity, preconditions, and diagnostics.
 
-  | Instruction | Structured operation intent |
-  | <-- | <-- |
-  | [$ create $.inventory.status with "active"] | [$ op=create], [$ parent=$.inventory], [$ name=status], [$ kind=string], [$ value="active"] |
-  | [$ replace $.inventory.qty with :int32, 10] | [$ op=replace], [$ target=$.inventory.qty], [$ datatype=int32], [$ kind=number], [$ value=10] |
-  | [$ remove $.inventory.oldStatus] | [$ op=remove], [$ target=$.inventory.oldStatus] |
-  | [$ insert first in $.tags with "new"] | [$ op=insert], [$ container=$.tags], [$ placement=first], [$ kind=string], [$ value="new"] |
-  | [$ append $.tags with "new"] | [$ op=insert], [$ container=$.tags], [$ placement=last], [$ kind=string], [$ value="new"] |
+  | Instruction                                                        | Structured operation intent                                                                                                                     |
+  | <--                                                                | <--                                                                                                                                             |
+  | [$ create $.inventory.status with "active"]                        | [$ op=create], [$ parent=$.inventory], [$ name=status], [$ kind=string], [$ value="active"]                                                     |
+  | [$ replace $.inventory.qty with :int32, 10]                        | [$ op=replace], [$ target=$.inventory.qty], [$ datatype=int32], [$ kind=number], [$ value=10]                                                   |
+  | [$ remove $.inventory.oldStatus]                                   | [$ op=remove], [$ target=$.inventory.oldStatus]                                                                                                 |
+  | [$ insert first in $.tags with "new"]                              | [$ op=insert], [$ container=$.tags], [$ placement=first], [$ kind=string], [$ value="new"]                                                      |
+  | [$ append $.tags with "new"]                                       | [$ op=insert], [$ container=$.tags], [$ placement=last], [$ kind=string], [$ value="new"]                                                       |
   | [$ insert before $.tags\\[2\\] in $.tags with :string, "featured"] | [$ op=insert], [$ container=$.tags], [$ placement=before], [$ anchor=$.tags\\[2\\]], [$ datatype=string], [$ kind=string], [$ value="featured"] |
-  | [$ move $.tags\\[0\\] after $.tags\\[2\\] in $.tags] | [$ op=move], [$ source=$.tags\\[0\\]], [$ container=$.tags], [$ placement=after], [$ anchor=$.tags\\[2\\]] |
+  | [$ move $.tags\\[0\\] after $.tags\\[2\\] in $.tags]               | [$ op=move], [$ source=$.tags\\[0\\]], [$ container=$.tags], [$ placement=after], [$ anchor=$.tags\\[2\\]]                                      |
   |~ SANSA instruction lowering examples
 
   ## 8. Deferred Verbs [# deferred-verbs]
@@ -932,148 +932,148 @@ body:prose = >`
 
   ### 13.1 Positive Parse And Lowering Seeds [# positive-parse-and-lowering-seeds]
 
-  | Source | Expected lowering shape |
-  | <-- | <-- |
-  | [$ create $.inventory.status with "active"] | one [$ create] operation, parent [$ $.inventory], name [$ status], kind [$ string] |
-  | [$ create "display name" with "Adapter"] | one contextual [$ create] operation, name [$ display name], kind [$ string] |
-  | [$ create $.inventory.total with :int32, 344] | one [$ create] operation, parent [$ $.inventory], name [$ total], datatype [$ int32], kind [$ number] |
-  | [$ create $.inventory.@.selector with :sansa, $.inventory.items.*] | one [$ create] operation, parent [$ $.inventory.@], name [$ selector], datatype [$ sansa], kind [$ sansa] |
-  | [$ create $.inventory.@.\\["source role"\\] with "catalog"] | one [$ create] operation, parent [$ $.inventory.@], name [$ source role], kind [$ string] |
-  | [$ create $.inventory.\\["display name"\\].@.\\["source role"\\] with "catalog"] | one [$ create] operation, parent [$ $.inventory.\\["display name"\\].@], name [$ source role], kind [$ string] |
-  | [$ create $.inventory.\\["quote\\\\"key"\\] with "escaped"] | one [$ create] operation, parent [$ $.inventory], decoded name [$ quote"key], kind [$ string] |
-  | [$ replace $.inventory.color with #fff] | one [$ replace] operation, target [$ $.inventory.color], kind [$ hex] |
-  | [$ replace $.inventory.\\["quote\\\\"key"\\] with "escaped"] | one [$ replace] operation, escaped quoted target [$ $.inventory.\\["quote\\\\"key"\\]], kind [$ string] |
-  | [$ replace $.inventory.@.\\["source role"\\] with "system"] | one [$ replace] operation, target [$ $.inventory.@.\\["source role"\\]], kind [$ string] |
-  | [$ replace $.inventory.selector with :sansa, $.inventory.items.*:number] | one [$ replace] operation, datatype [$ sansa], kind [$ sansa] |
-  | [$ create $.inventory.settings with :object, { enabled = true, status = false }] | one [$ create] operation, datatype [$ object], kind [$ object], value containing [$ enabled] and [$ status] fields |
-  | [$ create $.inventory.settings with :object, { "display name" = "Adapter" }] | one [$ create] operation, datatype [$ object], kind [$ object], value containing decoded field name [$ display name] |
-  | [$ create $.inventory.emptyField with :object, { "" = "x" }] | one [$ create] operation, datatype [$ object], kind [$ object], value containing an ordinary empty-string field name; an AEON target accepts this value |
-  | [$ create $.inventory.aliases with :list<string>, \\["adapter", "driver"\\]] | one [$ create] operation, datatype [$ list<string>], kind [$ list] |
-  | [$ create $.inventory.pair with :tuple<string>, ("sku", "A-100")] | one [$ create] operation, datatype [$ tuple<string>], kind [$ tuple] |
-  | [$ create $.inventory.badge with :node, <badge("new", 3)>] | one [$ create] operation, datatype [$ node], kind [$ node] |
-  | [$ create $.inventory.availableAt with :datetime, 2026-10-10T09Z] | one [$ create] operation, datatype [$ datetime], kind [$ datetime] |
-  | [$ create $.inventory.\\["display name"\\] with "Adapter"] | one [$ create] operation, parent [$ $.inventory], name [$ display name], kind [$ string] |
-  | [$ remove $.inventory.oldStatus] | one [$ remove] operation, target [$ $.inventory.oldStatus] |
-  | [$ remove $.inventory.@.\\["source role"\\]] | one [$ remove] operation, target [$ $.inventory.@.\\["source role"\\]] |
-  | [$ insert last in $.tags with "sale"] | one [$ insert] operation, container [$ $.tags], placement [$ last], kind [$ string] |
-  | [$ append in $.tags with :csv\\[","\\], "sale,new"] | one [$ insert] operation, container [$ $.tags], placement [$ last], datatype [$ csv\\[","\\]], kind [$ string] |
-  | [$ insert before $.tags\\[2\\] in $.tags with :string, "featured"] | one [$ insert] operation, container [$ $.tags], placement [$ before], anchor [$ $.tags\\[2\\]], datatype [$ string] |
-  | [$ insert before $.inventory.\\["display tags"\\]\\[1\\] in $.inventory.\\["display tags"\\] with "new"] | one [$ insert] operation, quoted ordered container [$ $.inventory.\\["display tags"\\]], placement [$ before], anchor [$ $.inventory.\\["display tags"\\]\\[1\\]] |
-  | [$ move $.tags\\[0\\] after $.tags\\[2\\] in $.tags] | one [$ move] operation, source [$ $.tags\\[0\\]], container [$ $.tags], placement [$ after], anchor [$ $.tags\\[2\\]] |
-  | [$ move $.inventory.\\["display tags"\\]\\[0\\] after $.inventory.\\["display tags"\\]\\[1\\] in $.inventory.\\["display tags"\\]] | one [$ move] operation, quoted ordered container [$ $.inventory.\\["display tags"\\]], placement [$ after], anchor [$ $.inventory.\\["display tags"\\]\\[1\\]] |
-  | [$ because "manual correction"\\\\nby "Bob"\\\\nreplace $.inventory.qty with :int32, 10] | one [$ replace] operation with source provenance reason [$ manual correction] and claimed author [$ Bob] |
+  | Source                                                                                                                             | Expected lowering shape                                                                                                                                           |
+  | <--                                                                                                                                | <--                                                                                                                                                               |
+  | [$ create $.inventory.status with "active"]                                                                                        | one [$ create] operation, parent [$ $.inventory], name [$ status], kind [$ string]                                                                                |
+  | [$ create "display name" with "Adapter"]                                                                                           | one contextual [$ create] operation, name [$ display name], kind [$ string]                                                                                       |
+  | [$ create $.inventory.total with :int32, 344]                                                                                      | one [$ create] operation, parent [$ $.inventory], name [$ total], datatype [$ int32], kind [$ number]                                                             |
+  | [$ create $.inventory.@.selector with :sansa, $.inventory.items.*]                                                                 | one [$ create] operation, parent [$ $.inventory.@], name [$ selector], datatype [$ sansa], kind [$ sansa]                                                         |
+  | [$ create $.inventory.@.\\["source role"\\] with "catalog"]                                                                        | one [$ create] operation, parent [$ $.inventory.@], name [$ source role], kind [$ string]                                                                         |
+  | [$ create $.inventory.\\["display name"\\].@.\\["source role"\\] with "catalog"]                                                   | one [$ create] operation, parent [$ $.inventory.\\["display name"\\].@], name [$ source role], kind [$ string]                                                    |
+  | [$ create $.inventory.\\["quote\\\\"key"\\] with "escaped"]                                                                        | one [$ create] operation, parent [$ $.inventory], decoded name [$ quote"key], kind [$ string]                                                                     |
+  | [$ replace $.inventory.color with #fff]                                                                                            | one [$ replace] operation, target [$ $.inventory.color], kind [$ hex]                                                                                             |
+  | [$ replace $.inventory.\\["quote\\\\"key"\\] with "escaped"]                                                                       | one [$ replace] operation, escaped quoted target [$ $.inventory.\\["quote\\\\"key"\\]], kind [$ string]                                                           |
+  | [$ replace $.inventory.@.\\["source role"\\] with "system"]                                                                        | one [$ replace] operation, target [$ $.inventory.@.\\["source role"\\]], kind [$ string]                                                                          |
+  | [$ replace $.inventory.selector with :sansa, $.inventory.items.*:number]                                                           | one [$ replace] operation, datatype [$ sansa], kind [$ sansa]                                                                                                     |
+  | [$ create $.inventory.settings with :object, { enabled = true, status = false }]                                                   | one [$ create] operation, datatype [$ object], kind [$ object], value containing [$ enabled] and [$ status] fields                                                |
+  | [$ create $.inventory.settings with :object, { "display name" = "Adapter" }]                                                       | one [$ create] operation, datatype [$ object], kind [$ object], value containing decoded field name [$ display name]                                              |
+  | [$ create $.inventory.emptyField with :object, { "" = "x" }]                                                                       | one [$ create] operation, datatype [$ object], kind [$ object], value containing an ordinary empty-string field name; an AEON target accepts this value           |
+  | [$ create $.inventory.aliases with :list<string>, \\["adapter", "driver"\\]]                                                       | one [$ create] operation, datatype [$ list<string>], kind [$ list]                                                                                                |
+  | [$ create $.inventory.pair with :tuple<string>, ("sku", "A-100")]                                                                  | one [$ create] operation, datatype [$ tuple<string>], kind [$ tuple]                                                                                              |
+  | [$ create $.inventory.badge with :node, <badge("new", 3)>]                                                                         | one [$ create] operation, datatype [$ node], kind [$ node]                                                                                                        |
+  | [$ create $.inventory.availableAt with :datetime, 2026-10-10T09Z]                                                                  | one [$ create] operation, datatype [$ datetime], kind [$ datetime]                                                                                                |
+  | [$ create $.inventory.\\["display name"\\] with "Adapter"]                                                                         | one [$ create] operation, parent [$ $.inventory], name [$ display name], kind [$ string]                                                                          |
+  | [$ remove $.inventory.oldStatus]                                                                                                   | one [$ remove] operation, target [$ $.inventory.oldStatus]                                                                                                        |
+  | [$ remove $.inventory.@.\\["source role"\\]]                                                                                       | one [$ remove] operation, target [$ $.inventory.@.\\["source role"\\]]                                                                                            |
+  | [$ insert last in $.tags with "sale"]                                                                                              | one [$ insert] operation, container [$ $.tags], placement [$ last], kind [$ string]                                                                               |
+  | [$ append in $.tags with :csv\\[","\\], "sale,new"]                                                                                | one [$ insert] operation, container [$ $.tags], placement [$ last], datatype [$ csv\\[","\\]], kind [$ string]                                                    |
+  | [$ insert before $.tags\\[2\\] in $.tags with :string, "featured"]                                                                 | one [$ insert] operation, container [$ $.tags], placement [$ before], anchor [$ $.tags\\[2\\]], datatype [$ string]                                               |
+  | [$ insert before $.inventory.\\["display tags"\\]\\[1\\] in $.inventory.\\["display tags"\\] with "new"]                           | one [$ insert] operation, quoted ordered container [$ $.inventory.\\["display tags"\\]], placement [$ before], anchor [$ $.inventory.\\["display tags"\\]\\[1\\]] |
+  | [$ move $.tags\\[0\\] after $.tags\\[2\\] in $.tags]                                                                               | one [$ move] operation, source [$ $.tags\\[0\\]], container [$ $.tags], placement [$ after], anchor [$ $.tags\\[2\\]]                                             |
+  | [$ move $.inventory.\\["display tags"\\]\\[0\\] after $.inventory.\\["display tags"\\]\\[1\\] in $.inventory.\\["display tags"\\]] | one [$ move] operation, quoted ordered container [$ $.inventory.\\["display tags"\\]], placement [$ after], anchor [$ $.inventory.\\["display tags"\\]\\[1\\]]    |
+  | [$ because "manual correction"\\\\nby "Bob"\\\\nreplace $.inventory.qty with :int32, 10]                                           | one [$ replace] operation with source provenance reason [$ manual correction] and claimed author [$ Bob]                                                          |
   |~ Positive SANSA parse and lowering seeds
 
   Candidate-relative seeds:
 
-  | Source | Expected lowering shape |
-  | <-- | <-- |
-  | [$ from $.inventory\\\\ncreate status with "active"] | one [$ create] operation per candidate, parent from candidate, name [$ status] |
-  | [$ from $.inventory.items.*\\\\nwhere .qty == 0\\\\nreplace .qty with :int32, 10] | one [$ replace] operation per surviving candidate, target [$ .qty] resolved relative to candidate |
-  | [$ from $.inventory.items.*\\\\nreplace .\\["display name"\\] with "Renamed"] | one [$ replace] operation per candidate, quoted target [$ .\\["display name"\\]] resolved relative to candidate |
+  | Source                                                                                                                                                    | Expected lowering shape                                                                                                       |
+  | <--                                                                                                                                                       | <--                                                                                                                           |
+  | [$ from $.inventory\\\\ncreate status with "active"]                                                                                                      | one [$ create] operation per candidate, parent from candidate, name [$ status]                                                |
+  | [$ from $.inventory.items.*\\\\nwhere .qty == 0\\\\nreplace .qty with :int32, 10]                                                                         | one [$ replace] operation per surviving candidate, target [$ .qty] resolved relative to candidate                             |
+  | [$ from $.inventory.items.*\\\\nreplace .\\["display name"\\] with "Renamed"]                                                                             | one [$ replace] operation per candidate, quoted target [$ .\\["display name"\\]] resolved relative to candidate               |
   | [$ from $.inventory.items.*\\\\nwhere .\\["display name"\\] == "Adapter"\\\\nrequire .\\["display name"\\] == "Adapter"\\\\nreplace .qty with :int32, 11] | one [$ replace] operation for the candidate that matches the quoted [$ where] selector, with one quoted-selector precondition |
-  | [$ from $.inventory\\\\nwhere .\\["quote\\\\"key"\\] == "quoted"\\\\nreplace .\\["quote\\\\"key"\\] with "escaped"] | one [$ replace] operation, escaped quoted member selector decoded consistently in the filter and mutation target |
-  | [$ from $.inventory.items.*\\\\nwhere .sku == "A-100"\\\\nrequire .qty == 7\\\\nreplace .qty with :int32, 10] | one [$ replace] operation with one candidate-scoped Mutate precondition |
-  | [$ from $.inventory.items.*\\\\nwhere .sku == "A-100"\\\\nrequire .qty == 7\\\\nrequire .status == "open"\\\\nreplace .qty with :int32, 10] | one [$ replace] operation with two candidate-scoped Mutate preconditions |
-  | [$ from $.inventory.items.*\\\\nwhere .discontinued == true\\\\nremove .status] | one [$ remove] operation per surviving candidate, target [$ .status] resolved relative to candidate |
-  | [$ from $.inventory.items.*\\\\nremove .\\["display name"\\]] | one [$ remove] operation per candidate, quoted target [$ .\\["display name"\\]] resolved relative to candidate |
-  | [$ from $.inventory.items.*\\\\ninsert last in .tags with "sale"] | one [$ insert] operation per candidate, container [$ .tags] resolved relative to candidate |
-  | [$ from $.inventory.items.*\\\\nappend .tags with "sale"] | one [$ insert] operation per candidate with [$ placement: "last"], container [$ .tags] resolved relative to candidate |
-  | [$ from $.inventory.items.*\\\\nmove .tags\\[0\\] first in .tags] | one [$ move] operation per candidate, source and container resolved relative to candidate |
-  | [$ from $.inventory.items.*\\\\ninsert after .\\["sale tags"\\]\\[0\\] in .\\["sale tags"\\] with "sale"] | one [$ insert] operation per candidate, quoted container and anchor resolved relative to candidate |
-  | [$ from $.inventory.items.*\\\\nmove .\\["sale tags"\\]\\[0\\] after .\\["sale tags"\\]\\[1\\] in .\\["sale tags"\\]] | one [$ move] operation per candidate, quoted source, container, and anchor resolved relative to candidate |
+  | [$ from $.inventory\\\\nwhere .\\["quote\\\\"key"\\] == "quoted"\\\\nreplace .\\["quote\\\\"key"\\] with "escaped"]                                       | one [$ replace] operation, escaped quoted member selector decoded consistently in the filter and mutation target              |
+  | [$ from $.inventory.items.*\\\\nwhere .sku == "A-100"\\\\nrequire .qty == 7\\\\nreplace .qty with :int32, 10]                                             | one [$ replace] operation with one candidate-scoped Mutate precondition                                                       |
+  | [$ from $.inventory.items.*\\\\nwhere .sku == "A-100"\\\\nrequire .qty == 7\\\\nrequire .status == "open"\\\\nreplace .qty with :int32, 10]               | one [$ replace] operation with two candidate-scoped Mutate preconditions                                                      |
+  | [$ from $.inventory.items.*\\\\nwhere .discontinued == true\\\\nremove .status]                                                                           | one [$ remove] operation per surviving candidate, target [$ .status] resolved relative to candidate                           |
+  | [$ from $.inventory.items.*\\\\nremove .\\["display name"\\]]                                                                                             | one [$ remove] operation per candidate, quoted target [$ .\\["display name"\\]] resolved relative to candidate                |
+  | [$ from $.inventory.items.*\\\\ninsert last in .tags with "sale"]                                                                                         | one [$ insert] operation per candidate, container [$ .tags] resolved relative to candidate                                    |
+  | [$ from $.inventory.items.*\\\\nappend .tags with "sale"]                                                                                                 | one [$ insert] operation per candidate with [$ placement: "last"], container [$ .tags] resolved relative to candidate         |
+  | [$ from $.inventory.items.*\\\\nmove .tags\\[0\\] first in .tags]                                                                                         | one [$ move] operation per candidate, source and container resolved relative to candidate                                     |
+  | [$ from $.inventory.items.*\\\\ninsert after .\\["sale tags"\\]\\[0\\] in .\\["sale tags"\\] with "sale"]                                                 | one [$ insert] operation per candidate, quoted container and anchor resolved relative to candidate                            |
+  | [$ from $.inventory.items.*\\\\nmove .\\["sale tags"\\]\\[0\\] after .\\["sale tags"\\]\\[1\\] in .\\["sale tags"\\]]                                     | one [$ move] operation per candidate, quoted source, container, and anchor resolved relative to candidate                     |
   |~ Candidate-relative SANSA lowering seeds
 
   ### 13.2 Negative Parse Seeds [# negative-parse-seeds]
 
-  | Source | Expected failure class |
-  | <-- | <-- |
-  | [$ from $.inventory.items.*] | missing mutation verb |
-  | [$ rename $.inventory.sku to code] | unsupported or deferred verb syntax |
-  | [$ create $.inventory.status, "active"] | malformed [$ create] clause; expected [$ with] |
-  | [$ create $.inventory.status with :int32,, 344] | malformed instruction value |
-  | [$ create $.inventory.status with :int32 344,] | comma delimiter used outside [$ :datatype, value] |
-  | [$ create $.x with :object, { count = :int32,, 344 }] | malformed nested typed instruction value |
-  | [$ create $.x with :string,] | missing literal payload after datatype annotation |
-  | [$ create $.x with :object, { label = :string, }] | missing nested literal payload after datatype annotation |
-  | [$ create $.x with :object, { enabled = true enabled = false }] | duplicate object field in an instruction value |
-  | [$ create $.x with :object, { "enabled" = true enabled = false }] | duplicate object field after quoted field-name decoding |
-  | [$ create $.x with :object, { \\["enabled"\\] = true }] | address-style bracket-quoted selector used where an instruction object field name is expected |
-  | [$ create $.x with :list, \\["a", , "b"\\]] | empty list item |
-  | [$ create $.x with :tuple, ("a", )] | empty tuple item |
-  | [$ create $.x with :node, <123("a")>] | invalid node tag |
-  | [$ create $.x with :, 1] | empty datatype annotation |
-  | [$ create $.x with :list<string, \\[1\\]] | unterminated datatype parameter list |
-  | [$ create $.x with :csv\\[";", "a"] | unterminated datatype argument list |
-  | [$ create $.x with :list<>, \\[1\\]] | empty datatype parameter list |
-  | [$ create $.x with :list<string\\\\\\|number>, \\[1\\]] | nested datatype union in datatype intent |
-  | [$ create $.x with :date, "2026-10-10"] | known datatype/literal-family mismatch |
-  | [$ create $.x with :number, "42"] | known datatype/literal-family mismatch |
-  | [$ create $.x with :number, ~] | empty reference literal target |
-  | [$ create $.x with :number, ~ target] | whitespace inside reference literal target |
-  | [$ create $.x with :sansa, $.inventory..sku] | malformed SANSA address literal payload |
-  | [$ replace $.x with lower("A")] | instruction value payload is not a literal |
-  | [$ replace $.x with "a" in $.list.*] | instruction value payload is not a literal |
-  | [$ create $.x with :date, 2025-02-29] | invalid temporal value literal |
-  | [$ create $.x with :symbol, \\|\\|] | empty symbol value literal |
-  | [$ create $.x with :time, 24:00] | invalid temporal value literal |
-  | [$ replace $.qty with 1 /* unterminated] | unterminated instruction block comment |
-  | [$ because Bob\\\\nreplace $.inventory.qty with 1] | malformed [$ because] clause; expected quoted text |
-  | [$ by\\\\nreplace $.inventory.qty with 1] | malformed [$ by] clause; expected quoted text |
-  | [$ because "a"\\\\nbecause "b"\\\\nreplace $.inventory.qty with 1] | duplicate provenance clause |
-  | [$ require\\\\nreplace $.inventory.qty with 1] | malformed [$ require] clause |
-  | [$ from $.items.*\\\\norder by .sku\\\\nreplace .qty with 1] | unsupported query clause in instruction source |
-  | [$ replace .qty with 10\\\\nremove .oldQty] | multiple mutation verbs in one Instruction |
-  | [$ insert "sale" after $.tags\\[1\\]] | ambiguous ordered insertion without explicit container |
+  | Source                                                             | Expected failure class                                                                        |
+  | <--                                                                | <--                                                                                           |
+  | [$ from $.inventory.items.*]                                       | missing mutation verb                                                                         |
+  | [$ rename $.inventory.sku to code]                                 | unsupported or deferred verb syntax                                                           |
+  | [$ create $.inventory.status, "active"]                            | malformed [$ create] clause; expected [$ with]                                                |
+  | [$ create $.inventory.status with :int32,, 344]                    | malformed instruction value                                                                   |
+  | [$ create $.inventory.status with :int32 344,]                     | comma delimiter used outside [$ :datatype, value]                                             |
+  | [$ create $.x with :object, { count = :int32,, 344 }]              | malformed nested typed instruction value                                                      |
+  | [$ create $.x with :string,]                                       | missing literal payload after datatype annotation                                             |
+  | [$ create $.x with :object, { label = :string, }]                  | missing nested literal payload after datatype annotation                                      |
+  | [$ create $.x with :object, { enabled = true enabled = false }]    | duplicate object field in an instruction value                                                |
+  | [$ create $.x with :object, { "enabled" = true enabled = false }]  | duplicate object field after quoted field-name decoding                                       |
+  | [$ create $.x with :object, { \\["enabled"\\] = true }]            | address-style bracket-quoted selector used where an instruction object field name is expected |
+  | [$ create $.x with :list, \\["a", , "b"\\]]                        | empty list item                                                                               |
+  | [$ create $.x with :tuple, ("a", )]                                | empty tuple item                                                                              |
+  | [$ create $.x with :node, <123("a")>]                              | invalid node tag                                                                              |
+  | [$ create $.x with :, 1]                                           | empty datatype annotation                                                                     |
+  | [$ create $.x with :list<string, \\[1\\]]                          | unterminated datatype parameter list                                                          |
+  | [$ create $.x with :csv\\[";", "a"]                                | unterminated datatype argument list                                                           |
+  | [$ create $.x with :list<>, \\[1\\]]                               | empty datatype parameter list                                                                 |
+  | [$ create $.x with :list<string\\\\\\|number>, \\[1\\]]            | nested datatype union in datatype intent                                                      |
+  | [$ create $.x with :date, "2026-10-10"]                            | known datatype/literal-family mismatch                                                        |
+  | [$ create $.x with :number, "42"]                                  | known datatype/literal-family mismatch                                                        |
+  | [$ create $.x with :number, ~]                                     | empty reference literal target                                                                |
+  | [$ create $.x with :number, ~ target]                              | whitespace inside reference literal target                                                    |
+  | [$ create $.x with :sansa, $.inventory..sku]                       | malformed SANSA address literal payload                                                       |
+  | [$ replace $.x with lower("A")]                                    | instruction value payload is not a literal                                                    |
+  | [$ replace $.x with "a" in $.list.*]                               | instruction value payload is not a literal                                                    |
+  | [$ create $.x with :date, 2025-02-29]                              | invalid temporal value literal                                                                |
+  | [$ create $.x with :symbol, \\|\\|]                                | empty symbol value literal                                                                    |
+  | [$ create $.x with :time, 24:00]                                   | invalid temporal value literal                                                                |
+  | [$ replace $.qty with 1 /* unterminated]                           | unterminated instruction block comment                                                        |
+  | [$ because Bob\\\\nreplace $.inventory.qty with 1]                 | malformed [$ because] clause; expected quoted text                                            |
+  | [$ by\\\\nreplace $.inventory.qty with 1]                          | malformed [$ by] clause; expected quoted text                                                 |
+  | [$ because "a"\\\\nbecause "b"\\\\nreplace $.inventory.qty with 1] | duplicate provenance clause                                                                   |
+  | [$ require\\\\nreplace $.inventory.qty with 1]                     | malformed [$ require] clause                                                                  |
+  | [$ from $.items.*\\\\norder by .sku\\\\nreplace .qty with 1]       | unsupported query clause in instruction source                                                |
+  | [$ replace .qty with 10\\\\nremove .oldQty]                        | multiple mutation verbs in one Instruction                                                    |
+  | [$ insert "sale" after $.tags\\[1\\]]                              | ambiguous ordered insertion without explicit container                                        |
   |~ Negative SANSA parse seeds
 
   ### 13.3 Negative Target-Surface Seeds [# negative-target-surface-seeds]
 
-  | Source | Expected failure class |
-  | <-- | <-- |
-  | [$ create $.inventory.selectorProbe with :sansa, $.inventory.items.*] against a JSON target | target surface rejects SANSA datatype intent |
-  | [$ create $.inventory.@.reviewed with true] against a JSON target | target surface rejects attribute-space mutation |
-  | [$ create $.inventory.@.\\["source note"\\] with "catalog"] against a JSON target | target surface rejects attribute-space mutation even though the quoted attribute name is valid SANSA address syntax |
-  | [$ replace $.inventory.@.\\["source role"\\] with "system"] against a JSON target | target surface rejects attribute-space mutation even though the quoted attribute path resolves |
-  | [$ remove $.inventory.@.\\["source role"\\]] against a JSON target | target surface rejects attribute-space mutation even though the quoted attribute path resolves |
-  | [$ create $.inventory.textProbe with :string<null>, ""] against an AEON target | target surface rejects unsupported generic datatype intent |
-  | [$ create $.inventory.badNodeString with :node<string>, <title("Hello")>] against an AEON target | target surface rejects unsupported binding-side node datatype claim |
-  | [$ create $.inventory.badRadix with :radix\\[03\\], %101] against an AEON target | target surface rejects invalid reserved radix metadata |
-  | [$ create $.inventory.mask with :radix16, %BEEF] against an AEON target | target surface accepts the fixed base-16 alias |
-  | [$ create $.inventory.badRadixAlias with :radix10, %10] against an AEON target | target surface rejects unsupported reserved-looking radix alias |
-  | [$ create $.inventory.badSeparator with :sep\\[","\\], ^"hello, world"] against an AEON target | target surface rejects invalid reserved separator metadata |
-  | [$ create $.inventory.emptyStage with :symbol, \\|\\|] against an AEON target | target surface rejects empty symbol payload |
-  | [$ create $.inventory.badKadot with :kadot\\[.\\], ^1.2.3] against an AEON target | target surface rejects invalid reserved [$ kadot] metadata |
-  | [$ create $.inventory.stage with :symbol, \\|approved\\|] against a JSON target | target surface rejects symbol intent rather than silently materializing a string |
-  | [$ create $.inventory.badReference with :number, ~target.*] against an AEON target | target surface rejects selector-shaped AEON reference target |
-  | [$ create $.inventory.pair with :tuple, ("sku", 7)] against a JSON target | target surface rejects tuple datatype intent |
-  | [$ create $.inventory.badge with :node, <badge("new", 3)>] against a JSON target | target surface rejects node datatype intent |
-  | [$ create $.inventory.copy with :number, ~target] against a JSON target | target surface rejects reference-family payload |
-  | [$ create $.inventory.nestedPair with :object, { pair = :tuple, ("sku", 7) }] against a JSON target | lowering warns that nested tuple intent was flattened; target surface sees a plain nested list |
-  | [$ create $.inventory.payload with :object, { "bad.key" = :node, <badge("new")> }] against a JSON target | target surface reports quoted nested value path [$ value\\["bad.key"\\]] |
-  | [$ create $.inventory.payload with :object, { "quote\\\\"key" = :node, <badge("new")> }] against a JSON target | target surface escapes the decoded quoted field name in the nested value path [$ value\\["quote\\\\"key"\\]] |
-  | [$ create $.inventory.nestedRelationship with :object, { sibling = :relationship<sibling>\\["brother"\\], "Bob" }] against an AEON target | lowering warns that nested custom datatype intent was flattened; target surface sees a plain nested string |
+  | Source                                                                                                                                    | Expected failure class                                                                                              |
+  | <--                                                                                                                                       | <--                                                                                                                 |
+  | [$ create $.inventory.selectorProbe with :sansa, $.inventory.items.*] against a JSON target                                               | target surface rejects SANSA datatype intent                                                                        |
+  | [$ create $.inventory.@.reviewed with true] against a JSON target                                                                         | target surface rejects attribute-space mutation                                                                     |
+  | [$ create $.inventory.@.\\["source note"\\] with "catalog"] against a JSON target                                                         | target surface rejects attribute-space mutation even though the quoted attribute name is valid SANSA address syntax |
+  | [$ replace $.inventory.@.\\["source role"\\] with "system"] against a JSON target                                                         | target surface rejects attribute-space mutation even though the quoted attribute path resolves                      |
+  | [$ remove $.inventory.@.\\["source role"\\]] against a JSON target                                                                        | target surface rejects attribute-space mutation even though the quoted attribute path resolves                      |
+  | [$ create $.inventory.textProbe with :string<null>, ""] against an AEON target                                                            | target surface rejects unsupported generic datatype intent                                                          |
+  | [$ create $.inventory.badNodeString with :node<string>, <title("Hello")>] against an AEON target                                          | target surface rejects unsupported binding-side node datatype claim                                                 |
+  | [$ create $.inventory.badRadix with :radix\\[03\\], %101] against an AEON target                                                          | target surface rejects invalid reserved radix metadata                                                              |
+  | [$ create $.inventory.mask with :radix16, %BEEF] against an AEON target                                                                   | target surface accepts the fixed base-16 alias                                                                      |
+  | [$ create $.inventory.badRadixAlias with :radix10, %10] against an AEON target                                                            | target surface rejects unsupported reserved-looking radix alias                                                     |
+  | [$ create $.inventory.badSeparator with :sep\\[","\\], ^"hello, world"] against an AEON target                                            | target surface rejects invalid reserved separator metadata                                                          |
+  | [$ create $.inventory.emptyStage with :symbol, \\|\\|] against an AEON target                                                             | target surface rejects empty symbol payload                                                                         |
+  | [$ create $.inventory.badKadot with :kadot\\[.\\], ^1.2.3] against an AEON target                                                         | target surface rejects invalid reserved [$ kadot] metadata                                                          |
+  | [$ create $.inventory.stage with :symbol, \\|approved\\|] against a JSON target                                                           | target surface rejects symbol intent rather than silently materializing a string                                    |
+  | [$ create $.inventory.badReference with :number, ~target.*] against an AEON target                                                        | target surface rejects selector-shaped AEON reference target                                                        |
+  | [$ create $.inventory.pair with :tuple, ("sku", 7)] against a JSON target                                                                 | target surface rejects tuple datatype intent                                                                        |
+  | [$ create $.inventory.badge with :node, <badge("new", 3)>] against a JSON target                                                          | target surface rejects node datatype intent                                                                         |
+  | [$ create $.inventory.copy with :number, ~target] against a JSON target                                                                   | target surface rejects reference-family payload                                                                     |
+  | [$ create $.inventory.nestedPair with :object, { pair = :tuple, ("sku", 7) }] against a JSON target                                       | lowering warns that nested tuple intent was flattened; target surface sees a plain nested list                      |
+  | [$ create $.inventory.payload with :object, { "bad.key" = :node, <badge("new")> }] against a JSON target                                  | target surface reports quoted nested value path [$ value\\["bad.key"\\]]                                            |
+  | [$ create $.inventory.payload with :object, { "quote\\\\"key" = :node, <badge("new")> }] against a JSON target                            | target surface escapes the decoded quoted field name in the nested value path [$ value\\["quote\\\\"key"\\]]        |
+  | [$ create $.inventory.nestedRelationship with :object, { sibling = :relationship<sibling>\\["brother"\\], "Bob" }] against an AEON target | lowering warns that nested custom datatype intent was flattened; target surface sees a plain nested string          |
   |~ Negative SANSA target-surface seeds
 
   ### 13.4 Negative Lowering Seeds [# negative-lowering-seeds]
 
-  | Source | Expected failure class |
-  | <-- | <-- |
-  | [$ create $.tags\\[2\\] with "sale"] | destination-address [$ create] ends in a position selector |
-  | [$ create $.inventory.* with "sale"] | destination-address [$ create] ends in an expanded selector |
-  | [$ create $.inventory.("item*") with "sale"] | destination-address [$ create] ends in a pattern selector |
-  | [$ create $ with "active"] | destination-address [$ create] cannot split root into parent and member name |
-  | [$ replace $.inventory.missing with "active"] | [$ replace] target resolved no bindings |
-  | [$ remove $] | root removal attempt |
-  | [$ insert last in $.inventory.sku with "sale"] | [$ insert] container is not ordered |
-  | [$ insert before $.otherTags\\[0\\] in $.tags with "sale"] | ordered anchor is not a child of the named container |
-  | [$ from $.inventory.items.*\\\\nremove .missing] | candidate-relative [$ remove] target resolved no bindings |
-  | [$ from $.inventory.items.*\\\\nappend .sku with "x"] | candidate-relative [$ append] resolves a non-ordered container |
-  | [$ from $.inventory.items.*\\\\ninsert after .tags\\[99\\] in .tags with "x"] | candidate-relative [$ insert] anchor resolved no bindings |
-  | [$ from $.inventory.items.*\\\\nmove .tags\\[99\\] first in .tags] | candidate-relative [$ move] source resolved no bindings |
-  | [$ from $.inventory.items.*\\\\nmove .sku first in .sku] | candidate-relative [$ move] resolves a non-ordered container |
-  | [$ move $.todo\\[0\\] last in $.done] | cross-container move attempt |
-  | [$ move $.tags\\[0\\] before $.tags\\[0\\] in $.tags] | invalid move relationship; source and anchor are the same binding |
+  | Source                                                                        | Expected failure class                                                       |
+  | <--                                                                           | <--                                                                          |
+  | [$ create $.tags\\[2\\] with "sale"]                                          | destination-address [$ create] ends in a position selector                   |
+  | [$ create $.inventory.* with "sale"]                                          | destination-address [$ create] ends in an expanded selector                  |
+  | [$ create $.inventory.("item*") with "sale"]                                  | destination-address [$ create] ends in a pattern selector                    |
+  | [$ create $ with "active"]                                                    | destination-address [$ create] cannot split root into parent and member name |
+  | [$ replace $.inventory.missing with "active"]                                 | [$ replace] target resolved no bindings                                      |
+  | [$ remove $]                                                                  | root removal attempt                                                         |
+  | [$ insert last in $.inventory.sku with "sale"]                                | [$ insert] container is not ordered                                          |
+  | [$ insert before $.otherTags\\[0\\] in $.tags with "sale"]                    | ordered anchor is not a child of the named container                         |
+  | [$ from $.inventory.items.*\\\\nremove .missing]                              | candidate-relative [$ remove] target resolved no bindings                    |
+  | [$ from $.inventory.items.*\\\\nappend .sku with "x"]                         | candidate-relative [$ append] resolves a non-ordered container               |
+  | [$ from $.inventory.items.*\\\\ninsert after .tags\\[99\\] in .tags with "x"] | candidate-relative [$ insert] anchor resolved no bindings                    |
+  | [$ from $.inventory.items.*\\\\nmove .tags\\[99\\] first in .tags]            | candidate-relative [$ move] source resolved no bindings                      |
+  | [$ from $.inventory.items.*\\\\nmove .sku first in .sku]                      | candidate-relative [$ move] resolves a non-ordered container                 |
+  | [$ move $.todo\\[0\\] last in $.done]                                         | cross-container move attempt                                                 |
+  | [$ move $.tags\\[0\\] before $.tags\\[0\\] in $.tags]                         | invalid move relationship; source and anchor are the same binding            |
   |~ Negative SANSA lowering seeds
 
   +++document/modules

@@ -153,10 +153,10 @@ body:prose = >`
 
   Two different integrity models exist:
 
-  | Model | Purpose |
-  | <-- | <-- |
+  | Model              | Purpose                                  |
+  | <--                | <--                                      |
   | Document integrity | Protect covered canonical document state |
-  | Event integrity | Protect chronological sequence of events |
+  | Event integrity    | Protect chronological sequence of events |
   |~ Event and document integrity models
 
   AEON’s standard integrity convention ([$ aeon.gp.integrity.v1]) is state-based and does not preserve event chronology.

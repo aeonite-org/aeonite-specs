@@ -71,14 +71,14 @@ body:prose = >`
   appends a dot and the field name to [$ root]. Unknown, duplicate, reordered,
   malformed and missing required records invalidate the envelope.
 
-  | Header address | Kind | Value and presence |
-  | --- | --- | --- |
-  | [$ root] | [$ ObjectNode] | Required. |
-  | [$ root.protocol] | [$ StringLiteral] | Required. [$ poem.v1]. |
-  | [$ root.policy] | [$ StringLiteral] | Required. [$ poem.single.v1] or [$ poem.oneway.v1]. |
-  | [$ root.role] | [$ StringLiteral] | Required. [$ initiation], [$ application-response] or [$ protocol-error]. One-way permits only [$ initiation]. |
-  | [$ root.interaction] | [$ StringLiteral] | Lowercase UUIDv4. Required for single-response and WebSocket one-way. Optional for HTTP one-way. |
-  | [$ root.error] | [$ StringLiteral] | Required for [$ protocol-error]. Absent for other roles. |
+  | Header address       | Kind              | Value and presence                                                                                             |
+  | ---                  | ---               | ---                                                                                                            |
+  | [$ root]             | [$ ObjectNode]    | Required.                                                                                                      |
+  | [$ root.protocol]    | [$ StringLiteral] | Required. [$ poem.v1].                                                                                         |
+  | [$ root.policy]      | [$ StringLiteral] | Required. [$ poem.single.v1] or [$ poem.oneway.v1].                                                            |
+  | [$ root.role]        | [$ StringLiteral] | Required. [$ initiation], [$ application-response] or [$ protocol-error]. One-way permits only [$ initiation]. |
+  | [$ root.interaction] | [$ StringLiteral] | Lowercase UUIDv4. Required for single-response and WebSocket one-way. Optional for HTTP one-way.               |
+  | [$ root.error]       | [$ StringLiteral] | Required for [$ protocol-error]. Absent for other roles.                                                       |
   |~ Ordered POEM header records
 
   Reject unsupported protocol and policy identifiers without fallback. The

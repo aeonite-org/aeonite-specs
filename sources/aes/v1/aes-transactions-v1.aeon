@@ -61,10 +61,10 @@ body:prose = >`
 
   ## 2. Logical envelope [# 2-logical-envelope]
 
-  | Field | Presence | Meaning |
-  | <-- | <-- | <-- |
-  | [$ envelope] | required | [$ aes.transaction.envelope.v1] |
-  | [$ body] | required | one validated [$ aes.transaction.v1] body |
+  | Field        | Presence | Meaning                                          |
+  | <--          | <--      | <--                                              |
+  | [$ envelope] | required | [$ aes.transaction.envelope.v1]                  |
+  | [$ body]     | required | one validated [$ aes.transaction.v1] body        |
   | [$ evidence] | required | null or transaction integrity/signature evidence |
   |~ AES transaction v1 table 1
 
@@ -78,25 +78,25 @@ body:prose = >`
   The body has exactly these core fields plus registered
   [$ x.<owner>.<name>] extensions:
 
-  | Field | Logical value |
-  | <-- | <-- |
-  | [$ transaction] | [$ aes.transaction.v1] |
-  | [$ id] | transaction identity |
-  | [$ intent] | semantic-intent identity |
-  | [$ attempt] | prepared-attempt identity |
-  | [$ events] | [$ aes.events.v1] |
-  | [$ profile] | explicit effective AES profile |
-  | [$ projection] | explicit effective projection or null |
-  | [$ ordering] | [$ aes.order.exact.v1] |
-  | [$ application] | application map |
-  | [$ target] | target map |
-  | [$ preconditions] | ordered precondition list |
-  | [$ preparation] | preparation map |
-  | [$ authorization] | authorization-context map |
-  | [$ limits] | limits-claim map |
-  | [$ assertions] | assertions map |
-  | [$ records] | ordered [$ aes.events.v1] list |
-  | [$ integrity] | transaction-integrity policy map |
+  | Field             | Logical value                         |
+  | <--               | <--                                   |
+  | [$ transaction]   | [$ aes.transaction.v1]                |
+  | [$ id]            | transaction identity                  |
+  | [$ intent]        | semantic-intent identity              |
+  | [$ attempt]       | prepared-attempt identity             |
+  | [$ events]        | [$ aes.events.v1]                     |
+  | [$ profile]       | explicit effective AES profile        |
+  | [$ projection]    | explicit effective projection or null |
+  | [$ ordering]      | [$ aes.order.exact.v1]                |
+  | [$ application]   | application map                       |
+  | [$ target]        | target map                            |
+  | [$ preconditions] | ordered precondition list             |
+  | [$ preparation]   | preparation map                       |
+  | [$ authorization] | authorization-context map             |
+  | [$ limits]        | limits-claim map                      |
+  | [$ assertions]    | assertions map                        |
+  | [$ records]       | ordered [$ aes.events.v1] list        |
+  | [$ integrity]     | transaction-integrity policy map      |
   |~ AES transaction v1 table 2
 
   [$ id], [$ intent], and [$ attempt] are distinct strings of 1 through 256
@@ -266,21 +266,21 @@ body:prose = >`
 
   ## 10. Diagnostics [# 10-diagnostics]
 
-  | Code | Condition |
-  | <-- | <-- |
-  | [$ AES_TRANSACTION_ENVELOPE_INVALID] | envelope is invalid |
-  | [$ AES_TRANSACTION_BODY_INVALID] | body fields or context are invalid |
-  | [$ AES_TRANSACTION_UNSUPPORTED_CONTRACT] | a sub-contract is unsupported |
-  | [$ AES_TRANSACTION_EXTENSION_UNREGISTERED] | an extension is unregistered |
-  | [$ AES_TRANSACTION_EVENT_INVALID] | event validation fails |
-  | [$ AES_TRANSACTION_ASSERTION_FAILED] | count assertion fails |
-  | [$ AES_TRANSACTION_APPLICATION_INVALID] | payload violates its application |
-  | [$ AES_TRANSACTION_INTEGRITY_INVALID] | integrity evidence is invalid |
-  | [$ AES_TRANSACTION_INTEGRITY_MISMATCH] | digest differs |
-  | [$ AES_TRANSACTION_SIGNATURE_INVALID] | signature input is invalid |
-  | [$ AES_SOURCE_REQUIRED] | source-backed preparation lacks complete exact artifacts |
-  | [$ AES_TRANSACTION_UNAUTHORIZED] | host authorization rejects |
-  | [$ AES_TRANSACTION_STALE] | atomic precondition no longer holds |
+  | Code                                       | Condition                                                |
+  | <--                                        | <--                                                      |
+  | [$ AES_TRANSACTION_ENVELOPE_INVALID]       | envelope is invalid                                      |
+  | [$ AES_TRANSACTION_BODY_INVALID]           | body fields or context are invalid                       |
+  | [$ AES_TRANSACTION_UNSUPPORTED_CONTRACT]   | a sub-contract is unsupported                            |
+  | [$ AES_TRANSACTION_EXTENSION_UNREGISTERED] | an extension is unregistered                             |
+  | [$ AES_TRANSACTION_EVENT_INVALID]          | event validation fails                                   |
+  | [$ AES_TRANSACTION_ASSERTION_FAILED]       | count assertion fails                                    |
+  | [$ AES_TRANSACTION_APPLICATION_INVALID]    | payload violates its application                         |
+  | [$ AES_TRANSACTION_INTEGRITY_INVALID]      | integrity evidence is invalid                            |
+  | [$ AES_TRANSACTION_INTEGRITY_MISMATCH]     | digest differs                                           |
+  | [$ AES_TRANSACTION_SIGNATURE_INVALID]      | signature input is invalid                               |
+  | [$ AES_SOURCE_REQUIRED]                    | source-backed preparation lacks complete exact artifacts |
+  | [$ AES_TRANSACTION_UNAUTHORIZED]           | host authorization rejects                               |
+  | [$ AES_TRANSACTION_STALE]                  | atomic precondition no longer holds                      |
   |~ AES transaction v1 table 3
 
   ## 11. Conformance status [# 11-conformance-status]

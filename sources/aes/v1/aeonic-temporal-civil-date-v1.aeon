@@ -42,10 +42,10 @@ body:prose = >`
 
   There are two independently claimable complete capabilities:
 
-  | Capability | Required operations |
-  | <-- | <-- |
-  | [$ Aeonic.Operations.Temporal.CivilDate.Relations] | [$ equal], [$ compare], [$ relate] |
-  | [$ Aeonic.Operations.Temporal.CivilDate.Calendar] | [$ shift], [$ step], [$ materialize] |
+  | Capability                                         | Required operations                  |
+  | <--                                                | <--                                  |
+  | [$ Aeonic.Operations.Temporal.CivilDate.Relations] | [$ equal], [$ compare], [$ relate]   |
+  | [$ Aeonic.Operations.Temporal.CivilDate.Calendar]  | [$ shift], [$ step], [$ materialize] |
   |~ Independent civil-date capabilities and required operations
 
   Each capability requires every admitted pairing/unit and all shared transport,
@@ -135,12 +135,12 @@ body:prose = >`
   then narrows it. [$ context], if present, is an object with only optional [$ profile].
   [$ policy] fields depend on the operation below.
 
-  | Operation | Required operand fields | policy fields |
-  | <-- | <-- | <-- |
-  | [$ equal], [$ compare], [$ relate] | [$ left], [$ right] | Optional [$ profile]. |
-  | [$ shift] | [$ value] | Required [$ unit], [$ count]; optional [$ profile]. |
-  | [$ step] | [$ value] | Required [$ granularity], [$ count]; optional [$ profile]. |
-  | [$ materialize] | [$ value] | Required [$ granularity]; optional [$ profile]. |
+  | Operation                          | Required operand fields | policy fields                                              |
+  | <--                                | <--                     | <--                                                        |
+  | [$ equal], [$ compare], [$ relate] | [$ left], [$ right]     | Optional [$ profile].                                      |
+  | [$ shift]                          | [$ value]               | Required [$ unit], [$ count]; optional [$ profile].        |
+  | [$ step]                           | [$ value]               | Required [$ granularity], [$ count]; optional [$ profile]. |
+  | [$ materialize]                    | [$ value]               | Required [$ granularity]; optional [$ profile].            |
   |~ Civil-date operation operands and policy fields
 
   Binary operations reject [$ value]; unary operations reject [$ left]/[$ right].
@@ -278,15 +278,15 @@ body:prose = >`
   preflight/work/output rules made explicit. Stop at the first failed substep.
   Reason names, stage numbers and exact paths below are normative requirements.
 
-  | Stage | checks and precedence |
-  | <-- | <-- |
-  | 1 | Unicode-scalar text admission and actual logical JSON UTF-8 byte/depth guards before deeper decoding. [$ invalid_operand] for malformed scalar text; [$ resource_limit] for a reached allowance; null path. |
-  | 2 | Strict JSON and duplicate keys; closed request/input shapes; required operation/input and generic input vocabulary; operation/capability availability; known-operation arity. [$ invalid_operand] or [$ unsupported_operation]. |
-  | 3 | Context shape, policy shape/required settings, configuration values in context-profile/policy-profile/unit-or-granularity/count order; then effective profile availability. [$ invalid_policy], reached count-text [$ resource_limit], or [$ unsupported_profile]. |
-  | 4 | Supported/deferred category and bundle/descriptor/history/origin validation; left then right, or unary value. Canonical ranges checked in array order, start then end; intrinsic date validity before range ordering. Input-range allowance checked before iterating range contents. [$ invalid_operand] or reached [$ resource_limit]. |
-  | 5 | Deferred domains in operand order: [$ unsupported_domain] at the temporal/category path. A malformed supported right operand at stage 4 precedes an unsupported left operand here. |
-  | 6 | Step's exact-period eligibility ([$ incompatible_operand]); shift/step prospective target-domain failure ([$ unrepresentable_result]); then agreed work admission before construction. Exact image construction and incremental output-range checks. All reached work/range failures are [$ resource_limit]. Relations apply their agreed range-count work guard before returning a symbol. |
-  | 7 | Materialization's exact representability first ([$ unrepresentable_result]), emitted date-text allowance next ([$ resource_limit]), and successful-envelope byte preflight before rendering/serialization. All other successful responses also pass the envelope byte guard. |
+  | Stage | checks and precedence                                                                                                                                                                                                                                                                                                                                                                       |
+  | <--   | <--                                                                                                                                                                                                                                                                                                                                                                                         |
+  | 1     | Unicode-scalar text admission and actual logical JSON UTF-8 byte/depth guards before deeper decoding. [$ invalid_operand] for malformed scalar text; [$ resource_limit] for a reached allowance; null path.                                                                                                                                                                                 |
+  | 2     | Strict JSON and duplicate keys; closed request/input shapes; required operation/input and generic input vocabulary; operation/capability availability; known-operation arity. [$ invalid_operand] or [$ unsupported_operation].                                                                                                                                                             |
+  | 3     | Context shape, policy shape/required settings, configuration values in context-profile/policy-profile/unit-or-granularity/count order; then effective profile availability. [$ invalid_policy], reached count-text [$ resource_limit], or [$ unsupported_profile].                                                                                                                          |
+  | 4     | Supported/deferred category and bundle/descriptor/history/origin validation; left then right, or unary value. Canonical ranges checked in array order, start then end; intrinsic date validity before range ordering. Input-range allowance checked before iterating range contents. [$ invalid_operand] or reached [$ resource_limit].                                                     |
+  | 5     | Deferred domains in operand order: [$ unsupported_domain] at the temporal/category path. A malformed supported right operand at stage 4 precedes an unsupported left operand here.                                                                                                                                                                                                          |
+  | 6     | Step's exact-period eligibility ([$ incompatible_operand]); shift/step prospective target-domain failure ([$ unrepresentable_result]); then agreed work admission before construction. Exact image construction and incremental output-range checks. All reached work/range failures are [$ resource_limit]. Relations apply their agreed range-count work guard before returning a symbol. |
+  | 7     | Materialization's exact representability first ([$ unrepresentable_result]), emitted date-text allowance next ([$ resource_limit]), and successful-envelope byte preflight before rendering/serialization. All other successful responses also pass the envelope byte guard.                                                                                                                |
   |~ Civil-date validation stages and diagnostic precedence
 
   At stage 4, require an object [$ temporal] and a recognized string category first.
@@ -310,23 +310,23 @@ body:prose = >`
 
   Normative precedence examples (not implementation verification):
 
-  | Competing failures | first failure |
-  | <-- | <-- |
-  | Request bytes exceeded and unknown operation | Stage 1 [$ resource_limit], null path. |
-  | Operation unavailable in the declared capability and missing unary operand | Stage 2 [$ unsupported_operation], [$ /operation]. |
-  | Shift policy missing count and selecting an unknown profile | Stage 3 [$ invalid_policy], [$ /input/policy/count]. |
-  | Malformed overridden context profile and valid policy profile | Stage 3 [$ invalid_policy], [$ /input/context/profile]. |
-  | Valid unknown effective profile and malformed date | Stage 3 [$ unsupported_profile], selected profile path. |
-  | Count text allowance reached and invalid count grammar | Stage 3 [$ resource_limit], [$ /input/policy/count]. |
-  | Empty derived range array and zero input-range allowance | Stage 4 [$ invalid_operand], the [$ ranges] path. |
-  | Nonempty derived array over its range allowance and invalid first date | Stage 4 [$ resource_limit], the [$ ranges] path. |
-  | Deferred left domain and malformed supported right date | Stage 4 [$ invalid_operand], right date payload path. |
-  | Two valid deferred operands | Stage 5 [$ unsupported_domain], left category path. |
-  | Partial-month step and zero work allowance | Stage 6 [$ incompatible_operand], [$ /input/value/temporal]. |
-  | Shift outside 0001–9999 and zero work allowance | Stage 6 [$ unrepresentable_result], null path. |
-  | Valid target with calendar-work exceeded and small output-range allowance | Stage 6 work [$ resource_limit] before image construction. |
-  | Unrepresentable materialization and zero work allowance | Stage 6 work [$ resource_limit] before stage-7 representability. |
-  | Unrepresentable materialization and zero emitted-text allowance, with work admitted | Stage 7 [$ unrepresentable_result], null path. |
+  | Competing failures                                                                  | first failure                                                    |
+  | <--                                                                                 | <--                                                              |
+  | Request bytes exceeded and unknown operation                                        | Stage 1 [$ resource_limit], null path.                           |
+  | Operation unavailable in the declared capability and missing unary operand          | Stage 2 [$ unsupported_operation], [$ /operation].               |
+  | Shift policy missing count and selecting an unknown profile                         | Stage 3 [$ invalid_policy], [$ /input/policy/count].             |
+  | Malformed overridden context profile and valid policy profile                       | Stage 3 [$ invalid_policy], [$ /input/context/profile].          |
+  | Valid unknown effective profile and malformed date                                  | Stage 3 [$ unsupported_profile], selected profile path.          |
+  | Count text allowance reached and invalid count grammar                              | Stage 3 [$ resource_limit], [$ /input/policy/count].             |
+  | Empty derived range array and zero input-range allowance                            | Stage 4 [$ invalid_operand], the [$ ranges] path.                |
+  | Nonempty derived array over its range allowance and invalid first date              | Stage 4 [$ resource_limit], the [$ ranges] path.                 |
+  | Deferred left domain and malformed supported right date                             | Stage 4 [$ invalid_operand], right date payload path.            |
+  | Two valid deferred operands                                                         | Stage 5 [$ unsupported_domain], left category path.              |
+  | Partial-month step and zero work allowance                                          | Stage 6 [$ incompatible_operand], [$ /input/value/temporal].     |
+  | Shift outside 0001–9999 and zero work allowance                                     | Stage 6 [$ unrepresentable_result], null path.                   |
+  | Valid target with calendar-work exceeded and small output-range allowance           | Stage 6 work [$ resource_limit] before image construction.       |
+  | Unrepresentable materialization and zero work allowance                             | Stage 6 work [$ resource_limit] before stage-7 representability. |
+  | Unrepresentable materialization and zero emitted-text allowance, with work admitted | Stage 7 [$ unrepresentable_result], null path.                   |
   |~ Diagnostic precedence examples for competing civil-date failures
 
   Materialization pays its one-unit work admission at stage 6 before stage 7. A
@@ -356,16 +356,16 @@ body:prose = >`
   Shared semantic tests must supply an explicit complete map; native defaults and
   their independent capacity checks remain separate evidence.
 
-  | setting | Initial | Scope |
-  | <-- | <-- | <-- |
-  | [$ maxRequestBytes] | 16384 | Actual logical JSON UTF-8, excluding outer CTS transport. |
-  | [$ maxRequestDepth] | 32 | Per-path logical container depth; root container is one. |
-  | [$ maxInputRanges] | 128 | Each operand; an authored date expands conceptually to one range. |
-  | [$ maxCountCharacters] | 32 | Supplied count text before integer conversion/semantic domain checks. |
-  | [$ maxOutputRanges] | 128 | Canonical successful shift/step output, guarded before append. |
-  | [$ maxCalendarWork] | 4096 | Agreed logical work recipe; not actual iterations or elapsed time. |
-  | [$ maxOutputCharacters] | 10 | Emitted bare date text on materialization, after representability. |
-  | [$ maxResultBytes] | 16384 | Complete successful compact logical JSON envelope, preflighted before serialization. |
+  | setting                 | Initial | Scope                                                                                |
+  | <--                     | <--     | <--                                                                                  |
+  | [$ maxRequestBytes]     | 16384   | Actual logical JSON UTF-8, excluding outer CTS transport.                            |
+  | [$ maxRequestDepth]     | 32      | Per-path logical container depth; root container is one.                             |
+  | [$ maxInputRanges]      | 128     | Each operand; an authored date expands conceptually to one range.                    |
+  | [$ maxCountCharacters]  | 32      | Supplied count text before integer conversion/semantic domain checks.                |
+  | [$ maxOutputRanges]     | 128     | Canonical successful shift/step output, guarded before append.                       |
+  | [$ maxCalendarWork]     | 4096    | Agreed logical work recipe; not actual iterations or elapsed time.                   |
+  | [$ maxOutputCharacters] | 10      | Emitted bare date text on materialization, after representability.                   |
+  | [$ maxResultBytes]      | 16384   | Complete successful compact logical JSON envelope, preflighted before serialization. |
   |~ Civil-date resource limits and initial conformance baseline
 
   Trusted resource settings accept objects of known nonnegative safe-integer
@@ -394,16 +394,16 @@ body:prose = >`
   Endpoints below are inclusive civil dates. All operand/policy/count validation
   still occurs before any zero-count or other compact shortcut.
 
-  | Operation meaning | Required calendar-work count W |
-  | <-- | <-- |
-  | Date-wise day shift | [$ R] — one source-range piece per range. |
-  | Any date-wise zero-count shift | [$ R] — exact coverage reuse after normal admission. |
-  | Nonzero date-wise month or EOM shift | Sum [$ monthIndex(end) - monthIndex(start) + 1] over the source ranges. |
-  | Nonzero date-wise same-month/day year shift | The same source-month count; its preservation rule is equivalent to a direct [$ 12 * count] same-day month displacement. |
-  | Nonzero date-wise EOY shift | Sum [$ year(end) - year(start) + 1] over the source ranges. |
-  | Whole-period stepping | [$ 1], after exact one-period admission at the explicit granularity. The count is a direct period displacement. |
-  | Exact date materialization | [$ 1], after operand admission; exact representability and output checks remain separate. |
-  | Exact equality, chronology or five-way set relation | [$ R_left + R_right], even if a particular implementation could decide the answer earlier. |
+  | Operation meaning                                   | Required calendar-work count W                                                                                           |
+  | <--                                                 | <--                                                                                                                      |
+  | Date-wise day shift                                 | [$ R] — one source-range piece per range.                                                                                |
+  | Any date-wise zero-count shift                      | [$ R] — exact coverage reuse after normal admission.                                                                     |
+  | Nonzero date-wise month or EOM shift                | Sum [$ monthIndex(end) - monthIndex(start) + 1] over the source ranges.                                                  |
+  | Nonzero date-wise same-month/day year shift         | The same source-month count; its preservation rule is equivalent to a direct [$ 12 * count] same-day month displacement. |
+  | Nonzero date-wise EOY shift                         | Sum [$ year(end) - year(start) + 1] over the source ranges.                                                              |
+  | Whole-period stepping                               | [$ 1], after exact one-period admission at the explicit granularity. The count is a direct period displacement.          |
+  | Exact date materialization                          | [$ 1], after operand admission; exact representability and output checks remain separate.                                |
+  | Exact equality, chronology or five-way set relation | [$ R_left + R_right], even if a particular implementation could decide the answer earlier.                               |
   |~ Portable calendar-work charges by civil-date operation
 
   Each source range may begin/end inside a month or year. Count only its nonempty
@@ -451,12 +451,12 @@ body:prose = >`
 
   One piece maps to an inclusive interval. These formulas define the reference decomposition and exact ISO calendar image.
 
-  | Unit | Calendar-piece image |
-  | <-- | <-- |
-  | Day | Shift both source endpoints by the same number of ISO calendar days. |
-  | Month / same-day year | Within a source month, move directly to the target month. Map day [$ d] to [$ min(d, targetMonthLength)]. |
-  | EOM | Within a source month, let [$ offset = targetMonthLength - sourceMonthLength]. Map day [$ d] to [$ max(1, d + offset)], preserving distance from month-end. |
-  | EOY | Within a source year, let [$ offset = targetYearLength - sourceYearLength]. Map ordinal day [$ k] to [$ max(1, k + offset)] in the direct target year. |
+  | Unit                  | Calendar-piece image                                                                                                                                        |
+  | <--                   | <--                                                                                                                                                         |
+  | Day                   | Shift both source endpoints by the same number of ISO calendar days.                                                                                        |
+  | Month / same-day year | Within a source month, move directly to the target month. Map day [$ d] to [$ min(d, targetMonthLength)].                                                   |
+  | EOM                   | Within a source month, let [$ offset = targetMonthLength - sourceMonthLength]. Map day [$ d] to [$ max(1, d + offset)], preserving distance from month-end. |
+  | EOY                   | Within a source year, let [$ offset = targetYearLength - sourceYearLength]. Map ordinal day [$ k] to [$ max(1, k + offset)] in the direct target year.      |
   |~ Exact calendar-piece images by shift unit
 
   The mappings are nondecreasing inside each piece and their images have no

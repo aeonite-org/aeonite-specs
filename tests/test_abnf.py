@@ -153,6 +153,24 @@ class EvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Production mapping differs"):
                 check.check_metadata(bundle)
 
+    def test_table_padding_pins_reject_further_source_drift(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for source in self.manifest["sources"].values():
+                if "path" in source:
+                    target = root / source["path"]
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(check.ROOT / source["path"], target)
+            check.check_metadata(check.DEFAULT_BUNDLE, root)
+            pins = check.read_json(check.ROOT / "metadata/abnf-table-format.json")
+            for relative in pins["sources"]:
+                target = root / relative
+                original = target.read_bytes()
+                target.write_bytes(original + b" ")
+                with self.assertRaisesRegex(ValueError, "Mapped source drift"):
+                    check.check_metadata(check.DEFAULT_BUNDLE, root)
+                target.write_bytes(original)
+
     def test_manifest_exclusions_are_explicit_and_checked(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

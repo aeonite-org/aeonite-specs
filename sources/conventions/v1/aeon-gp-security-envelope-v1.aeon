@@ -86,9 +86,9 @@ body:prose = >`
 
   Fields:
 
-  | field | meaning |
-  | <-- | <-- |
-  | [$ alg] | hashing algorithm |
+  | field    | meaning                 |
+  | <--      | <--                     |
+  | [$ alg]  | hashing algorithm       |
   | [$ hash] | canonical document hash |
   |~ Integrity section fields
 
@@ -114,11 +114,11 @@ body:prose = >`
 
   Fields:
 
-  | field | meaning |
-  | <-- | <-- |
+  | field   | meaning             |
+  | <--     | <--                 |
   | [$ alg] | signature algorithm |
-  | [$ kid] | key identifier |
-  | [$ sig] | signature bytes |
+  | [$ kid] | key identifier      |
+  | [$ sig] | signature bytes     |
   |~ Signature section fields
 
   Multiple signatures are allowed.
@@ -143,11 +143,11 @@ body:prose = >`
 
   Fields:
 
-  | field | meaning |
-  | <-- | <-- |
-  | [$ alg] | encryption algorithm |
-  | [$ kid] | recipient key identifier |
-  | [$ ciphertext] | encrypted payload |
+  | field          | meaning                  |
+  | <--            | <--                      |
+  | [$ alg]        | encryption algorithm     |
+  | [$ kid]        | recipient key identifier |
+  | [$ ciphertext] | encrypted payload        |
   |~ Encryption section fields
 
   ---
@@ -269,10 +269,10 @@ body:prose = >`
 
   Detailed rules for envelope sections are defined by separate conventions:
 
-  | convention | purpose |
-  | <-- | <-- |
-  | [$ aeon.gp.integrity.v1] | canonical document hashing |
-  | [$ aeon.gp.signature.v1] | signatures over integrity hashes |
+  | convention                | purpose                          |
+  | <--                       | <--                              |
+  | [$ aeon.gp.integrity.v1]  | canonical document hashing       |
+  | [$ aeon.gp.signature.v1]  | signatures over integrity hashes |
   | [$ aeon.gp.encryption.v1] | encrypted payload representation |
   |~ Related security conventions
 

@@ -109,12 +109,12 @@ body:prose = >`
 
   Unknown keys remain allowed and are treated as opaque unless defined elsewhere.
 
-  | Key | Purpose |
-  | <-- | <-- |
-  | [$ unit] | measurement unit label |
-  | [$ system] | measurement system or standard context |
+  | Key           | Purpose                                    |
+  | <--           | <--                                        |
+  | [$ unit]      | measurement unit label                     |
+  | [$ system]    | measurement system or standard context     |
   | [$ precision] | representational or measurement resolution |
-  | [$ currency] | monetary denomination |
+  | [$ currency]  | monetary denomination                      |
   |~ Reserved measurement keys
 
   ---
@@ -238,12 +238,12 @@ body:prose = >`
 
   ## 9. Interpretation Summary [# interpretation-summary]
 
-  | Pattern | Meaning |
-  | <-- | <-- |
-  | [$ @{unit="m"}] | measurement unit label |
-  | [$ @{system="metric"}] | measurement system context |
-  | [$ @{precision=0.01}] | representational resolution |
-  | [$ @{currency="AUD"}] | monetary denomination |
+  | Pattern                | Meaning                     |
+  | <--                    | <--                         |
+  | [$ @{unit="m"}]        | measurement unit label      |
+  | [$ @{system="metric"}] | measurement system context  |
+  | [$ @{precision=0.01}]  | representational resolution |
+  | [$ @{currency="AUD"}]  | monetary denomination       |
   |~ Measurement interpretation patterns
 
   ---

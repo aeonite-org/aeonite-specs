@@ -87,13 +87,13 @@ body:prose = >`
 
   AEOS implements [* Phase 6 only] of the AEON conceptual model.
 
-  | Phase | Authority |
-  | <-- | <-- |
-  | Parsing, Path Resolution, AES Emission | AEON Core |
-  | [* Schema Validation] | [* AEOS v1] |
-  | Profile Interpretation | Processors / Tonics |
-  | Reference Evaluation | Processors / Tonics |
-  | Materialization | Processors / Tonics |
+  | Phase                                  | Authority           |
+  | <--                                    | <--                 |
+  | Parsing, Path Resolution, AES Emission | AEON Core           |
+  | [* Schema Validation]                  | [* AEOS v1]         |
+  | Profile Interpretation                 | Processors / Tonics |
+  | Reference Evaluation                   | Processors / Tonics |
+  | Materialization                        | Processors / Tonics |
   |~ AEON processing-phase authority
 
   AEOS MUST NOT perform behavior belonging to any other phase.
@@ -190,14 +190,14 @@ body:prose = >`
 
   AEOS v1 MAY emit the following standardized guarantees:
 
-  | Guarantee | Meaning |
-  | <-- | <-- |
+  | Guarantee                 | Meaning                        |
+  | <--                       | <--                            |
   | [$ integer-representable] | Value can be parsed as integer |
-  | [$ float-representable] | Value can be parsed as float |
+  | [$ float-representable]   | Value can be parsed as float   |
   | [$ boolean-representable] | Value can be parsed as boolean |
-  | [$ non-empty-string] | StringLiteral length > 0 |
-  | [$ regex:<id>] | Matches named regex |
-  | [$ present] | Binding exists |
+  | [$ non-empty-string]      | StringLiteral length > 0       |
+  | [$ regex:<id>]            | Matches named regex            |
+  | [$ present]               | Binding exists                 |
   |~ AEOS Tier-1 standard guarantees
 
   Processors MAY rely on Tier-1 guarantees.

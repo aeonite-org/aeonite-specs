@@ -119,6 +119,15 @@ next target (657 selections), 465 focused cases and bounded lexical oracles.
 It does not establish exhaustive language equivalence, ambiguity freedom,
 performance bounds, annotation attachment or downstream semantics.
 
+## Table formatting and exact source pins
+
+The published 0.6 manifest and report retain their original bytes. For the three
+working sources changed by table alignment, [the formatting record](../metadata/abnf-table-format.json)
+pairs the original manifest digest with the exact formatted file digest. The
+working check requires both matches. It does not normalize whitespace or accept
+arbitrary reformatting. Historical replay still uses the manifest alone. Future
+grammar revisions should pin their own inputs directly.
+
 ## Revise without losing evidence
 
 Retain shared revision bytes. Create a new versioned directory for substantive
