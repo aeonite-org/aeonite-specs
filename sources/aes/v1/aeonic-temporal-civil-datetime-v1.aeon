@@ -33,9 +33,9 @@ body:prose = >`
 
   The profile is [$ aeonic.operations.temporal.civil-datetime.v1].
 
-  | Capability | Required operations |
-  | <-- | <-- |
-  | [$ Aeonic.Operations.Temporal.CivilDateTime.Relations] | [$ equal], [$ compare], [$ relate] |
+  | Capability                                              | Required operations                                  |
+  | <--                                                     | <--                                                  |
+  | [$ Aeonic.Operations.Temporal.CivilDateTime.Relations]  | [$ equal], [$ compare], [$ relate]                   |
   | [$ Aeonic.Operations.Temporal.CivilDateTime.Arithmetic] | [$ shift], [$ shiftClock], [$ step], [$ materialize] |
   |~ Independent civil date-time capabilities and required operations
 
@@ -203,13 +203,13 @@ body:prose = >`
   narrows it. Context is an object with only optional nonempty scalar-string
   [$ profile]. Policy is an object with the fields below, closed per operation.
 
-  | Operation | Required operands | Policy fields |
-  | <-- | <-- | <-- |
-  | [$ equal], [$ compare], [$ relate] | [$ left], [$ right] | Optional [$ profile] |
-  | [$ shift] | [$ value] | Required [$ unit], [$ count]; optional [$ profile] |
-  | [$ shiftClock] | [$ value], [$ amount] | Optional [$ profile] |
-  | [$ step] | [$ value] | Required [$ dateGranularity], [$ clockForm], [$ count]; optional [$ profile] |
-  | [$ materialize] | [$ value] | Required [$ dateGranularity], [$ clockForm]; optional [$ profile] |
+  | Operation                          | Required operands     | Policy fields                                                                |
+  | <--                                | <--                   | <--                                                                          |
+  | [$ equal], [$ compare], [$ relate] | [$ left], [$ right]   | Optional [$ profile]                                                         |
+  | [$ shift]                          | [$ value]             | Required [$ unit], [$ count]; optional [$ profile]                           |
+  | [$ shiftClock]                     | [$ value], [$ amount] | Optional [$ profile]                                                         |
+  | [$ step]                           | [$ value]             | Required [$ dateGranularity], [$ clockForm], [$ count]; optional [$ profile] |
+  | [$ materialize]                    | [$ value]             | Required [$ dateGranularity], [$ clockForm]; optional [$ profile]            |
   |~ Civil date-time operation operands and policy fields
 
   Policy may be omitted only for relation/clock-shift operations with selection
@@ -356,14 +356,14 @@ body:prose = >`
   candidate's piece count, T the step target's piece count. Counts are logical
   admission units, independent of actual allocation, batching or early answers.
 
-  | Operation | Work units | Intermediate candidates | Final semantic pieces |
-  | <-- | <-- | <-- | <-- |
-  | Day shift or any zero-count calendar shift | P | P | Canonical image count |
-  | Nonzero month/year/EOM/EOY shift | D | D | Canonical image count |
-  | Clock shift, including zero | P | P | P |
-  | Relation | L + R | 0 | 0; result is a symbol |
-  | Materialize | P + S | S | S, despite compact literal spelling |
-  | Step | P + S + T | S + T | T |
+  | Operation                                  | Work units | Intermediate candidates | Final semantic pieces               |
+  | <--                                        | <--        | <--                     | <--                                 |
+  | Day shift or any zero-count calendar shift | P          | P                       | Canonical image count               |
+  | Nonzero month/year/EOM/EOY shift           | D          | D                       | Canonical image count               |
+  | Clock shift, including zero                | P          | P                       | P                                   |
+  | Relation                                   | L + R      | 0                       | 0; result is a symbol               |
+  | Materialize                                | P + S      | S                       | S, despite compact literal spelling |
+  | Step                                       | P + S + T  | S + T                   | T                                   |
   |~ Portable work, intermediate candidates and final pieces by operation
 
   Input limits apply independently to each temporal operand's exact expansion.
@@ -442,15 +442,15 @@ body:prose = >`
   Stop at the first reached failure. These seven stages extend existing
   contracts with template/workspace guards required before expensive construction.
 
-  | Stage | Ordered checks |
-  | <-- | <-- |
-  | 1 | Scalar Unicode, actual logical JSON UTF-8 bytes and per-path container depth before deep decoding. [$ invalid_operand] for malformed scalar text; reached byte/depth [$ resource_limit]; null path. |
-  | 2 | Strict JSON/duplicate keys; closed request/input structure, operation availability, then operation-specific arity. [$ invalid_operand] or [$ unsupported_operation]. |
-  | 3 | Context structure, policy structure/required fields, context profile, policy profile, unit/selectors/count values, effective profile selection/availability. [$ invalid_policy], count-text [$ resource_limit], or [$ unsupported_profile]. |
-  | 4 | Supported/deferred category and closed bundle/descriptor/metadata validation. Binary temporal left then right; unary temporal value then clock amount. Input piece, temporal text, fraction and numeric guards are applied before their respective expansions/conversions. [$ invalid_operand] or [$ resource_limit]. |
-  | 5 | Recognized deferred domains in operand order: [$ unsupported_domain] at the relevant descriptor's category field. |
-  | 6 | Apply the operation recipe below: compact preflight, workspace/work/candidate guards, exact construction/matching and domain checks. Failures are [$ resource_limit], [$ unrepresentable_result], or step's [$ incompatible_operand]. |
-  | 7 | Materialization's exact representability, final canonical semantic-piece allowance, materialized text allowance, then successful compact-envelope byte guard before serialization. [$ unrepresentable_result] or [$ resource_limit]. Other successes also pay applicable final-piece/envelope guards. |
+  | Stage | Ordered checks                                                                                                                                                                                                                                                                                                        |
+  | <--   | <--                                                                                                                                                                                                                                                                                                                   |
+  | 1     | Scalar Unicode, actual logical JSON UTF-8 bytes and per-path container depth before deep decoding. [$ invalid_operand] for malformed scalar text; reached byte/depth [$ resource_limit]; null path.                                                                                                                   |
+  | 2     | Strict JSON/duplicate keys; closed request/input structure, operation availability, then operation-specific arity. [$ invalid_operand] or [$ unsupported_operation].                                                                                                                                                  |
+  | 3     | Context structure, policy structure/required fields, context profile, policy profile, unit/selectors/count values, effective profile selection/availability. [$ invalid_policy], count-text [$ resource_limit], or [$ unsupported_profile].                                                                           |
+  | 4     | Supported/deferred category and closed bundle/descriptor/metadata validation. Binary temporal left then right; unary temporal value then clock amount. Input piece, temporal text, fraction and numeric guards are applied before their respective expansions/conversions. [$ invalid_operand] or [$ resource_limit]. |
+  | 5     | Recognized deferred domains in operand order: [$ unsupported_domain] at the relevant descriptor's category field.                                                                                                                                                                                                     |
+  | 6     | Apply the operation recipe below: compact preflight, workspace/work/candidate guards, exact construction/matching and domain checks. Failures are [$ resource_limit], [$ unrepresentable_result], or step's [$ incompatible_operand].                                                                                 |
+  | 7     | Materialization's exact representability, final canonical semantic-piece allowance, materialized text allowance, then successful compact-envelope byte guard before serialization. [$ unrepresentable_result] or [$ resource_limit]. Other successes also pay applicable final-piece/envelope guards.                 |
   |~ Civil date-time validation stages and ordered checks
 
   Within a closed object, check required fields in their listed order before
@@ -540,23 +540,23 @@ body:prose = >`
   or machine capacity. CTS semantic vectors must supply complete
   explicit maps with adequate capacity; native defaults need independent probes.
 
-  | Limit | CTS baseline | Counting scope |
-  | <-- | <-- | <-- |
-  | [$ maxRequestBytes] | 65,536 | Actual logical JSON UTF-8, excluding outer CTS framing. |
-  | [$ maxRequestDepth] | 32 | Per-path container depth, root object/array at one. |
-  | [$ maxTemporalCharacters] | 1,024 | Each supplied literal/ordinary coordinate, before detailed parsing. |
-  | [$ maxInputPieces] | 512 | Each temporal operand's full exact expansion or supplied array length. |
-  | [$ maxIntermediatePieces] | 4,096 | Recipe candidates/reference pieces, cumulative per operation. |
-  | [$ maxOutputPieces] | 512 | Final canonical extent, including compact materialized form expansion. |
-  | [$ maxWork] | 16,384 | The agreed piece/day/reference work recipe. |
-  | [$ maxFractionDigits] | 256 | Supplied fraction digits including trailing zeroes; canonical generated fraction digits. |
-  | [$ maxCountCharacters] | 32 | Count text including sign, before conversion. |
-  | [$ maxNumericCharacters] | 4,096 | Clock amount text, or coefficient plus exponent characters. |
-  | [$ maxCoefficientDigits] | 1,024 | Normalized amount coefficient digits, excluding sign; zero costs one. |
-  | [$ maxExponentMagnitude] | 1,000,000 | Authored and normalized amount exponent magnitude, even for zero. |
-  | [$ maxWorkspaceDigits] | 4,096 | Expanded exact clock-shift workspace under section 8. |
-  | [$ maxOutputCharacters] | 1,024 | Bare materialized date-time string, after exact representability. |
-  | [$ maxResultBytes] | 131,072 | Complete successful compact logical JSON envelope before serialization. |
+  | Limit                     | CTS baseline | Counting scope                                                                           |
+  | <--                       | <--          | <--                                                                                      |
+  | [$ maxRequestBytes]       | 65,536       | Actual logical JSON UTF-8, excluding outer CTS framing.                                  |
+  | [$ maxRequestDepth]       | 32           | Per-path container depth, root object/array at one.                                      |
+  | [$ maxTemporalCharacters] | 1,024        | Each supplied literal/ordinary coordinate, before detailed parsing.                      |
+  | [$ maxInputPieces]        | 512          | Each temporal operand's full exact expansion or supplied array length.                   |
+  | [$ maxIntermediatePieces] | 4,096        | Recipe candidates/reference pieces, cumulative per operation.                            |
+  | [$ maxOutputPieces]       | 512          | Final canonical extent, including compact materialized form expansion.                   |
+  | [$ maxWork]               | 16,384       | The agreed piece/day/reference work recipe.                                              |
+  | [$ maxFractionDigits]     | 256          | Supplied fraction digits including trailing zeroes; canonical generated fraction digits. |
+  | [$ maxCountCharacters]    | 32           | Count text including sign, before conversion.                                            |
+  | [$ maxNumericCharacters]  | 4,096        | Clock amount text, or coefficient plus exponent characters.                              |
+  | [$ maxCoefficientDigits]  | 1,024        | Normalized amount coefficient digits, excluding sign; zero costs one.                    |
+  | [$ maxExponentMagnitude]  | 1,000,000    | Authored and normalized amount exponent magnitude, even for zero.                        |
+  | [$ maxWorkspaceDigits]    | 4,096        | Expanded exact clock-shift workspace under section 8.                                    |
+  | [$ maxOutputCharacters]   | 1,024        | Bare materialized date-time string, after exact representability.                        |
+  | [$ maxResultBytes]        | 131,072      | Complete successful compact logical JSON envelope before serialization.                  |
   |~ Civil date-time resource limits and conformance baseline
 
   Character allowances count decoded Unicode scalar values, including signs and

@@ -90,12 +90,12 @@ body:prose = >`
   All legacy node descendants gain the head level. The adapter translates paths
   using structural context, not textual replacement. For a node at [$ $.a]:
   
-  | Legacy occurrence | Portable occurrence |
-  | <-- | <-- |
-  | node | [$ $.a] |
-  | implicit tag carried by node | [$ $.a\\[0\\]] |
-  | first child [$ $.a\\[0\\]] | [$ $.a\\[0\\]\\[0\\]] |
-  | second child [$ $.a\\[1\\]] | [$ $.a\\[0\\]\\[1\\]] |
+  | Legacy occurrence            | Portable occurrence   |
+  | <--                          | <--                   |
+  | node                         | [$ $.a]               |
+  | implicit tag carried by node | [$ $.a\\[0\\]]        |
+  | first child [$ $.a\\[0\\]]   | [$ $.a\\[0\\]\\[0\\]] |
+  | second child [$ $.a\\[1\\]]  | [$ $.a\\[0\\]\\[1\\]] |
   |~ AES v1 table 1
   
   The same translation is applied recursively to descendant addresses and to
@@ -283,17 +283,17 @@ body:prose = >`
   
   Compatibility adapters use stable codes; prose is not normative:
   
-  | Code | Condition |
-  | <-- | <-- |
-  | [$ AES_COMPAT_CONTEXT_REQUIRED] | source or target contract context is absent |
-  | [$ AES_COMPAT_UNSUPPORTED_CONTRACT] | named source or target contract is unsupported |
-  | [$ AES_COMPAT_AMBIGUOUS_PATH] | structural context cannot establish path meaning |
-  | [$ AES_COMPAT_ADDRESS_COLLISION] | distinct source occurrences map to one target address |
-  | [$ AES_COMPAT_UNREPRESENTABLE] | a source occurrence has no exact target representation, including zero or multiple heads for a single-head target |
-  | [$ AES_COMPAT_LOSS_REQUIRES_OPT_IN] | conversion would discard data without authorization |
-  | [$ AES_COMPAT_SOURCE_REQUIRED] | exact source bytes are required for requested provenance conversion |
-  | [$ AES_COMPAT_READER_NOT_READY] | a required reader has not acknowledged the selected context |
-  | [$ AES_COMPAT_WRITER_DISABLED] | writer activation evidence is incomplete or unhealthy |
+  | Code                                | Condition                                                                                                         |
+  | <--                                 | <--                                                                                                               |
+  | [$ AES_COMPAT_CONTEXT_REQUIRED]     | source or target contract context is absent                                                                       |
+  | [$ AES_COMPAT_UNSUPPORTED_CONTRACT] | named source or target contract is unsupported                                                                    |
+  | [$ AES_COMPAT_AMBIGUOUS_PATH]       | structural context cannot establish path meaning                                                                  |
+  | [$ AES_COMPAT_ADDRESS_COLLISION]    | distinct source occurrences map to one target address                                                             |
+  | [$ AES_COMPAT_UNREPRESENTABLE]      | a source occurrence has no exact target representation, including zero or multiple heads for a single-head target |
+  | [$ AES_COMPAT_LOSS_REQUIRES_OPT_IN] | conversion would discard data without authorization                                                               |
+  | [$ AES_COMPAT_SOURCE_REQUIRED]      | exact source bytes are required for requested provenance conversion                                               |
+  | [$ AES_COMPAT_READER_NOT_READY]     | a required reader has not acknowledged the selected context                                                       |
+  | [$ AES_COMPAT_WRITER_DISABLED]      | writer activation evidence is incomplete or unhealthy                                                             |
   |~ AES v1 table 2
   
   These diagnostics belong to the adapter and rollout layer. Once conversion

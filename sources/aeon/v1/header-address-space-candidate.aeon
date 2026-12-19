@@ -35,11 +35,11 @@ body:prose = >`
   address. Descendants extend that address using the ordinary member, index,
   and attribute address rules.
 
-  | Binding | Core address |
-  | --- | --- |
-  | Header field [$ poem] | [$ $.<"aeon">.poem] |
-  | Body key [$ "aeon:poem"] | [$ $.\\["aeon:poem"\\]] |
-  | Member [$ poem] of body object [$ aeon] | [$ $.aeon.poem] |
+  | Binding                                 | Core address            |
+  | ---                                     | ---                     |
+  | Header field [$ poem]                   | [$ $.<"aeon">.poem]     |
+  | Body key [$ "aeon:poem"]                | [$ $.\\["aeon:poem"\\]] |
+  | Member [$ poem] of body object [$ aeon] | [$ $.aeon.poem]         |
   |~ Canonical addresses of header and body bindings
 
   For example, [$ aeon:poem = {parts = {title = "Page"}}] and

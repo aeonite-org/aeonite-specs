@@ -36,10 +36,10 @@ body:prose = >`
 
   When present, the magic sequence uses [$ 0xD7] as the start byte, followed by [$ 0xFF] (which is strictly invalid in UTF-8, guaranteeing the payload cannot be mistaken for valid text), and a third byte selecting the parsing mode:
 
-  | Mode | Bytes | Header size (w/ magic) | Header size (w/o magic) |
-  | <-- | <-- | <-- | <-- |
-  | [* Simple] | [$ D7 FF 9B] | 4 bytes total | 1 byte total |
-  | [* Extended] | [$ D7 FF BB] | 5+ bytes total | 2+ bytes total |
+  | Mode         | Bytes        | Header size (w/ magic) | Header size (w/o magic) |
+  | <--          | <--          | <--                    | <--                     |
+  | [* Simple]   | [$ D7 FF 9B] | 4 bytes total          | 1 byte total            |
+  | [* Extended] | [$ D7 FF BB] | 5+ bytes total         | 2+ bytes total          |
   |~ Neon magic-byte modes and header sizes
 
   - [* Simple mode] ([$ D7 FF 9B]): Minimal container — magic + 1 flags byte + payload.
@@ -114,12 +114,12 @@ body:prose = >`
 
   ### Size comparison [# size-comparison]
 
-  | Scenario | Experimental (v0) | Neon v1 (with magic) | Neon v1 (no magic) |
-  | <-- | <-- | <-- | <-- |
-  | Simple payload, no extras | 2 bytes | [* 4 bytes] | [* 1 byte] |
-  | Payload + CRC-32 | n/a | 5 bytes | 2 bytes |
-  | Compressed payload | 4 bytes (v0-ext) | 6 bytes | 3 bytes |
-  | Multi-payload + compressed | 4–5 bytes (v0-ext) | 6–7 bytes | 3–4 bytes |
+  | Scenario                   | Experimental (v0)  | Neon v1 (with magic) | Neon v1 (no magic) |
+  | <--                        | <--                | <--                  | <--                |
+  | Simple payload, no extras  | 2 bytes            | [* 4 bytes]          | [* 1 byte]         |
+  | Payload + CRC-32           | n/a                | 5 bytes              | 2 bytes            |
+  | Compressed payload         | 4 bytes (v0-ext)   | 6 bytes              | 3 bytes            |
+  | Multi-payload + compressed | 4–5 bytes (v0-ext) | 6–7 bytes            | 3–4 bytes          |
   |~ Neon v0 and v1 size comparison
 
   Advanced features pay +1 byte for the extension byte.
@@ -132,14 +132,14 @@ body:prose = >`
 
   [* Sticky Punctuation (indices 27–47)] — present on both pages, never triggers a page switch:
 
-  | Idx | Char | Idx | Char | Idx | Char | Idx | Char |
-  | <-- | <-- | <-- | <-- | <-- | <-- | <-- | <-- |
-  | 27 | [$ \`] | 32 | [$  ] | 37 | [$ =] | 42 | [$ )] |
-  | 28 | [$ "] | 33 | [$ .] | 38 | [$ :] | 43 | [$ \\[] |
-  | 29 | [$ _] | 34 | [$ ,] | 39 | [$ {] | 44 | [$ \\]] |
-  | 30 | [$ \\\\n] | 35 | [$ !] | 40 | [$ }] | 45 | [$ <] |
-  | 31 | [$ \\\\t] | 36 | [$ ?] | 41 | [$ (] | 46 | [$ >] |
-  |  |  |  |  |  |  | 47 | [/ (UTF marker)] |
+  | Idx | Char      | Idx | Char  | Idx | Char  | Idx | Char             |
+  | <-- | <--       | <-- | <--   | <-- | <--   | <-- | <--              |
+  | 27  | [$ \`]    | 32  | [$  ] | 37  | [$ =] | 42  | [$ )]            |
+  | 28  | [$ "]     | 33  | [$ .] | 38  | [$ :] | 43  | [$ \\[]          |
+  | 29  | [$ _]     | 34  | [$ ,] | 39  | [$ {] | 44  | [$ \\]]          |
+  | 30  | [$ \\\\n] | 35  | [$ !] | 40  | [$ }] | 45  | [$ <]            |
+  | 31  | [$ \\\\t] | 36  | [$ ?] | 41  | [$ (] | 46  | [$ >]            |
+  |     |           |     |       |     |       | 47  | [/ (UTF marker)] |
   |~ General-purpose sticky punctuation code points
 
   > \\[!TIP\\]
@@ -147,37 +147,37 @@ body:prose = >`
 
   [* Page 0 — Lowercase]
 
-  | Idx | Char | Idx | Char | Idx | Char |
-  | <-- | <-- | <-- | <-- | <-- | <-- |
-  | 0 | [/ (reserved)] | 10 | [$ j] | 20 | [$ t] |
-  | 1 | [$ a] | 11 | [$ k] | 21 | [$ u] |
-  | 2 | [$ b] | 12 | [$ l] | 22 | [$ v] |
-  | 3 | [$ c] | 13 | [$ m] | 23 | [$ w] |
-  | 4 | [$ d] | 14 | [$ n] | 24 | [$ x] |
-  | 5 | [$ e] | 15 | [$ o] | 25 | [$ y] |
-  | 6 | [$ f] | 16 | [$ p] | 26 | [$ z] |
-  | 7 | [$ g] | 17 | [$ q] | 27–47 | [/ sticky] |
-  | 8 | [$ h] | 18 | [$ r] |  |  |
-  | 9 | [$ i] | 19 | [$ s] |  |  |
+  | Idx | Char           | Idx | Char  | Idx   | Char       |
+  | <-- | <--            | <-- | <--   | <--   | <--        |
+  | 0   | [/ (reserved)] | 10  | [$ j] | 20    | [$ t]      |
+  | 1   | [$ a]          | 11  | [$ k] | 21    | [$ u]      |
+  | 2   | [$ b]          | 12  | [$ l] | 22    | [$ v]      |
+  | 3   | [$ c]          | 13  | [$ m] | 23    | [$ w]      |
+  | 4   | [$ d]          | 14  | [$ n] | 24    | [$ x]      |
+  | 5   | [$ e]          | 15  | [$ o] | 25    | [$ y]      |
+  | 6   | [$ f]          | 16  | [$ p] | 26    | [$ z]      |
+  | 7   | [$ g]          | 17  | [$ q] | 27–47 | [/ sticky] |
+  | 8   | [$ h]          | 18  | [$ r] |       |            |
+  | 9   | [$ i]          | 19  | [$ s] |       |            |
   |~ General-purpose lowercase page code points
 
   Prefixes from page 0: [$ 110] = shift/latch to page 1, [$ 1111] = case shift (uppercase)
 
   [* Page 1 — Data / Digits]
 
-  | Idx | Char | Idx | Char | Idx | Char |
-  | <-- | <-- | <-- | <-- | <-- | <-- |
-  | 0 | [/ (binary marker)] | 11 | [$ +] | 21 | [$ @] |
-  | 1 | [$ 0] | 12 | [$ -] | 22 | [$ #] |
-  | 2 | [$ 1] | 13 | [$ *] | 23 | [$ $] |
-  | 3 | [$ 2] | 14 | [$ /] | 24 | [/ (reserved)] |
-  | 4 | [$ 3] | 15 | [$ \\\\]  | 25    | [$ '] |
-  | 5 | [$ 4] | 16 | [$ \\\\\\|] | 26 | [$ ;] |
-  | 6 | [$ 5] | 17 | [$ ^] | 27–47 | [/ sticky] |
-  | 7 | [$ 6] | 18 | [$ &] |  |  |
-  | 8 | [$ 7] | 19 | [$ %] |  |  |
-  | 9 | [$ 8] | 20 | [$ ~] |  |  |
-  | 10 | [$ 9] |  |  |  |  |
+  | Idx | Char                | Idx | Char        | Idx   | Char           |
+  | <-- | <--                 | <-- | <--         | <--   | <--            |
+  | 0   | [/ (binary marker)] | 11  | [$ +]       | 21    | [$ @]          |
+  | 1   | [$ 0]               | 12  | [$ -]       | 22    | [$ #]          |
+  | 2   | [$ 1]               | 13  | [$ *]       | 23    | [$ $]          |
+  | 3   | [$ 2]               | 14  | [$ /]       | 24    | [/ (reserved)] |
+  | 4   | [$ 3]               | 15  | [$ \\\\]    | 25    | [$ ']          |
+  | 5   | [$ 4]               | 16  | [$ \\\\\\|] | 26    | [$ ;]          |
+  | 6   | [$ 5]               | 17  | [$ ^]       | 27–47 | [/ sticky]     |
+  | 7   | [$ 6]               | 18  | [$ &]       |       |                |
+  | 8   | [$ 7]               | 19  | [$ %]       |       |                |
+  | 9   | [$ 8]               | 20  | [$ ~]       |       |                |
+  | 10  | [$ 9]               |     |             |       |                |
   |~ General-purpose data page code points
 
   Prefixes from page 1: [$ 110] = shift/latch to page 0
@@ -188,45 +188,45 @@ body:prose = >`
 
   [* Page 0 — Lowercase + @]
 
-  | Idx | Char | Idx | Char | Idx | Char |
-  | <-- | <-- | <-- | <-- | <-- | <-- |
-  | 0 | [/ (reserved)] | 10 | [$ j] | 20 | [$ t] |
-  | 1 | [$ a] | 11 | [$ k] | 21 | [$ u] |
-  | 2 | [$ b] | 12 | [$ l] | 22 | [$ v] |
-  | 3 | [$ c] | 13 | [$ m] | 23 | [$ w] |
-  | 4 | [$ d] | 14 | [$ n] | 24 | [$ x] |
-  | 5 | [$ e] | 15 | [$ o] | 25 | [$ y] |
-  | 6 | [$ f] | 16 | [$ p] | 26 | [$ z] |
-  | 7 | [$ g] | 17 | [$ q] | 27 | [$ @] |
-  | 8 | [$ h] | 18 | [$ r] | 28–47 | [/ sticky] |
-  | 9 | [$ i] | 19 | [$ s] |  |  |
+  | Idx | Char           | Idx | Char  | Idx   | Char       |
+  | <-- | <--            | <-- | <--   | <--   | <--        |
+  | 0   | [/ (reserved)] | 10  | [$ j] | 20    | [$ t]      |
+  | 1   | [$ a]          | 11  | [$ k] | 21    | [$ u]      |
+  | 2   | [$ b]          | 12  | [$ l] | 22    | [$ v]      |
+  | 3   | [$ c]          | 13  | [$ m] | 23    | [$ w]      |
+  | 4   | [$ d]          | 14  | [$ n] | 24    | [$ x]      |
+  | 5   | [$ e]          | 15  | [$ o] | 25    | [$ y]      |
+  | 6   | [$ f]          | 16  | [$ p] | 26    | [$ z]      |
+  | 7   | [$ g]          | 17  | [$ q] | 27    | [$ @]      |
+  | 8   | [$ h]          | 18  | [$ r] | 28–47 | [/ sticky] |
+  | 9   | [$ i]          | 19  | [$ s] |       |            |
   |~ AEON-optimized lowercase page code points
 
   [* Page 1 — Data / Digits / Symbols]
 
-  | Idx | Char | Idx | Char | Idx | Char |
-  | <-- | <-- | <-- | <-- | <-- | <-- |
-  | 0 | [/ (binary marker)] | 10 | [$ 0] | 20 | [$ ~] |
-  | 1 | [$ 1] | 11 | [$ +] | 21 | [$ '] |
-  | 2 | [$ 2] | 12 | [$ -] | 22 | [$ #] |
-  | 3 | [$ 3] | 13 | [$ *] | 23 | [$ $] |
-  | 4 | [$ 4] | 14 | [$ /] | 24 | [$ ?] |
-  | 5 | [$ 5] | 15 | [$ \\\\]  | 25    | [$ ;] |
-  | 6 | [$ 6] | 16 | [$ \\\\\\|] | 26 | [$ !] |
-  | 7 | [$ 7] | 17 | [$ ^] | 27 | [$ \\\\t] |
-  | 8 | [$ 8] | 18 | [$ &] | 28–47 | [/ sticky] |
-  | 9 | [$ 9] | 19 | [$ %] |  |  |
+  | Idx | Char                | Idx | Char        | Idx   | Char       |
+  | <-- | <--                 | <-- | <--         | <--   | <--        |
+  | 0   | [/ (binary marker)] | 10  | [$ 0]       | 20    | [$ ~]      |
+  | 1   | [$ 1]               | 11  | [$ +]       | 21    | [$ ']      |
+  | 2   | [$ 2]               | 12  | [$ -]       | 22    | [$ #]      |
+  | 3   | [$ 3]               | 13  | [$ *]       | 23    | [$ $]      |
+  | 4   | [$ 4]               | 14  | [$ /]       | 24    | [$ ?]      |
+  | 5   | [$ 5]               | 15  | [$ \\\\]    | 25    | [$ ;]      |
+  | 6   | [$ 6]               | 16  | [$ \\\\\\|] | 26    | [$ !]      |
+  | 7   | [$ 7]               | 17  | [$ ^]       | 27    | [$ \\\\t]  |
+  | 8   | [$ 8]               | 18  | [$ &]       | 28–47 | [/ sticky] |
+  | 9   | [$ 9]               | 19  | [$ %]       |       |            |
   |~ AEON-optimized data page code points
 
   [* Sticky (indices 28–47)] — shared across both pages:
 
-  | Idx | Char | Idx | Char | Idx | Char | Idx | Char |
-  | <-- | <-- | <-- | <-- | <-- | <-- | <-- | <-- |
-  | 28 | [$ .] | 33 | [$ =] | 38 | [$ :] | 43 | [$ \\[] |
-  | 29 | [$ ,] | 34 | [/ = + latch] | 39 | [$ {] | 44 | [$ \\]] |
-  | 30 | [$ \\\\n] | 35 | [/ = + shift] | 40 | [$ }] | 45 | [$ <] |
-  | 31 | [$ _] | 36 | [$ "] | 41 | [$ (] | 46 | [$ >] |
-  | 32 | [$  ] | 37 | [$ \`] | 42 | [$ )] | 47 | [/ (UTF marker)] |
+  | Idx | Char      | Idx | Char          | Idx | Char  | Idx | Char             |
+  | <-- | <--       | <-- | <--           | <-- | <--   | <-- | <--              |
+  | 28  | [$ .]     | 33  | [$ =]         | 38  | [$ :] | 43  | [$ \\[]          |
+  | 29  | [$ ,]     | 34  | [/ = + latch] | 39  | [$ {] | 44  | [$ \\]]          |
+  | 30  | [$ \\\\n] | 35  | [/ = + shift] | 40  | [$ }] | 45  | [$ <]            |
+  | 31  | [$ _]     | 36  | [$ "]         | 41  | [$ (] | 46  | [$ >]            |
+  | 32  | [$  ]     | 37  | [$ \`]        | 42  | [$ )] | 47  | [/ (UTF marker)] |
   |~ AEON-optimized sticky punctuation code points
 
   > \\[!IMPORTANT\\]
@@ -240,14 +240,14 @@ body:prose = >`
 
   3p6b uses its own sticky punctuation arrangement (indices 27–47) shared across all three pages:
 
-  | Idx | Char | Idx | Char | Idx | Char | Idx | Char |
-  | <-- | <-- | <-- | <-- | <-- | <-- | <-- | <-- |
-  | 27 | [$ .] | 32 | [$ :] | 37 | [$  ] | 42 | [$ \\[] |
-  | 28 | [$ ,] | 33 | [$ \`] | 38 | [/ (UTF marker)] | 43 | [$ \\]] |
-  | 29 | [$ !] | 34 | [$ '] | 39 | [$ \\\\n] | 44 | [$ {] |
-  | 30 | [$ ?] | 35 | [$ "] | 40 | [$ (] | 45 | [$ }] |
-  | 31 | [$ =] | 36 | [$ _] | 41 | [$ )] | 46 | [$ <] |
-  |  |  |  |  |  |  | 47 | [$ >] |
+  | Idx | Char  | Idx | Char   | Idx | Char             | Idx | Char    |
+  | <-- | <--   | <-- | <--    | <-- | <--              | <-- | <--     |
+  | 27  | [$ .] | 32  | [$ :]  | 37  | [$  ]            | 42  | [$ \\[] |
+  | 28  | [$ ,] | 33  | [$ \`] | 38  | [/ (UTF marker)] | 43  | [$ \\]] |
+  | 29  | [$ !] | 34  | [$ ']  | 39  | [$ \\\\n]        | 44  | [$ {]   |
+  | 30  | [$ ?] | 35  | [$ "]  | 40  | [$ (]            | 45  | [$ }]   |
+  | 31  | [$ =] | 36  | [$ _]  | 41  | [$ )]            | 46  | [$ <]   |
+  |     |       |     |        |     |                  | 47  | [$ >]   |
   |~ Three-page sticky punctuation code points
 
   [* Page 0 — Lowercase]: indices 1–26 = [$ a]–[$ z], 27–47 = sticky
@@ -256,18 +256,18 @@ body:prose = >`
 
   [* Page 2 — Digits / Symbols]
 
-  | Idx | Char | Idx | Char | Idx | Char |
-  | <-- | <-- | <-- | <-- | <-- | <-- |
-  | 0 | [/ (binary marker)] | 9 | [/ (reserved)] | 18 | [$ 2] |
-  | 1 | [$ -] | 10 | [$ @] | 19 | [$ 3] |
-  | 2 | [$ +] | 11 | [$ %] | 20 | [$ 4] |
-  | 3 | [$ /] | 12 | [$ ^] | 21 | [$ 5] |
-  | 4 | [$ \\\\]               | 13   | [$ &]          | 22    | [$ 6] |
-  | 5 | [$ ~] | 14 | [$ *] | 23 | [$ 7] |
-  | 6 | [$ #] | 15 | [$ \\\\\\|] | 24 | [$ 8] |
-  | 7 | [$ $] | 16 | [$ 0] | 25 | [$ 9] |
-  | 8 | [$ \\\\t] | 17 | [$ 1] | 26 | [$ ;] |
-  |  |  |  |  | 27–47 | [/ sticky] |
+  | Idx | Char                | Idx | Char           | Idx   | Char       |
+  | <-- | <--                 | <-- | <--            | <--   | <--        |
+  | 0   | [/ (binary marker)] | 9   | [/ (reserved)] | 18    | [$ 2]      |
+  | 1   | [$ -]               | 10  | [$ @]          | 19    | [$ 3]      |
+  | 2   | [$ +]               | 11  | [$ %]          | 20    | [$ 4]      |
+  | 3   | [$ /]               | 12  | [$ ^]          | 21    | [$ 5]      |
+  | 4   | [$ \\\\]            | 13  | [$ &]          | 22    | [$ 6]      |
+  | 5   | [$ ~]               | 14  | [$ *]          | 23    | [$ 7]      |
+  | 6   | [$ #]               | 15  | [$ \\\\\\|]    | 24    | [$ 8]      |
+  | 7   | [$ $]               | 16  | [$ 0]          | 25    | [$ 9]      |
+  | 8   | [$ \\\\t]           | 17  | [$ 1]          | 26    | [$ ;]      |
+  |     |                     |     |                | 27–47 | [/ sticky] |
   |~ Three-page digit and symbol code points
 
   Page switching: [$ 110] = jump +2 pages (mod 3), [$ 111] = jump +1 page (mod 3)
@@ -312,12 +312,12 @@ body:prose = >`
 
   #### Binary modes [# binary-modes]
 
-  | Mode | Meaning |
-  | <-- | <-- |
-  | [$ 0] | Raw binary only |
-  | [$ 1] | Binary with exact UTF-8 source text |
+  | Mode  | Meaning                              |
+  | <--   | <--                                  |
+  | [$ 0] | Raw binary only                      |
+  | [$ 1] | Binary with exact UTF-8 source text  |
   | [$ 2] | Binary with exact base64 source text |
-  | [$ 3] | Reserved — decoders must reject |
+  | [$ 3] | Reserved — decoders must reject      |
   |~ Neon binary modes
 
   Modes [$ 1] and [$ 2] are [* text-backed binary segments]. They store both:
@@ -515,13 +515,13 @@ body:prose = >`
 
   The entry encoding determines the logical file kind:
 
-  | Encoding | Logical kind | Payload interpretation |
-  | <-- | <-- | <-- |
-  | [$ raw] | binary | Raw binary bytes |
-  | [$ utf-8] | text | UTF-8 text bytes |
-  | [$ 2p6b-gp] | text | 2-page packed text bitstream |
-  | [$ 2p6b-aeon] | text | AEON-optimized 2-page packed text bitstream |
-  | [$ 3p6b] | text | 3-page packed text bitstream |
+  | Encoding      | Logical kind | Payload interpretation                      |
+  | <--           | <--          | <--                                         |
+  | [$ raw]       | binary       | Raw binary bytes                            |
+  | [$ utf-8]     | text         | UTF-8 text bytes                            |
+  | [$ 2p6b-gp]   | text         | 2-page packed text bitstream                |
+  | [$ 2p6b-aeon] | text         | AEON-optimized 2-page packed text bitstream |
+  | [$ 3p6b]      | text         | 3-page packed text bitstream                |
   |~ Neon entry flag encodings
 
   Folder entries must use kind [$ folder], encoding [$ raw], compression [$ none], and no payload fields. File entries must use kind [$ file]. A file with [$ raw] encoding is binary; a file with any text encoding is text.
@@ -533,10 +533,10 @@ body:prose = >`
 
   ### Entry kinds [# entry-kinds]
 
-  | Kind | Has payload | Description |
-  | <-- | <-- | <-- |
-  | [$ file] | Yes | Raw binary or encoded text, selected by entry encoding |
-  | [$ folder] | No | Structural placeholder; carries name and optional metadata |
+  | Kind       | Has payload | Description                                                |
+  | <--        | <--         | <--                                                        |
+  | [$ file]   | Yes         | Raw binary or encoded text, selected by entry encoding     |
+  | [$ folder] | No          | Structural placeholder; carries name and optional metadata |
   |~ Neon entry kinds
 
   Folder entries carry no data in the payload region. They do not serialize data offset, stored byte length, or decoded bit length.
@@ -590,13 +590,13 @@ body:prose = >`
 
   Entries carry an arbitrary list of key/value metadata pairs (both strings). The format does not define reserved keys, but the [$ @neon/aeon] layer uses the following well-known keys:
 
-  | Key | Used on | Meaning |
-  | <-- | <-- | <-- |
-  | [$ aeon-form] | binary | [$ embed-base64] or [$ inline-base64] |
-  | [$ aeon-entry-key] | binary | The [$ neon-entry:<key>] reference string |
-  | [$ aeon-source-start] | binary | Byte offset of the reference in the primary text |
-  | [$ aeon-source-end] | binary | End byte offset of the reference |
-  | [$ mime] | binary | MIME type hint for the payload |
+  | Key                   | Used on | Meaning                                          |
+  | <--                   | <--     | <--                                              |
+  | [$ aeon-form]         | binary  | [$ embed-base64] or [$ inline-base64]            |
+  | [$ aeon-entry-key]    | binary  | The [$ neon-entry:<key>] reference string        |
+  | [$ aeon-source-start] | binary  | Byte offset of the reference in the primary text |
+  | [$ aeon-source-end]   | binary  | End byte offset of the reference                 |
+  | [$ mime]              | binary  | MIME type hint for the payload                   |
   |~ Neon entry metadata fields
 
   ---
@@ -854,20 +854,20 @@ body:prose = >`
   ~~~$
   +++
 
-  | Feature | Experimental (v0) | Neon v1 |
-  | <-- | <-- | <-- |
-  | Magic | 1 byte ([$ 0x4E]) | 3 bytes ([$ D7 FF 9B] / [$ BB]) or omitted |
-  | Min header (simple) | 2 bytes | 4 bytes (1 byte if omitted) |
-  | Min header (extended) | 4 bytes (v0-ext) | 5 bytes (2 bytes if omitted) |
-  | False-positive risk | 1 in 256 | Zero (contains invalid UTF byte 0xFF) |
-  | Encodings | 4 × 2-bit | 2p6b-gp, 3p6b, utf-8, 2p6b-aeon |
-  | Checksum | CRC-16 | CRC-32 |
-  | Page switching | Latch only | Shift + Latch (2p6b) |
-  | Mixed-case text | 3p6b (same) | 3p6b (dedicated uppercase page) |
-  | AEON optimization | — | 2p6b-aeon (smart-equals combinators) |
-  | Isolated digit cost | 12 bits | 9 bits (2p6b) |
-  | Extensibility | 1-byte dict ID (V0) | Extension bytes (CRC-32, Compression, Custom Maps |
-  |  |  | Preset Dictionaries) |
+  | Feature               | Experimental (v0)   | Neon v1                                           |
+  | <--                   | <--                 | <--                                               |
+  | Magic                 | 1 byte ([$ 0x4E])   | 3 bytes ([$ D7 FF 9B] / [$ BB]) or omitted        |
+  | Min header (simple)   | 2 bytes             | 4 bytes (1 byte if omitted)                       |
+  | Min header (extended) | 4 bytes (v0-ext)    | 5 bytes (2 bytes if omitted)                      |
+  | False-positive risk   | 1 in 256            | Zero (contains invalid UTF byte 0xFF)             |
+  | Encodings             | 4 × 2-bit           | 2p6b-gp, 3p6b, utf-8, 2p6b-aeon                   |
+  | Checksum              | CRC-16              | CRC-32                                            |
+  | Page switching        | Latch only          | Shift + Latch (2p6b)                              |
+  | Mixed-case text       | 3p6b (same)         | 3p6b (dedicated uppercase page)                   |
+  | AEON optimization     | —                   | 2p6b-aeon (smart-equals combinators)              |
+  | Isolated digit cost   | 12 bits             | 9 bits (2p6b)                                     |
+  | Extensibility         | 1-byte dict ID (V0) | Extension bytes (CRC-32, Compression, Custom Maps |
+  |                       |                     | Preset Dictionaries)                              |
   |~ Neon v0 and v1 feature summary
 
   +++document/modules

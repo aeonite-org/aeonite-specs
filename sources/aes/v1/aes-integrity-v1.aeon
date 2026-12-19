@@ -63,17 +63,17 @@ body:prose = >`
 
   The logical integrity input is a map with exactly these fields:
 
-  | Field | Logical value |
-  | <-- | <-- |
-  | [$ integrity] | [$ aes.integrity.v1] |
-  | [$ events] | [$ aes.events.v1] |
-  | [$ profile] | effective non-empty AES profile identifier |
-  | [$ projection] | effective projection identifier, or null for body-only |
-  | [$ ordering] | selected ordering-policy identifier |
-  | [$ scope] | [$ aes.scope.body.v1] or [$ aes.scope.document.v1] |
+  | Field          | Logical value                                                    |
+  | <--            | <--                                                              |
+  | [$ integrity]  | [$ aes.integrity.v1]                                             |
+  | [$ events]     | [$ aes.events.v1]                                                |
+  | [$ profile]    | effective non-empty AES profile identifier                       |
+  | [$ projection] | effective projection identifier, or null for body-only           |
+  | [$ ordering]   | selected ordering-policy identifier                              |
+  | [$ scope]      | [$ aes.scope.body.v1] or [$ aes.scope.document.v1]               |
   | [$ provenance] | [$ aes.provenance.excluded.v1] or [$ aes.provenance.included.v1] |
-  | [$ digest] | [$ sha256] |
-  | [$ records] | policy-produced record sequence |
+  | [$ digest]     | [$ sha256]                                                       |
+  | [$ records]    | policy-produced record sequence                                  |
   |~ AES integrity v1 table 1
 
   Every field is present in the logical input. Carrier omission does not become
@@ -186,12 +186,12 @@ body:prose = >`
 
   The recursive encoding [$ E(value)] is:
 
-  | Logical value | Bytes |
-  | <-- | <-- |
-  | null | [$ n] |
-  | string | [$ s] + decimal UTF-8 byte length + [$ :] + UTF-8 bytes |
-  | list | [$ l] + decimal item count + [$ :] + each item encoded in order |
-  | map | [$ m] + decimal member count + [$ :] + each encoded key then encoded value |
+  | Logical value | Bytes                                                                      |
+  | <--           | <--                                                                        |
+  | null          | [$ n]                                                                      |
+  | string        | [$ s] + decimal UTF-8 byte length + [$ :] + UTF-8 bytes                    |
+  | list          | [$ l] + decimal item count + [$ :] + each item encoded in order            |
+  | map           | [$ m] + decimal member count + [$ :] + each encoded key then encoded value |
   |~ AES integrity v1 table 2
 
   Map keys are strings and are emitted in unsigned UTF-8 byte order. Duplicate
@@ -237,14 +237,14 @@ body:prose = >`
 
   The signature-context map has exactly:
 
-  | Field | Logical value |
-  | <-- | <-- |
-  | [$ signature] | [$ aes.signature.v1] |
-  | [$ integrity] | [$ aes.integrity.v1] |
-  | [$ digest] | [$ sha256] |
-  | [$ hash] | 64-character lowercase digest string |
-  | [$ alg] | exact signature algorithm identifier |
-  | [$ kid] | exact opaque key identifier |
+  | Field         | Logical value                        |
+  | <--           | <--                                  |
+  | [$ signature] | [$ aes.signature.v1]                 |
+  | [$ integrity] | [$ aes.integrity.v1]                 |
+  | [$ digest]    | [$ sha256]                           |
+  | [$ hash]      | 64-character lowercase digest string |
+  | [$ alg]       | exact signature algorithm identifier |
+  | [$ kid]       | exact opaque key identifier          |
   |~ AES integrity v1 table 3
 
   Signature input bytes are:
@@ -302,18 +302,18 @@ body:prose = >`
 
   ## 12. Diagnostics [# 12-diagnostics]
 
-  | Code | Condition |
-  | <-- | <-- |
-  | [$ AES_INTEGRITY_CONTEXT_REQUIRED] | ordering, scope, provenance, or stream context is absent |
-  | [$ AES_INTEGRITY_UNSUPPORTED_CONTRACT] | integrity or event contract is unsupported |
-  | [$ AES_INTEGRITY_UNSUPPORTED_ORDERING] | ordering policy is unknown |
-  | [$ AES_INTEGRITY_UNSUPPORTED_SCOPE] | scope is unknown or unavailable for the projection |
-  | [$ AES_INTEGRITY_UNSUPPORTED_PROVENANCE] | provenance policy is unknown |
-  | [$ AES_INTEGRITY_UNSUPPORTED_DIGEST] | digest identifier is unknown |
-  | [$ AES_INTEGRITY_AMBIGUOUS_CANONICAL_ORDER] | canonical-semantic input repeats an address in one plane |
-  | [$ AES_INTEGRITY_INVALID_LOGICAL_VALUE] | a covered field cannot be represented by the structural mapping |
-  | [$ AES_INTEGRITY_DIGEST_MISMATCH] | supplied and recomputed digests differ |
-  | [$ AES_SIGNATURE_CONTEXT_INVALID] | signature algorithm, key identifier, or digest context is invalid |
+  | Code                                        | Condition                                                         |
+  | <--                                         | <--                                                               |
+  | [$ AES_INTEGRITY_CONTEXT_REQUIRED]          | ordering, scope, provenance, or stream context is absent          |
+  | [$ AES_INTEGRITY_UNSUPPORTED_CONTRACT]      | integrity or event contract is unsupported                        |
+  | [$ AES_INTEGRITY_UNSUPPORTED_ORDERING]      | ordering policy is unknown                                        |
+  | [$ AES_INTEGRITY_UNSUPPORTED_SCOPE]         | scope is unknown or unavailable for the projection                |
+  | [$ AES_INTEGRITY_UNSUPPORTED_PROVENANCE]    | provenance policy is unknown                                      |
+  | [$ AES_INTEGRITY_UNSUPPORTED_DIGEST]        | digest identifier is unknown                                      |
+  | [$ AES_INTEGRITY_AMBIGUOUS_CANONICAL_ORDER] | canonical-semantic input repeats an address in one plane          |
+  | [$ AES_INTEGRITY_INVALID_LOGICAL_VALUE]     | a covered field cannot be represented by the structural mapping   |
+  | [$ AES_INTEGRITY_DIGEST_MISMATCH]           | supplied and recomputed digests differ                            |
+  | [$ AES_SIGNATURE_CONTEXT_INVALID]           | signature algorithm, key identifier, or digest context is invalid |
   |~ AES integrity v1 table 4
 
   ## 13. Conformance [# 13-conformance]

@@ -397,18 +397,18 @@ body:prose = >`
   and native capacity remain separate kinds of evidence. A mutable target always
   remains development evidence, never an immutable snapshot qualification.
 
-  | Limit | CTS baseline | Counting scope |
-  | <-- | --> | <-- |
-  | [$ maxRequestBytes] | 65,536 | Logical request JSON UTF-8, excluding CTS transport framing; reuse known-offset text/structured admission recipes. |
-  | [$ maxRequestDepth] | 32 | Per-path container depth; object/array root at one. |
-  | [$ maxTemporalCharacters] | 1,024 | Each supplied literal or ordinary coordinate before detailed grammar; decoded Unicode scalar values. |
-  | [$ maxInputPieces] | 1,024 | Complete authored expansion or supplied canonical derived set array. |
-  | [$ maxIntermediatePieces] | 1,024 | S reference candidates, even if not physically allocated. |
-  | [$ maxOutputPieces] | 1,024 | Successful exact canonical semantic extent, counted once. |
-  | [$ maxWork] | 2,048 | P + S, independent of early answers or allocation. |
-  | [$ maxFractionDigits] | 256 | Supplied fractions including trailing zeroes, and canonical generated fractions. |
-  | [$ maxOutputCharacters] | 1,024 | Bare materialized literal including its known-offset suffix. |
-  | [$ maxResultBytes] | 262,144 | Complete successful compact envelope, including literal, canonical bundle and all metadata. |
+  | Limit                     | CTS baseline | Counting scope                                                                                                     |
+  | <--                       | -->          | <--                                                                                                                |
+  | [$ maxRequestBytes]       | 65,536       | Logical request JSON UTF-8, excluding CTS transport framing; reuse known-offset text/structured admission recipes. |
+  | [$ maxRequestDepth]       | 32           | Per-path container depth; object/array root at one.                                                                |
+  | [$ maxTemporalCharacters] | 1,024        | Each supplied literal or ordinary coordinate before detailed grammar; decoded Unicode scalar values.               |
+  | [$ maxInputPieces]        | 1,024        | Complete authored expansion or supplied canonical derived set array.                                               |
+  | [$ maxIntermediatePieces] | 1,024        | S reference candidates, even if not physically allocated.                                                          |
+  | [$ maxOutputPieces]       | 1,024        | Successful exact canonical semantic extent, counted once.                                                          |
+  | [$ maxWork]               | 2,048        | P + S, independent of early answers or allocation.                                                                 |
+  | [$ maxFractionDigits]     | 256          | Supplied fractions including trailing zeroes, and canonical generated fractions.                                   |
+  | [$ maxOutputCharacters]   | 1,024        | Bare materialized literal including its known-offset suffix.                                                       |
+  | [$ maxResultBytes]        | 262,144      | Complete successful compact envelope, including literal, canonical bundle and all metadata.                        |
   |~ Explicit per-operation CTS resource settings, not native defaults
 
   Character limits count decoded Unicode scalars; byte limits count logical UTF-8.

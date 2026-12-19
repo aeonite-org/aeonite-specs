@@ -80,9 +80,9 @@ body:prose = >`
 
   ### Toggle → JSON Boolean [# toggle-json-boolean]
 
-  | AEON | JSON |
-  | <-- | <-- |
-  | [$ yes], [$ on] | [$ true] |
+  | AEON            | JSON      |
+  | <--             | <--       |
+  | [$ yes], [$ on] | [$ true]  |
   | [$ no], [$ off] | [$ false] |
   |~ Toggle-to-JSON boolean mapping
 
@@ -296,12 +296,12 @@ body:prose = >`
 
   ## Error Model [# error-model]
 
-  | Error | Condition |
-  | <-- | <-- |
-  | SyntaxError | Invalid AEON |
-  | ReferenceError | Unresolved reference |
-  | SchemaError | Cannot represent in JSON |
-  | JSONProfileError | Domain constraint violation |
+  | Error                            | Condition                                                 |
+  | <--                              | <--                                                       |
+  | SyntaxError                      | Invalid AEON                                              |
+  | ReferenceError                   | Unresolved reference                                      |
+  | SchemaError                      | Cannot represent in JSON                                  |
+  | JSONProfileError                 | Domain constraint violation                               |
   | [$ FINALIZE_JSON_PROFILE_SYMBOL] | symbolic literal cannot be represented losslessly in JSON |
   |~ AEON JSON profile errors
 `

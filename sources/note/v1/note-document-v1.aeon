@@ -45,22 +45,22 @@ body:prose = >`
   below. Value tags are 7–27, 30 and 48–51, subject to binary ownership below.
   All numeric tags and field orders refer to section 2 of the wire specification.
 
-  | Owner | Allowed children |
-  | <-- | <-- |
-  | Document 1 | Optional header 2 and body bindings 4 |
-  | Header 2 | Fields 3 |
-  | Field 3 | One value, including a typed wrapper for field metadata |
-  | Binding 4 and typed value 7 | Attributes 5 and one value |
-  | Attribute entry 5 | One attribute 6 |
-  | Attribute 6 | Optional value, nested entries 5 and object member entries 5 |
-  | Address 22 | One SANSA record 31 |
-  | Node 23 | Blocks of entries 5 and ordered child values |
-  | List 24 and tuple 25 | Values |
-  | Object 26 | Bindings 4 |
-  | Reference 27 | Key 28, index 29 or attribute segment 47 |
-  | SANSA 31 | Selectors 32–42 and optional qualifier expression 43 |
-  | Expression 43 | Terms 44 |
-  | Term 44 | Parameters and grouped parameters are terms 44. Arguments are numbers 8, tokens 45 or quoted text 46 |
+  | Owner                       | Allowed children                                                                                     |
+  | <--                         | <--                                                                                                  |
+  | Document 1                  | Optional header 2 and body bindings 4                                                                |
+  | Header 2                    | Fields 3                                                                                             |
+  | Field 3                     | One value, including a typed wrapper for field metadata                                              |
+  | Binding 4 and typed value 7 | Attributes 5 and one value                                                                           |
+  | Attribute entry 5           | One attribute 6                                                                                      |
+  | Attribute 6                 | Optional value, nested entries 5 and object member entries 5                                         |
+  | Address 22                  | One SANSA record 31                                                                                  |
+  | Node 23                     | Blocks of entries 5 and ordered child values                                                         |
+  | List 24 and tuple 25        | Values                                                                                               |
+  | Object 26                   | Bindings 4                                                                                           |
+  | Reference 27                | Key 28, index 29 or attribute segment 47                                                             |
+  | SANSA 31                    | Selectors 32–42 and optional qualifier expression 43                                                 |
+  | Expression 43               | Terms 44                                                                                             |
+  | Term 44                     | Parameters and grouped parameters are terms 44. Arguments are numbers 8, tokens 45 or quoted text 46 |
   |~ Permitted record roles
 
   Each header, body, object and attribute map MUST have unique keys by exact

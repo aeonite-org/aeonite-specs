@@ -133,34 +133,34 @@ body:prose = >`
 
   Value starts include:
 
-  | Start | Value family |
-  | <-- | <-- |
-  | [$ {] | object |
-  | [$ \\[] | list |
-  | [$ (] | tuple |
-  | [$ <] | node |
-  | [$ ~], [$ ~>] | clone or pointer reference |
-  | string token | string |
-  | number-like token | number, infinity, NaN |
-  | [$ !] form | null literal |
-  | boolean/toggle keyword | boolean or toggle |
-  | [$ #], [$ %], [$ $], [$ ^] literal token | hex, radix, encoding, separator literal |
-  | [$ \\|] | symbolic literal through the matching unescaped [$ \\|] |
-  | trimtick opener | trimtick string |
+  | Start                                    | Value family                                            |
+  | <--                                      | <--                                                     |
+  | [$ {]                                    | object                                                  |
+  | [$ \\[]                                  | list                                                    |
+  | [$ (]                                    | tuple                                                   |
+  | [$ <]                                    | node                                                    |
+  | [$ ~], [$ ~>]                            | clone or pointer reference                              |
+  | string token                             | string                                                  |
+  | number-like token                        | number, infinity, NaN                                   |
+  | [$ !] form                               | null literal                                            |
+  | boolean/toggle keyword                   | boolean or toggle                                       |
+  | [$ #], [$ %], [$ $], [$ ^] literal token | hex, radix, encoding, separator literal                 |
+  | [$ \\|]                                  | symbolic literal through the matching unescaped [$ \\|] |
+  | trimtick opener                          | trimtick string                                         |
   |~ AEON value-start dispatch
 
   An identifier by itself is not a value. Use a reference marker for reference values.
 
   ## 6. Container Flow Matrix [# container-flow-matrix]
 
-  | Context | Entry form | Separators | Close | Attribute rule |
-  | <-- | <-- | <-- | <-- | <-- |
-  | Document | [$ Binding] | comma or newline | EOF | attributes attach to binding head |
-  | Object | [$ Binding] | comma or newline | [$ }] | attributes attach to member binding head |
-  | List | [$ Value] or [$ TypedValue] | comma or newline | [$ \\]] | no floating binding head |
-  | Tuple | [$ Value] or [$ TypedValue] | comma or newline | [$ )] | no floating binding head |
-  | Node children | [$ Value] or [$ TypedValue] | comma or newline | [$ )] then [$ >] | node head attributes appear before children |
-  | Attribute map | [$ AttributeEntry] | comma or newline | [$ }] | nested entry head allowed only once and policy-limited |
+  | Context       | Entry form                  | Separators       | Close            | Attribute rule                                         |
+  | <--           | <--                         | <--              | <--              | <--                                                    |
+  | Document      | [$ Binding]                 | comma or newline | EOF              | attributes attach to binding head                      |
+  | Object        | [$ Binding]                 | comma or newline | [$ }]            | attributes attach to member binding head               |
+  | List          | [$ Value] or [$ TypedValue] | comma or newline | [$ \\]]          | no floating binding head                               |
+  | Tuple         | [$ Value] or [$ TypedValue] | comma or newline | [$ )]            | no floating binding head                               |
+  | Node children | [$ Value] or [$ TypedValue] | comma or newline | [$ )] then [$ >] | node head attributes appear before children            |
+  | Attribute map | [$ AttributeEntry]          | comma or newline | [$ }]            | nested entry head allowed only once and policy-limited |
   |~ AEON container parsing contexts
 
   Object attachment examples:
@@ -207,13 +207,13 @@ body:prose = >`
 
   Comments are not values or bindings. Comment delimiters and non-newline payload characters do not create separators. Physical LF newlines inside plain or structured block comments count wherever newline separators are allowed.
 
-  | Surface | Lexer/parser role | Grammar effect |
-  | <-- | <-- | <-- |
-  | spaces/tabs | layout trivia | never separate two same-line bindings by themselves |
-  | newline | structural token when enabled | separator only in contexts that consume newline |
-  | line comment | comment/trivia | ends at newline; surrounding grammar still decides separation |
-  | block comment | comment/trivia | may span newlines that retain layout/separator significance; does not become a value |
-  | structured comment channel | annotation side channel | attachment rules do not redefine syntax |
+  | Surface                    | Lexer/parser role             | Grammar effect                                                                       |
+  | <--                        | <--                           | <--                                                                                  |
+  | spaces/tabs                | layout trivia                 | never separate two same-line bindings by themselves                                  |
+  | newline                    | structural token when enabled | separator only in contexts that consume newline                                      |
+  | line comment               | comment/trivia                | ends at newline; surrounding grammar still decides separation                        |
+  | block comment              | comment/trivia                | may span newlines that retain layout/separator significance; does not become a value |
+  | structured comment channel | annotation side channel       | attachment rules do not redefine syntax                                              |
   |~ Comment and trivia grammar effects
 
   Examples:
@@ -233,17 +233,17 @@ body:prose = >`
 
   ## 10. Ambiguity Checklist [# ambiguity-checklist]
 
-  | Ambiguity | Legal form | Illegal form | Expected diagnostic |
-  | <-- | <-- | <-- | <-- |
-  | duplicate top-level key | distinct top-level keys | [$ a=1\\\\na=2] | [$ DUPLICATE_KEY] |
-  | duplicate object member key | distinct member keys | [$ x={a=1,a=2}] | [$ DUPLICATE_KEY] |
-  | duplicate attribute key | distinct attribute keys | [$ a@{x=1,x=2}=3] | [$ DUPLICATE_KEY] |
-  | object vs member attribute | [$ x@{m=1}={k=2}] or [$ x={k@{m=1}=2}] | [$ x={@{m=1} k=2}] | [$ SYNTAX_ERROR] |
-  | nested vs repeated attribute head | [$ a@{x@{y=1}=2}=3] | [$ a@{x@{y=1}@{z=2}=3}=4] | [$ SYNTAX_ERROR] |
-  | binding attribute order | [$ a@{x=1}:int=2] | [$ a:int@{x=1}=2] | [$ SYNTAX_ERROR] |
-  | node attribute order | [$ <tag@{x=1}:node>] | [$ <tag:node@{x=1}>] | [$ SYNTAX_ERROR] |
-  | typed anonymous context | [$ a=\\[:int=1\\]] | [$ a=:int=1] | [$ SYNTAX_ERROR] |
-  | space-only separation | [$ a=1\\\\nb=2] or [$ a=1,b=2] | [$ a=1 b=2] | [$ SYNTAX_ERROR] |
+  | Ambiguity                         | Legal form                             | Illegal form              | Expected diagnostic |
+  | <--                               | <--                                    | <--                       | <--                 |
+  | duplicate top-level key           | distinct top-level keys                | [$ a=1\\\\na=2]           | [$ DUPLICATE_KEY]   |
+  | duplicate object member key       | distinct member keys                   | [$ x={a=1,a=2}]           | [$ DUPLICATE_KEY]   |
+  | duplicate attribute key           | distinct attribute keys                | [$ a@{x=1,x=2}=3]         | [$ DUPLICATE_KEY]   |
+  | object vs member attribute        | [$ x@{m=1}={k=2}] or [$ x={k@{m=1}=2}] | [$ x={@{m=1} k=2}]        | [$ SYNTAX_ERROR]    |
+  | nested vs repeated attribute head | [$ a@{x@{y=1}=2}=3]                    | [$ a@{x@{y=1}@{z=2}=3}=4] | [$ SYNTAX_ERROR]    |
+  | binding attribute order           | [$ a@{x=1}:int=2]                      | [$ a:int@{x=1}=2]         | [$ SYNTAX_ERROR]    |
+  | node attribute order              | [$ <tag@{x=1}:node>]                   | [$ <tag:node@{x=1}>]      | [$ SYNTAX_ERROR]    |
+  | typed anonymous context           | [$ a=\\[:int=1\\]]                     | [$ a=:int=1]              | [$ SYNTAX_ERROR]    |
+  | space-only separation             | [$ a=1\\\\nb=2] or [$ a=1,b=2]         | [$ a=1 b=2]               | [$ SYNTAX_ERROR]    |
   |~ Table 1: AEON grammar ambiguities and expected diagnostics
 
   These examples should remain mirrored by implementation tests or CTS cases when the behavior is normative.

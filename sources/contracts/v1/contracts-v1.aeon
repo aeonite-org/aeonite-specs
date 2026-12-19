@@ -89,68 +89,68 @@ body:prose = >`
 
   Canonical top-level keys for a profile contract:
 
-  | Key | Required | Type | Meaning |
-  | <-- | <-- | <-- | <-- |
-  | [$ profile_id] | yes | string | contract identifier |
-  | [$ profile_version] | yes | string | semver for the published artifact |
-  | [$ core_id] | yes | string | target Core specification line |
-  | [$ description] | no | string | human-readable summary |
-  | [$ mode_default] | no | string | published default mode |
-  | [$ datatype_policy_default] | no | string | published default datatype policy |
-  | [$ collections] | yes | object<string, collection> | normative GP semantics for collection shapes |
-  | [$ containers] | yes | object<string, container> | normative GP semantics for object/node shapes |
-  | [$ datatype_semantics] | yes | object<string, datatype semantics> | normative GP semantics for datatype-family interpretations |
-  | [$ generic_admission] | no | object | profile-owned admission rules for generic datatype claims |
-  | [$ capabilities] | yes | object<string, boolean> | required processor support for GP profile claims |
+  | Key                         | Required | Type                               | Meaning                                                    |
+  | <--                         | <--      | <--                                | <--                                                        |
+  | [$ profile_id]              | yes      | string                             | contract identifier                                        |
+  | [$ profile_version]         | yes      | string                             | semver for the published artifact                          |
+  | [$ core_id]                 | yes      | string                             | target Core specification line                             |
+  | [$ description]             | no       | string                             | human-readable summary                                     |
+  | [$ mode_default]            | no       | string                             | published default mode                                     |
+  | [$ datatype_policy_default] | no       | string                             | published default datatype policy                          |
+  | [$ collections]             | yes      | object<string, collection>         | normative GP semantics for collection shapes               |
+  | [$ containers]              | yes      | object<string, container>          | normative GP semantics for object/node shapes              |
+  | [$ datatype_semantics]      | yes      | object<string, datatype semantics> | normative GP semantics for datatype-family interpretations |
+  | [$ generic_admission]       | no       | object                             | profile-owned admission rules for generic datatype claims  |
+  | [$ capabilities]            | yes      | object<string, boolean>            | required processor support for GP profile claims           |
   |~ Profile contract top-level keys
 
   [$ collection] records use these canonical keys:
 
-  | Key | Required | Type | Meaning |
-  | <-- | <-- | <-- | <-- |
-  | [$ ordered] | yes | boolean | whether family semantics treat element order as meaningful |
-  | [$ heterogeneous] | yes | boolean | whether elements may have different value/datatype shapes |
-  | [$ unique] | yes | boolean | whether duplicate elements are disallowed by the family |
-  | [$ fixed_length] | yes | boolean | whether arity is intrinsic to the family |
+  | Key               | Required | Type    | Meaning                                                    |
+  | <--               | <--      | <--     | <--                                                        |
+  | [$ ordered]       | yes      | boolean | whether family semantics treat element order as meaningful |
+  | [$ heterogeneous] | yes      | boolean | whether elements may have different value/datatype shapes  |
+  | [$ unique]        | yes      | boolean | whether duplicate elements are disallowed by the family    |
+  | [$ fixed_length]  | yes      | boolean | whether arity is intrinsic to the family                   |
   |~ Profile collection record keys
 
   [$ container] records use shape-specific canonical keys.
 
   For [$ object]:
 
-  | Key | Required | Type | Meaning |
-  | <-- | <-- | <-- | <-- |
-  | [$ ordered] | yes | boolean | whether member order is semantically significant |
-  | [$ heterogeneous] | yes | boolean | whether member values may have different value shapes |
-  | [$ unique_keys] | yes | boolean | whether member keys are unique within one object scope |
+  | Key               | Required | Type    | Meaning                                                |
+  | <--               | <--      | <--     | <--                                                    |
+  | [$ ordered]       | yes      | boolean | whether member order is semantically significant       |
+  | [$ heterogeneous] | yes      | boolean | whether member values may have different value shapes  |
+  | [$ unique_keys]   | yes      | boolean | whether member keys are unique within one object scope |
   |~ Object collection fields
 
   For [$ node]:
 
-  | Key | Required | Type | Meaning |
-  | <-- | <-- | <-- | <-- |
-  | [$ ordered] | yes | boolean | whether child order is semantically significant |
-  | [$ heterogeneous] | yes | boolean | whether children may have different value shapes |
-  | [$ unique_attributes] | yes | boolean | whether attribute keys are unique within one attribute block |
-  | [$ mixed_content] | yes | boolean | whether children may mix scalar and structural value shapes |
+  | Key                   | Required | Type    | Meaning                                                      |
+  | <--                   | <--      | <--     | <--                                                          |
+  | [$ ordered]           | yes      | boolean | whether child order is semantically significant              |
+  | [$ heterogeneous]     | yes      | boolean | whether children may have different value shapes             |
+  | [$ unique_attributes] | yes      | boolean | whether attribute keys are unique within one attribute block |
+  | [$ mixed_content]     | yes      | boolean | whether children may mix scalar and structural value shapes  |
   |~ Node collection fields
 
   [$ capabilities] records use these canonical keys:
 
-  | Key | Required | Type | Meaning |
-  | <-- | <-- | <-- | <-- |
-  | [$ references] | yes | boolean | whether reference syntax support is required |
-  | [$ clones] | yes | boolean | whether clone-reference support is required |
+  | Key            | Required | Type    | Meaning                                      |
+  | <--            | <--      | <--     | <--                                          |
+  | [$ references] | yes      | boolean | whether reference syntax support is required |
+  | [$ clones]     | yes      | boolean | whether clone-reference support is required  |
   |~ Profile capability record keys
 
   [$ datatype_semantics] records use these canonical keys:
 
-  | Key | Required | Type | Meaning |
-  | <-- | <-- | <-- | <-- |
-  | [$ literal_family] | yes | string | AES literal family to which the datatype semantics apply |
-  | [$ clarifiers] | yes | string | profile-owned clarifier validation and interpretation: [$ none], [$ radix_base], [$ separator_chars], or [$ encoding_name] |
-  | [$ alias_of] | no | string | canonical datatype family when this entry is an alias |
-  | [$ equivalent_to] | no | string | canonical datatype expression for fixed-shape aliases |
+  | Key                | Required | Type   | Meaning                                                                                                                    |
+  | <--                | <--      | <--    | <--                                                                                                                        |
+  | [$ literal_family] | yes      | string | AES literal family to which the datatype semantics apply                                                                   |
+  | [$ clarifiers]     | yes      | string | profile-owned clarifier validation and interpretation: [$ none], [$ radix_base], [$ separator_chars], or [$ encoding_name] |
+  | [$ alias_of]       | no       | string | canonical datatype family when this entry is an alias                                                                      |
+  | [$ equivalent_to]  | no       | string | canonical datatype expression for fixed-shape aliases                                                                      |
   |~ Datatype-semantics record keys
 
   Datatype clarifier syntax itself remains a Core transport property. The
@@ -168,13 +168,13 @@ body:prose = >`
   generic admission rules alongside the effective datatype policy and the
   separate clarifier rules in [$ datatype_semantics].
 
-  | Key | Type | GP meaning |
-  | <-- | <-- | <-- |
-  | [$ reserved_datatypes] | list<string> | closed list of reserved datatype names that admit generic arguments |
-  | [$ custom_labels] | boolean | permits generic arguments on custom labels admitted by the effective datatype policy |
-  | [$ custom_value_kinds] | list<string> | closed list of value kinds permitted for an assigned custom generic annotation, evaluated on the value reached through a reference when applicable |
-  | [$ node_head_datatypes] | list<string> | closed list of datatype names that admit generic arguments on a node head |
-  | [$ binding_node_reserved_arguments] | list<string> | closed list of reserved datatype names permitted as immediate arguments of a binding-side [$ node] annotation |
+  | Key                                 | Type         | GP meaning                                                                                                                                         |
+  | <--                                 | <--          | <--                                                                                                                                                |
+  | [$ reserved_datatypes]              | list<string> | closed list of reserved datatype names that admit generic arguments                                                                                |
+  | [$ custom_labels]                   | boolean      | permits generic arguments on custom labels admitted by the effective datatype policy                                                               |
+  | [$ custom_value_kinds]              | list<string> | closed list of value kinds permitted for an assigned custom generic annotation, evaluated on the value reached through a reference when applicable |
+  | [$ node_head_datatypes]             | list<string> | closed list of datatype names that admit generic arguments on a node head                                                                          |
+  | [$ binding_node_reserved_arguments] | list<string> | closed list of reserved datatype names permitted as immediate arguments of a binding-side [$ node] annotation                                      |
   |~ GP generic admission record keys
 
   GP admits custom datatype arguments alongside the listed reserved arguments
@@ -302,14 +302,14 @@ body:prose = >`
 
   Canonical top-level keys for a schema contract:
 
-  | Key | Required | Type | Meaning |
-  | <-- | <-- | <-- | <-- |
-  | [$ schema_id] | yes | string | contract identifier |
-  | [$ schema_version] | yes | string | semver for the published artifact |
-  | [$ rules] | yes | list | schema rule list consumed by AEOS |
-  | [$ world] | no | [$ open] or [$ closed] | schema-wide unexpected-binding policy |
-  | [$ datatype_allowlist] | no | list<string> | allowed datatype labels for schema-side datatype constraints |
-  | [$ datatype_rules] | no | object<string, constraints> | datatype-wide GP semantics keyed by datatype base label |
+  | Key                    | Required | Type                        | Meaning                                                      |
+  | <--                    | <--      | <--                         | <--                                                          |
+  | [$ schema_id]          | yes      | string                      | contract identifier                                          |
+  | [$ schema_version]     | yes      | string                      | semver for the published artifact                            |
+  | [$ rules]              | yes      | list                        | schema rule list consumed by AEOS                            |
+  | [$ world]              | no       | [$ open] or [$ closed]      | schema-wide unexpected-binding policy                        |
+  | [$ datatype_allowlist] | no       | list<string>                | allowed datatype labels for schema-side datatype constraints |
+  | [$ datatype_rules]     | no       | object<string, constraints> | datatype-wide GP semantics keyed by datatype base label      |
   |~ Schema contract top-level keys
 
   Rules:
@@ -395,15 +395,15 @@ body:prose = >`
 
   Registry entry keys:
 
-  | Key | Required | Type | Meaning |
-  | <-- | <-- | <-- | <-- |
-  | [$ id] | yes | string | contract identifier |
-  | [$ kind] | yes | [$ profile] or [$ schema] | contract kind |
-  | [$ version] | yes | string | artifact semver |
-  | [$ path] | yes | string | trusted artifact path |
-  | [$ sha256] | yes | string | integrity hash for the target artifact |
-  | [$ status] | yes | [$ active] or [$ deprecated] | publication state |
-  | [$ compat] | no | object | optional compatibility metadata |
+  | Key         | Required | Type                         | Meaning                                |
+  | <--         | <--      | <--                          | <--                                    |
+  | [$ id]      | yes      | string                       | contract identifier                    |
+  | [$ kind]    | yes      | [$ profile] or [$ schema]    | contract kind                          |
+  | [$ version] | yes      | string                       | artifact semver                        |
+  | [$ path]    | yes      | string                       | trusted artifact path                  |
+  | [$ sha256]  | yes      | string                       | integrity hash for the target artifact |
+  | [$ status]  | yes      | [$ active] or [$ deprecated] | publication state                      |
+  | [$ compat]  | no       | object                       | optional compatibility metadata        |
   |~ Canonical registry entry keys
 
   ## 9. Resolution Algorithm [# resolution-algorithm]

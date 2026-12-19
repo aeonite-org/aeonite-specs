@@ -139,10 +139,10 @@ body:prose = >`
 
   In v1, AEON Core distinguishes two ordered sequence value kinds:
 
-  | Surface | AES Value Kind | Description |
-  | <-- | <-- | <-- |
-  | [$ \\[...\\]] | [$ ListNode] | Homogeneous-element intent |
-  | [$ (...)] | [$ TupleLiteral] | Positional/arity intent |
+  | Surface       | AES Value Kind   | Description                |
+  | <--           | <--              | <--                        |
+  | [$ \\[...\\]] | [$ ListNode]     | Homogeneous-element intent |
+  | [$ (...)]     | [$ TupleLiteral] | Positional/arity intent    |
   |~ AEON sequence surfaces and AES value kinds
 
   These MUST NOT be normalized or collapsed into a single kind by AEON Core.

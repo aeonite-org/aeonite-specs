@@ -376,11 +376,11 @@ body:prose = >`
 
   ## Document Structure Summary [# document-structure-summary]
 
-  | Component | Purpose |
-  | <-- | <-- |
-  | Header | Identity & intent |
-  | Body | Meaning |
-  | Envelope | Integrity |
+  | Component         | Purpose                             |
+  | <--               | <--                                 |
+  | Header            | Identity & intent                   |
+  | Body              | Meaning                             |
+  | Envelope          | Integrity                           |
   | Annotation Stream | Parallel structured comment records |
   |~ AEON document structure components
 `

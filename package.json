@@ -1,0 +1,15 @@
+{
+  "name": "aeonite-specs",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "format:tables": "node scripts/format-and-tables.mjs --write",
+    "check:tables": "node scripts/format-and-tables.mjs --check"
+  },
+  "devDependencies": {
+    "@altopelago/aeon-sdk": "0.18.1",
+    "and-core": "https://codeload.github.com/AltoPelago/and-core/tar.gz/1df3b3c94fefaf11704df3d93ec1cfb01ec85042",
+    "string-width": "7.2.0"
+  }
+}

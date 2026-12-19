@@ -105,11 +105,11 @@ body:prose = >`
   
   Examples:
   
-  | Value | Bytes |
-  | --> | --- |
-  | [$ 0] | [$ 00] |
-  | [$ 1] | [$ 01] |
-  | [$ 127] | [$ 7F] |
+  | Value   | Bytes     |
+  | -->     | ---       |
+  | [$ 0]   | [$ 00]    |
+  | [$ 1]   | [$ 01]    |
+  | [$ 127] | [$ 7F]    |
   | [$ 128] | [$ 80 01] |
   | [$ 255] | [$ FF 01] |
   |~ Canonical unsigned LEB128 examples
@@ -186,11 +186,11 @@ body:prose = >`
   
   One mandatory context-control byte immediately follows the preamble:
   
-  | Bit | Meaning when one |
-  | --> | --- |
-  | [$ 0] | an explicit profile string follows |
-  | [$ 1] | an explicit projection string follows after profile, when present |
-  | [$ 2]-[$ 7] | reserved; MUST be zero |
+  | Bit         | Meaning when one                                                  |
+  | -->         | ---                                                               |
+  | [$ 0]       | an explicit profile string follows                                |
+  | [$ 1]       | an explicit projection string follows after profile, when present |
+  | [$ 2]-[$ 7] | reserved; MUST be zero                                            |
   |~ Film v1 stream-context control bits
   
   When bit [$ 0] is zero, the effective profile is [$ aes.complete.v1]. When bit [$ 1]
@@ -255,14 +255,14 @@ body:prose = >`
   
   ### 5.1 Record control [# 51-record-control]
   
-  | Bit | Meaning when one |
-  | --> | --- |
-  | [$ 0] | address maps to logical [$ header]; otherwise it maps to [$ path] |
-  | [$ 1] | datatype descriptor is present |
-  | [$ 2] | identity is present |
-  | [$ 3] | origin is present |
-  | [$ 4] | span is present |
-  | [$ 5]-[$ 7] | reserved; MUST be zero |
+  | Bit         | Meaning when one                                                  |
+  | -->         | ---                                                               |
+  | [$ 0]       | address maps to logical [$ header]; otherwise it maps to [$ path] |
+  | [$ 1]       | datatype descriptor is present                                    |
+  | [$ 2]       | identity is present                                               |
+  | [$ 3]       | origin is present                                                 |
+  | [$ 4]       | span is present                                                   |
+  | [$ 5]-[$ 7] | reserved; MUST be zero                                            |
   |~ Film v1 record-control bits
   
   Span presence requires origin presence. The control byte does not select AES
@@ -305,32 +305,32 @@ body:prose = >`
   Film kind codes are local to this wire version. They preserve the corresponding
   [$ aes.events.v1] kind exactly.
   
-  | Code | AES kind | Value |
-  | --> | --- | --- |
-  | [$ 01] | [$ StringLiteral] | required |
-  | [$ 02] | [$ NumberLiteral] | required |
-  | [$ 03] | [$ InfinityLiteral] | required |
-  | [$ 04] | [$ NaNLiteral] | required |
-  | [$ 05] | [$ NullLiteral] | required |
-  | [$ 06] | [$ BooleanLiteral] | required |
-  | [$ 07] | [$ ToggleLiteral] | required |
-  | [$ 08] | [$ HexLiteral] | required |
-  | [$ 09] | [$ RadixLiteral] | required |
-  | [$ 0A] | [$ EncodingLiteral] | required |
-  | [$ 0B] | [$ SeparatorLiteral] | required |
+  | Code   | AES kind                | Value    |
+  | -->    | ---                     | ---      |
+  | [$ 01] | [$ StringLiteral]       | required |
+  | [$ 02] | [$ NumberLiteral]       | required |
+  | [$ 03] | [$ InfinityLiteral]     | required |
+  | [$ 04] | [$ NaNLiteral]          | required |
+  | [$ 05] | [$ NullLiteral]         | required |
+  | [$ 06] | [$ BooleanLiteral]      | required |
+  | [$ 07] | [$ ToggleLiteral]       | required |
+  | [$ 08] | [$ HexLiteral]          | required |
+  | [$ 09] | [$ RadixLiteral]        | required |
+  | [$ 0A] | [$ EncodingLiteral]     | required |
+  | [$ 0B] | [$ SeparatorLiteral]    | required |
   | [$ 0C] | [$ SansaAddressLiteral] | required |
-  | [$ 0D] | [$ DateLiteral] | required |
-  | [$ 0E] | [$ TimeLiteral] | required |
-  | [$ 0F] | [$ DateTimeLiteral] | required |
-  | [$ 10] | [$ WTCDateTimeLiteral] | required |
-  | [$ 11] | [$ ObjectNode] | omitted |
-  | [$ 12] | [$ ListNode] | omitted |
-  | [$ 13] | [$ TupleLiteral] | omitted |
-  | [$ 14] | [$ NodeLiteral] | omitted |
-  | [$ 15] | [$ NodeHead] | required |
-  | [$ 16] | [$ CloneReference] | required |
-  | [$ 17] | [$ PointerReference] | required |
-  | [$ 18] | [$ SymbolicLiteral] | required |
+  | [$ 0D] | [$ DateLiteral]         | required |
+  | [$ 0E] | [$ TimeLiteral]         | required |
+  | [$ 0F] | [$ DateTimeLiteral]     | required |
+  | [$ 10] | [$ WTCDateTimeLiteral]  | required |
+  | [$ 11] | [$ ObjectNode]          | omitted  |
+  | [$ 12] | [$ ListNode]            | omitted  |
+  | [$ 13] | [$ TupleLiteral]        | omitted  |
+  | [$ 14] | [$ NodeLiteral]         | omitted  |
+  | [$ 15] | [$ NodeHead]            | required |
+  | [$ 16] | [$ CloneReference]      | required |
+  | [$ 17] | [$ PointerReference]    | required |
+  | [$ 18] | [$ SymbolicLiteral]     | required |
   |~ Film v1 kind-code mapping
   
   Code [$ 00] and codes [$ 19] through [$ FF] are unassigned and invalid in Film v1. A
@@ -350,10 +350,10 @@ body:prose = >`
   separately identified contexts, and durable writers still require the
   release and deployment gates below.
 
-  | Code | AES kind | Kind-dependent payload |
-  | --> | --- | --- |
-  | [$ 14] | retired | invalid |
-  | [$ 15] | retired | invalid |
+  | Code   | AES kind        | Kind-dependent payload  |
+  | -->    | ---             | ---                     |
+  | [$ 14] | retired         | invalid                 |
+  | [$ 15] | retired         | invalid                 |
   | [$ 19] | [$ NodeLiteral] | required [$ tag:string] |
   |~ Revised node mapping
 
@@ -623,11 +623,11 @@ body:prose = >`
   
   Film v1 additionally defines these format-local counters:
   
-  | Counter | Measurement |
-  | --- | --- |
-  | [$ max_input_bytes] | bytes in one standalone Film stream |
-  | [$ max_record_bytes] | bytes in one record payload |
-  | [$ max_field_bytes] | bytes in one length-delimited field |
+  | Counter                | Measurement                                       |
+  | ---                    | ---                                               |
+  | [$ max_input_bytes]    | bytes in one standalone Film stream               |
+  | [$ max_record_bytes]   | bytes in one record payload                       |
+  | [$ max_field_bytes]    | bytes in one length-delimited field               |
   | [$ max_buffered_bytes] | bytes retained internally by an incremental codec |
   |~ Film v1 format-local counters
   
@@ -652,11 +652,11 @@ body:prose = >`
   The proposed AltoPelago defaults for a future limits-file revision that claims
   Film support are:
   
-  | Counter | Value |
-  | --- | --> |
-  | [$ max_input_bytes] | [$ 67108864 bytes] |
-  | [$ max_record_bytes] | [$ 16777216 bytes] |
-  | [$ max_field_bytes] | [$ 4194304 bytes] |
+  | Counter                | Value              |
+  | ---                    | -->                |
+  | [$ max_input_bytes]    | [$ 67108864 bytes] |
+  | [$ max_record_bytes]   | [$ 16777216 bytes] |
+  | [$ max_field_bytes]    | [$ 4194304 bytes]  |
   | [$ max_buffered_bytes] | [$ 16777216 bytes] |
   |~ Proposed AltoPelago Film limit defaults
   
@@ -768,19 +768,19 @@ body:prose = >`
   Implementations may expose more specific internal causes while mapping them to
   these format-level categories:
   
-  | Code | Condition |
-  | --- | --- |
-  | [$ FILM_INVALID_PREAMBLE] | preamble bytes or Film version are unsupported |
-  | [$ FILM_TRUNCATED] | final input ends inside a required integer, field, context, descriptor, or record |
-  | [$ FILM_NONCANONICAL] | a decodable physical value uses a forbidden alternate spelling or order |
-  | [$ FILM_INTEGER_OVERFLOW] | an integer exceeds the Film [$ u64] domain or host-safe range |
-  | [$ FILM_INVALID_UTF8] | a declared string is not valid UTF-8 |
-  | [$ FILM_INVALID_CONTEXT] | context bits, declaration presence, or context value shape is invalid |
-  | [$ FILM_INVALID_RECORD] | record-control bits, prohibited field presence, origin, or span shape is invalid |
-  | [$ FILM_INVALID_KIND] | kind code is unassigned or cannot determine the value contract |
-  | [$ FILM_INVALID_DATATYPE] | datatype base name, count agreement, tag, or structural shape is invalid |
-  | [$ FILM_INVALID_EXTENSION] | an extension name does not match the Film v1 extension-name grammar |
-  | [$ FILM_LIMIT_EXCEEDED] | a caller-selected Film format counter is exceeded |
+  | Code                       | Condition                                                                         |
+  | ---                        | ---                                                                               |
+  | [$ FILM_INVALID_PREAMBLE]  | preamble bytes or Film version are unsupported                                    |
+  | [$ FILM_TRUNCATED]         | final input ends inside a required integer, field, context, descriptor, or record |
+  | [$ FILM_NONCANONICAL]      | a decodable physical value uses a forbidden alternate spelling or order           |
+  | [$ FILM_INTEGER_OVERFLOW]  | an integer exceeds the Film [$ u64] domain or host-safe range                     |
+  | [$ FILM_INVALID_UTF8]      | a declared string is not valid UTF-8                                              |
+  | [$ FILM_INVALID_CONTEXT]   | context bits, declaration presence, or context value shape is invalid             |
+  | [$ FILM_INVALID_RECORD]    | record-control bits, prohibited field presence, origin, or span shape is invalid  |
+  | [$ FILM_INVALID_KIND]      | kind code is unassigned or cannot determine the value contract                    |
+  | [$ FILM_INVALID_DATATYPE]  | datatype base name, count agreement, tag, or structural shape is invalid          |
+  | [$ FILM_INVALID_EXTENSION] | an extension name does not match the Film v1 extension-name grammar               |
+  | [$ FILM_LIMIT_EXCEEDED]    | a caller-selected Film format counter is exceeded                                 |
   |~ Film v1 portable diagnostic codes
   
   AES event-local and stream-semantic failures retain the diagnostics defined by

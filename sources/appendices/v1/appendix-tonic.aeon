@@ -145,15 +145,15 @@ body:prose = >`
 
   A leap-aware Tonic materializing a positive leap second into a non-leap-aware runtime MUST declare one of these export policies. [$ preserve] is available when the target itself is leap-aware:
 
-  | Policy | Required behavior |
-  | <-- | <-- |
-  | [$ preserve] | Retain the leap-aware value when the target supports it |
-  | [$ reject] | Fail rather than materialize a leap-second instant in the target |
+  | Policy           | Required behavior                                                                                                         |
+  | <--              | <--                                                                                                                       |
+  | [$ preserve]     | Retain the leap-aware value when the target supports it                                                                   |
+  | [$ reject]       | Fail rather than materialize a leap-second instant in the target                                                          |
   | [$ foldPrevious] | Map second [$ 60] onto second [$ 59] while retaining the fractional position, colliding with the previous ordinary second |
-  | [$ foldNext] | Map second [$ 60] onto the following ordinary second while retaining the fractional position, colliding with that second |
-  | [$ clampDown] | Map the entire leap interval to the greatest target-representable value before the leap boundary |
-  | [$ clampUp] | Map the entire leap interval to the first target-representable value after the leap boundary |
-  | [$ smear] | Transform through a named and sufficiently specified smear algorithm and interval |
+  | [$ foldNext]     | Map second [$ 60] onto the following ordinary second while retaining the fractional position, colliding with that second  |
+  | [$ clampDown]    | Map the entire leap interval to the greatest target-representable value before the leap boundary                          |
+  | [$ clampUp]      | Map the entire leap interval to the first target-representable value after the leap boundary                              |
+  | [$ smear]        | Transform through a named and sufficiently specified smear algorithm and interval                                         |
   |~ Leap-second export policies
 
   [$ reject] is lossless and fail-closed. Fold and clamp policies are explicitly lossy and may collapse multiple source claims into one target value. Both clamp directions depend on target precision, and a bare [$ clamp] policy is insufficient. [$ smear] changes the coordinate during the smear interval and requires policy identity and conversion data.
@@ -186,11 +186,11 @@ body:prose = >`
 
   Each Tonic explicitly declares one reference mode:
 
-  | Mode | Behavior |
-  | <-- | <-- |
-  | [$ preserve] | References are kept as symbolic tokens in output (default) |
-  | [$ alias] | References create named aliases in runtime representation |
-  | [$ inline] | References are resolved and values are inlined (explicit opt-in only) |
+  | Mode         | Behavior                                                              |
+  | <--          | <--                                                                   |
+  | [$ preserve] | References are kept as symbolic tokens in output (default)            |
+  | [$ alias]    | References create named aliases in runtime representation             |
+  | [$ inline]   | References are resolved and values are inlined (explicit opt-in only) |
   |~ Tonic reference policy modes
 
   Reference mode MUST be declared in Tonic configuration, not inferred from document content.
@@ -260,11 +260,11 @@ body:prose = >`
 
   ## 8. Authority Boundary [# authority-boundary]
 
-  | Layer | Responsibility |
-  | <-- | <-- |
-  | AEON Core | Parse, emit AES, assign canonical paths |
-  | AEOS | Structural validation (form-level constraints) |
-  | Tonic | Semantic interpretation, materialization, runtime shaping |
+  | Layer     | Responsibility                                            |
+  | <--       | <--                                                       |
+  | AEON Core | Parse, emit AES, assign canonical paths                   |
+  | AEOS      | Structural validation (form-level constraints)            |
+  | Tonic     | Semantic interpretation, materialization, runtime shaping |
   |~ Tonic authority boundaries
 
   AEOS remains a form validator. Semantic interpretation and materialization policy belong to Tonic.

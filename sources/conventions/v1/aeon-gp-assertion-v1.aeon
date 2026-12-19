@@ -77,11 +77,11 @@ body:prose = >`
 
   A conforming assertion is a typed triple whose positions are interpreted as follows:
 
-  | Position | Semantic role | Meaning |
-  | <-- | <-- | <-- |
-  | 1 | Subject | The entity or value being described |
-  | 2 | Predicate | The relationship, property, action, or semantic connector |
-  | 3 | Object | The entity or value completing the assertion |
+  | Position | Semantic role | Meaning                                                   |
+  | <--      | <--           | <--                                                       |
+  | 1        | Subject       | The entity or value being described                       |
+  | 2        | Predicate     | The relationship, property, action, or semantic connector |
+  | 3        | Object        | The entity or value completing the assertion              |
   |~ Assertion triple positions
 
   The terms subject, predicate, and object describe semantic roles. They are not AEON language keywords.

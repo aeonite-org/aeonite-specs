@@ -201,13 +201,13 @@ body:prose = >`
   
   Payloads are single logical lines. Telex uses this escape vocabulary:
   
-  | Escape | Decoded scalar |
-  | <-- | <-- |
-  | [$ \\\\\\\\] | backslash |
-  | [$ \\\\n] | line feed |
-  | [$ \\\\r] | carriage return |
-  | [$ \\\\t] | horizontal tab |
-  | [$ \\\\0] | null |
+  | Escape          | Decoded scalar                                             |
+  | <--             | <--                                                        |
+  | [$ \\\\\\\\]    | backslash                                                  |
+  | [$ \\\\n]       | line feed                                                  |
+  | [$ \\\\r]       | carriage return                                            |
+  | [$ \\\\t]       | horizontal tab                                             |
+  | [$ \\\\0]       | null                                                       |
   | [$ \\\\u{H...}] | Unicode scalar written as 1-6 uppercase hexadecimal digits |
   |~ AES v1 table 1
   
@@ -231,27 +231,27 @@ body:prose = >`
   Portable vectors identify syntax failures by stable code. Diagnostic prose is
   not compared for conformance.
   
-  | Code | Condition |
-  | <-- | <-- |
-  | [$ TELEX_BOM] | forbidden byte-order mark |
-  | [$ TELEX_BARE_CR] | carriage return not followed by line feed |
-  | [$ TELEX_INVALID_PREAMBLE] | missing, malformed, or unsupported preamble |
-  | [$ TELEX_EMPTY_PROFILE] | empty explicit profile identifier |
-  | [$ TELEX_EMPTY_PROJECTION] | empty explicit projection identifier |
-  | [$ TELEX_DUPLICATE_STREAM_FIELD] | profile or projection occurs more than once |
-  | [$ TELEX_MISSING_HEADER_SEPARATOR] | missing blank line before records |
-  | [$ TELEX_INVALID_FIELD_LINE] | record line is not [$ field=value] |
-  | [$ TELEX_INVALID_FIELD_NAME] | field name violates Telex grammar |
-  | [$ TELEX_DUPLICATE_FIELD] | field occurs more than once in one record |
-  | [$ TELEX_UNESCAPED_CONTROL] | payload contains an unescaped control scalar |
-  | [$ TELEX_INCOMPLETE_ESCAPE] | payload ends during an escape |
-  | [$ TELEX_UNKNOWN_ESCAPE] | escape is outside the Telex vocabulary |
-  | [$ TELEX_UNTERMINATED_UNICODE_ESCAPE] | Unicode escape has no closing brace |
-  | [$ TELEX_INVALID_UNICODE_ESCAPE] | Unicode escape digits are malformed |
-  | [$ TELEX_INVALID_UNICODE_SCALAR] | payload or escape is not a Unicode scalar |
-  | [$ TELEX_INVALID_DATATYPE] | compact datatype descriptor cannot be expanded |
-  | [$ TELEX_DATATYPE_LIMIT] | a datatype generic-depth, argument-count, clarifier-count, or component-count limit is exceeded |
-  | [$ TELEX_LIMIT_EXCEEDED] | a caller-selected Telex physical or stream resource limit is exceeded |
+  | Code                                  | Condition                                                                                       |
+  | <--                                   | <--                                                                                             |
+  | [$ TELEX_BOM]                         | forbidden byte-order mark                                                                       |
+  | [$ TELEX_BARE_CR]                     | carriage return not followed by line feed                                                       |
+  | [$ TELEX_INVALID_PREAMBLE]            | missing, malformed, or unsupported preamble                                                     |
+  | [$ TELEX_EMPTY_PROFILE]               | empty explicit profile identifier                                                               |
+  | [$ TELEX_EMPTY_PROJECTION]            | empty explicit projection identifier                                                            |
+  | [$ TELEX_DUPLICATE_STREAM_FIELD]      | profile or projection occurs more than once                                                     |
+  | [$ TELEX_MISSING_HEADER_SEPARATOR]    | missing blank line before records                                                               |
+  | [$ TELEX_INVALID_FIELD_LINE]          | record line is not [$ field=value]                                                              |
+  | [$ TELEX_INVALID_FIELD_NAME]          | field name violates Telex grammar                                                               |
+  | [$ TELEX_DUPLICATE_FIELD]             | field occurs more than once in one record                                                       |
+  | [$ TELEX_UNESCAPED_CONTROL]           | payload contains an unescaped control scalar                                                    |
+  | [$ TELEX_INCOMPLETE_ESCAPE]           | payload ends during an escape                                                                   |
+  | [$ TELEX_UNKNOWN_ESCAPE]              | escape is outside the Telex vocabulary                                                          |
+  | [$ TELEX_UNTERMINATED_UNICODE_ESCAPE] | Unicode escape has no closing brace                                                             |
+  | [$ TELEX_INVALID_UNICODE_ESCAPE]      | Unicode escape digits are malformed                                                             |
+  | [$ TELEX_INVALID_UNICODE_SCALAR]      | payload or escape is not a Unicode scalar                                                       |
+  | [$ TELEX_INVALID_DATATYPE]            | compact datatype descriptor cannot be expanded                                                  |
+  | [$ TELEX_DATATYPE_LIMIT]              | a datatype generic-depth, argument-count, clarifier-count, or component-count limit is exceeded |
+  | [$ TELEX_LIMIT_EXCEEDED]              | a caller-selected Telex physical or stream resource limit is exceeded                           |
   |~ AES v1 table 2
   
   A bare CR uses [$ TELEX_BARE_CR]. An LF ends the current physical line, so

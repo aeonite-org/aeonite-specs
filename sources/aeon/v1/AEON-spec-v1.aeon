@@ -173,14 +173,14 @@ body:prose = >`
   Effective mode resolution:
 
   | Declared [$ aeon:mode] | External effective mode | Resulting effective mode |
-  | --- | --- | --- |
-  | absent | absent | [$ transport] |
-  | [$ transport] | absent | [$ transport] |
-  | [$ strict] | absent | [$ strict] |
-  | [$ custom] | absent | [$ custom] |
-  | any value | [$ transport] | [$ transport] |
-  | any value | [$ strict] | [$ strict] |
-  | any value | [$ custom] | [$ custom] |
+  | ---                    | ---                     | ---                      |
+  | absent                 | absent                  | [$ transport]            |
+  | [$ transport]          | absent                  | [$ transport]            |
+  | [$ strict]             | absent                  | [$ strict]               |
+  | [$ custom]             | absent                  | [$ custom]               |
+  | any value              | [$ transport]           | [$ transport]            |
+  | any value              | [$ strict]              | [$ strict]               |
+  | any value              | [$ custom]              | [$ custom]               |
   |~ AEON effective mode resolution
 
   Core v1 behavior under the effective mode is:

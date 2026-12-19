@@ -267,9 +267,9 @@ body:prose = >`
 
   ### 6.4 Resolution Semantics [# resolution-semantics]
 
-  | Operator | Behavior |
-  | <-- | <-- |
-  | [$ ~] (clone) | Resolve terminal value, copy |
+  | Operator         | Behavior                      |
+  | <--              | <--                           |
+  | [$ ~] (clone)    | Resolve terminal value, copy  |
   | [$ ~>] (pointer) | Return alias to named binding |
   |~ Reference-resolution operators
 
