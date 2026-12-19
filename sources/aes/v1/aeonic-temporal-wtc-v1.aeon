@@ -51,12 +51,12 @@ body:prose = >`
   support and capacity are separate declarations, not semantic case opt-outs.
 
   Start with separate operations. Defer combined convenience entry points until
-  the standalone contract is qualified; Q36 already fixes their eventual accounting
+  the standalone contract is qualified; the invocation rules here fix their eventual accounting
   and publication boundary. Resolution does not implicitly invoke a target operation
   or emit a typed null/boundary-shift value. Sun-dial allows a separate assessment
   and follow-on output; the closed schema expresses assessment policies and
   explicit output policies separately and preserve the assessment actually used.
-  If a requested change affects bound assessment policies, it uses Q7 reassessment,
+  If a requested change affects bound assessment policies, it requires explicitly permitted reassessment,
   not a silent rewrite disguised as output selection. This split does not add new
   mapping cardinalities or dispositions to Sun-dial's state model.
 
@@ -92,12 +92,12 @@ body:prose = >`
   handle is host lifecycle management, not mutation of its assessment. A context
   that no longer recognizes producer provenance must re-establish trust through
   its explicitly configured path or refuse the requested operation. Cross-context
-  reuse requires Q8 compatibility and recognition, not native object identity alone.
+  reuse requires the semantic compatibility checks and provenance recognition, not native object identity alone.
 
   Trust decisions are checked at invocation entry and again before publication.
   A changed trust decision must not publish newly trusted state on the strength of
   an earlier check. Lack of assessment recognition follows the context/provenance
-  failure path; lack of matching null authorization follows Q29. Neither revokes
+  failure path; lack of matching null authorization uses materialization_authorization_required. Neither revokes
   or mutates an already published result. External revalidation is a distinct
   planned verification step; ordinary local recognition is not a hidden callback.
 
@@ -207,7 +207,7 @@ body:prose = >`
      candidates with proven omissions is not a gap.
   3. When policy selects an intrinsic instant, reuse a projection already established
      by prior evidence. Otherwise, where authority/coverage permit, guard and attempt
-     one additional instant-projection query (Q31). No speculative projection for
+     one additional instant-projection query. No speculative projection for
      a branch without a selected intrinsic instant. Preserve representable intrinsic
      information on projection-only failure as Sun-dial requires.
   4. A compatible reused gap assessment pays no original mapping charge. [$ null],
@@ -219,7 +219,7 @@ body:prose = >`
      including [$ ambiguous_gap_boundary], without changing the original raw gap.
   5. Export uses established assessment/materialization facts; it does not perform
      lazy projection or boundary queries to rescue an unavailable target. Required
-     reassessment uses the explicit Q7 path, with its fresh query phases charged
+     reassessment uses the explicitly authorized reassessment path, with its fresh query phases charged
      inside the current invocation. It does not authorize gap movement or a null.
 
   Before external provenance verification, determine the complete known phase plan:
@@ -340,8 +340,8 @@ body:prose = >`
 
   ## Output policy, losses and receipts [# wtc-output-policy-losses-and-receipts]
 
-  Use exactly the five non-null Export modes agreed in Q26 plus the distinct
-  previously-authorized-null preservation mode from Q27. Do not compose modes
+  Use exactly the five non-null Export modes below plus the distinct
+  previously-authorized-null preservation mode. Do not compose modes
   implicitly. Export to host Date/datetime, JSON host-null, epoch numbers, or new
   encodings is outside the first capability. Use AEON [$ wtc] records while retaining
   a zone; the omit-zone target uses Core's [$ datetime] type, not a new type alias.
@@ -641,7 +641,7 @@ body:prose = >`
 
   A bare omitted count cannot authorize ordering or substitute an in-range choice.
   The assessment retains the count and decision provenance, not a public extended-
-  year value; changing selection policy on a reused assessment requires Q7's
+  year value; changing selection policy on a reused assessment requires the
   explicit reassessment path. An external resolver returning a completed assessment
   must establish equivalent complete-order provenance through its trusted producer.
 `
