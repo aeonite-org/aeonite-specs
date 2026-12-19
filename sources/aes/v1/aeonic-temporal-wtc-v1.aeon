@@ -1,0 +1,565 @@
+schemaVersion:string = "1"
+id:string = "aeonic-temporal-wtc-v1"
+title:string = "Sun-dial Portable Aeonic Binding v1 Working Contract"
+description:string = "Unpublished portable Sun-dial resolution, gap materialization and export with explicit trust, exact records and bounded work."
+created:date = 2026-12-20
+modified:date = 2026-12-20
+family:string = "aes"
+group:string = "Semantic Language"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aes/v1/proposals/aeonic-temporal-wtc"
+order:number = 52
+publish:boolean = false
+keywords:list<string> = ["AEON", "WTC", "Sun-dial", "trusted assessments", "proposal"]
+related:list<string> = ["appendix-sun-dial-profile-v1", "appendix-wtc-zone-resolution-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Sun-dial Portable Aeonic Binding v1 Working Contract [# wtc-binding]
+
+  Status: unpublished normative proposal, mutable next 0.1, 2026-12-20.
+  This source and its [@ /artifacts/assets/aeonic-operations/v1/wtc-contract.schema.json | closed schema]
+  own the portable binding for published Sun-dial. Existing snapshots remain unchanged.
+  Schema validity is necessary but not semantic conformance. No stable claim is possible.
+
+  ## Semantic authority and first surface [# wtc-semantic-authority-and-first-surface]
+
+  Use the published [@ https://github.com/aeonite-org/aeonite-specs/blob/b4f140191a23ea4d56999b75230f7e4960cea4db/sources/appendices/v1/appendix-sun-dial-profile.aeon | Sun-dial profile at Specs b4f1401].
+  Its complete Gregorian civil fields, years 0001–9999, ordinary seconds, fractional
+  scale 0–9, source-clock eligibility, context precedence, authority coverage and
+  conflict/overlap/gap meanings remain authoritative. Do not import the unrestricted
+  fraction precision or reduced calendar forms from other Aeonic temporal profiles.
+  Do not call this ordinary offset-coordinate arithmetic or physical elapsed time.
+
+  Provide three standalone logical operations and complete capability claims:
+
+  - **Resolution** assesses one explicitly supplied typed WTC claim.
+  - **Gap materialization** consumes an assessed claim and an explicit output action:
+    [$ preserveClaim], [$ reject], [$ null], [$ previousValid] or [$ nextValid].
+  - **Export** consumes an assessment or authorized materialization result and one
+    explicit export mode, with fresh permitted losses.
+
+  The operations are resolve, materializeGap and export, respectively. Binding aeonic.operations.temporal.wtc.v1 selects the existing Sun-dial profile
+  aeon.wtc.zone-resolution.v1 explicitly. Standalone consumers may obtain assessments through trusted
+  external providers without claiming a local Resolution implementation. Within a
+  claimed capability, every defined semantic case is required. Native sync/async
+  support and capacity are separate declarations, not semantic case opt-outs.
+
+  Start with separate operations. Defer combined convenience entry points until
+  the standalone contract is qualified; Q36 already fixes their eventual accounting
+  and publication boundary. Resolution does not implicitly invoke a target operation
+  or emit a typed null/boundary-shift value. Sun-dial allows a separate assessment
+  and follow-on output; the closed schema expresses assessment policies and
+  explicit output policies separately and preserve the assessment actually used.
+  If a requested change affects bound assessment policies, it uses Q7 reassessment,
+  not a silent rewrite disguised as output selection. This split does not add new
+  mapping cardinalities or dispositions to Sun-dial's state model.
+
+  ## Provisioning, trust and native lifecycle [# wtc-provisioning-trust-and-native-lifecycle]
+
+  Provision or explicitly update authority outside operation evaluation. Verify the
+  artifact against the trusted expected digest; bind provider identity, release,
+  verified artifact digest and half-open coverage into an immutable context. Use
+  Sun-dial's explicit provisioning release-selection rule; no operation consults
+  the host timezone database, ambient current release or civil clock to pick data.
+  A context may explicitly represent missing/unavailable authority so the operation
+  can return Sun-dial's expected [$ authority_unavailable] assessment. Malformed
+  trusted settings or a falsely asserted verification success are not that outcome.
+
+  Changing authority pin, provider or coverage creates a new context. Context
+  construction validates trusted configuration; it does not derive trust from a
+  claim, matching digest field or assessment-shaped object. Artifact byte limits,
+  index size, transition limits and loading/network controls are declared provider
+  provisioning controls, distinct from invocation allowances. The first binding
+  requires injection of verified artifacts/providers; it does not implement an
+  automatic updater, implicit download or provider fallback.
+
+  Register external resolvers and provenance verifiers explicitly through trusted
+  native configuration. Registration declares provider/producer identity, accepted
+  record version, semantic scope, execution style and operational support. Returned
+  records still pass structural, canonicality, consistency and resource checks.
+  An expected trust refusal is not a malformed result or an unexpected exception.
+  No fallback to another adapter, authority or fresh resolution occurs implicitly.
+
+  Assessment handles and null-authorization receipts are immutable, context-recognized
+  native objects outside serialized records. They are reusable while recognized;
+  no portable automatic expiry or consumption rule is introduced. Releasing a
+  handle is host lifecycle management, not mutation of its assessment. A context
+  that no longer recognizes producer provenance must re-establish trust through
+  its explicitly configured path or refuse the requested operation. Cross-context
+  reuse requires Q8 compatibility and recognition, not native object identity alone.
+
+  Trust decisions are checked at invocation entry and again before publication.
+  A changed trust decision must not publish newly trusted state on the strength of
+  an earlier check. Lack of assessment recognition follows the context/provenance
+  failure path; lack of matching null authorization follows Q29. Neither revokes
+  or mutates an already published result. External revalidation is a distinct
+  planned verification step; ordinary local recognition is not a hidden callback.
+
+  ## Portable records and exact representations [# wtc-portable-records-and-exact-representations]
+
+  Use a closed, versioned JSON contract. Request branches select the operation,
+  explicit profile, relevant input records and trusted-context transport references
+  where applicable. Native configuration/context/handle objects never become JSON
+  by reflection. CTS reference tokens resolve only through harness-declared trusted
+  bindings and are not production provenance.
+
+  The closed schema defines these record families; the semantic consistency rules below are additional requirements:
+
+  - Authored claim: exact [$ datatype: "wtc"] and original text, without rewriting.
+  - Assessment: claim/profile/effective assessment policies; independent admission,
+    authority assessment, offset agreement and disposition; authority identity and
+    coverage; raw mapping/cardinality and proven omitted-candidate count; separately
+    optional intrinsic instant, selection and projection; diagnostics with scope;
+    and retained decision/provenance information required by Sun-dial.
+  - Produced result: complete assessment actually used, target value, effective
+    output policy, transformations and actual losses. Native result additionally
+    returns its corresponding assessment handle and, for an authorized null, receipt.
+  - Failure: stable reason, fixed validation-stage name, bounded contract-defined
+    location code and work-accounting summary. No claim/assessment/proof echo,
+    target value, new handle or new receipt. Full key paths or exception messages
+    must not make the failure envelope unbounded.
+  - Logical provider/verifier requests and responses: closed discriminated records,
+    with expected unavailable/unresolved/refusal branches distinct from malformed
+    data and exceptions. The schema must expose logical per-query records even
+    when the native provider batches work.
+
+  Optional state uses the schema's explicit absence/null rule consistently; do not
+  conflate an absent selection with an authorized typed-null value. A JSON [$ null]
+  never establishes a receipt or an absence-domain authorization.
+
+  Derived UTC coordinates use full date-time text through seconds with [$ Z];
+  derived local projections use full unqualified coordinate text and a separate
+  exact signed offset-seconds integer in text. Do not round authority offsets to
+  whole minutes in assessment metadata. Canonical integers are [$ 0], a nonzero
+  unsigned decimal integer, or its [$ -] form where signed; no [$ +], leading zeroes or
+  negative zero. Omit zero fractions and trim trailing fractional zeroes in derived
+  coordinates. Keep the authored claim's offset spelling, fractional scale and zone
+  spelling untouched. Incoming portable derived records must already be canonical.
+
+  Use canonical decimal integer **text** for portable counts and scales. The first
+  wire schema has no JSON numerical scalar fields: this avoids host rounding and
+  number-token normalization in trusted records. Trusted native resource settings
+  use exact nonnegative integers in 0–2147483647, excluding Python booleans/floats
+  and JavaScript nonintegral/nonfinite values. Their public byte model is not a
+  license to invoke native serialization hooks. Transport schemas reject unknown
+  fields and duplicate keys at every object depth, including opaque-looking proof
+  wrappers; arbitrary proof payloads are bounded text/bytes represented by an
+  explicit schema field, not an open extension object.
+
+  ## Logical JSON bytes and native admission [# wtc-logical-json-bytes-and-native-admission]
+
+  Count compact UTF-8 JSON with these exact rules. Each brace/bracket, colon, comma,
+  quote and ASCII literal contributes its emitted bytes; no whitespace is added.
+  Object order does not change length and need not be sorted.
+
+  - Quote and backslash use their two-byte JSON escapes.
+  - Backspace, tab, newline, form feed and carriage return use [$ \\\\b], [$ \\\\t], [$ \\\\n],
+    [$ \\\\f], [$ \\\\r], respectively. Other U+0000–U+001F use six ASCII bytes [$ \\\\u00xx].
+  - All other Unicode scalar values use their ordinary UTF-8 bytes, including [$ /],
+    U+2028/U+2029 and supplementary characters. No ASCII-only escape preference,
+    Unicode normalization or authored-text rewriting changes the logical count.
+  - Unpaired surrogates and malformed UTF-8 are invalid input. Booleans and JSON
+    null use their JSON literals. JSON numbers are ineligible under the first wire
+    schema; integer-text fields are strings and count their quotes.
+
+  Apply a separate raw byte guard before decoding text. Validate duplicate keys and
+  syntax, then logical shape; raw whitespace/escapes remain charged as received.
+  A native structured ingress has no fictitious raw transport size but still obeys
+  logical bytes, depth, node/text guards and plain-data requirements.
+
+  Root container depth is 1; each nested object/array adds one. Scalar leaves do not
+  increase container depth. Count one node per scalar or container occurrence;
+  object keys count toward bytes/text, not as additional value nodes. Sum text
+  bytes over keys and string contents before JSON escaping. Shared native subtrees
+  count at each occurrence in the logical JSON tree; cycles are invalid.
+
+  Admission must stop at the first applicable guard without materializing a whole
+  JSON serialization, unbounded key copy or exponentially expanding a shared graph.
+  Use bounded traversal/size summaries to cap shared-graph accounting. Native
+  rejection must not call getters, iterators, [$ toJSON], Python conversion overrides
+  or application serialization hooks. Admit ordinary dense arrays/plain records
+  and exact supported scalars; reject sparse arrays, custom scalar subclasses,
+  accessor properties, unsupported instances and symbol-keyed records. Ordinary
+  cross-realm JavaScript arrays remain admissible. Arbitrary JavaScript Proxies
+  are outside the plain-data guarantee and must not be advertised as safe to inspect.
+  Equivalent Python plain-data support uses exact built-in [$ dict]/[$ list]/[$ str] and
+  JSON boolean/null values. Opaque native handles have their own recognized input
+  slots and are not passed through this structured-JSON scanner.
+
+  ## Query phases and work accounting [# wtc-query-phases-and-work-accounting]
+
+  The following is the portable recipe, independent of caching, private indexing,
+  batching and sync/async scheduling. One logical authority query costs one unit.
+  Actual provider and verifier callback counts are reported separately.
+
+  1. Validate configuration, request/input records and eligibility before authority
+     callbacks. GP context precedence, unavailable configured authority, absent
+     coverage and other Sun-dial zero-callback boundaries remain observable.
+  2. Initial Resolution phase: one local-mapping query for local claims, or one
+     instant-projection query for [$ Z&Zone]. Reserve that one unit first. A mapping
+     must establish complete cardinality or report unresolved evidence; zero emitted
+     candidates with proven omissions is not a gap.
+  3. When policy selects an intrinsic instant, reuse a projection already established
+     by prior evidence. Otherwise, where authority/coverage permit, guard and attempt
+     one additional instant-projection query (Q31). No speculative projection for
+     a branch without a selected intrinsic instant. Preserve representable intrinsic
+     information on projection-only failure as Sun-dial requires.
+  4. A compatible reused gap assessment pays no original mapping charge. [$ null],
+     [$ reject] and [$ preserveClaim] need no new boundary query. [$ previousValid] or
+     [$ nextValid] require a confirmed gap and a known two-unit phase: locate gap
+     boundaries, then map the chosen output-grid coordinate to verify it. Guard
+     both units before either query. An admitted phase may stop early; only queries
+     actually attempted are charged. Apply the existing boundary overlap policy,
+     including [$ ambiguous_gap_boundary], without changing the original raw gap.
+  5. Export uses established assessment/materialization facts; it does not perform
+     lazy projection or boundary queries to rescue an unavailable target. Required
+     reassessment uses the explicit Q7 path, with its fresh query phases charged
+     inside the current invocation. It does not authorize gap movement or a null.
+
+  Before external provenance verification, determine the complete known phase plan:
+  assessment verification costs one unit; receipt verification costs another. If
+  both are needed, check two units before either starts, then verify assessment
+  before receipt. Stop on a defined refusal/failure, charging only attempted checks.
+  Recognized native handles/receipts incur no external reverification. Batching and
+  cache hits do not waive logical charges. Adapter conversion does not prove trust
+  by matching fields; a trusted producer/verifier must establish it.
+
+  Authority candidate limits count **proven cardinality**, including proven omitted
+  out-of-range candidates. Apply a per-query and invocation-total limit each time
+  a mapping response is consumed, including boundary verification. Projection and
+  gap-location responses have no candidate list and charge zero candidate records.
+  Authority-response byte limits count each complete logical response. Verification
+  input/response byte limits are separate per-check and total dimensions. Oversized
+  verification input refuses before its callback and costs no attempted-check unit;
+  oversized returned data keeps the attempt charge. Never truncate proof/candidates
+  or reinterpret a limit as evidence of a gap or unavailable authority.
+
+  ## Resource baseline and declarations [# wtc-resource-baseline-and-declarations]
+
+  Use the following finite defaults and mutable CTS baseline. These are binding
+  preparation choices, not measured implementation capacity. Every claimed consumer
+  must accept configuration of this baseline; larger declared capacity is optional.
+  All values are inclusive maxima. Zero is a valid deny-all allowance for each
+  resource dimension; it is not an unlimited sentinel. A reached zero guard fails
+  normally. Deadline duration is a separate supported host control, not a required
+  wall-clock performance threshold in CTS.
+
+  | Dimension | Default / CTS baseline |
+  | <-- | <-- |
+  | Raw input bytes | 65536 |
+  | Logical request bytes | 65536 |
+  | Container depth | 32 |
+  | Value-node occurrences | 8192 |
+  | Total unescaped key/string UTF-8 bytes | 65536 |
+  | Consumed assessment bytes | 65536 |
+  | Authority candidates per mapping / invocation total | 256 / 512 |
+  | Authority response bytes per query / invocation total | 65536 / 131072 |
+  | Authority-work units | 8 |
+  | Verification-work units | 2 |
+  | Verification input bytes per check / invocation total | 65536 / 131072 |
+  | Verification response bytes per check / invocation total | 65536 / 131072 |
+  | Successful logical envelope bytes | 262144 |
+  | Successful raw output bytes, excluding framing | 262144 |
+  | Failure logical and compact raw envelope bytes | 4096 reserved, each |
+  |~ Portable WTC binding resource baseline
+
+  Input admission depth/node/text guards apply also to portable records returned
+  by adapters before trusted state issuance. Byte/candidate guards are additional;
+  a short malformed record is not exempt from structural validation. Consumed
+  assessment limits apply on reuse without recharging its prior authority queries.
+  The full produced envelope, including its repeated assessment and literal target,
+  counts toward output bytes; no deduplication-by-reference bypass is allowed.
+
+  Context defaults plus trusted per-call overrides select effective settings once.
+  Overrides may raise/lower within advertised capacity. Reject unknown, malformed
+  or unsupported settings as host configuration errors before callbacks, without
+  clamping or mutating the context. A valid setting exceeded during execution is
+  instead a resource failure. Candidate allowances need not have any ordering
+  relationship to one another: a tighter total can bind before a looser per-query
+  allowance. Failure reserve 4096 is fixed and cannot be spent on successful output.
+
+  Providers declare provisioning/execution controls separately; none of the logical
+  limits promises to bound arbitrary callback CPU, memory, network or a complete
+  authority artifact. Include these exclusions in API and playground help.
+
+  ## Validation and publication order [# wtc-validation-and-publication-order]
+
+  For supported host controls, one monotonic budget begins at native entry and
+  spans every phase. Config errors remain native boundary errors. After config
+  acceptance, use this deterministic ladder; schemas specify a fixed field order
+  rather than host insertion order or JSON member order.
+
+  1. Raw/native admission and its applicable size/depth/node/text guards; malformed
+     UTF-8, cycles, prohibited native forms and duplicate keys have explicit paths.
+  2. Closed request shape, operation/version/capability availability.
+  3. Logical policy/profile/output mode and fields, including explicit loss list.
+  4. Claim or assessment record validation, then authorization receipt input where
+     applicable; schema/canonicality before trusting portable facts. Malformed
+     later input is not concealed by an earlier valid-but-ineligible claim.
+  5. Establish required trusted provenance under the guarded verification plan;
+     check compatibility and apply explicitly permitted reassessment when required.
+     Missing null authorization is not repaired by reassessment.
+  6. Enforce semantic eligibility and current consumed-assessment limits; known
+     unavailable contexts/coverage retain Sun-dial's expected assessment outcomes.
+  7. Guard each known query phase before callbacks. Check returned resource guards
+     before accepting response facts, then schema/canonicality/internal consistency.
+     Provider response arrays use index order; record fields use the schema's order.
+  8. Apply semantic selection/output eligibility, exact representability and actual
+     loss authorization. Check complete output limits, then current trust/control
+     state at the single terminal publication gate.
+
+  A supported stop control is checked before callbacks, before accepting returned
+  data and before terminal publication. A stop observed there wins over late output
+  or exceptions. Latch the first observed stop reason; when cancellation and expiry
+  are first observed together, cancellation wins. No new handle/receipt/value is
+  published, no further query starts, and attempted work remains charged. Published
+  results are immutable. Blocking callbacks need not be forcibly preempted; check
+  again when the binding regains execution. Control support is declared separately
+  for each exposed native execution style. Unsupported requested controls fail at
+  configuration validation before any provider/verifier callback.
+
+  The bounded failure vocabulary must distinguish malformed caller input,
+  unsupported operation/profile/capability, invalid policy, resource exhaustion,
+  assessment context mismatch, materialization authorization failure, malformed
+  trusted-adapter output, unexpected callback failure, cancellation, deadline expiry,
+  loss refusal and target representation refusal. Reuse existing Sun-dial reasons
+  for expected assessments and target-specific failures. Do not coerce them into
+  operation exceptions simply to make all failures look alike. No callback exception
+  or failed authorization becomes a value, null or unavailable-authority assessment.
+
+  Section 9 below fixes field traversal and reason/location precedence. CTS must
+  cover competing failures; providers MUST NOT choose their own precedence. A 4096-byte closed failure envelope contains the
+  reason/stage/location and exact attempted authority/verification/callback counts;
+  it excludes arbitrary exception strings and complete user/provider payloads.
+
+  ## Output policy, losses and receipts [# wtc-output-policy-losses-and-receipts]
+
+  Use exactly the five non-null Export modes agreed in Q26 plus the distinct
+  previously-authorized-null preservation mode from Q27. Do not compose modes
+  implicitly. Export to host Date/datetime, JSON host-null, epoch numbers, or new
+  encodings is outside the first capability. Use AEON [$ wtc] records while retaining
+  a zone; the omit-zone target uses Core's [$ datetime] type, not a new type alias.
+
+  [$ preserve] retains the original typed claim exactly. [$ resolved-wtc] requires an
+  established selected instant and its exact local projection or matching selected
+  zone candidate. No selection/projection means refusal, not preservation fallback.
+  The outbound claim is derived, not an attestation that the authored claim was
+  correct. Keep the authored zone spelling while reporting any confirmed alias
+  separately. [$ omit-offset] removes only an actually authored offset; [$ omit-zone]
+  removes the authored zone; [$ omit-provenance] removes outbound authority provenance.
+  All other outbound facts remain governed by the selected mode.
+
+  Require an explicit output spelling choice: [$ preserve] with scale [$ authored]
+  for authored-preserving modes, and [$ canonical] for resolved/boundary-derived
+  output. Preserving modes do not rewrite the surviving fractional spelling.
+  Resolved output scale is [$ minimal] or explicit integer-text 0–9; boundary actions
+  require an explicit integer-text 0–9 grid scale as Sun-dial specifies. A shorter
+  resolved scale succeeds only when it discards zeroes; a longer scale pads zeroes.
+  Never round/truncate nonzero fractions. Null targets reject irrelevant spelling/
+  fraction settings rather than silently ignoring them. Authority offset seconds not representable by an AEON minute-resolution
+  suffix cause representation refusal. Selecting [$ Z] as an alternative is not an
+  automatic escape hatch. Add other target/spelling policies in a later contract.
+
+  Permitted losses are an explicit per-call array of unique names from
+  [$ authoredOffset], [$ authoredZone], [$ authorityProvenance], default empty. Reject
+  unknown/duplicate entries. Input order is insignificant; emit actual losses in
+  that fixed vocabulary order. Context defaults and receipts grant no permission.
+  A loss is the actual removal of an outbound fact, not merely a difference in
+  canonical spelling. Replacing an authored offset claim during resolved output
+  requires [$ authoredOffset]; preserving it only in the assessment does not waive
+  that loss. Report value-changing gap movement separately as an explicitly
+  requested transformation, not an invented fourth permitted-loss token. Returning
+  an authorized null is similarly a separate explicit target action, not an error
+  conversion or a blanket permission to discard authority provenance.
+
+  Null materialization requires explicit null type ([$ datetime] or [$ wtc]) and custom
+  quoted-reason text valid under Core's null rules, in addition to an authority-
+  confirmed gap and applicable Sun-dial decision. Preserve an intrinsic anchor
+  explicitly disregarded by reference even on the null outcome. Issue a receipt
+  bound to the assessment/provenance, exact null type/reason and effective output
+  policy/authorization. Export-null requires that receipt or a trusted verified
+  equivalent and preserves those exact fields; it cannot retype or recreate a null.
+  Failure to establish it is a distinct authorization refusal. All exports return
+  the assessment actually used and corresponding native handle, including nulls.
+  Receipts remain reusable while recognized, without consumption or mutation.
+
+
+  ## 9. Fixed binding fields and semantic invariants [# wtc-fields]
+
+  The binding identifier is [$ aeonic.operations.temporal.wtc.v1]; the profile is
+  [$ aeon.wtc.zone-resolution.v1]. Complete capabilities are
+  [$ Aeonic.Operations.Temporal.WTC.Resolution] for [$ resolve],
+  [$ Aeonic.Operations.Temporal.WTC.GapMaterialization] for [$ materializeGap], and
+  [$ Aeonic.Operations.Temporal.WTC.Export] for [$ export]. Operation availability
+  comes from trusted configuration, never from the request. Capability subsets are
+  allowed only at complete-capability boundaries.
+
+  Resolve input contains only claim. Optional policies override conflictAuthority
+  and disambiguation; their defaults are reject and preserve. Assessment gapPolicy
+  is preserveClaim: target-producing gap policies are explicit materializeGap
+  output actions, not implicit side effects of resolve. An output action does not
+  rewrite effectivePolicies or raw assessment state. A changed assessment policy
+  requires an explicitly permitted fresh resolution. materializeGap input contains
+  assessment; export input contains exactly assessment or materialization. All
+  requests contain binding, profile, operation and input; materializeGap and export
+  require outputPolicy. Only export permits permittedLosses, default empty.
+
+  The schema's required arrays fix required-field order and properties fix known
+  field traversal order. Check required fields before unknown fields at each
+  object; reject unknown names in Unicode scalar order without following their
+  values. Arrays traverse index order. Check the request's binding/operation/version
+  availability before policy values; profile refusal is policy-stage. At shape stage
+  validate input/outputPolicy as objects only; their closed fields and discriminants
+  belong to their designated policy/input stage. Missing top-level required fields
+  are invalid_request at shape/root; missing policy fields are invalid_policy at
+  policy/policy; malformed input records are invalid_operand at input with claim,
+  assessment or receipt location. An unknown operation is unsupported_operation at
+  shape/root; wrong binding is unsupported_binding there; unavailable capability is
+  unsupported_capability there. Profile mismatch is unsupported_profile at
+  policy/policy. No root-property insertion order changes these outcomes.
+
+  Admit WTC datatype/text under Core first. Malformed lexical claim is invalid_operand;
+  valid but profile-ineligible precision, seconds or clock interpretation yields a
+  rejected assessment without authority callbacks, not an invented target. Expected
+  context/authority/zone/coverage failures are unresolved Sun-dial assessments,
+  retaining an independently representable intrinsic instant. Raw mapping is null
+  for Z claims; otherwise it is unresolved with no candidates until complete evidence
+  is established. Unknown offset has unknown agreement; absent offset has absent;
+  Z has notApplicable; known offsets use null until exact matching can be assessed.
+  Keep valid raw mapping/authority evidence when policy rejects or instant-domain
+  bounds refuse selection. Do not reduce proven cardinality by dropping candidates.
+
+  A complete mapping's cardinality is zero/one/many according to listed candidates
+  plus omittedOutOfRange; unresolved mapping has neither candidates nor omissions.
+  Candidates are strictly increasing UTC instants, unique and in years 0001–9999.
+  Verify Gregorian dates, exact offset arithmetic and nonempty zone names beyond
+  regex syntax. Selection exists exactly for selected disposition; zoneCandidate
+  selection matches a listed candidate exactly. Intrinsic selection matches the
+  intrinsic instant and authored offset, which can lie outside the candidate list.
+  Projection names the evaluated authored zone; any alias target is separate.
+  A projection-only out-of-range outcome preserves a representable intrinsic instant
+  and reports target_year_out_of_range at projection scope. The published Sun-dial
+  rules still decide disposition; absence of projection does not invent a gap.
+
+  The signed offsetSeconds field is exact canonical integer text, bounded by
+  admitted text/response capacity rather than an invented whole-minute ceiling.
+  Export separately enforces the Core suffix magnitude and whole-minute grammar.
+  The from date is strictly before untilExclusive; 10000-01-01
+  is coverage metadata's sole upper boundary spelling, not a temporal value.
+  An authority pin has nonempty provider/release, independently verified SHA-256 and
+  coverage. A nonnull assessment authority must match the context/producer pin.
+  Confirmed or contradicted authority assessment requires that pin. Unresolved
+  records may retain an available pin without claiming that evidence was complete.
+
+  ## 10. Trusted consumption, targets and failure classification [# wtc-targets]
+
+  Logical JSON inputs cannot assert their own provenance. Native inputs supply
+  recognized immutable assessment/materialization state separately. The same
+  assessment record must match the bound state; editing any retained decision fact
+  requires fresh assessment or trusted import verification. For nonnull materialized
+  input, recognized producer state or the assessment-verification phase also binds
+  the complete supplied output record, policy and derivation. Checking only its
+  nested assessment is insufficient: an edited boundary target cannot be exported.
+  That verification is one assessment-provenance unit, not a third logical kind.
+  For null materializations, a distinct matching receipt verification is additionally
+  required; receipt trust does not come from producer-shaped JSON fields.
+
+  The transport resolves trusted references only through explicit harness setup.
+  No binding request contains a native context, capability grant, cancellation token,
+  provider object or receipt handle. Missing/unrecognized assessment provenance is
+  assessment_context_mismatch at trust/assessment when fresh resolution is disallowed
+  or unavailable. A missing matching null receipt is
+  materialization_authorization_required at trust/receipt. Malformed trusted output
+  is malformed_adapter_output at query/authorityResponse or trust/verificationResponse;
+  a failed verification input-byte guard is resource_limit at trust/verificationInput.
+  Unexpected recoverable callback exceptions are callback_failure; cancelled and
+  deadline_exceeded remain distinct with controls location. None retries or falls
+  back. Native trusted configuration errors are host TypeError/ValueError equivalents,
+  not logical assessment failures.
+
+  Gap actions require authority-confirmed zero cardinality, or a reference decision
+  that explicitly disregards a contradictory intrinsic anchor and retains it.
+  Otherwise refuse confirmed_zone_gap_required at output/target. preserveClaim
+  returns the unchanged authored WTC target; reject returns zone_gap at output/target
+  without a new value. null requires explicit nullType datetime/wtc and a nonempty
+  custom reason that is not a reserved Core null sentinel; output is a typed-null
+  record, never host null. Boundary actions require explicit fractionScale 0..9.
+  Use the published greatest-grid-point-before/least-grid-point-at-or-after recipe,
+  then verify mapping and apply disambiguation. Report target_year_out_of_range,
+  authority_outside_coverage, ambiguous_gap_boundary or target_offset_precision_loss
+  without a value where applicable. Original gap mapping and assessment remain intact.
+
+  Materialized records are the value-result assessment/target/outputPolicy/
+  transformations/losses with record materialization.v1, omitting outcome/work.
+  Export preservative modes act on the authored claim; resolved-wtc on a trusted
+  nonnull materialized input acts on its established transformed target. It must
+  not silently substitute the original gap claim. preserve-null applies only to a
+  trusted typed-null materialized input with a matching receipt and copies its exact
+  type, reason, authority and policy/derivation history. Other modes with null input
+  are invalid_policy. preserve-null with nonnull input is invalid_policy. Resolved
+  output has no lazy authority lookup: absent required selection/projection or
+  trusted materialized target refuses unresolved_export. Preserve/drop modes do not
+  require a selected instant, but do require trusted admitted assessment provenance;
+  profile-rejected assessments refuse unresolved_export.
+
+  All successful value envelopes contain the assessment actually used, complete
+  outputPolicy, transformations, losses and exact work counters. Targets retain
+  outbound authority provenance except omit-provenance. That mode requires
+  permission only if a nonnull outbound authority fact is actually removed.
+  Omit-offset requires authoredOffset only if an authored offset was present;
+  omit-zone requires authoredZone. Resolved replacement of an authored offset also
+  requires authoredOffset; unchanged offset facts do not. Retaining a removed fact
+  solely in assessment does not waive loss permission. Preserve-null introduces no
+  new loss or transformation but retains earlier materialization transformations;
+  its losses describe current export losses only. Null receipt binds the original
+  materialization loss history independently. Missing permitted loss refuses
+  loss_not_authorized at output/policy. Exact target representation is checked
+  before loss permission; output size is checked after both.
+
+  Derive suffixes exactly: an offset with seconds not divisible by 60 cannot become
+  an AEON offset suffix. Use +00:00 for a derived zero offset; preserve authored Z
+  only in authored-preserving modes. Boundary and resolved targets retain the exact
+  authored zone spelling. Output fraction scale may discard only zeroes and may pad
+  zeroes; minimal trims zeroes. A request that would discard nonzero digits refuses
+  target_precision_loss. Output target fields must agree exactly with the value,
+  assessment selection or trusted transformation, and selected policy; schema
+  matching alone does not prove that agreement.
+
+  A byte/candidate/depth guard on a returned record precedes accepting its facts
+  and schema/canonicality checks; bounded scanning itself must not call native hooks.
+  A reached response guard wins over malformed output in that response. Input
+  schema/canonicality precedes provenance calls; a malformed later input beats an
+  earlier valid-but-untrusted record. Work-phase budgets precede any callbacks in
+  that phase, semantic processing of their results and output checks. Stop controls
+  at a defined checkpoint precede consumption of a late result/exception. Only
+  attempted logical queries/checks and actual callbacks are counted. Batching may
+  use one native callback for several logical queries, but must expose exact query
+  attempt counts; an unattempted planned query is never charged. No per-record
+  counter resets occur inside one top-level operation.
+
+  ## 11. Mutable conformance and registration [# wtc-conformance]
+
+  The mutable CTS lane is aeonic-temporal-wtc. It cannot grant stable conformance.
+  The target pins this source, closed schema, resource defaults, synthetic authority
+  fixtures, suite bytes and runner/helper bytes. Artifact validity, protocol replay,
+  complete execution and independent genuine provider qualification are distinct.
+  A report must never infer semantic execution or a stable claim from a subprocess
+  returning expected results. Native returned-state presence, callback/query counts,
+  actual-returned-state continuations and all claimed complete capabilities are
+  assertions. Typed-null receipts and native contexts remain transport-managed,
+  not serialized by this schema. Raw requests and logical records require separate
+  limits. CTS negative controls must reject wrong results, wrong work counts,
+  invented handles, partial capability suites and malformed fixture artifacts.
+
+  Existing Sun-dial IANA qualification is separately pinned evidence. Synthetic
+  fixture data must be identified as synthetic, never an IANA release. A future
+  snapshot requires genuine JS/Python qualification, exact immutable input pins and
+  independent QA. No implementation, package release or deployment follows from
+  this unpublished mutable proposal.
+`

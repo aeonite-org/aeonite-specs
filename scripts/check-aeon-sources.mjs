@@ -136,7 +136,7 @@ const ids = new Map();
 const publicationPaths = new Map();
 const documents = [];
 
-if (files.length !== 115) errors.push(`Expected 115 AEON specification sources, found ${files.length}.`);
+if (files.length !== 116) errors.push(`Expected 116 AEON specification sources, found ${files.length}.`);
 
 for (const file of files) {
   const relative = path.relative(repositoryRoot, file).split(path.sep).join('/');
