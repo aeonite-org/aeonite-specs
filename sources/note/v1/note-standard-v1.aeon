@@ -1,0 +1,88 @@
+schemaVersion:string = "1"
+id:string = "note-standard-v1"
+title:string = "Note 1.0 • frozen file standard"
+description:string = "Freeze decision, scope and verification for the Note 1.0 edition."
+created:date = 2026-12-19
+modified:date = 2026-12-19
+family:string = "note"
+group:string = "Note 1.0"
+standing:string = "official"
+lifecycle:string = "published"
+normativity:string = "mixed"
+license:string = "MIT"
+path:string = "specification/note/v1/standard"
+order:number = 10
+publish:boolean = true
+keywords:list<string> = ["Note", ".note", "AEON", "binary"]
+related:list<string> = ["note-wire-v1", "note-document-v1", "note-interchange-v1", "note-compatibility-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Note 1.0 • frozen file standard [# note-standard-v1]
+
+  The Note 1.0 file format is frozen. This decision retains the reviewed
+  [$ .note] signature, version pair (1, 0), performance and compact profiles,
+  51 positional tags and retained document model. Existing conforming files
+  need no migration.
+
+  ## Scope [# scope]
+
+  The two normative file specifications are [@ document:note-wire-v1 | binary format] and
+  [@ document:note-document-v1 | document semantics and base writer]. The first defines wire
+  acceptance and deterministic encoding. The second adds document validation
+  and equality. A syntax-only reader cannot claim document conformance.
+
+  The [@ document:note-interchange-v1 | interchange profile] is optional. Its conversion
+  rules apply to claims of lossless AEON, Telex or Film interchange under
+  altopelago-aeon-core 0.19.0 and altopelago-aes-telex 0.4.1. File readers and
+  writers do not require those providers. Review later provider combinations
+  separately. The freeze makes no API, ABI or package release commitment.
+
+  Preserve this edition. Publish errata separately. A change to accepted files,
+  retained meaning or deterministic writer output requires a new format version.
+  A 1.0 reader rejects other version pairs, including newer minor versions.
+  The [@ document:note-compatibility-v1 | compatibility review] explains extension handling,
+  rewrite guarantees and the limits of the evidence.
+
+  ## Fixed evidence [# fixed-evidence]
+
+  The [@ https://github.com/AltoPelago/note/blob/v1.0/specifications/1.0.sha256 | SHA-256 manifest] identifies this decision, the three
+  specification texts and the exact fixture files. The corpus comes unchanged
+  from [@ https://github.com/AltoPelago/note/commit/7bb63b8272007f73cb42f3c4150e3ffb8bc50875 | the reviewed fixture revision].
+  It contains 63 wire cases, 23 document cases, the published interchange
+  example and 11 further adapter inputs. These fixtures test the specifications.
+  They do not make test-local error labels or exact AEON layout normative.
+  Keep additions separate from this baseline.
+
+  ## Verify a release revision [# verify-a-release-revision]
+
+  Use a clean checkout of the full commit identified by the release record.
+  From the repository root run the following checks.
+
+  ~~~$ sh
+  git rev-parse HEAD
+  git diff --exit-code HEAD
+  shasum -a 256 -c specifications/1.0.sha256
+  node --test conformance/*.test.mjs
+  ~~~$
+
+  Require the [@ https://github.com/AltoPelago/note/blob/v1.0/.github/workflows/conformance.yml | Conformance workflow]
+  to pass at that same commit, including Rust, installed Python wheels, the
+  SDK, browser, playground and [@ https://github.com/AltoPelago/note/blob/v1.0/conformance/qualification/README.md | four-runtime qualification].
+  The SDK job records the checked-out commit and manifest digest. Match both
+  to the release record. A pull request can test a synthetic merge commit.
+  Evidence for that commit applies only to that checkout. If the release
+  revision changes, qualify it again, even when the file tree is identical.
+  The workflow also runs on pushes to main and tags. The Pages deployment
+  is separate from file qualification.
+
+  The manifest checks content against a trusted revision. It does not
+  authenticate a checkout. Use the full Git commit and workflow run together
+  to identify evidence for the release.
+
+  ## Edition provenance [# edition-provenance]
+
+  Transcribed from [@ https://github.com/AltoPelago/note/blob/v1.0/specifications/1.0.md | the frozen Note 1.0 edition]. Repository commands and relative paths refer to that release checkout. Copyright (c) 2026 Patrik. [@ https://github.com/AltoPelago/note/blob/v1.0/LICENSE | MIT license].
+`

@@ -1,0 +1,91 @@
+schemaVersion:string = "1"
+id:string = "note-interchange-v1"
+title:string = "Note 1.0 interchange • optional profile"
+description:string = "Optional lossless interchange with AEON, Telex and Film."
+created:date = 2026-12-19
+modified:date = 2026-12-19
+family:string = "note"
+group:string = "Note 1.0"
+standing:string = "official"
+lifecycle:string = "published"
+normativity:string = "normative"
+license:string = "MIT"
+path:string = "specification/note/v1/interchange"
+order:number = 40
+publish:boolean = true
+keywords:list<string> = ["Note", ".note", "AEON", "binary"]
+related:list<string> = ["note-standard-v1", "note-wire-v1", "note-document-v1", "note-compatibility-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Note 1.0 interchange • optional profile [# note-interchange-v1]
+
+  This adapter profile targets altopelago-aeon-core 0.19.0 and
+  altopelago-aes-telex 0.4.1. It leaves the Note wire format and dependency-free
+  Rust core unchanged. In Rust, pass a string or Film byte slice and
+  [$ note_core::Limits] to [$ note_interop::from_aeon], [$ from_telex] or [$ from_film].
+  Pass a Document root record and limits to [$ to_aeon], [$ to_telex] or [$ to_film].
+  The [@ https://github.com/AltoPelago/note/blob/v1.0/implementations/typescript/README.md | TypeScript] and
+  [@ https://github.com/AltoPelago/note/blob/v1.0/implementations/python/README.md | Python] bindings use the same code.
+  The profile is separate from [@ document:note-compatibility-v1 | file conformance].
+
+  ## Conversion rules [# conversion-rules]
+
+  1. Compile AEON before retaining the ordered parser bindings. Combine
+     header declarations into one ordered header. Store header field metadata
+     in typed wrappers. Preserve identities, exact datatypes, attribute order,
+     node attribute blocks, children, positional wrappers and reference segments.
+     Keep raw literal spelling where the [@ document:note-document-v1 | document] requires it.
+     Decode binary according to [@ document:note-wire-v1 | section 2]. Do not evaluate queries
+     or substitute references. Reject unrepresented constructs such as SANSA
+     property filters and child identity selectors.
+  2. Validate the Note tree before export. Render quoted names, escaped text,
+     a grouped header and padded Base64URL where applicable. Recompile and
+     compare the full retained tree. Fail if the source cannot represent it.
+     Whitespace, comments and source layout are outside document equality.
+  3. Telex and Film carry complete AES ([$ aes.complete.v1]) in compiler order.
+     Support body events and the released [$ aeon.document.v1] projection with
+     flat header paths. No header events means absent header. Use document
+     projection on export when a header is present. Reject partial streams,
+     unsupported projections, extra event fields and non-reconstructible
+     layouts. Validate the stream, group descendants and attributes by path,
+     rebuild source, then require the retained document to reproduce the
+     canonical event records under the input projection. Transport framing
+     and explicit default profile declarations need not survive conversion.
+  4. Require exact [@ document:note-document-v1 | document equality] on AES export and reimport.
+     For example, reject a changed number spelling such as [$ 1.00], a collapsed
+     trimtick or a lost empty header. A valid Note or AEON input need not be
+     exportable to every target. An AES input cannot recover distinctions
+     lost before import. Film uses the same event mapping through the AES codec.
+
+  ## Implementation limits and conformance [# implementation-limits-and-conformance]
+
+  Each external input, generated source or transport and retained positional
+  payload is limited to 1 MiB. Provider checks include 8,192 events, value
+  nesting 24 and path depth 48. Before compiler path expansion, limit source
+  to 32,768 lexer tokens and a conservative work estimate of 8,388,608.
+  Multiply token count by 32 plus the sum of the 48 largest candidate name
+  lengths in UTF-8 bytes (identifiers and potential quoted keys or tags).
+  This can reject otherwise valid wide documents even when the large names
+  are unrelated. The source adapter counts qualifier term nesting from zero and
+  rejects depths above 32. Provider position and range indices use the target
+  word size, which is 32 bits on wasm32. File indices remain u64. Further
+  provider grammar and resource limits apply. Caller record, list, depth and payload budgets apply to Note validation.
+  File size applies when reading or writing a .note file. These are per-operation
+  admission checks, not a total memory or execution time guarantee. Parsing,
+  temporary projections and copies may precede rejection.
+
+  The shared [@ https://github.com/AltoPelago/note/tree/v1.0/conformance/interop | example] pins source, Telex and Film
+  (lowercase hex) from the released codecs. Check each import against the
+  [@ https://github.com/AltoPelago/note/blob/v1.0/conformance/interop/example.tree.json | shared positional tree], both Note storage profiles,
+  exact transport outputs and equivalent regenerated source. Rust tests also
+  cover body-only streams, nested attributes and references, malformed input,
+  resource refusals and lossy exports. The [@ https://github.com/AltoPelago/note/tree/v1.0/conformance/qualification | qualification suite]
+  checks exchanges across all four runtime targets.
+
+  ## Edition provenance [# edition-provenance]
+
+  Transcribed from [@ https://github.com/AltoPelago/note/blob/v1.0/specifications/interoperability.md | the frozen Note 1.0 edition]. Repository commands and relative paths refer to that release checkout. Copyright (c) 2026 Patrik. [@ https://github.com/AltoPelago/note/blob/v1.0/LICENSE | MIT license].
+`
