@@ -562,4 +562,68 @@ body:prose = >`
   snapshot requires genuine JS/Python qualification, exact immutable input pins and
   independent QA. No implementation, package release or deployment follows from
   this unpublished mutable proposal.
+
+  ## 12. Adapter data and size scopes [# wtc-adapter-data]
+
+  The closed schema's providerRequest/providerResponse definitions are the logical
+  query boundary. Every query request names kind, zone and bound authority plus
+  local or instant. Mapping replies contain complete mapping; gapBounds replies
+  give the half-open invalid local interval start/end containing the assessed gap;
+  projection replies supply exact local/offset/zone. For target_year_out_of_range
+  projection status, retain the representable instant and omit the projection.
+  Other unavailable statuses retain their named expected assessment semantics.
+  Callback exceptions are not encoded as an expected unavailable status.
+
+  The provider's internal proof of omitted candidates and their instant order is
+  bound to its trusted decision provenance; omitted counts alone cannot authorize
+  selecting a substitute candidate. Return selection only after applying the
+  published policy to all proven candidates, including out-of-range positions.
+  Gap-boundary evidence must identify the complete invalid interval containing
+  the assessed local claim. A pair of neighboring representable values is not
+  sufficient proof of an interval boundary.
+
+  Verification input bytes count the complete assessmentVerificationInput or
+  receiptVerificationInput record including evidence and JSON punctuation.
+  Receipt verification input includes the complete materialization record, so
+  its assessment bytes cannot be hidden behind a claimed reference. Responses
+  have exactly accepted and evidence. accepted=false is a trust refusal; accepted
+  with canonical validated record/evidence establishes only the exact verified
+  producer binding. The trusted verifier receives bound expected producer/context
+  settings through native configuration, outside serialized untrusted fields.
+  Its evidence text has no authority without that configured verification.
+
+  Returned authority and verification records each receive the depth/node/text
+  admission guards independently, plus their applicable per-query and cumulative
+  byte/candidate guards. Request guards span the whole logical request. Counters
+  for cumulative authority/verification bytes persist across all phases of the
+  invocation. Successful output counts the entire final envelope, not native
+  opaque objects or harness observations. Raw output is compact JSON without
+  framing; protocol wrappers have a separate harness cap. Unsupported JSON
+  numerical scalars and unpaired surrogate strings fail admission as invalid_request
+  at admission/root before shape or policy processing.
+
+  Profile rejection reasons are unsupported_civil_precision, unsupported_second
+  and unsupported_clock_realization at claim scope. Partial calendar/time fields,
+  second 60 and explicitly unsupported clock metadata respectively select these
+  reasons before authority access. Missing named-zone/authority evidence uses
+  the published unresolved assessment reasons instead. No producer or native
+  capability setting may silently broaden the production profile's precision.
+
+  ## 13. Assessment determinism [# wtc-assessment-determinism]
+
+  Every assessment includes clockInterpretation, copied from trusted context
+  configuration. directUTC is the admitted production interpretation. Other
+  well-formed explicit realizations produce unsupported_clock_realization before
+  authority access; malformed trusted setting types remain host configuration
+  errors. Compatibility compares the exact bound interpretation, not merely the
+  profile name. Diagnostic arrays are unique by scope/reason and sorted by scope
+  order claim, authority, mapping, selection, projection, materialization, export,
+  then reason in Unicode scalar order. Schema property order is not diagnostic order.
+
+  For a context that supplied no usable evidence, authority is null; its original
+  configured pin/coverage remain bound by trusted assessment provenance and must
+  be established by an import verifier independently of the submitted JSON. Once
+  authority evidence is established, retain the full pin even on policy rejection.
+  Unresolved outcome does not mean that its original context may be silently
+  replaced: the same semantic compatibility rules apply before reuse.
 `

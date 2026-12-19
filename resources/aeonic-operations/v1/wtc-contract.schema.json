@@ -355,6 +355,10 @@
           "items": {
             "$ref": "#/$defs/diagnostic"
           }
+        },
+        "clockInterpretation": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [
@@ -373,7 +377,8 @@
         "projection",
         "effectivePolicies",
         "intrinsicDisposition",
-        "diagnostics"
+        "diagnostics",
+        "clockInterpretation"
       ],
       "additionalProperties": false
     },
@@ -608,7 +613,65 @@
           "$ref": "#/$defs/target"
         },
         "outputPolicy": {
-          "$ref": "#/$defs/outputPolicy"
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "enum": [
+                    "preserveClaim",
+                    "reject"
+                  ]
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "const": "null"
+                },
+                "nullType": {
+                  "enum": [
+                    "datetime",
+                    "wtc"
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "nullType",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "enum": [
+                    "previousValid",
+                    "nextValid"
+                  ]
+                },
+                "fractionScale": {
+                  "$ref": "#/$defs/scale"
+                }
+              },
+              "required": [
+                "action",
+                "fractionScale"
+              ],
+              "additionalProperties": false
+            }
+          ]
         },
         "transformations": {
           "type": "array",
@@ -1301,6 +1364,132 @@
       },
       "required": [
         "accepted",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "providerRequest": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "mapping"
+            },
+            "zone": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authority": {
+              "$ref": "#/$defs/authority"
+            },
+            "local": {
+              "$ref": "#/$defs/local"
+            }
+          },
+          "required": [
+            "kind",
+            "zone",
+            "authority",
+            "local"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "projection"
+            },
+            "zone": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authority": {
+              "$ref": "#/$defs/authority"
+            },
+            "instant": {
+              "$ref": "#/$defs/instant"
+            }
+          },
+          "required": [
+            "kind",
+            "zone",
+            "authority",
+            "instant"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "gapBounds"
+            },
+            "zone": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authority": {
+              "$ref": "#/$defs/authority"
+            },
+            "local": {
+              "$ref": "#/$defs/local"
+            }
+          },
+          "required": [
+            "kind",
+            "zone",
+            "authority",
+            "local"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "assessmentVerificationInput": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "assessment"
+        },
+        "record": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/assessment"
+            },
+            {
+              "$ref": "#/$defs/materialization"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "record",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "receiptVerificationInput": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "receipt"
+        },
+        "materialization": {
+          "$ref": "#/$defs/materialization"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "materialization",
         "evidence"
       ],
       "additionalProperties": false
