@@ -15,12 +15,29 @@ corpus.
 
 This repository is authoritative for:
 
-- AEON, AES, AEOS, SANSA, NEON, &ND, and POEM specifications. [POEM v1 wire contract](sources/poem/v1/poem-wire-v1.aeon)
+- AEON, AES, AEOS, SANSA, NEON, Note, &ND, and POEM specifications. [POEM v1 wire contract](sources/poem/v1/poem-wire-v1.aeon)
 - appendices, conventions, proposals, drafts, and publication metadata;
 - versioned contract registries, profiles, schemas, and other normative resources.
 
 It does not own implementation code, official CTS ownership, website presentation, generated
 projections, or deployment configuration.
+
+## Note 1.0
+
+The [frozen edition](sources/note/v1/note-standard-v1.aeon) covers the
+[binary format](sources/note/v1/note-wire-v1.aeon) and
+[document semantics](sources/note/v1/note-document-v1.aeon).
+[Interchange](sources/note/v1/note-interchange-v1.aeon) is optional.
+See the [compatibility review](sources/note/v1/note-compatibility-v1.aeon)
+for reader and writer guarantees.
+
+These MIT-licensed sources carry forward the
+[original release](https://github.com/AltoPelago/note/tree/v1.0) without
+changing the file contract. The [historical manifest](resources/note/v1/1.0.sha256)
+identifies the original Markdown and fixtures in that checkout.
+Keep errata separate. The [CTS](https://github.com/aeonite-org/aeonite-cts)
+owns conformance assets and [Note](https://github.com/AltoPelago/note)
+owns the implementations and playground.
 
 ## Layout
 
@@ -31,6 +48,7 @@ sources/
   aeos/v1/
   sansa/v1/
   neon/v1/
+  note/v1/
   poem/v1/
   and/v1/
   and/v2/
