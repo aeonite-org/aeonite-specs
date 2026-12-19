@@ -644,4 +644,25 @@ body:prose = >`
   year value; changing selection policy on a reused assessment requires the
   explicit reassessment path. An external resolver returning a completed assessment
   must establish equivalent complete-order provenance through its trusted producer.
+
+  ## 15. Verification byte sequence [# wtc-verification-byte-sequence]
+
+  For an assessment input, assessmentVerificationInput.record is that assessment.
+  For a materialization input, it is the complete submitted materialization,
+  including a null target; this validates its record binding without granting null
+  authorization. The separate receipt verification still proves prior explicit
+  authorization. Each verification response is counted as its complete closed
+  accepted/evidence record. Input bytes are guarded per check, in phase order;
+  when only the second input would exceed the cumulative input allowance, the
+  first completed check remains charged. A cumulative response refusal similarly
+  retains both attempts when the second response crosses the allowance. The known
+  whole-phase work plan is still guarded before either check.
+
+  First-version standalone operations produce at most one nonempty mapping list
+  per invocation: intrinsic projection and gap-boundary location add no candidates.
+  Candidate-total versus per-query thresholds must both be tested, but there is
+  no in-scope two-nonempty-list cumulative execution to invent. Response-byte and
+  verification-byte totals do span multiple returned records and require tests
+  after the first record has been consumed. Future combined operations must
+  qualify their additional cumulative paths before adoption.
 `
