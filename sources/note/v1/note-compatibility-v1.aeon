@@ -1,0 +1,123 @@
+schemaVersion:string = "1"
+id:string = "note-compatibility-v1"
+title:string = "Note 1.0 compatibility review"
+description:string = "Compatibility boundaries and evidence for Note 1.0 readers and writers."
+created:date = 2026-12-19
+modified:date = 2026-12-19
+family:string = "note"
+group:string = "Note 1.0"
+standing:string = "official"
+lifecycle:string = "published"
+normativity:string = "informative"
+license:string = "MIT"
+path:string = "specification/note/v1/compatibility"
+order:number = 50
+publish:boolean = true
+keywords:list<string> = ["Note", ".note", "AEON", "binary"]
+related:list<string> = ["note-standard-v1", "note-wire-v1", "note-document-v1", "note-interchange-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Note 1.0 compatibility review [# note-compatibility-v1]
+
+  The [@ document:note-standard-v1 | Note 1.0 decision] retains the reviewed bytes and document
+  semantics. No incompatible change was identified in the reviewed corpus.
+  This review records supporting evidence and does not define additional
+  file requirements.
+
+  ## What a conformance claim covers [# what-a-conformance-claim-covers]
+
+  The [@ document:note-wire-v1 | wire specification] defines file syntax and deterministic
+  encoding. The [@ document:note-document-v1 | document specification] adds retained semantics.
+  Both apply to a complete Note implementation. The [@ document:note-interchange-v1 | interchange profile]
+  is optional and versioned by its provider pins. Examples, fixture error
+  names and SDK APIs do not override these contracts.
+
+  | Claim | Required behavior within declared resource limits | Evidence |
+  | <-- | <-- | <-- |
+  | Syntax reader | Read either profile, consume exactly one file, recover profile and positional tree, reject malformed or unsupported input | Wire vectors |
+  | Document reader | Also enforce roles, map uniqueness, ownership and metadata rules. Compare retained trees exactly | Document cases |
+  | Base writer | Validate the complete document, emit the specified bytes for each requested profile, reject invalid trees and unsupported profiles | Both golden encodings per valid document and negative writer cases |
+  | Lossless adapter | State the supported directions and provider versions. Preserve the retained distinctions required by the projection or refuse conversion | Published example and exchange matrix |
+  |~ Compatibility guarantees
+
+  Evidence links include [@ https://github.com/AltoPelago/note/blob/v1.0/conformance/vectors.json | Wire vectors], [@ https://github.com/AltoPelago/note/blob/v1.0/conformance/documents.json | Document cases], [@ https://github.com/AltoPelago/note/tree/v1.0/conformance/interop | Published example], [@ https://github.com/AltoPelago/note/tree/v1.0/conformance/qualification | exchange matrix].
+
+  A syntax-only read is insufficient for a document claim. For example,
+  [$ unsigned] retains a full-width index on the wire but has an invalid reference
+  kind. A document reader rejects it. A valid document can still be impossible
+  to express as AEON or complete AES. A local limit refusal leaves validity
+  undetermined. Implementations should document their budgets and keep limit
+  failures distinct from format errors. No diagnostic ordering for multiple
+  simultaneous violations is specified.
+
+  ## Compatibility decisions [# compatibility-decisions]
+
+  - [* Identification.] The eight magic bytes identify the family. The next
+    two u16 fields select exactly (1, 0). Reject other pairs, including future
+    minor versions, even for a familiar profile. Never infer the version from
+    the filename, SDK version or payload. Reject unknown profiles, nonzero
+    envelope flags, feature declarations and reserved fields. BAEON v0.1
+    needs a separate reader and semantic migration. Changing a suffix or
+    patching a signature is not a supported conversion.
+  - [* Extensions.] Only unknown optional sections can be skipped. They must
+    pass directory validation and cannot change the meaning of the base tree.
+    Unknown required sections, unknown record tags and unassigned flag bits
+    fail closed. A base rewrite drops optional data. Preserve the original
+    bytes separately if that data or the exact input representation matters.
+  - [* Identity.] Both profiles preserve the same tree. Compact partition,
+    physical section order and optional sections can differ. Rewriting in
+    the same profile guarantees identical bytes for deterministic base output.
+    Other valid inputs can normalize. For example, [$ literal-129-reader]
+    rewrites to [$ literal-129-writer] in compact mode. The 130-byte match in
+    [$ max-match] expands by copying from distance one.
+  - [* Evolution.] A clarification for this version must preserve valid trees,
+    accepted files and deterministic output. Changes to those guarantees,
+    including new positional tags or a different greedy writer, require a
+    separately specified version and compatibility review. No automatic
+    downgrade or future reader behavior is promised.
+  - [* Scope.] A file needs no external compiler, stream, query engine or
+    namespace. Raw scalar spelling, Unicode sequences, u64 indices, missing
+    fields and list order survive file conversion. Source comments and layout
+    are outside tree identity. Adapter provider limits, SDK object lifetimes,
+    exception names, package versions and ABI stability are separate concerns.
+
+  ## Review evidence and limits [# review-evidence-and-limits]
+
+  The comparison baseline is [@ https://github.com/AltoPelago/note/commit/1078e5bd029290b9fdaee2bba5266902705c1964 | PR #9 merged].
+  The original 49 wire cases from PR #1, 23 document cases from PR #2 and
+  source, Telex and Film example files from PR #5 remain intact. This review
+  adds four accepted and ten rejected wire cases. The first Rust core and
+  the JavaScript helpers from PR #3 passed with the expanded vectors.
+  To repeat that comparison from the repository root with full Git history,
+  Node 24 and stable Rust, use a fresh temporary directory.
+
+  ~~~$ sh
+  baseline=$(mktemp -d)
+  git archive 085e9ce26378a2cf349b028a5ecc1256643a6314 implementations/rust conformance |
+    tar -xf - -C "$baseline"
+  cp conformance/vectors.json "$baseline/conformance/"
+  (cd "$baseline" && node --test conformance/*.test.mjs &&
+    cargo test --locked --manifest-path implementations/rust/Cargo.toml)
+  ~~~$
+
+  For release verification, rerun the [@ https://github.com/AltoPelago/note/blob/v1.0/README.md | repository suites] and
+  [@ https://github.com/AltoPelago/note/blob/v1.0/conformance/qualification/README.md | qualification] at the exact
+  release revision. Require unchanged historical cases and golden
+  bytes, successful positive and negative checks and no unresolved differences
+  between the specifications and the implementations. Review any provider
+  upgrade separately. The [@ document:note-standard-v1 | release definition] records the normative
+  documents, fixture revision and supported adapter pins.
+
+  The historical replay covers the core and fixture helpers. The current
+  matrix exercises bindings built on shared Rust code, with separate JavaScript
+  checks on small files. It does not demonstrate compatibility with every
+  earlier SDK build, independent third-party codecs, arbitrary source grammar
+  or every resource budget.
+
+  ## Edition provenance [# edition-provenance]
+
+  Transcribed from [@ https://github.com/AltoPelago/note/blob/v1.0/specifications/compatibility.md | the frozen Note 1.0 edition]. Repository commands and relative paths refer to that release checkout. Copyright (c) 2026 Patrik. [@ https://github.com/AltoPelago/note/blob/v1.0/LICENSE | MIT license].
+`
