@@ -86,3 +86,47 @@ test('preview and check never write, and a failed batch leaves earlier files unt
   assert.equal(await readFile(file, 'utf8'), expected);
   assert.equal(run('--check', file).status, 0);
 });
+
+test('accepts a bare pipe as a one-column empty row', () => {
+  assert.equal(formatSpec(spec('|A|', '|---|', '|', '|~ Cap')).formatted,
+    spec('| A   |', '| --- |', '|', '|~ Cap'));
+});
+
+test('aligns rows with incidental extra indentation', () => {
+  const source = spec('|A|B|', ' |---|---|', '|x|yy|', '|~ Cap');
+  const { formatted } = formatSpec(source);
+  const rows = formatted.split('\n').filter(line => line.includes('|') && !line.includes('|~'));
+  assert.equal(new Set(rows.map(line => line.length)).size, 1);
+  assert.equal(formatSpec(formatted).formatted, formatted);
+});
+
+function assertNoLargePadding(check) {
+  const repeat = String.prototype.repeat;
+  let expanded = 0;
+  try {
+    String.prototype.repeat = function(n) {
+      if (this === ' ' && n > 1000) expanded++;
+      return repeat.call(this, n);
+    };
+    check();
+  } finally {
+    String.prototype.repeat = repeat;
+  }
+  assert.equal(expanded, 0);
+}
+
+test('rejects excessive cumulative padding before expanding even the first row', () => {
+  const wide = 'x'.repeat(1024);
+  const table = [`|${wide}|B|`, '|---|---|', ...Array(520).fill('|x|y|')];
+  const source = spec(...table, '', ...table);
+  assertNoLargePadding(() => {
+    assert.throws(() => formatSpec(source), /padding.*max_string_codepoints/);
+  });
+});
+
+test('open rows never allocate unused final-column padding', () => {
+  const source = spec('|A|' + 'x'.repeat(1024), '|---|---', ...Array(64).fill('|x|y'));
+  assertNoLargePadding(() => {
+    assert.ok(formatSpec(source).formatted.includes('| x   | y\n'));
+  });
+});
