@@ -223,13 +223,13 @@ body:prose = >`
 
   Detailed security conventions and profiles are defined separately:
 
-  | document | purpose |
-  | <-- | <-- |
-  | [$ aeon.gp.security.v1] | security envelope structure |
-  | [$ aeon.gp.integrity.v1] | canonical document hashing |
-  | [$ aeon.gp.signature.v1] | signature vocabulary |
-  | [$ aeon.gp.encryption.v1] | encrypted payload representation |
-  | [$ aeon-security-profiles-v1] | approved algorithm sets and usage profiles |
-  | [$ aeon-security-best-practices] | informative advanced integrity patterns |
+  | document                         | purpose                                    |
+  | <--                              | <--                                        |
+  | [$ aeon.gp.security.v1]          | security envelope structure                |
+  | [$ aeon.gp.integrity.v1]         | canonical document hashing                 |
+  | [$ aeon.gp.signature.v1]         | signature vocabulary                       |
+  | [$ aeon.gp.encryption.v1]        | encrypted payload representation           |
+  | [$ aeon-security-profiles-v1]    | approved algorithm sets and usage profiles |
+  | [$ aeon-security-best-practices] | informative advanced integrity patterns    |
   |~ Related AEON security documents
 `

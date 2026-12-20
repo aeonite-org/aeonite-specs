@@ -70,29 +70,29 @@ body:prose = >`
 
   The v2 syntax and projections have the following ownership:
 
-  | Forms | Disposition | Contract boundary |
-  | <-- | <-- | <-- |
-  | [$ \\[# ...\\]] and inherited [$ \\[@ #id \\| label\\]] | Core | Case-sensitive document-local anchors and resolved fragment links. |
-  | [$ \\[- ...\\]], [$ \\[" ...\\]], [$ \\[' ...\\]], [$ \\[= ...\\]], [$ \\[_ ...\\]] | Core | Rich inline content with stable structural meaning. |
-  | [$ \\[! ...\\]], [$ \\[? ...\\]] | Core syntax + convention | Rich inline content; presentation and product workflow are consumer-defined. |
-  | [$ \\[+ ...\\]] | Core syntax + convention | Scalar consumer tag; vocabulary and behavior remain consumer-defined. |
-  | [$ \\[~ source \\| alt \\| mode\\]] | Core | Inline image with required source and alt text; mode is [$ inline], [$ half], or [$ full]. |
-  | [$ \\[:type = scalar\\]], [$ \\[: scalar\\]] | Core syntax + convention | Explicit or inferred datatype over the closed AEON inline-scalar subset. |
-  | [$ - \\[ \\] content], [$ - \\[x\\] content], [$ - \\[,\\] content], [$ - \\[;\\] content] | Core | First-class todo list and item states; workflow and presentation are projections. |
-  | [$ \\[>\\]], [$ \\[<\\]] | Core | Directional author-intent markers; a leading marker replaces an unordered-list bullet in projection. |
-  | [$ \\[.\\]] | Core | Explicit inline line break; never a directional marker. |
-  | [$ - \\[?\\] content], [$ - \\[!\\] content] | Core structure + consumer projection | Hint/attention markers replace unordered-list bullets while content remains visible. |
-  | heading [$ \\[n\\]] and [$ - \\[n\\] content] | Core | Contextual heading field and first-class auto-number list; number calculation is outside Core. |
-  | inherited [$ ~~~$] / [$ ~~~$ language]; v2 [$ ~~~$ \\[n\\]] / [$ ~~~$ \\[n\\] language] | Core | Shared dollar code blocks plus v2 numbered-line intent; inherited backtick fences remain accepted. |
-  | table separators [$ <--], [$ -=-], [$ -->] and adjacent [$ \\|>] span markers | Core | Column alignment and horizontal [$ colSpan]; row spanning remains unsupported. |
-  | [$ ~~~\\|] / [$ ~~~\\| title] … [$ ~~~\\|] | Core structure + consumer projection | Visible card container; a rich inline title makes it collapsible. Styling and interaction details are consumer-defined. |
-  | [$ \\[% content\\]], [$ \\[% (id) content\\]], [$ \\[% (id)\\]] | Core structure + consumer projection | Footnote definitions and backward references; displayed labels and placement are consumer-defined. |
-  | [$ \\[^ ...\\]] | Core | Rich inline disclaimer content. |
-  | [$ \\[(id) content\\]], [$ ~~~(id)] … [$ ~~~] | Core syntax + convention | Rich semantic wrappers with a portable consumer-owned ID; default projection exposes only content. |
-  | [$ \\\\] before a block opener | Core | V2-only structural escape that produces ordinary paragraph text and is emitted only when required. |
-  | [$ ~~~=], [$ ~~~*], [$ ~~~/], [$ ~~~_], [$ ~~~?], [$ ~~~!], [$ ~~~'], [$ ~~~#], [$ ~~~^] paired blocks | Core | Highlight, strong, emphasis, underline, hint, attention, comment, header-text, and disclaimer block structure. |
-  | closing fence plus [$ (caption)] | Core | Optional rich inline caption on every fenced block node; labels are authored rather than automatically numbered. |
-  | All other unpromoted reserved forms | Deferred | Rejected by v2 strict mode. |
+  | Forms                                                                                                  | Disposition                          | Contract boundary                                                                                                       |
+  | <--                                                                                                    | <--                                  | <--                                                                                                                     |
+  | [$ \\[# ...\\]] and inherited [$ \\[@ #id \\| label\\]]                                                | Core                                 | Case-sensitive document-local anchors and resolved fragment links.                                                      |
+  | [$ \\[- ...\\]], [$ \\[" ...\\]], [$ \\[' ...\\]], [$ \\[= ...\\]], [$ \\[_ ...\\]]                    | Core                                 | Rich inline content with stable structural meaning.                                                                     |
+  | [$ \\[! ...\\]], [$ \\[? ...\\]]                                                                       | Core syntax + convention             | Rich inline content; presentation and product workflow are consumer-defined.                                            |
+  | [$ \\[+ ...\\]]                                                                                        | Core syntax + convention             | Scalar consumer tag; vocabulary and behavior remain consumer-defined.                                                   |
+  | [$ \\[~ source \\| alt \\| mode\\]]                                                                    | Core                                 | Inline image with required source and alt text; mode is [$ inline], [$ half], or [$ full].                              |
+  | [$ \\[:type = scalar\\]], [$ \\[: scalar\\]]                                                           | Core syntax + convention             | Explicit or inferred datatype over the closed AEON inline-scalar subset.                                                |
+  | [$ - \\[ \\] content], [$ - \\[x\\] content], [$ - \\[,\\] content], [$ - \\[;\\] content]             | Core                                 | First-class todo list and item states; workflow and presentation are projections.                                       |
+  | [$ \\[>\\]], [$ \\[<\\]]                                                                               | Core                                 | Directional author-intent markers; a leading marker replaces an unordered-list bullet in projection.                    |
+  | [$ \\[.\\]]                                                                                            | Core                                 | Explicit inline line break; never a directional marker.                                                                 |
+  | [$ - \\[?\\] content], [$ - \\[!\\] content]                                                           | Core structure + consumer projection | Hint/attention markers replace unordered-list bullets while content remains visible.                                    |
+  | heading [$ \\[n\\]] and [$ - \\[n\\] content]                                                          | Core                                 | Contextual heading field and first-class auto-number list; number calculation is outside Core.                          |
+  | inherited [$ ~~~$] / [$ ~~~$ language]; v2 [$ ~~~$ \\[n\\]] / [$ ~~~$ \\[n\\] language]                | Core                                 | Shared dollar code blocks plus v2 numbered-line intent; inherited backtick fences remain accepted.                      |
+  | table separators [$ <--], [$ -=-], [$ -->] and adjacent [$ \\|>] span markers                          | Core                                 | Column alignment and horizontal [$ colSpan]; row spanning remains unsupported.                                          |
+  | [$ ~~~\\|] / [$ ~~~\\| title] … [$ ~~~\\|]                                                             | Core structure + consumer projection | Visible card container; a rich inline title makes it collapsible. Styling and interaction details are consumer-defined. |
+  | [$ \\[% content\\]], [$ \\[% (id) content\\]], [$ \\[% (id)\\]]                                        | Core structure + consumer projection | Footnote definitions and backward references; displayed labels and placement are consumer-defined.                      |
+  | [$ \\[^ ...\\]]                                                                                        | Core                                 | Rich inline disclaimer content.                                                                                         |
+  | [$ \\[(id) content\\]], [$ ~~~(id)] … [$ ~~~]                                                          | Core syntax + convention             | Rich semantic wrappers with a portable consumer-owned ID; default projection exposes only content.                      |
+  | [$ \\\\] before a block opener                                                                         | Core                                 | V2-only structural escape that produces ordinary paragraph text and is emitted only when required.                      |
+  | [$ ~~~=], [$ ~~~*], [$ ~~~/], [$ ~~~_], [$ ~~~?], [$ ~~~!], [$ ~~~'], [$ ~~~#], [$ ~~~^] paired blocks | Core                                 | Highlight, strong, emphasis, underline, hint, attention, comment, header-text, and disclaimer block structure.          |
+  | closing fence plus [$ (caption)]                                                                       | Core                                 | Optional rich inline caption on every fenced block node; labels are authored rather than automatically numbered.        |
+  | All other unpromoted reserved forms                                                                    | Deferred                             | Rejected by v2 strict mode.                                                                                             |
   |~ V2 capability disposition
 
   “Core syntax + convention” remains part of the single v2 strict grammar. It means Core guarantees
@@ -204,21 +204,21 @@ body:prose = >`
 
   The supported inline subset is closed:
 
-  | Literal family | Accepted datatype names |
-  | <-- | <-- |
-  | string | [$ string] |
-  | finite number | [$ number], [$ n], [$ int], [$ int8], [$ int16], [$ int32], [$ int64], [$ uint], [$ uint8], [$ uint16], [$ uint32], [$ uint64], [$ float], [$ float32], [$ float64] |
-  | non-finite number | [$ infinity], [$ nan] |
-  | null | [$ null], including generic domain claims such as [$ null<datetime>] |
-  | Boolean | [$ boolean], [$ bool] |
-  | toggle | [$ toggle] |
-  | hex | [$ hex] |
-  | radix | [$ radix], [$ decimal], [$ radix2], [$ radix6], [$ radix8], [$ radix12] |
-  | encoding | [$ encoding], [$ base64], [$ embed], [$ inline] |
-  | temporal | [$ date], [$ time], [$ datetime], [$ wtc] |
-  | separator | [$ sep], [$ kadot] |
-  | SANSA address | [$ sansa] |
-  | supported scalar with consumer meaning | any valid custom AEON datatype name |
+  | Literal family                         | Accepted datatype names                                                                                                                                             |
+  | <--                                    | <--                                                                                                                                                                 |
+  | string                                 | [$ string]                                                                                                                                                          |
+  | finite number                          | [$ number], [$ n], [$ int], [$ int8], [$ int16], [$ int32], [$ int64], [$ uint], [$ uint8], [$ uint16], [$ uint32], [$ uint64], [$ float], [$ float32], [$ float64] |
+  | non-finite number                      | [$ infinity], [$ nan]                                                                                                                                               |
+  | null                                   | [$ null], including generic domain claims such as [$ null<datetime>]                                                                                                |
+  | Boolean                                | [$ boolean], [$ bool]                                                                                                                                               |
+  | toggle                                 | [$ toggle]                                                                                                                                                          |
+  | hex                                    | [$ hex]                                                                                                                                                             |
+  | radix                                  | [$ radix], [$ decimal], [$ radix2], [$ radix6], [$ radix8], [$ radix12]                                                                                             |
+  | encoding                               | [$ encoding], [$ base64], [$ embed], [$ inline]                                                                                                                     |
+  | temporal                               | [$ date], [$ time], [$ datetime], [$ wtc]                                                                                                                           |
+  | separator                              | [$ sep], [$ kadot]                                                                                                                                                  |
+  | SANSA address                          | [$ sansa]                                                                                                                                                           |
+  | supported scalar with consumer meaning | any valid custom AEON datatype name                                                                                                                                 |
   |~ AEON inline typed-value datatype support
 
   Applicable AEON generic arguments and clarifiers remain structured, including [$ null<datetime>],

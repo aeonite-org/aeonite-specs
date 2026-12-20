@@ -42,32 +42,32 @@ body:prose = >`
 
   ## 2. Supported Convention Surfaces [# supported-convention-surfaces]
 
-  | Surface | Core guarantees | Consumer owns |
-  | <-- | <-- | <-- |
-  | [$ \\[! ...\\]] | Rich [$ admonition_tag] children | Severity vocabulary, styling, labels, accessibility phrasing, workflow |
-  | [$ \\[? ...\\]] | Rich [$ question_tag] children | Question, hint, review, help, or task behavior |
-  | [$ - \\[?\\] ...], [$ - \\[!\\] ...] | Stable advisory kind and unordered-item bullet-replacement intent; visible item content | Marker glyphs, labels, colors, list styling |
-  | [$ ~~~?], [$ ~~~!] | Visible rich hint/question or attention/admonition paragraph structure | Iconography, severity vocabulary, layout, accessibility phrasing |
-  | [$ ~~~'] | Preserved rich block-comment children | Visibility, reviewer identity, export/redaction policy, collaboration workflow |
-  | [$ \\[^ ...\\]], [$ ~~~^] | Rich inline or block disclaimer content | Exact size, placement, color, accessibility presentation |
-  | [$ ~~~#] | Rich header-text content | Exact weight, size, placement, relationship to a heading |
-  | [$ \\[(id) content\\]], [$ ~~~(id)] | Portable [$ id] and rich children; reference HTML exposes only content | ID vocabulary, interpretation, alternate styling, product behavior |
-  | [$ card_block] from [$ ~~~\\|], [$ ~~~\\| title] | Stable block container; title presence carries collapsible intent | Border, background, spacing, initial expansion state, control styling, interaction details |
-  | Block or table [$ caption] | Separate non-empty rich inline description; labels have no automatic numbering meaning | Placement, typography, figure/example conventions, generated indexes, accessibility association |
-  | [$ \\[+ value\\]] | Preserved scalar [$ plus_tag.value] | Value registry, action mapping, analytics, workflow, UI |
-  | Custom [$ \\[:type = scalar\\]] | Datatype label/adornments and validated scalar | Datatype registry, domain validation, units, formatting, business meaning |
-  | heading [$ \\[n\\]], [$ auto_number_list] | Contextual auto-number intent | Sequence, scope, format, restart rules, localization, labels |
-  | Footnote definitions and references | Rich definition content, optional authored ID, declaration order, reference resolution | Superscript numbers or symbols, hover/callout/endnote presentation, placement, backlinks, accessibility phrasing |
-  | [$ \\[~ source \\| alt \\| mode\\]] | Source, alt text, and closed display-intent mode | Resolution, fetching, caching, MIME checks, intrinsic sizing, exact layout, failure UI |
-  | External [$ \\[@ target \\| label\\]] | Target and rich label | Scheme policy, navigation, previews, tracking, trust prompts |
-  | [$ +++name] extension block | Opaque inherited name and payload | Registry, interpretation, sandbox, permissions, execution |
-  | [$ +++graph] plus fallback | Opaque graph payload and ordinary parsed fallback blocks | Graph validation, layout, accessible visualization, projection policy |
-  | Captioned [$ ~~~$ ebnf] code block | Preserved EBNF source, language hint, and caption | Optional grammar validation, railroad layout, accessible visualization, source-view behavior |
-  | Leading [$ +++document/meta] block | Opaque metadata payload | Publication-envelope validation, catalog behavior, projection visibility |
-  | Final [$ +++document/modules] block | Opaque declaration payload | Informational convention matching against an explicitly configured trusted registry |
-  | [$ todo_list] / [$ todo_item] | First-class list structure and stable item-state enum | Controls, mutation workflow, progress, icons, labels, persistence |
-  | Directional markers | Stable direction enum and leading-unordered-item bullet-replacement intent | Navigation or workflow meaning, arrow styling, labels, interaction |
-  | Inline comments | Preserved rich comment children | Visibility, identity, export, redaction, collaboration workflow |
+  | Surface                                          | Core guarantees                                                                         | Consumer owns                                                                                                    |
+  | <--                                              | <--                                                                                     | <--                                                                                                              |
+  | [$ \\[! ...\\]]                                  | Rich [$ admonition_tag] children                                                        | Severity vocabulary, styling, labels, accessibility phrasing, workflow                                           |
+  | [$ \\[? ...\\]]                                  | Rich [$ question_tag] children                                                          | Question, hint, review, help, or task behavior                                                                   |
+  | [$ - \\[?\\] ...], [$ - \\[!\\] ...]             | Stable advisory kind and unordered-item bullet-replacement intent; visible item content | Marker glyphs, labels, colors, list styling                                                                      |
+  | [$ ~~~?], [$ ~~~!]                               | Visible rich hint/question or attention/admonition paragraph structure                  | Iconography, severity vocabulary, layout, accessibility phrasing                                                 |
+  | [$ ~~~']                                         | Preserved rich block-comment children                                                   | Visibility, reviewer identity, export/redaction policy, collaboration workflow                                   |
+  | [$ \\[^ ...\\]], [$ ~~~^]                        | Rich inline or block disclaimer content                                                 | Exact size, placement, color, accessibility presentation                                                         |
+  | [$ ~~~#]                                         | Rich header-text content                                                                | Exact weight, size, placement, relationship to a heading                                                         |
+  | [$ \\[(id) content\\]], [$ ~~~(id)]              | Portable [$ id] and rich children; reference HTML exposes only content                  | ID vocabulary, interpretation, alternate styling, product behavior                                               |
+  | [$ card_block] from [$ ~~~\\|], [$ ~~~\\| title] | Stable block container; title presence carries collapsible intent                       | Border, background, spacing, initial expansion state, control styling, interaction details                       |
+  | Block or table [$ caption]                       | Separate non-empty rich inline description; labels have no automatic numbering meaning  | Placement, typography, figure/example conventions, generated indexes, accessibility association                  |
+  | [$ \\[+ value\\]]                                | Preserved scalar [$ plus_tag.value]                                                     | Value registry, action mapping, analytics, workflow, UI                                                          |
+  | Custom [$ \\[:type = scalar\\]]                  | Datatype label/adornments and validated scalar                                          | Datatype registry, domain validation, units, formatting, business meaning                                        |
+  | heading [$ \\[n\\]], [$ auto_number_list]        | Contextual auto-number intent                                                           | Sequence, scope, format, restart rules, localization, labels                                                     |
+  | Footnote definitions and references              | Rich definition content, optional authored ID, declaration order, reference resolution  | Superscript numbers or symbols, hover/callout/endnote presentation, placement, backlinks, accessibility phrasing |
+  | [$ \\[~ source \\| alt \\| mode\\]]              | Source, alt text, and closed display-intent mode                                        | Resolution, fetching, caching, MIME checks, intrinsic sizing, exact layout, failure UI                           |
+  | External [$ \\[@ target \\| label\\]]            | Target and rich label                                                                   | Scheme policy, navigation, previews, tracking, trust prompts                                                     |
+  | [$ +++name] extension block                      | Opaque inherited name and payload                                                       | Registry, interpretation, sandbox, permissions, execution                                                        |
+  | [$ +++graph] plus fallback                       | Opaque graph payload and ordinary parsed fallback blocks                                | Graph validation, layout, accessible visualization, projection policy                                            |
+  | Captioned [$ ~~~$ ebnf] code block               | Preserved EBNF source, language hint, and caption                                       | Optional grammar validation, railroad layout, accessible visualization, source-view behavior                     |
+  | Leading [$ +++document/meta] block               | Opaque metadata payload                                                                 | Publication-envelope validation, catalog behavior, projection visibility                                         |
+  | Final [$ +++document/modules] block              | Opaque declaration payload                                                              | Informational convention matching against an explicitly configured trusted registry                              |
+  | [$ todo_list] / [$ todo_item]                    | First-class list structure and stable item-state enum                                   | Controls, mutation workflow, progress, icons, labels, persistence                                                |
+  | Directional markers                              | Stable direction enum and leading-unordered-item bullet-replacement intent              | Navigation or workflow meaning, arrow styling, labels, interaction                                               |
+  | Inline comments                                  | Preserved rich comment children                                                         | Visibility, identity, export, redaction, collaboration workflow                                                  |
   |~ Supported consumer convention surfaces
 
   Core itself owns local-anchor identifier validation, uniqueness, case-sensitive matching, and

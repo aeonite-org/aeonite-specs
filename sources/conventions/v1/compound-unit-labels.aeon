@@ -41,12 +41,12 @@ body:prose = >`
 
   Compound unit labels may describe derived measurements such as:
 
-  | Unit | Meaning |
-  | <-- | <-- |
-  | [$ m/s] | meters per second |
-  | [$ m/s^2] | meters per second squared |
+  | Unit       | Meaning                   |
+  | <--        | <--                       |
+  | [$ m/s]    | meters per second         |
+  | [$ m/s^2]  | meters per second squared |
   | [$ kg/m^3] | kilograms per cubic meter |
-  | [$ Mb/s] | megabits per second |
+  | [$ Mb/s]   | megabits per second       |
   |~ Compound measurement unit examples
 
   AEON does [* not] interpret or validate these expressions.

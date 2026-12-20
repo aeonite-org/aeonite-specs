@@ -52,12 +52,12 @@ body:prose = >`
 
   The version declaration controls the grammar; parser capability does not override it:
 
-  | Declared document | v1-only parser | v2-capable parser |
-  | <-- | <-- | <-- |
-  | v1 syntax under [$ &ND v1] | accept | accept as v1 |
-  | v2 syntax under [$ &ND v1] | reject | reject as v1 |
-  | v1 syntax under [$ &ND v2] | reject unsupported version | accept as v2 |
-  | v2 syntax under [$ &ND v2] | reject unsupported version | accept as v2 |
+  | Declared document          | v1-only parser             | v2-capable parser |
+  | <--                        | <--                        | <--               |
+  | v1 syntax under [$ &ND v1] | accept                     | accept as v1      |
+  | v2 syntax under [$ &ND v1] | reject                     | reject as v1      |
+  | v1 syntax under [$ &ND v2] | reject unsupported version | accept as v2      |
+  | v2 syntax under [$ &ND v2] | reject unsupported version | accept as v2      |
   |~ Parser compatibility by declared document version
 
   Standalone v2 input MUST declare [$ &ND v2]. Headerless input MUST receive its effective version from
@@ -91,21 +91,21 @@ body:prose = >`
 
   V2 inline forms:
 
-  | Form | Core meaning | Disposition |
-  | <-- | <-- | <-- |
-  | [$ \\[# ...\\]] | scalar document-local anchor | Core |
-  | [$ \\[@ #id \\| label\\]] | inherited rich-label link with resolved local target | Core |
-  | [$ \\[~ source \\| alt \\| mode\\]] | inline image with required alt text and a closed display-mode enum | Core |
-  | [$ \\[! ...\\]] | rich warning or admonition content | Core syntax + convention |
-  | [$ \\[? ...\\]] | rich question or hint content | Core syntax + convention |
-  | [$ \\[+ ...\\]] | scalar consumer-defined tag | Core syntax + convention |
-  | [$ \\[- ...\\]] | rich struck content | Core |
-  | [$ \\[" ...\\]] | rich quoted inline content | Core |
-  | [$ \\[' ...\\]] | rich inline comment content | Core |
-  | [$ \\[:type = scalar\\]], [$ \\[: scalar\\]] | AEON inline scalar with an explicit or inferred datatype | Core syntax + convention |
-  | [$ \\[= ...\\]] | rich highlighted content | Core |
-  | [$ \\[_ ...\\]] | rich underlined content | Core |
-  | [$ \\[.\\]] | inline line break | Core |
+  | Form                                         | Core meaning                                                       | Disposition              |
+  | <--                                          | <--                                                                | <--                      |
+  | [$ \\[# ...\\]]                              | scalar document-local anchor                                       | Core                     |
+  | [$ \\[@ #id \\| label\\]]                    | inherited rich-label link with resolved local target               | Core                     |
+  | [$ \\[~ source \\| alt \\| mode\\]]          | inline image with required alt text and a closed display-mode enum | Core                     |
+  | [$ \\[! ...\\]]                              | rich warning or admonition content                                 | Core syntax + convention |
+  | [$ \\[? ...\\]]                              | rich question or hint content                                      | Core syntax + convention |
+  | [$ \\[+ ...\\]]                              | scalar consumer-defined tag                                        | Core syntax + convention |
+  | [$ \\[- ...\\]]                              | rich struck content                                                | Core                     |
+  | [$ \\[" ...\\]]                              | rich quoted inline content                                         | Core                     |
+  | [$ \\[' ...\\]]                              | rich inline comment content                                        | Core                     |
+  | [$ \\[:type = scalar\\]], [$ \\[: scalar\\]] | AEON inline scalar with an explicit or inferred datatype           | Core syntax + convention |
+  | [$ \\[= ...\\]]                              | rich highlighted content                                           | Core                     |
+  | [$ \\[_ ...\\]]                              | rich underlined content                                            | Core                     |
+  | [$ \\[.\\]]                                  | inline line break                                                  | Core                     |
   |~ V2 inline forms and local links
 
   “Core syntax + convention” is part of the single v2 strict grammar, not an optional parser gate.
@@ -152,19 +152,19 @@ body:prose = >`
 
   V2 inline forms:
 
-  | Form | V2 meaning | Status |
-  | <-- | <-- | <-- |
-  | [$ - \\[ \\] content] | todo item, unchecked | Core |
-  | [$ - \\[x\\] content] | todo item, checked | Core |
-  | [$ - \\[,\\] content] | todo item, in progress | Core |
-  | [$ - \\[;\\] content] | todo item, cancelled | Core |
-  | [$ - \\[n\\] content] | auto-number list item | Core |
-  | [$ \\[>\\]] | forward marker | Core |
-  | [$ \\[<\\]] | backward marker | Core |
-  | [$ \\[n\\]] | heading auto-number marker | Core |
-  | [$ \\[% content\\]] | anonymous footnote definition and reference | Core |
-  | [$ \\[% (id) content\\]] | named footnote definition and first reference | Core |
-  | [$ \\[% (id)\\]] | backward reference to an already-declared named footnote | Core |
+  | Form                     | V2 meaning                                               | Status |
+  | <--                      | <--                                                      | <--    |
+  | [$ - \\[ \\] content]    | todo item, unchecked                                     | Core   |
+  | [$ - \\[x\\] content]    | todo item, checked                                       | Core   |
+  | [$ - \\[,\\] content]    | todo item, in progress                                   | Core   |
+  | [$ - \\[;\\] content]    | todo item, cancelled                                     | Core   |
+  | [$ - \\[n\\] content]    | auto-number list item                                    | Core   |
+  | [$ \\[>\\]]              | forward marker                                           | Core   |
+  | [$ \\[<\\]]              | backward marker                                          | Core   |
+  | [$ \\[n\\]]              | heading auto-number marker                               | Core   |
+  | [$ \\[% content\\]]      | anonymous footnote definition and reference              | Core   |
+  | [$ \\[% (id) content\\]] | named footnote definition and first reference            | Core   |
+  | [$ \\[% (id)\\]]         | backward reference to an already-declared named footnote | Core   |
   |~ V2 contextual lists, markers, and footnotes
 
   A matching item prefix creates [$ todo_list] and [$ todo_item] nodes rather than a generic list carrying

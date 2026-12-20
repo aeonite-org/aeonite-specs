@@ -47,10 +47,10 @@ body:prose = >`
 
   ## 2. Terminology [# terminology]
 
-  | Surface Syntax | AES/AST Value Kind | Type Constructor | Semantics |
-  | <-- | <-- | <-- | <-- |
-  | [$ \\[...\\]] | [$ ListNode] | [$ list<T>] | Homogeneous-element intent |
-  | [$ (...)] | [$ TupleLiteral] | [$ tuple<T1..TN>] | Positional/arity intent |
+  | Surface Syntax | AES/AST Value Kind | Type Constructor  | Semantics                  |
+  | <--            | <--                | <--               | <--                        |
+  | [$ \\[...\\]]  | [$ ListNode]       | [$ list<T>]       | Homogeneous-element intent |
+  | [$ (...)]      | [$ TupleLiteral]   | [$ tuple<T1..TN>] | Positional/arity intent    |
   |~ AEON sequence terminology
 
   AEON uses "list" and "tuple" terminology, not "array".
@@ -102,11 +102,11 @@ body:prose = >`
 
   ## 4. [$ <] Disambiguation [# disambiguation]
 
-  | Context | [$ <] Meaning |
-  | <-- | <-- |
-  | TypeContext (after [$ :]) | Begins [$ GenericArgs] |
-  | ValueContext with [$ < Identifier "("] | Node introducer form |
-  | Other ValueContext | Currently invalid |
+  | Context                                | [$ <] Meaning          |
+  | <--                                    | <--                    |
+  | TypeContext (after [$ :])              | Begins [$ GenericArgs] |
+  | ValueContext with [$ < Identifier "("] | Node introducer form   |
+  | Other ValueContext                     | Currently invalid      |
   |~ Less-than token disambiguation
 
   Whitespace is not semantically significant for this disambiguation.
@@ -137,10 +137,10 @@ body:prose = >`
 
   AEON Core emits distinct value kinds for the two sequence forms:
 
-  | Source Form | Emitted Kind |
-  | <-- | <-- |
-  | [$ \\[...\\]] | [$ ListNode(elements\\[\\])] |
-  | [$ (...)] | [$ TupleLiteral(elements\\[\\])] |
+  | Source Form   | Emitted Kind                     |
+  | <--           | <--                              |
+  | [$ \\[...\\]] | [$ ListNode(elements\\[\\])]     |
+  | [$ (...)]     | [$ TupleLiteral(elements\\[\\])] |
   |~ AEON sequence forms and AES emission
 
   Spans and source-order determinism remain unchanged from the baseline AES model.
@@ -203,12 +203,12 @@ body:prose = >`
 
   Structural tuple validation belongs to schema/profile stages, not AEON Core.
 
-  | Layer | Responsibility |
-  | <-- | <-- |
-  | AEON Core | Parse syntax, emit [$ ListNode]/[$ TupleLiteral], assign indexed paths |
-  | AEOS | Enforce arity via [$ LENGTH_EXACT] |
-  |  | enforce per-position types via indexed-path [$ TYPE_IS] |
-  | Profile/Tonic | Semantic interpretation, materialization |
+  | Layer         | Responsibility                                                         |
+  | <--           | <--                                                                    |
+  | AEON Core     | Parse syntax, emit [$ ListNode]/[$ TupleLiteral], assign indexed paths |
+  | AEOS          | Enforce arity via [$ LENGTH_EXACT]                                     |
+  |               | enforce per-position types via indexed-path [$ TYPE_IS]                |
+  | Profile/Tonic | Semantic interpretation, materialization                               |
   |~ Tuple validation authority
 
   Type hint annotations ([$ :tuple<string,int32>]) on a binding do NOT automatically enforce arity or per-position type constraints. Schema rules must explicitly declare them.

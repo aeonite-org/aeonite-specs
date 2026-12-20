@@ -616,36 +616,36 @@ body:prose = >`
 
   The initial comparison policy mirrors the Aeonic Semantic Language minimum v1 consumer contract:
 
-  | Operands | Equality | Ordering | Notes |
-  | <-- | <-- | <-- | <-- |
-  | number and number | allowed | allowed | Finite numbers compare by numeric value. |
-  | string and string | allowed | allowed | String ordering requires the active value-semantics string ordering profile. |
-  | boolean and boolean | allowed | error | Booleans are not ordered. |
-  | toggle and toggle | allowed | error | Toggle equality is exact token equality; [$ yes] does not equal [$ on], and [$ no] does not equal [$ off]. |
-  | toggle and boolean | error | error | Boolean compatibility requires explicit conversion or a profile-defined comparison domain. |
-  | hex and hex | allowed | error | Uses canonical hex-payload identity; no numeric, byte, color, hash, or radix interpretation. |
-  | radix and radix | allowed | error | Uses preserved radix payload and radix-family metadata identity; no numeric base conversion. |
-  | hex and radix | error | error | Hex and radix are distinct value families even when payload characters overlap. |
-  | encoding and encoding | allowed | allowed | Uses naïve payload order over preserved encoded payload characters; no decoding. |
-  | separator and separator | allowed | allowed | Uses naïve separator order over whole canonical separator payloads; no splitting occurs unless a trusted profile supplies domain order. |
-  | symbol and symbol | allowed | error | Uses exact decoded symbol payload identity; symbols do not coerce to strings and have no intrinsic ordering. |
-  | SANSA address and SANSA address | allowed | allowed | Uses canonical address-expression identity and naïve address-expression order; no resolution or selector equivalence. |
-  | object and object | allowed | error | Structural member equality; object member order is not significant. |
-  | list and list | allowed | error | Ordered structural equality by index; no portable default order. |
-  | tuple and tuple | allowed | error | Ordered structural equality by position and arity; no portable default order. |
-  | node and node | allowed | error | Structural equality by tag, attributes, and ordered child slots; no portable default order. |
-  | list and tuple | error | error | Requires explicit coercion or a profile-defined compatibility domain. |
-  | reference form and reference form | allowed | error | Reference-kind identity and canonical target-path identity; no implicit follow. |
-  | followed reference value | as target value | as target value | Requires explicit [$ follow(...)] or consumer-declared followed-value mode. |
-  | date and date | allowed | allowed | Uses the active temporal value-semantics profile; the minimum profile orders canonical ISO-style date payloads. |
-  | time and time | allowed | allowed | Uses the active temporal value-semantics profile; the minimum profile orders canonical time payloads. |
-  | datetime and datetime | allowed | allowed | Uses the active temporal value-semantics profile; the minimum profile orders canonical datetime payloads. |
-  | wtc and wtc | allowed | allowed | Uses the active temporal value-semantics profile; temporal-context authority may be required by richer profiles. |
-  | explicit null | error | error | Use [$ isNull(...)] or [$ isNullReason(...)]. |
-  | NaN | error | error | Use [$ isNaN(...)]. |
-  | infinity and finite number | allowed | allowed | Infinity is not equal to finite numeric values and compares as a numeric bound when numeric comparison is supported. |
-  | infinity and infinity | allowed | allowed | Equal infinities compare equal; negative infinity sorts before positive infinity. |
-  | mixed types | error | error | No implicit coercion. |
+  | Operands                          | Equality        | Ordering        | Notes                                                                                                                                   |
+  | <--                               | <--             | <--             | <--                                                                                                                                     |
+  | number and number                 | allowed         | allowed         | Finite numbers compare by numeric value.                                                                                                |
+  | string and string                 | allowed         | allowed         | String ordering requires the active value-semantics string ordering profile.                                                            |
+  | boolean and boolean               | allowed         | error           | Booleans are not ordered.                                                                                                               |
+  | toggle and toggle                 | allowed         | error           | Toggle equality is exact token equality; [$ yes] does not equal [$ on], and [$ no] does not equal [$ off].                              |
+  | toggle and boolean                | error           | error           | Boolean compatibility requires explicit conversion or a profile-defined comparison domain.                                              |
+  | hex and hex                       | allowed         | error           | Uses canonical hex-payload identity; no numeric, byte, color, hash, or radix interpretation.                                            |
+  | radix and radix                   | allowed         | error           | Uses preserved radix payload and radix-family metadata identity; no numeric base conversion.                                            |
+  | hex and radix                     | error           | error           | Hex and radix are distinct value families even when payload characters overlap.                                                         |
+  | encoding and encoding             | allowed         | allowed         | Uses naïve payload order over preserved encoded payload characters; no decoding.                                                        |
+  | separator and separator           | allowed         | allowed         | Uses naïve separator order over whole canonical separator payloads; no splitting occurs unless a trusted profile supplies domain order. |
+  | symbol and symbol                 | allowed         | error           | Uses exact decoded symbol payload identity; symbols do not coerce to strings and have no intrinsic ordering.                            |
+  | SANSA address and SANSA address   | allowed         | allowed         | Uses canonical address-expression identity and naïve address-expression order; no resolution or selector equivalence.                   |
+  | object and object                 | allowed         | error           | Structural member equality; object member order is not significant.                                                                     |
+  | list and list                     | allowed         | error           | Ordered structural equality by index; no portable default order.                                                                        |
+  | tuple and tuple                   | allowed         | error           | Ordered structural equality by position and arity; no portable default order.                                                           |
+  | node and node                     | allowed         | error           | Structural equality by tag, attributes, and ordered child slots; no portable default order.                                             |
+  | list and tuple                    | error           | error           | Requires explicit coercion or a profile-defined compatibility domain.                                                                   |
+  | reference form and reference form | allowed         | error           | Reference-kind identity and canonical target-path identity; no implicit follow.                                                         |
+  | followed reference value          | as target value | as target value | Requires explicit [$ follow(...)] or consumer-declared followed-value mode.                                                             |
+  | date and date                     | allowed         | allowed         | Uses the active temporal value-semantics profile; the minimum profile orders canonical ISO-style date payloads.                         |
+  | time and time                     | allowed         | allowed         | Uses the active temporal value-semantics profile; the minimum profile orders canonical time payloads.                                   |
+  | datetime and datetime             | allowed         | allowed         | Uses the active temporal value-semantics profile; the minimum profile orders canonical datetime payloads.                               |
+  | wtc and wtc                       | allowed         | allowed         | Uses the active temporal value-semantics profile; temporal-context authority may be required by richer profiles.                        |
+  | explicit null                     | error           | error           | Use [$ isNull(...)] or [$ isNullReason(...)].                                                                                           |
+  | NaN                               | error           | error           | Use [$ isNaN(...)].                                                                                                                     |
+  | infinity and finite number        | allowed         | allowed         | Infinity is not equal to finite numeric values and compares as a numeric bound when numeric comparison is supported.                    |
+  | infinity and infinity             | allowed         | allowed         | Equal infinities compare equal; negative infinity sorts before positive infinity.                                                       |
+  | mixed types                       | error           | error           | No implicit coercion.                                                                                                                   |
   |~ SANSA query comparison behavior
 
   [$ NaN] is not comparable. Equality, inequality, ordering, and order-key evaluation over [$ NaN] must fail with a comparison diagnostic. Queries test explicit NaN values with [$ isNaN(...)].
@@ -986,15 +986,15 @@ body:prose = >`
 
   Fallback propagation:
 
-  | Primary result | Replacement evaluated? | Result |
-  | <-- | --> | <-- |
-  | Value | no | primary value |
-  | Missing | yes | replacement result |
-  | CardinalityError | no | diagnostic |
-  | EvaluationError | no | diagnostic |
-  | Explicit null | no | explicit null |
-  | NaN | no | NaN |
-  | Infinity | no | infinity |
+  | Primary result   | Replacement evaluated? | Result             |
+  | <--              | -->                    | <--                |
+  | Value            | no                     | primary value      |
+  | Missing          | yes                    | replacement result |
+  | CardinalityError | no                     | diagnostic         |
+  | EvaluationError  | no                     | diagnostic         |
+  | Explicit null    | no                     | explicit null      |
+  | NaN              | no                     | NaN                |
+  | Infinity         | no                     | infinity           |
   |~ SANSA query fallback propagation
 
   ## 17. Dynamic Child Resolution [# dynamic-child-resolution]

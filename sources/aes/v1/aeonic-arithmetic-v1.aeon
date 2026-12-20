@@ -183,11 +183,11 @@ body:prose = >`
 
   For normalized coefficient [$ c] and exponent [$ e]:
 
-  | Family | Rule |
-  | <-- | <-- |
-  | [$ integer] | Zero emits [$ 0]. A nonzero value requires [$ e >= 0]; append [$ e] zeros to [$ c]. A negative exponent is [$ unrepresentable_result]. |
-  | [$ decimal] | Expand the exact decimal point position. Include at least one digit on each side of the point; integral values end in [$ .0]. No redundant fractional trailing zeros are added. |
-  | [$ exponent] | Emit the normalized coefficient, lowercase [$ e], and the normalized exponent, including [$ e0]. For example [$ (123, -2)] emits [$ 123e-2]. |
+  | Family       | Rule                                                                                                                                                                            |
+  | <--          | <--                                                                                                                                                                             |
+  | [$ integer]  | Zero emits [$ 0]. A nonzero value requires [$ e >= 0]; append [$ e] zeros to [$ c]. A negative exponent is [$ unrepresentable_result].                                          |
+  | [$ decimal]  | Expand the exact decimal point position. Include at least one digit on each side of the point; integral values end in [$ .0]. No redundant fractional trailing zeros are added. |
+  | [$ exponent] | Emit the normalized coefficient, lowercase [$ e], and the normalized exponent, including [$ e0]. For example [$ (123, -2)] emits [$ 123e-2].                                    |
   |~ Exact materialization rules by Number family
 
   For zero, explicit [$ zeroSign: "negative"] produces [$ -0], [$ -0.0] or [$ -0e0] in
@@ -215,15 +215,15 @@ body:prose = >`
   There is no [$ value], partial value, automatic null, warning-based success or
   fallback profile on failure. Message text is non-normative.
 
-  | Stage | Fixed checks and failure |
-  | <-- | <-- |
-  | 1 | Request byte/depth guards before deeper processing: [$ resource_limit], null path. |
-  | 2 | Strict JSON decoding, duplicate keys, request/input object shapes, required [$ operation]/[$ input], closed generic input fields; then operation availability; then known-operation arity fields. [$ invalid_operand] or [$ unsupported_operation]. |
-  | 3 | Context shape, then policy shape and required materialization family; validate configuration field values; resolve effective profile. [$ invalid_policy], then [$ unsupported_profile] as applicable. |
-  | 4 | Validate operand bundles and supported descriptor payloads, left before right, or the materialization value. [$ invalid_operand]; a reached operand-size/exponent guard is [$ resource_limit]. |
-  | 5 | Domain support, left before right. Recognized deferred categories yield [$ unsupported_domain]. Every pairing of the two supported kinds is compatible. |
-  | 6 | Arithmetic workspace guard; exact evaluation; normalized result coefficient limit, then result exponent limit. Reached limits yield [$ resource_limit], null path. Materialization skips arithmetic evaluation. |
-  | 7 | Materialization representability, then emitted text-length guard, then rendering. [$ unrepresentable_result], then [$ resource_limit], both with null path. |
+  | Stage | Fixed checks and failure                                                                                                                                                                                                                            |
+  | <--   | <--                                                                                                                                                                                                                                                 |
+  | 1     | Request byte/depth guards before deeper processing: [$ resource_limit], null path.                                                                                                                                                                  |
+  | 2     | Strict JSON decoding, duplicate keys, request/input object shapes, required [$ operation]/[$ input], closed generic input fields; then operation availability; then known-operation arity fields. [$ invalid_operand] or [$ unsupported_operation]. |
+  | 3     | Context shape, then policy shape and required materialization family; validate configuration field values; resolve effective profile. [$ invalid_policy], then [$ unsupported_profile] as applicable.                                               |
+  | 4     | Validate operand bundles and supported descriptor payloads, left before right, or the materialization value. [$ invalid_operand]; a reached operand-size/exponent guard is [$ resource_limit].                                                      |
+  | 5     | Domain support, left before right. Recognized deferred categories yield [$ unsupported_domain]. Every pairing of the two supported kinds is compatible.                                                                                             |
+  | 6     | Arithmetic workspace guard; exact evaluation; normalized result coefficient limit, then result exponent limit. Reached limits yield [$ resource_limit], null path. Materialization skips arithmetic evaluation.                                     |
+  | 7     | Materialization representability, then emitted text-length guard, then rendering. [$ unrepresentable_result], then [$ resource_limit], both with null path.                                                                                         |
   |~ Exact arithmetic validation stages and diagnostics
 
   Within a closed object, check required fields in their listed order before
@@ -249,15 +249,15 @@ body:prose = >`
 
   Diagnostic precedence examples:
 
-  | Competing failures | Required diagnostic |
-  | <-- | <-- |
-  | Unsupported profile and malformed numerical payload | [$ unsupported_profile], stage 3, [$ /input/policy/profile] when selected there |
-  | Missing materialization family and unsupported profile | [$ invalid_policy], stage 3, [$ /input/policy/family] |
-  | Malformed left and right operands | Left [$ invalid_operand], stage 4 |
-  | Recognized unsupported left domain and malformed right finite payload | Right [$ invalid_operand], stage 4 |
-  | Two recognized unsupported domains | Left [$ unsupported_domain], stage 5 |
-  | Fractional value requested as integer and zero output allowance | [$ unrepresentable_result], stage 7 |
-  | Admission limit reached and unsupported operation/profile | Admission [$ resource_limit], stage 1 |
+  | Competing failures                                                    | Required diagnostic                                                             |
+  | <--                                                                   | <--                                                                             |
+  | Unsupported profile and malformed numerical payload                   | [$ unsupported_profile], stage 3, [$ /input/policy/profile] when selected there |
+  | Missing materialization family and unsupported profile                | [$ invalid_policy], stage 3, [$ /input/policy/family]                           |
+  | Malformed left and right operands                                     | Left [$ invalid_operand], stage 4                                               |
+  | Recognized unsupported left domain and malformed right finite payload | Right [$ invalid_operand], stage 4                                              |
+  | Two recognized unsupported domains                                    | Left [$ unsupported_domain], stage 5                                            |
+  | Fractional value requested as integer and zero output allowance       | [$ unrepresentable_result], stage 7                                             |
+  | Admission limit reached and unsupported operation/profile             | Admission [$ resource_limit], stage 1                                           |
   |~ Diagnostic precedence for competing arithmetic failures
 
   Logical JSON rejects duplicate member names at every depth and non-JSON numeric
@@ -286,15 +286,15 @@ body:prose = >`
 
   Candidate defaults for prototype calibration are:
 
-  | Trusted limit | Candidate default | Counting rule |
-  | <-- | <-- | <-- |
-  | [$ maxRequestBytes] | 4,194,304 | Actual UTF-8 logical JSON bytes, excluding the CTS envelope; no reserialization for text input. |
-  | [$ maxRequestDepth] | 32 | Nested object/array levels; root container is level one. |
-  | [$ maxNumericCharacters] | 65,536 | Per operand: authored numeric text, or coefficient plus exponent text, including signs. |
-  | [$ maxCoefficientDigits] | 65,536 | Per decoded operand and normalized result, excluding a minus sign; zero counts as one digit. |
-  | [$ maxExponentMagnitude] | 1,000,000 | Absolute authored exponent, normalized operand exponent and normalized result exponent. Check authored exponent even for zero. |
-  | [$ maxWorkspaceDigits] | 131,072 | Deterministic arithmetic workspace admission described below. |
-  | [$ maxOutputCharacters] | 65,536 | Emitted Number literal text, including signs, point, [$ e] and exponent. Bundle/metadata bytes are excluded. |
+  | Trusted limit            | Candidate default | Counting rule                                                                                                                  |
+  | <--                      | <--               | <--                                                                                                                            |
+  | [$ maxRequestBytes]      | 4,194,304         | Actual UTF-8 logical JSON bytes, excluding the CTS envelope; no reserialization for text input.                                |
+  | [$ maxRequestDepth]      | 32                | Nested object/array levels; root container is level one.                                                                       |
+  | [$ maxNumericCharacters] | 65,536            | Per operand: authored numeric text, or coefficient plus exponent text, including signs.                                        |
+  | [$ maxCoefficientDigits] | 65,536            | Per decoded operand and normalized result, excluding a minus sign; zero counts as one digit.                                   |
+  | [$ maxExponentMagnitude] | 1,000,000         | Absolute authored exponent, normalized operand exponent and normalized result exponent. Check authored exponent even for zero. |
+  | [$ maxWorkspaceDigits]   | 131,072           | Deterministic arithmetic workspace admission described below.                                                                  |
+  | [$ maxOutputCharacters]  | 65,536            | Emitted Number literal text, including signs, point, [$ e] and exponent. Bundle/metadata bytes are excluded.                   |
   |~ Exact arithmetic resource limits and prototype defaults
 
   These numbers are provisional engineering recommendations, not advertised

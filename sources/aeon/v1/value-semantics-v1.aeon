@@ -48,13 +48,13 @@ body:prose = >`
 
   Several ecosystem components need the same value behavior.
 
-  | Concept | AEOS | SANSA | Tonics |
-  | <-- | <-- | <-- | <-- |
-  | Numeric ordering | range validation | [$ <], [$ >], [$ order by] | runtime comparisons |
-  | String ordering | pattern and range validation | comparison, [$ order by] | sorting |
-  | Type conversion | coercion profiles | conversion functions | materialization |
-  | Cardinality | presence constraints | [$ exists], [$ count] candidates | collection handling |
-  | Length | string/list validation | [$ length] candidates | runtime APIs |
+  | Concept          | AEOS                         | SANSA                            | Tonics              |
+  | <--              | <--                          | <--                              | <--                 |
+  | Numeric ordering | range validation             | [$ <], [$ >], [$ order by]       | runtime comparisons |
+  | String ordering  | pattern and range validation | comparison, [$ order by]         | sorting             |
+  | Type conversion  | coercion profiles            | conversion functions             | materialization     |
+  | Cardinality      | presence constraints         | [$ exists], [$ count] candidates | collection handling |
+  | Length           | string/list validation       | [$ length] candidates            | runtime APIs        |
   |~ Cross-system value-semantics responsibilities
 
   These contracts describe values themselves. They do not belong exclusively to any one consumer.
@@ -393,35 +393,35 @@ body:prose = >`
 
   Initial classification:
 
-  | AEON family or label | Semantic basis | Minimum shared behavior | Profile or consumer surface |
-  | <-- | <-- | <-- | <-- |
-  | [$ string] | string | exact decoded string equality; string ordering only through active string profile | locale collation, natural sort, normalization, case mapping |
-  | [$ trimtick], [$ prose] | string plus formatting convention | string value after trimtick normalization | prose format semantics such as Markdown belong to conventions or applications |
-  | [$ number], [$ n] | numeric | finite numeric equality and ordering | precision, decimal policy, arithmetic |
-  | [$ int], [$ int8], [$ int16], [$ int32], [$ int64] | numeric plus integer/profile constraints | inherit finite numeric comparison after compatibility is established | integer-only validation, width, signed range, overflow policy |
-  | [$ uint], [$ uint8], [$ uint16], [$ uint32], [$ uint64] | numeric plus unsigned/profile constraints | inherit finite numeric comparison after compatibility is established | integer-only validation, unsigned range, width, overflow policy |
-  | [$ float], [$ float32], [$ float64] | numeric plus floating/profile constraints | inherit finite numeric comparison after compatibility is established | floating precision, rounding, signed zero, decimal/binary conversion policy |
-  | [$ infinity] | numeric special value | equality and ordering only where active numeric profile admits infinities | domain parameter such as [$ infinity<speedofmass>] is profile/schema-defined |
-  | [$ nan] | numeric special non-value | not equality-comparable or orderable in the minimum profile | explicit predicates and domain-specific missing/error semantics |
-  | [$ boolean], [$ bool] | Boolean | Boolean equality | Boolean ordering is not in the minimum profile |
-  | [$ toggle] | toggle | exact toggle-token equality when exposed as toggle | conversion or materialization to Boolean is profile-defined; no implicit Boolean comparison |
-  | [$ null], [$ !none], [$ !notSet], [$ !notApplicable], [$ !tombstone], [$ !"..."] | absence/null | explicit null identity and reason preservation | null equality, null ordering, and absence-domain meaning are profile/schema-defined |
-  | [$ hex] | hexadecimal lexical structured scalar | canonical hex-payload identity; source spelling remains representation metadata | color, byte sequence, identifier, numeric, or other interpretation is profile-defined |
-  | [$ radix], [$ decimal], [$ radix2], [$ radix6], [$ radix8], [$ radix12] | radix numeric representation | exact representation preservation; base metadata preservation | base-specific numeric validity, conversion, equality, and ordering are profile-defined |
-  | [$ encoding], [$ base64], [$ embed], [$ inline] | encoded lexical payload | exact payload-string identity; naïve payload order; no implicit decoding | byte identity, media type, text decoding, hashing, or decoded-content ordering are profile-defined |
-  | [$ date] | temporal | literal recognition, preservation, and same-family canonical temporal comparison | precision, calendar, conversion, and richer compatibility are profile-defined |
-  | [$ time] | temporal | literal recognition, preservation, and same-family canonical temporal comparison | offset handling, date-context rules, and richer compatibility are profile-defined |
-  | [$ datetime] | temporal | literal recognition, preservation, and same-family canonical temporal comparison | offset normalization, precision, instant semantics, and richer compatibility are profile-defined |
-  | [$ wtc] | temporal with temporal-context data | literal recognition; exact preservation of unqualified, offset-qualified, or UTC-qualified temporal form and temporal-context payload; same-family canonical temporal comparison | context resolution, conflict authority, timescale interpretation and conversion, timezone database behavior, geographic resolution, and richer compatibility are consumer/profile-defined; named-place meaning is downstream domain-consumer-defined |
-  | [$ sep], [$ kadot] | separator-structured lexical scalar | canonical separator-payload identity; naïve separator order | IP address, semantic version, dimensions, product codes, delimited records, and similar meanings are profile-defined |
-  | [$ sansa] | structured address expression | canonical address-expression identity; naïve address-expression order | resolution, selector expansion, canonical target identity, selector equivalence, namespace/domain meaning, authorization, and qualifier meaning belong to SANSA consumers |
-  | [$ object], [$ obj], [$ o], [$ envelope] | structural container | member identity, Core object shape, and structural equality | ordering, envelope meaning, and member-value constraints are profile/schema-defined |
-  | [$ list] | structural collection | element order preservation, index-addressability, and ordered structural equality | whether order has domain meaning and element constraints are profile/schema-defined |
-  | [$ tuple] | positional structural collection | positional element preservation, arity preservation, and ordered structural equality | element constraints, positional meaning, and coercion from lists are profile/schema-defined |
-  | [$ node] | tagged structural value | tag, attributes, child order, child slots, and structural equality are preserved | tag vocabulary, child-content semantics, rendering, and mutation compatibility are profile/schema-defined |
-  | clone reference [$ ~...] | reference form plus follow operation | reference-kind identity, canonical target-path identity, and followed-value semantics when explicitly followed | reference-form ordering, clone materialization, and diagnostics belong to consumers/profiles |
-  | pointer reference [$ ~>...] | reference form plus follow operation | reference-kind identity, canonical target-path identity, and followed-value semantics when explicitly followed | aliasing, mutation authority, identity preservation, and dereference behavior belong to consumers/profiles |
-  | custom datatype labels | host/profile semantic claim over a Core-compatible value family | no shared meaning by label alone | consumer, schema, convention, or profile defines accepted semantics |
+  | AEON family or label                                                             | Semantic basis                                                  | Minimum shared behavior                                                                                                                                                          | Profile or consumer surface                                                                                                                                                                                                                          |
+  | <--                                                                              | <--                                                             | <--                                                                                                                                                                              | <--                                                                                                                                                                                                                                                  |
+  | [$ string]                                                                       | string                                                          | exact decoded string equality; string ordering only through active string profile                                                                                                | locale collation, natural sort, normalization, case mapping                                                                                                                                                                                          |
+  | [$ trimtick], [$ prose]                                                          | string plus formatting convention                               | string value after trimtick normalization                                                                                                                                        | prose format semantics such as Markdown belong to conventions or applications                                                                                                                                                                        |
+  | [$ number], [$ n]                                                                | numeric                                                         | finite numeric equality and ordering                                                                                                                                             | precision, decimal policy, arithmetic                                                                                                                                                                                                                |
+  | [$ int], [$ int8], [$ int16], [$ int32], [$ int64]                               | numeric plus integer/profile constraints                        | inherit finite numeric comparison after compatibility is established                                                                                                             | integer-only validation, width, signed range, overflow policy                                                                                                                                                                                        |
+  | [$ uint], [$ uint8], [$ uint16], [$ uint32], [$ uint64]                          | numeric plus unsigned/profile constraints                       | inherit finite numeric comparison after compatibility is established                                                                                                             | integer-only validation, unsigned range, width, overflow policy                                                                                                                                                                                      |
+  | [$ float], [$ float32], [$ float64]                                              | numeric plus floating/profile constraints                       | inherit finite numeric comparison after compatibility is established                                                                                                             | floating precision, rounding, signed zero, decimal/binary conversion policy                                                                                                                                                                          |
+  | [$ infinity]                                                                     | numeric special value                                           | equality and ordering only where active numeric profile admits infinities                                                                                                        | domain parameter such as [$ infinity<speedofmass>] is profile/schema-defined                                                                                                                                                                         |
+  | [$ nan]                                                                          | numeric special non-value                                       | not equality-comparable or orderable in the minimum profile                                                                                                                      | explicit predicates and domain-specific missing/error semantics                                                                                                                                                                                      |
+  | [$ boolean], [$ bool]                                                            | Boolean                                                         | Boolean equality                                                                                                                                                                 | Boolean ordering is not in the minimum profile                                                                                                                                                                                                       |
+  | [$ toggle]                                                                       | toggle                                                          | exact toggle-token equality when exposed as toggle                                                                                                                               | conversion or materialization to Boolean is profile-defined; no implicit Boolean comparison                                                                                                                                                          |
+  | [$ null], [$ !none], [$ !notSet], [$ !notApplicable], [$ !tombstone], [$ !"..."] | absence/null                                                    | explicit null identity and reason preservation                                                                                                                                   | null equality, null ordering, and absence-domain meaning are profile/schema-defined                                                                                                                                                                  |
+  | [$ hex]                                                                          | hexadecimal lexical structured scalar                           | canonical hex-payload identity; source spelling remains representation metadata                                                                                                  | color, byte sequence, identifier, numeric, or other interpretation is profile-defined                                                                                                                                                                |
+  | [$ radix], [$ decimal], [$ radix2], [$ radix6], [$ radix8], [$ radix12]          | radix numeric representation                                    | exact representation preservation; base metadata preservation                                                                                                                    | base-specific numeric validity, conversion, equality, and ordering are profile-defined                                                                                                                                                               |
+  | [$ encoding], [$ base64], [$ embed], [$ inline]                                  | encoded lexical payload                                         | exact payload-string identity; naïve payload order; no implicit decoding                                                                                                         | byte identity, media type, text decoding, hashing, or decoded-content ordering are profile-defined                                                                                                                                                   |
+  | [$ date]                                                                         | temporal                                                        | literal recognition, preservation, and same-family canonical temporal comparison                                                                                                 | precision, calendar, conversion, and richer compatibility are profile-defined                                                                                                                                                                        |
+  | [$ time]                                                                         | temporal                                                        | literal recognition, preservation, and same-family canonical temporal comparison                                                                                                 | offset handling, date-context rules, and richer compatibility are profile-defined                                                                                                                                                                    |
+  | [$ datetime]                                                                     | temporal                                                        | literal recognition, preservation, and same-family canonical temporal comparison                                                                                                 | offset normalization, precision, instant semantics, and richer compatibility are profile-defined                                                                                                                                                     |
+  | [$ wtc]                                                                          | temporal with temporal-context data                             | literal recognition; exact preservation of unqualified, offset-qualified, or UTC-qualified temporal form and temporal-context payload; same-family canonical temporal comparison | context resolution, conflict authority, timescale interpretation and conversion, timezone database behavior, geographic resolution, and richer compatibility are consumer/profile-defined; named-place meaning is downstream domain-consumer-defined |
+  | [$ sep], [$ kadot]                                                               | separator-structured lexical scalar                             | canonical separator-payload identity; naïve separator order                                                                                                                      | IP address, semantic version, dimensions, product codes, delimited records, and similar meanings are profile-defined                                                                                                                                 |
+  | [$ sansa]                                                                        | structured address expression                                   | canonical address-expression identity; naïve address-expression order                                                                                                            | resolution, selector expansion, canonical target identity, selector equivalence, namespace/domain meaning, authorization, and qualifier meaning belong to SANSA consumers                                                                            |
+  | [$ object], [$ obj], [$ o], [$ envelope]                                         | structural container                                            | member identity, Core object shape, and structural equality                                                                                                                      | ordering, envelope meaning, and member-value constraints are profile/schema-defined                                                                                                                                                                  |
+  | [$ list]                                                                         | structural collection                                           | element order preservation, index-addressability, and ordered structural equality                                                                                                | whether order has domain meaning and element constraints are profile/schema-defined                                                                                                                                                                  |
+  | [$ tuple]                                                                        | positional structural collection                                | positional element preservation, arity preservation, and ordered structural equality                                                                                             | element constraints, positional meaning, and coercion from lists are profile/schema-defined                                                                                                                                                          |
+  | [$ node]                                                                         | tagged structural value                                         | tag, attributes, child order, child slots, and structural equality are preserved                                                                                                 | tag vocabulary, child-content semantics, rendering, and mutation compatibility are profile/schema-defined                                                                                                                                            |
+  | clone reference [$ ~...]                                                         | reference form plus follow operation                            | reference-kind identity, canonical target-path identity, and followed-value semantics when explicitly followed                                                                   | reference-form ordering, clone materialization, and diagnostics belong to consumers/profiles                                                                                                                                                         |
+  | pointer reference [$ ~>...]                                                      | reference form plus follow operation                            | reference-kind identity, canonical target-path identity, and followed-value semantics when explicitly followed                                                                   | aliasing, mutation authority, identity preservation, and dereference behavior belong to consumers/profiles                                                                                                                                           |
+  | custom datatype labels                                                           | host/profile semantic claim over a Core-compatible value family | no shared meaning by label alone                                                                                                                                                 | consumer, schema, convention, or profile defines accepted semantics                                                                                                                                                                                  |
   |~ AEON value-family semantic classification
 
   Notes:
@@ -467,24 +467,24 @@ body:prose = >`
 
   Toggle-token identity is exact:
 
-  | Expression | Result |
-  | <-- | <-- |
-  | [$ yes == yes] | true |
-  | [$ on == on] | true |
-  | [$ no == no] | true |
-  | [$ off == off] | true |
-  | [$ yes == on] | false |
-  | [$ no == off] | false |
+  | Expression     | Result |
+  | <--            | <--    |
+  | [$ yes == yes] | true   |
+  | [$ on == on]   | true   |
+  | [$ no == no]   | true   |
+  | [$ off == off] | true   |
+  | [$ yes == on]  | false  |
+  | [$ no == off]  | false  |
   |~ Toggle-token identity expressions
 
   Boolean conversion is a distinct operation:
 
   | Toggle token | Boolean conversion result |
-  | <-- | <-- |
-  | [$ yes] | true |
-  | [$ on] | true |
-  | [$ no] | false |
-  | [$ off] | false |
+  | <--          | <--                       |
+  | [$ yes]      | true                      |
+  | [$ on]       | true                      |
+  | [$ no]       | false                     |
+  | [$ off]      | false                     |
   |~ Toggle-to-boolean conversion results
 
   A consumer may materialize toggles as Booleans in an output format, such as finalized JSON, but materialization does not rewrite AEON value semantics. [$ yes == true], [$ on == true], [$ no == false], and [$ off == false] require explicit conversion or a profile-defined comparison domain.
@@ -685,15 +685,15 @@ body:prose = >`
 
   These are separate questions:
 
-  | Question | Default owner |
-  | <-- | <-- |
-  | Do two address literals have the same canonical expression? | Shared Value Semantics |
-  | Does an exact address identify the same target in a namespace? | SANSA.Resolve consumer and namespace |
-  | Are two selector expressions equivalent? | Consumer/profile, usually requiring resolver semantics |
-  | Do two selector expressions resolve to the same Binding Set now? | SANSA.Resolve or SANSA.Query evaluation |
-  | Does [$ $.contact.name] mean an AEON binding path? | AEON-backed namespace adapter |
-  | Does [$ $.\\["john"\\].isLocatedAt.\\["Brussels"\\]] mean an RDF-like relation path? | Non-AEON namespace adapter/profile |
-  | What does a qualifier such as [$ :number\\|nan] mean? | Consumer/profile |
+  | Question                                                                             | Default owner                                          |
+  | <--                                                                                  | <--                                                    |
+  | Do two address literals have the same canonical expression?                          | Shared Value Semantics                                 |
+  | Does an exact address identify the same target in a namespace?                       | SANSA.Resolve consumer and namespace                   |
+  | Are two selector expressions equivalent?                                             | Consumer/profile, usually requiring resolver semantics |
+  | Do two selector expressions resolve to the same Binding Set now?                     | SANSA.Resolve or SANSA.Query evaluation                |
+  | Does [$ $.contact.name] mean an AEON binding path?                                   | AEON-backed namespace adapter                          |
+  | Does [$ $.\\["john"\\].isLocatedAt.\\["Brussels"\\]] mean an RDF-like relation path? | Non-AEON namespace adapter/profile                     |
+  | What does a qualifier such as [$ :number\\|nan] mean?                                | Consumer/profile                                       |
   |~ SANSA address-semantics ownership
 
   Exact addresses and selectors must not be collapsed merely because a selector happens to resolve to one binding in a particular namespace snapshot.
@@ -713,12 +713,12 @@ body:prose = >`
 
   The minimum structural equality surface is:
 
-  | Family | Equality basis |
-  | <-- | <-- |
-  | [$ object] | same object family, same member keys, and equal member values; object member order is not significant |
-  | [$ list] | same list family, same length, and equal element values at each index |
-  | [$ tuple] | same tuple family, same arity, and equal element values at each position |
-  | [$ node] | same node family, same tag, same attribute keys with equal attribute values, same child count, and equal child values at each child position |
+  | Family     | Equality basis                                                                                                                               |
+  | <--        | <--                                                                                                                                          |
+  | [$ object] | same object family, same member keys, and equal member values; object member order is not significant                                        |
+  | [$ list]   | same list family, same length, and equal element values at each index                                                                        |
+  | [$ tuple]  | same tuple family, same arity, and equal element values at each position                                                                     |
+  | [$ node]   | same node family, same tag, same attribute keys with equal attribute values, same child count, and equal child values at each child position |
   |~ Structural container equality bases
 
   Structural equality is recursive and uses the active Shared Value Semantics equality rule for each contained value. If a contained value cannot be compared under the active equality profile, the structural comparison fails closed.
@@ -829,31 +829,31 @@ body:prose = >`
 
   The minimum equality surface is:
 
-  | Operands | Equality | Notes |
-  | <-- | <-- | <-- |
-  | finite number and finite number | allowed | Numeric value equality. |
-  | infinity and finite number | allowed | Positive and negative infinity are not equal to finite numeric values. |
-  | infinity and infinity | allowed | Positive infinity equals positive infinity; negative infinity equals negative infinity; opposite infinities are not equal. |
-  | string and string | allowed | Exact decoded string equality under the active string equality profile. |
-  | symbol and symbol | allowed | Exact decoded symbol-payload identity. |
-  | symbol and string | error | No implicit conversion between symbolic and textual values. |
-  | Boolean and Boolean | allowed | [$ true] equals [$ true]; [$ false] equals [$ false]. |
-  | toggle and toggle | allowed | Exact toggle-token equality; [$ yes] does not equal [$ on], and [$ no] does not equal [$ off]. |
-  | toggle and Boolean | error | Boolean compatibility requires explicit conversion or a profile-defined comparison domain. |
-  | encoding and encoding | allowed | Exact payload-string identity; no decoding. |
-  | separator and separator | allowed | Canonical separator-payload identity; no domain tokenization. |
-  | SANSA address and SANSA address | allowed | Canonical address-expression identity; no resolution or selector equivalence. |
-  | object and object | allowed | Structural member equality; object member order is not significant. |
-  | list and list | allowed | Ordered structural equality by index. |
-  | tuple and tuple | allowed | Ordered structural equality by position and arity. |
-  | node and node | allowed | Structural equality by tag, attributes, and ordered child slots. |
-  | list and tuple | error | Requires explicit coercion or a profile-defined compatibility domain. |
-  | reference form and reference form | allowed | Reference-kind identity and canonical target-path identity; no implicit follow. |
-  | followed reference value | as target value | Requires explicit [$ follow(...)] or consumer-declared followed-value mode. |
-  | explicit null | profile-defined or error | Consumers must use an explicit contract such as [$ isNull(...)] when no equality contract is active. |
-  | explicit absence value | profile-defined or error | Absence-value equality belongs to the applicable absence-value contract. |
-  | NaN | error | NaN is not equality-comparable in the minimum profile; equality and inequality tests over NaN fail closed. |
-  | mixed categories | error | No implicit coercion. |
+  | Operands                          | Equality                 | Notes                                                                                                                      |
+  | <--                               | <--                      | <--                                                                                                                        |
+  | finite number and finite number   | allowed                  | Numeric value equality.                                                                                                    |
+  | infinity and finite number        | allowed                  | Positive and negative infinity are not equal to finite numeric values.                                                     |
+  | infinity and infinity             | allowed                  | Positive infinity equals positive infinity; negative infinity equals negative infinity; opposite infinities are not equal. |
+  | string and string                 | allowed                  | Exact decoded string equality under the active string equality profile.                                                    |
+  | symbol and symbol                 | allowed                  | Exact decoded symbol-payload identity.                                                                                     |
+  | symbol and string                 | error                    | No implicit conversion between symbolic and textual values.                                                                |
+  | Boolean and Boolean               | allowed                  | [$ true] equals [$ true]; [$ false] equals [$ false].                                                                      |
+  | toggle and toggle                 | allowed                  | Exact toggle-token equality; [$ yes] does not equal [$ on], and [$ no] does not equal [$ off].                             |
+  | toggle and Boolean                | error                    | Boolean compatibility requires explicit conversion or a profile-defined comparison domain.                                 |
+  | encoding and encoding             | allowed                  | Exact payload-string identity; no decoding.                                                                                |
+  | separator and separator           | allowed                  | Canonical separator-payload identity; no domain tokenization.                                                              |
+  | SANSA address and SANSA address   | allowed                  | Canonical address-expression identity; no resolution or selector equivalence.                                              |
+  | object and object                 | allowed                  | Structural member equality; object member order is not significant.                                                        |
+  | list and list                     | allowed                  | Ordered structural equality by index.                                                                                      |
+  | tuple and tuple                   | allowed                  | Ordered structural equality by position and arity.                                                                         |
+  | node and node                     | allowed                  | Structural equality by tag, attributes, and ordered child slots.                                                           |
+  | list and tuple                    | error                    | Requires explicit coercion or a profile-defined compatibility domain.                                                      |
+  | reference form and reference form | allowed                  | Reference-kind identity and canonical target-path identity; no implicit follow.                                            |
+  | followed reference value          | as target value          | Requires explicit [$ follow(...)] or consumer-declared followed-value mode.                                                |
+  | explicit null                     | profile-defined or error | Consumers must use an explicit contract such as [$ isNull(...)] when no equality contract is active.                       |
+  | explicit absence value            | profile-defined or error | Absence-value equality belongs to the applicable absence-value contract.                                                   |
+  | NaN                               | error                    | NaN is not equality-comparable in the minimum profile; equality and inequality tests over NaN fail closed.                 |
+  | mixed categories                  | error                    | No implicit coercion.                                                                                                      |
   |~ Minimum equality behavior by operand family
 
   Consumers must not coerce strings, numbers, Booleans, toggles, nulls, absence values, structural families, or reference forms to make equality succeed. For example, a list and tuple with the same contained values require explicit coercion or a profile-defined compatibility domain before equality can be considered. A reference form and its followed target value are also distinct unless an explicit [$ follow(...)] operation or followed-value mode is active.
@@ -862,24 +862,24 @@ body:prose = >`
 
   The minimum ordering surface is:
 
-  | Operands | Ordering | Notes |
-  | <-- | <-- | <-- |
-  | finite number and finite number | allowed | Numeric order. |
-  | infinity and finite number | allowed | Negative infinity sorts before finite numbers; positive infinity sorts after finite numbers. |
-  | infinity and infinity | allowed | Equal infinities compare equal; negative infinity sorts before positive infinity. |
-  | string and string | allowed | Uses the active string ordering profile. |
-  | symbol and symbol | error | Symbol ordering requires an explicit profile-defined domain. |
-  | Boolean and Boolean | error | Boolean ordering is not part of the minimum profile. |
-  | toggle and toggle | error | Toggle ordering is not part of the minimum profile. |
-  | encoding and encoding | allowed | Naïve payload order over preserved encoded payload characters. |
-  | separator and separator | allowed | Naïve separator order over canonical separator payloads. |
-  | SANSA address and SANSA address | allowed | Naïve address-expression order over canonical address expression renderings. |
-  | object, list, tuple, or node | error | Structural containers have no portable default total order. |
-  | reference form | error | Reference-form ordering is not part of the minimum profile. Use explicit target-path ordering or [$ follow(...)] plus target-value ordering where authorized. |
-  | explicit null | error | Use explicit null predicates or profile-defined null ordering. |
-  | explicit absence value | error | Use explicit absence predicates or profile-defined absence ordering. |
-  | NaN | error | NaN is not orderable. |
-  | mixed categories | error | No implicit coercion. |
+  | Operands                        | Ordering | Notes                                                                                                                                                         |
+  | <--                             | <--      | <--                                                                                                                                                           |
+  | finite number and finite number | allowed  | Numeric order.                                                                                                                                                |
+  | infinity and finite number      | allowed  | Negative infinity sorts before finite numbers; positive infinity sorts after finite numbers.                                                                  |
+  | infinity and infinity           | allowed  | Equal infinities compare equal; negative infinity sorts before positive infinity.                                                                             |
+  | string and string               | allowed  | Uses the active string ordering profile.                                                                                                                      |
+  | symbol and symbol               | error    | Symbol ordering requires an explicit profile-defined domain.                                                                                                  |
+  | Boolean and Boolean             | error    | Boolean ordering is not part of the minimum profile.                                                                                                          |
+  | toggle and toggle               | error    | Toggle ordering is not part of the minimum profile.                                                                                                           |
+  | encoding and encoding           | allowed  | Naïve payload order over preserved encoded payload characters.                                                                                                |
+  | separator and separator         | allowed  | Naïve separator order over canonical separator payloads.                                                                                                      |
+  | SANSA address and SANSA address | allowed  | Naïve address-expression order over canonical address expression renderings.                                                                                  |
+  | object, list, tuple, or node    | error    | Structural containers have no portable default total order.                                                                                                   |
+  | reference form                  | error    | Reference-form ordering is not part of the minimum profile. Use explicit target-path ordering or [$ follow(...)] plus target-value ordering where authorized. |
+  | explicit null                   | error    | Use explicit null predicates or profile-defined null ordering.                                                                                                |
+  | explicit absence value          | error    | Use explicit absence predicates or profile-defined absence ordering.                                                                                          |
+  | NaN                             | error    | NaN is not orderable.                                                                                                                                         |
+  | mixed categories                | error    | No implicit coercion.                                                                                                                                         |
   |~ Minimum ordering behavior by operand family
 
   Ordering must fail closed when the active profile does not define the compared category pair.
@@ -1045,14 +1045,14 @@ body:prose = >`
 
   The minimum temporal comparison surface is:
 
-  | Operands | Equality | Ordering | Notes |
-  | <-- | <-- | <-- | <-- |
-  | date and date | allowed | allowed | Canonical date payload comparison. |
-  | time and time | allowed | allowed | Canonical time payload comparison; richer profiles may define offset/date-context behavior. |
-  | datetime and datetime | allowed | allowed | Canonical datetime payload comparison; richer profiles may define instant normalization. |
-  | wtc and wtc | allowed | allowed | Canonical preserved WTC payload comparison; resolution requires consumer-owned temporal-context and conflict policy. |
-  | temporal and string | error | error | No implicit string comparison. |
-  | mixed temporal categories | error | error | Allowed only when a profile explicitly defines cross-category comparison. |
+  | Operands                  | Equality | Ordering | Notes                                                                                                                |
+  | <--                       | <--      | <--      | <--                                                                                                                  |
+  | date and date             | allowed  | allowed  | Canonical date payload comparison.                                                                                   |
+  | time and time             | allowed  | allowed  | Canonical time payload comparison; richer profiles may define offset/date-context behavior.                          |
+  | datetime and datetime     | allowed  | allowed  | Canonical datetime payload comparison; richer profiles may define instant normalization.                             |
+  | wtc and wtc               | allowed  | allowed  | Canonical preserved WTC payload comparison; resolution requires consumer-owned temporal-context and conflict policy. |
+  | temporal and string       | error    | error    | No implicit string comparison.                                                                                       |
+  | mixed temporal categories | error    | error    | Allowed only when a profile explicitly defines cross-category comparison.                                            |
   |~ Temporal comparison behavior
 
   Temporal transport as text does not imply string comparison. Temporal values are compared through the active temporal value-semantics profile. The default minimum profile uses canonical payload order only within the same temporal family.

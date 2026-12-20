@@ -97,10 +97,10 @@ body:prose = >`
 
   Fields:
 
-  | field | meaning |
-  | <-- | <-- |
-  | [$ title] | document title |
-  | [$ subject] | short topic |
+  | field           | meaning            |
+  | <--             | <--                |
+  | [$ title]       | document title     |
+  | [$ subject]     | short topic        |
   | [$ description] | longer description |
   |~ Document identity fields
 
@@ -117,9 +117,9 @@ body:prose = >`
 
   Fields:
 
-  | field | meaning |
-  | <-- | <-- |
-  | [$ author] | primary author |
+  | field            | meaning                 |
+  | <--              | <--                     |
+  | [$ author]       | primary author          |
   | [$ contributors] | additional contributors |
   |~ Document authorship fields
 
@@ -136,10 +136,10 @@ body:prose = >`
 
   Fields:
 
-  | field | meaning |
-  | <-- | <-- |
-  | [$ copyright] | copyright notice |
-  | [$ license] | license identifier |
+  | field         | meaning            |
+  | <--           | <--                |
+  | [$ copyright] | copyright notice   |
+  | [$ license]   | license identifier |
   |~ Document copyright and rights fields
 
   ---
@@ -155,9 +155,9 @@ body:prose = >`
 
   Fields:
 
-  | field | meaning |
-  | <-- | <-- |
-  | [$ created] | creation timestamp |
+  | field        | meaning                     |
+  | <--          | <--                         |
+  | [$ created]  | creation timestamp          |
   | [$ modified] | last modification timestamp |
   |~ Document lifecycle fields
 
@@ -174,10 +174,10 @@ body:prose = >`
 
   Fields:
 
-  | field | meaning |
-  | <-- | <-- |
-  | [$ labels] | keyword labels |
-  | [$ tags] | alternate label field if desired |
+  | field      | meaning                          |
+  | <--        | <--                              |
+  | [$ labels] | keyword labels                   |
+  | [$ tags]   | alternate label field if desired |
   |~ Document classification fields
 
   ---
@@ -217,12 +217,12 @@ body:prose = >`
 
   Example values:
 
-  | value | meaning |
-  | <-- | <-- |
-  | [$ public] | openly distributable |
-  | [$ internal] | internal use |
-  | [$ confidential] | restricted |
-  | [$ private] | personal |
+  | value            | meaning              |
+  | <--              | <--                  |
+  | [$ public]       | openly distributable |
+  | [$ internal]     | internal use         |
+  | [$ confidential] | restricted           |
+  | [$ private]      | personal             |
   |~ Privacy and handling values
 
   The exact semantics may be defined by profiles.
@@ -271,12 +271,12 @@ body:prose = >`
 
   Example values:
 
-  | value | meaning |
-  | <-- | <-- |
-  | [$ human] | fully human written |
-  | [$ ai-assisted] | AI helped generate |
-  | [$ ai-edited] | AI modified |
-  | [$ ai-generated] | fully AI generated |
+  | value            | meaning             |
+  | <--              | <--                 |
+  | [$ human]        | fully human written |
+  | [$ ai-assisted]  | AI helped generate  |
+  | [$ ai-edited]    | AI modified         |
+  | [$ ai-generated] | fully AI generated  |
   |~ Generation metadata values
 
   This can help downstream consumers evaluate provenance.
@@ -344,14 +344,14 @@ body:prose = >`
 
   Examples:
 
-  | Language | Tag |
-  | <-- | <-- |
-  | English | [$ en] |
-  | Spanish | [$ es] |
-  | Dutch | [$ nl] |
-  | French | [$ fr] |
+  | Language           | Tag       |
+  | <--                | <--       |
+  | English            | [$ en]    |
+  | Spanish            | [$ es]    |
+  | Dutch              | [$ nl]    |
+  | French             | [$ fr]    |
   | Australian English | [$ en-AU] |
-  | Belgian Dutch | [$ nl-BE] |
+  | Belgian Dutch      | [$ nl-BE] |
   |~ Language metadata examples
 
   ~~~$ aeon
@@ -396,11 +396,11 @@ body:prose = >`
 
   Recommended standards:
 
-  | Field | Standard |
-  | <-- | <-- |
-  | country | ISO-3166-1 |
+  | Field        | Standard   |
+  | <--          | <--        |
+  | country      | ISO-3166-1 |
   | region/state | ISO-3166-2 |
-  | coordinates | WGS-84 |
+  | coordinates  | WGS-84     |
   |~ Location metadata standards
 
   If precise location matters:
@@ -492,17 +492,17 @@ body:prose = >`
 
   This convention complements the AEON ecosystem:
 
-  | convention | purpose |
-  | <-- | <-- |
-  | [$ aeon.gp.document.v1] | document metadata |
-  | [$ aeon.gp.context.v1] | contextual annotations |
-  | [$ aeon.gp.collection.v1] | collection semantics |
-  | [$ aeon.gp.measurement.v1] | measurement labels |
-  | [$ aeon.gp.convention.v1] | convention authoring template |
-  | [$ aeon.gp.security.v1] | security envelope |
-  | [$ aeon.gp.integrity.v1] | document hashing |
-  | [$ aeon.gp.signature.v1] | signatures |
-  | [$ aeon.gp.encryption.v1] | encryption |
+  | convention                 | purpose                       |
+  | <--                        | <--                           |
+  | [$ aeon.gp.document.v1]    | document metadata             |
+  | [$ aeon.gp.context.v1]     | contextual annotations        |
+  | [$ aeon.gp.collection.v1]  | collection semantics          |
+  | [$ aeon.gp.measurement.v1] | measurement labels            |
+  | [$ aeon.gp.convention.v1]  | convention authoring template |
+  | [$ aeon.gp.security.v1]    | security envelope             |
+  | [$ aeon.gp.integrity.v1]   | document hashing              |
+  | [$ aeon.gp.signature.v1]   | signatures                    |
+  | [$ aeon.gp.encryption.v1]  | encryption                    |
   |~ Related AEON conventions
 
   ---

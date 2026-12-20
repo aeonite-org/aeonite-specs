@@ -189,19 +189,19 @@ body:prose = >`
 
   The mutable CTS selects the following calibration map; implementations MUST expose the same independently configurable dimensions. These are not host defaults or verified support floors:
 
-  | Limit | Selected allowance | Meaning |
-  | <-- | <-- | <-- |
-  | maxRequestBytes | 65536 | Actual compact logical JSON UTF-8 bytes, or verbatim text bytes. |
-  | maxRequestDepth | 32 | Logical JSON container depth. |
-  | maxTemporalCharacters | 1024 | Each date/clock text payload or endpoint time text, counted as Unicode scalars before grammar. |
-  | maxInputRanges | 128 | Date anchor's conceptual/supplied ranges; before range-element traversal. |
-  | maxInputPieces | 512 | Clock's conceptual/supplied pieces; before derived piece traversal. |
-  | maxRelativeDayDigits | 256 | Each clock-coordinate day magnitude, excluding a minus sign; zero costs one digit. |
-  | maxFractionDigits | 256 | Each supplied clock fraction, before trimming authored trailing zeroes. |
-  | maxWork | 16384 | R+P logical work units. |
-  | maxIntermediatePieces | 4096 | P translated candidates, checked before eligibility/construction. |
-  | maxOutputPieces | 512 | P successful date-time pieces, after domain checks. |
-  | maxResultBytes | 131072 | Complete compact successful JSON envelope, before final text rendering/serialization. |
+  | Limit                 | Selected allowance | Meaning                                                                                        |
+  | <--                   | <--                | <--                                                                                            |
+  | maxRequestBytes       | 65536              | Actual compact logical JSON UTF-8 bytes, or verbatim text bytes.                               |
+  | maxRequestDepth       | 32                 | Logical JSON container depth.                                                                  |
+  | maxTemporalCharacters | 1024               | Each date/clock text payload or endpoint time text, counted as Unicode scalars before grammar. |
+  | maxInputRanges        | 128                | Date anchor's conceptual/supplied ranges; before range-element traversal.                      |
+  | maxInputPieces        | 512                | Clock's conceptual/supplied pieces; before derived piece traversal.                            |
+  | maxRelativeDayDigits  | 256                | Each clock-coordinate day magnitude, excluding a minus sign; zero costs one digit.             |
+  | maxFractionDigits     | 256                | Each supplied clock fraction, before trimming authored trailing zeroes.                        |
+  | maxWork               | 16384              | R+P logical work units.                                                                        |
+  | maxIntermediatePieces | 4096               | P translated candidates, checked before eligibility/construction.                              |
+  | maxOutputPieces       | 512                | P successful date-time pieces, after domain checks.                                            |
+  | maxResultBytes        | 131072             | Complete compact successful JSON envelope, before final text rendering/serialization.          |
   |~ Anchoring selected resource allowances
 
   These are selected CTS allowances, not semantic ceilings or verified native
@@ -221,15 +221,15 @@ body:prose = >`
 
   Implementations MUST stop at the first failed substep in this seven-stage order.
 
-  | Stage | Order and required behavior |
-  | <-- | <-- |
-  | 1 | Scalar text admission, logical byte/depth guards before deeper decoding; [$ invalid_operand] or reached [$ resource_limit], null path. |
-  | 2 | Strict JSON/duplicate keys; request required fields and closure; input object/anchor/clock/context/policy vocabulary; operation/capability availability; known-operation anchor/clock arity. [$ invalid_operand] or [$ unsupported_operation]. |
-  | 3 | Context then policy shape/closure, supplied profile value validity, then effective profile availability. [$ invalid_policy] or [$ unsupported_profile]. |
-  | 4 | Validate anchor bundle first, then clock bundle, using their frozen operand rules with rebased paths and the new profile's applicable allowances. [$ invalid_operand] or reached [$ resource_limit]. |
-  | 5 | Reject recognized deferred families, anchor before clock, with [$ unsupported_domain] at the category path. |
-  | 6 | Guard R+P work first, then P intermediate capacity; check anchor covers one day ([$ incompatible_operand] at [$ /input/anchor/temporal]); translate compactly. Reached budgets use [$ resource_limit], null path. |
-  | 7 | Check complete translated coverage/domain first ([$ unrepresentable_result], null path), then output-piece allowance and complete successful-envelope bytes ([$ resource_limit], null path). Render only after admission. |
+  | Stage | Order and required behavior                                                                                                                                                                                                                    |
+  | <--   | <--                                                                                                                                                                                                                                            |
+  | 1     | Scalar text admission, logical byte/depth guards before deeper decoding; [$ invalid_operand] or reached [$ resource_limit], null path.                                                                                                         |
+  | 2     | Strict JSON/duplicate keys; request required fields and closure; input object/anchor/clock/context/policy vocabulary; operation/capability availability; known-operation anchor/clock arity. [$ invalid_operand] or [$ unsupported_operation]. |
+  | 3     | Context then policy shape/closure, supplied profile value validity, then effective profile availability. [$ invalid_policy] or [$ unsupported_profile].                                                                                        |
+  | 4     | Validate anchor bundle first, then clock bundle, using their frozen operand rules with rebased paths and the new profile's applicable allowances. [$ invalid_operand] or reached [$ resource_limit].                                           |
+  | 5     | Reject recognized deferred families, anchor before clock, with [$ unsupported_domain] at the category path.                                                                                                                                    |
+  | 6     | Guard R+P work first, then P intermediate capacity; check anchor covers one day ([$ incompatible_operand] at [$ /input/anchor/temporal]); translate compactly. Reached budgets use [$ resource_limit], null path.                              |
+  | 7     | Check complete translated coverage/domain first ([$ unrepresentable_result], null path), then output-piece allowance and complete successful-envelope bytes ([$ resource_limit], null path). Render only after admission.                      |
   |~ Anchoring validation and diagnostic precedence
 
   Within-stage conventions are normative: require fields in

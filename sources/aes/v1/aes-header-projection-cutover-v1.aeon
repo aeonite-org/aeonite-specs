@@ -282,20 +282,20 @@ body:prose = >`
 
   ## Required rejection and overlap controls [# negative-controls]
 
-  | Input or condition | Expected outcome |
-  | --- | --- |
-  | Document projection on the cutover route with no trusted mapping pin | [$ AES_COMPAT_CONTEXT_REQUIRED] before header interpretation |
-  | Document projection with an unknown mapping pin | [$ AES_COMPAT_UNSUPPORTED_CONTRACT] before header interpretation |
-  | Input pin and route pin name different supported mappings | [$ AES_COMPAT_MAPPING_MISMATCH] before interpreting overlapping header bytes |
-  | Revised shorthand record interpreted under the legacy mapping | [$ AES_INVALID_HEADER_PATH] for the bare header member |
-  | Identical prefixed address bytes under their respective pinned contexts | Legacy inverse removes one prefix; revised inverse preserves the literal member |
-  | Two header records with the same address | [$ AES_DUPLICATE_PATH] within the header plane |
-  | A nested header whose parent exists only in the body plane | [$ AES_MISSING_PARENT], including with [$ aes.partial.v1] |
-  | A header record following a body record | [$ AES_HEADER_ORDER] |
-  | Named root tagged node with the old tag retained after address reprojection | [$ AES_INVALID_TAG] under the supporting mapping |
-  | Integrity evidence for an overlapping stream with no authenticated mapping binding across the cutover | Reject the cross-cutover claim even if its digest matches |
-  | Header record supplied without a document projection | [$ AES_HEADER_REQUIRES_PROJECTION] |
-  | Canonical legacy Film header bytes under the frozen mapping | Preserve the frozen decoding and exact canonical bytes |
+  | Input or condition                                                                                    | Expected outcome                                                                |
+  | ---                                                                                                   | ---                                                                             |
+  | Document projection on the cutover route with no trusted mapping pin                                  | [$ AES_COMPAT_CONTEXT_REQUIRED] before header interpretation                    |
+  | Document projection with an unknown mapping pin                                                       | [$ AES_COMPAT_UNSUPPORTED_CONTRACT] before header interpretation                |
+  | Input pin and route pin name different supported mappings                                             | [$ AES_COMPAT_MAPPING_MISMATCH] before interpreting overlapping header bytes    |
+  | Revised shorthand record interpreted under the legacy mapping                                         | [$ AES_INVALID_HEADER_PATH] for the bare header member                          |
+  | Identical prefixed address bytes under their respective pinned contexts                               | Legacy inverse removes one prefix; revised inverse preserves the literal member |
+  | Two header records with the same address                                                              | [$ AES_DUPLICATE_PATH] within the header plane                                  |
+  | A nested header whose parent exists only in the body plane                                            | [$ AES_MISSING_PARENT], including with [$ aes.partial.v1]                       |
+  | A header record following a body record                                                               | [$ AES_HEADER_ORDER]                                                            |
+  | Named root tagged node with the old tag retained after address reprojection                           | [$ AES_INVALID_TAG] under the supporting mapping                                |
+  | Integrity evidence for an overlapping stream with no authenticated mapping binding across the cutover | Reject the cross-cutover claim even if its digest matches                       |
+  | Header record supplied without a document projection                                                  | [$ AES_HEADER_REQUIRES_PROJECTION]                                              |
+  | Canonical legacy Film header bytes under the frozen mapping                                           | Preserve the frozen decoding and exact canonical bytes                          |
   |~ Candidate mapping selection, overlap, and rejection checks
 
   Add a revised-only control for an empty first member under a Core pin that

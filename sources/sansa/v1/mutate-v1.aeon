@@ -643,18 +643,18 @@ body:prose = >`
 
   SANSA.Mutate defines observable semantic intent, not substrate mechanics.
 
-  | Concern | Owner |
-  | <-- | <-- |
-  | Meaning of create, replace, remove, insert, and move | SANSA.Mutate |
-  | Address and selector structure | SANSA.Addressing |
-  | Target resolution and Binding Set order | SANSA.Resolve |
-  | Read-only predicates and candidate selection | SANSA.Query |
-  | Stable internal binding identity | namespace adapter or ASP |
-  | Array, link, rank, tree, cursor, event, or CRDT representation | namespace adapter or storage |
-  | Value and schema legality | consumer, AEOS, or domain validator |
-  | Authorization | consumer or ASP |
-  | Atomic commit, rollback, and retries | ASP or storage transaction |
-  | Events, audit, and history retention | AES, ASP, or persistence layer |
+  | Concern                                                        | Owner                               |
+  | <--                                                            | <--                                 |
+  | Meaning of create, replace, remove, insert, and move           | SANSA.Mutate                        |
+  | Address and selector structure                                 | SANSA.Addressing                    |
+  | Target resolution and Binding Set order                        | SANSA.Resolve                       |
+  | Read-only predicates and candidate selection                   | SANSA.Query                         |
+  | Stable internal binding identity                               | namespace adapter or ASP            |
+  | Array, link, rank, tree, cursor, event, or CRDT representation | namespace adapter or storage        |
+  | Value and schema legality                                      | consumer, AEOS, or domain validator |
+  | Authorization                                                  | consumer or ASP                     |
+  | Atomic commit, rollback, and retries                           | ASP or storage transaction          |
+  | Events, audit, and history retention                           | AES, ASP, or persistence layer      |
   |~ SANSA.Mutate representation responsibilities
 
   ASP may consume a SANSA mutation plan and translate it into stable identities,
@@ -860,15 +860,15 @@ body:prose = >`
   The following capabilities may be useful, but they are not folded into Mutate
   Core:
 
-  | Future surface | Likely owner |
-  | <-- | <-- |
-  | [$ copy], cross-container move, rename, upsert, increment, clear, and structured Mutate append/prepend operation aliases | later Mutate extensions |
-  | nested binding-tree materialization with per-child datatype or kind intent | later Mutate or Instruction extension |
-  | map, filter, sort, deduplicate, merge, patch, and structural reshaping | [$ SANSA.Transform] |
-  | atomic groups, cross-binding invariants, expected revisions, and commit semantics | possible [$ SANSA.Transaction] |
-  | migrations, business rules, mirrored writes, retries, and conflict workflows | ASP orchestrator |
-  | authorization policy and principal evaluation | consumer or ASP |
-  | storage representation and physical change operations | adapter or storage engine |
+  | Future surface                                                                                                           | Likely owner                          |
+  | <--                                                                                                                      | <--                                   |
+  | [$ copy], cross-container move, rename, upsert, increment, clear, and structured Mutate append/prepend operation aliases | later Mutate extensions               |
+  | nested binding-tree materialization with per-child datatype or kind intent                                               | later Mutate or Instruction extension |
+  | map, filter, sort, deduplicate, merge, patch, and structural reshaping                                                   | [$ SANSA.Transform]                   |
+  | atomic groups, cross-binding invariants, expected revisions, and commit semantics                                        | possible [$ SANSA.Transaction]        |
+  | migrations, business rules, mirrored writes, retries, and conflict workflows                                             | ASP orchestrator                      |
+  | authorization policy and principal evaluation                                                                            | consumer or ASP                       |
+  | storage representation and physical change operations                                                                    | adapter or storage engine             |
   |~ Deferred SANSA.Mutate growth surfaces
 
   Nested binding-tree materialization would need an explicit future surface rather

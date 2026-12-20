@@ -91,18 +91,18 @@ body:prose = >`
   
   ### 3.1 Core fields [# 3-1-core-fields]
   
-  | Field | Presence | Meaning |
-  | <-- | <-- | <-- |
-  | [$ header] | address-dependent | canonical address in an explicitly selected header plane |
-  | [$ path] | address-dependent | canonical SANSA data address of a body event |
-  | [$ kind] | required | portable value-kind token |
-  | [$ datatype] | optional | declared base datatype name |
-  | [$ generics] | datatype-dependent | ordered generic-argument array |
-  | [$ clarifiers] | datatype-dependent | ordered tagged-clarifier array |
-  | [$ identity] | optional | structural occurrence identity |
-  | [$ value] | kind-dependent | decoded textual payload |
-  | [$ origin] | optional | immutable identity of exact source bytes |
-  | [$ span] | optional; requires [$ origin] | source byte range |
+  | Field          | Presence                      | Meaning                                                  |
+  | <--            | <--                           | <--                                                      |
+  | [$ header]     | address-dependent             | canonical address in an explicitly selected header plane |
+  | [$ path]       | address-dependent             | canonical SANSA data address of a body event             |
+  | [$ kind]       | required                      | portable value-kind token                                |
+  | [$ datatype]   | optional                      | declared base datatype name                              |
+  | [$ generics]   | datatype-dependent            | ordered generic-argument array                           |
+  | [$ clarifiers] | datatype-dependent            | ordered tagged-clarifier array                           |
+  | [$ identity]   | optional                      | structural occurrence identity                           |
+  | [$ value]      | kind-dependent                | decoded textual payload                                  |
+  | [$ origin]     | optional                      | immutable identity of exact source bytes                 |
+  | [$ span]       | optional; requires [$ origin] | source byte range                                        |
   |~ AES v1 table 1
   
   Every record has exactly one address field: [$ path] for a body event or [$ header]
@@ -216,32 +216,32 @@ body:prose = >`
   
   ### 4.2 Value kinds [# 4-2-value-kinds]
   
-  | [$ kind] | [$ value] payload |
-  | <-- | <-- |
-  | [$ StringLiteral] | decoded Unicode string; empty is valid |
-  | [$ NumberLiteral] | canonical finite numeric text |
-  | [$ InfinityLiteral] | [$ Infinity] or [$ -Infinity] |
-  | [$ NaNLiteral] | [$ NaN] or [$ -NaN] |
-  | [$ NullLiteral] | recognized sentinel or decoded custom reason |
-  | [$ BooleanLiteral] | [$ true] or [$ false] |
-  | [$ ToggleLiteral] | [$ yes], [$ no], [$ on], or [$ off] |
-  | [$ HexLiteral] | lowercase hexadecimal digits without [$ #] or visual underscores |
-  | [$ RadixLiteral] | canonical radix payload without [$ %] or visual underscores |
-  | [$ EncodingLiteral] | encoding payload without [$ &]; padding is preserved |
-  | [$ SeparatorLiteral] | canonical separator payload without [$ ^] |
-  | [$ SymbolicLiteral] | decoded nonempty Unicode symbol payload without surrounding [$ \\|] delimiters |
-  | [$ SansaAddressLiteral] | canonical SANSA address |
-  | [$ DateLiteral] | canonical date text |
-  | [$ TimeLiteral] | canonical time text |
-  | [$ DateTimeLiteral] | canonical date-time text without a world-time-context reference |
-  | [$ WTCDateTimeLiteral] | canonical world-time-context text |
-  | [$ ObjectNode] | absent |
-  | [$ ListNode] | absent |
-  | [$ TupleLiteral] | absent |
-  | [$ NodeLiteral] | absent |
-  | [$ NodeHead] | node tag |
-  | [$ CloneReference] | canonical target event path |
-  | [$ PointerReference] | canonical target event path |
+  | [$ kind]                | [$ value] payload                                                              |
+  | <--                     | <--                                                                            |
+  | [$ StringLiteral]       | decoded Unicode string; empty is valid                                         |
+  | [$ NumberLiteral]       | canonical finite numeric text                                                  |
+  | [$ InfinityLiteral]     | [$ Infinity] or [$ -Infinity]                                                  |
+  | [$ NaNLiteral]          | [$ NaN] or [$ -NaN]                                                            |
+  | [$ NullLiteral]         | recognized sentinel or decoded custom reason                                   |
+  | [$ BooleanLiteral]      | [$ true] or [$ false]                                                          |
+  | [$ ToggleLiteral]       | [$ yes], [$ no], [$ on], or [$ off]                                            |
+  | [$ HexLiteral]          | lowercase hexadecimal digits without [$ #] or visual underscores               |
+  | [$ RadixLiteral]        | canonical radix payload without [$ %] or visual underscores                    |
+  | [$ EncodingLiteral]     | encoding payload without [$ &]; padding is preserved                           |
+  | [$ SeparatorLiteral]    | canonical separator payload without [$ ^]                                      |
+  | [$ SymbolicLiteral]     | decoded nonempty Unicode symbol payload without surrounding [$ \\|] delimiters |
+  | [$ SansaAddressLiteral] | canonical SANSA address                                                        |
+  | [$ DateLiteral]         | canonical date text                                                            |
+  | [$ TimeLiteral]         | canonical time text                                                            |
+  | [$ DateTimeLiteral]     | canonical date-time text without a world-time-context reference                |
+  | [$ WTCDateTimeLiteral]  | canonical world-time-context text                                              |
+  | [$ ObjectNode]          | absent                                                                         |
+  | [$ ListNode]            | absent                                                                         |
+  | [$ TupleLiteral]        | absent                                                                         |
+  | [$ NodeLiteral]         | absent                                                                         |
+  | [$ NodeHead]            | node tag                                                                       |
+  | [$ CloneReference]      | canonical target event path                                                    |
+  | [$ PointerReference]    | canonical target event path                                                    |
   |~ AES v1 table 2
   
   [$ value] is required for every kind except [$ ObjectNode], [$ ListNode],
@@ -296,12 +296,12 @@ body:prose = >`
   A [$ WTCDateTimeLiteral] event carries the complete canonical WTC text in
   [$ value]. Its temporal-value form and temporal context remain one opaque payload:
   
-  | Temporal-value form | Example payload |
-  | <-- | <-- |
-  | unqualified | [$ 2025-01-01T09:30&local] |
-  | explicit offset | [$ 2025-01-01T09:30+11:00&Australia/Melbourne] |
-  | UTC | [$ 2024-12-31T22:30Z&-36.7590183/144.2826718] |
-  | named timescale | [$ 2026-01-01T09:10:10&TAI] |
+  | Temporal-value form            | Example payload                                      |
+  | <--                            | <--                                                  |
+  | unqualified                    | [$ 2025-01-01T09:30&local]                           |
+  | explicit offset                | [$ 2025-01-01T09:30+11:00&Australia/Melbourne]       |
+  | UTC                            | [$ 2024-12-31T22:30Z&-36.7590183/144.2826718]        |
+  | named timescale                | [$ 2026-01-01T09:10:10&TAI]                          |
   | convention-defined named place | [$ 2026-01-01T09:10:00+01:00&+/Antarctica/Elisabeth] |
   |~ AES v1 table 3
   
@@ -443,12 +443,12 @@ body:prose = >`
   
   Let [$ S] be an AEON source path for a node and [$ E(S)] its AES event path:
   
-  | Source occurrence | AES event path |
-  | <-- | <-- |
-  | node container at [$ S] | [$ E(S)] |
-  | synthetic node head | [$ E(S)\\[0\\]] |
-  | node child at [$ S\\[i\\]] | [$ E(S)\\[0\\]\\[i\\]] |
-  | NodeHead attribute | beneath [$ E(S)\\[0\\].@] |
+  | Source occurrence          | AES event path            |
+  | <--                        | <--                       |
+  | node container at [$ S]    | [$ E(S)]                  |
+  | synthetic node head        | [$ E(S)\\[0\\]]           |
+  | node child at [$ S\\[i\\]] | [$ E(S)\\[0\\]\\[i\\]]    |
+  | NodeHead attribute         | beneath [$ E(S)\\[0\\].@] |
   |~ AES v1 table 4
   
   This table is specific to current AEON, whose source paths expose the children
@@ -460,10 +460,10 @@ body:prose = >`
   Member, attribute, list-index, and tuple-index segments otherwise retain their
   meaning. Translation recurses across every node boundary:
   
-  | AEON source path | AES event path |
-  | <-- | <-- |
-  | [$ $.a] | [$ $.a] |
-  | [$ $.a\\[0\\]] | [$ $.a\\[0\\]\\[0\\]] |
+  | AEON source path                                                       | AES event path                      |
+  | <--                                                                    | <--                                 |
+  | [$ $.a]                                                                | [$ $.a]                             |
+  | [$ $.a\\[0\\]]                                                         | [$ $.a\\[0\\]\\[0\\]]               |
   | [$ $.a\\[0\\]\\[0\\]] where both indexed occurrences are node children | [$ $.a\\[0\\]\\[0\\]\\[0\\]\\[0\\]] |
   |~ AES v1 table 5
   
@@ -492,12 +492,12 @@ body:prose = >`
   
   The allowed combinations are:
   
-  | [$ origin] | [$ span] | Meaning |
-  | <-- | <-- | <-- |
-  | absent | absent | no portable source evidence |
-  | present | absent | exact source known, exact record range unknown |
-  | present | present | exact source and byte range known |
-  | absent | present | invalid |
+  | [$ origin] | [$ span] | Meaning                                        |
+  | <--        | <--      | <--                                            |
+  | absent     | absent   | no portable source evidence                    |
+  | present    | absent   | exact source known, exact record range unknown |
+  | present    | present  | exact source and byte range known              |
+  | absent     | present  | invalid                                        |
   |~ AES v1 table 6
   
   AES v1 defines one origin form:
@@ -771,40 +771,40 @@ body:prose = >`
   
   Portable local diagnostics use these stable codes; prose is not normative:
   
-  | Code | Condition |
-  | <-- | <-- |
-  | [$ AES_UNSUPPORTED_PROFILE] | selected profile is unsupported |
-  | [$ AES_UNSUPPORTED_PROJECTION] | selected projection is unsupported |
-  | [$ AES_INVALID_EVENT] | host input is not a record |
-  | [$ AES_INVALID_PAYLOAD] | a scalar field payload is not a string |
-  | [$ AES_MISSING_ADDRESS] | record has neither [$ path] nor [$ header] |
-  | [$ AES_MULTIPLE_ADDRESSES] | record has both [$ path] and [$ header] |
-  | [$ AES_MISSING_FIELD] | required [$ kind] is absent |
-  | [$ AES_UNKNOWN_FIELD] | field is neither core nor registered |
-  | [$ AES_INVALID_PATH] | body address is not canonical |
-  | [$ AES_INVALID_HEADER_PATH] | header address is malformed or lacks its leading quoted [$ aeon:] member |
-  | [$ AES_HEADER_REQUIRES_PROJECTION] | [$ header] occurs without [$ aeon.document.v1] |
-  | [$ AES_HEADER_ORDER] | header record occurs after a body record |
-  | [$ AES_UNKNOWN_KIND] | value kind is not portable |
-  | [$ AES_MISSING_VALUE] | a valued kind lacks [$ value] |
-  | [$ AES_UNEXPECTED_VALUE] | a value-less kind carries [$ value] |
-  | [$ AES_INVALID_VALUE] | locally specified value payload is invalid |
-  | [$ AES_INVALID_REFERENCE] | reference target is not a canonical body event path |
-  | [$ AES_MISSING_REFERENCE_TARGET] | complete stream omits a syntactically valid reference target |
-  | [$ AES_EMPTY_FIELD] | optional datatype or identity is present but empty |
-  | [$ AES_DATATYPE_COMPONENTS] | datatype, generics, and clarifiers do not occur together as required |
-  | [$ AES_INVALID_DATATYPE] | datatype name, generic tree, or tagged clarifier is malformed |
-  | [$ AES_DATATYPE_DEPTH] | logical datatype structure exceeds the active generic-depth limit |
-  | [$ AES_DATATYPE_LIMIT] | a logical datatype argument-count, clarifier-count, or component-count limit is exceeded |
-  | [$ AES_LIMIT_EXCEEDED] | a caller-selected portable event-model resource limit is exceeded |
-  | [$ AES_INVALID_ORIGIN] | origin is not a canonical AES v1 source digest |
-  | [$ AES_SPAN_REQUIRES_ORIGIN] | span occurs without origin |
-  | [$ AES_INVALID_SPAN] | span syntax or ordering is invalid |
-  | [$ AES_DUPLICATE_PATH] | complete plane repeats an address |
-  | [$ AES_DUPLICATE_IDENTITY] | complete stream repeats an identity |
-  | [$ AES_MISSING_PARENT] | complete plane omits required ancestry |
-  | [$ AES_INCOMPATIBLE_PARENT] | child segment is incompatible with parent kind |
-  | [$ AES_INVALID_NODE_HEAD] | node head is not a direct indexed child of a node |
+  | Code                               | Condition                                                                                |
+  | <--                                | <--                                                                                      |
+  | [$ AES_UNSUPPORTED_PROFILE]        | selected profile is unsupported                                                          |
+  | [$ AES_UNSUPPORTED_PROJECTION]     | selected projection is unsupported                                                       |
+  | [$ AES_INVALID_EVENT]              | host input is not a record                                                               |
+  | [$ AES_INVALID_PAYLOAD]            | a scalar field payload is not a string                                                   |
+  | [$ AES_MISSING_ADDRESS]            | record has neither [$ path] nor [$ header]                                               |
+  | [$ AES_MULTIPLE_ADDRESSES]         | record has both [$ path] and [$ header]                                                  |
+  | [$ AES_MISSING_FIELD]              | required [$ kind] is absent                                                              |
+  | [$ AES_UNKNOWN_FIELD]              | field is neither core nor registered                                                     |
+  | [$ AES_INVALID_PATH]               | body address is not canonical                                                            |
+  | [$ AES_INVALID_HEADER_PATH]        | header address is malformed or lacks its leading quoted [$ aeon:] member                 |
+  | [$ AES_HEADER_REQUIRES_PROJECTION] | [$ header] occurs without [$ aeon.document.v1]                                           |
+  | [$ AES_HEADER_ORDER]               | header record occurs after a body record                                                 |
+  | [$ AES_UNKNOWN_KIND]               | value kind is not portable                                                               |
+  | [$ AES_MISSING_VALUE]              | a valued kind lacks [$ value]                                                            |
+  | [$ AES_UNEXPECTED_VALUE]           | a value-less kind carries [$ value]                                                      |
+  | [$ AES_INVALID_VALUE]              | locally specified value payload is invalid                                               |
+  | [$ AES_INVALID_REFERENCE]          | reference target is not a canonical body event path                                      |
+  | [$ AES_MISSING_REFERENCE_TARGET]   | complete stream omits a syntactically valid reference target                             |
+  | [$ AES_EMPTY_FIELD]                | optional datatype or identity is present but empty                                       |
+  | [$ AES_DATATYPE_COMPONENTS]        | datatype, generics, and clarifiers do not occur together as required                     |
+  | [$ AES_INVALID_DATATYPE]           | datatype name, generic tree, or tagged clarifier is malformed                            |
+  | [$ AES_DATATYPE_DEPTH]             | logical datatype structure exceeds the active generic-depth limit                        |
+  | [$ AES_DATATYPE_LIMIT]             | a logical datatype argument-count, clarifier-count, or component-count limit is exceeded |
+  | [$ AES_LIMIT_EXCEEDED]             | a caller-selected portable event-model resource limit is exceeded                        |
+  | [$ AES_INVALID_ORIGIN]             | origin is not a canonical AES v1 source digest                                           |
+  | [$ AES_SPAN_REQUIRES_ORIGIN]       | span occurs without origin                                                               |
+  | [$ AES_INVALID_SPAN]               | span syntax or ordering is invalid                                                       |
+  | [$ AES_DUPLICATE_PATH]             | complete plane repeats an address                                                        |
+  | [$ AES_DUPLICATE_IDENTITY]         | complete stream repeats an identity                                                      |
+  | [$ AES_MISSING_PARENT]             | complete plane omits required ancestry                                                   |
+  | [$ AES_INCOMPATIBLE_PARENT]        | child segment is incompatible with parent kind                                           |
+  | [$ AES_INVALID_NODE_HEAD]          | node head is not a direct indexed child of a node                                        |
   |~ AES v1 table 7
   
   ### 12.2 Source-backed audit diagnostics [# 12-2-source-backed-audit-diagnostics]
@@ -812,12 +812,12 @@ body:prose = >`
   These diagnostics require access to the exact external source artifact and are
   not emitted by a local record validator:
   
-  | Code | Condition |
-  | <-- | <-- |
-  | [$ AES_ORIGIN_MISMATCH] | available source bytes do not match the declared origin digest |
-  | [$ AES_SOURCE_REQUIRED] | a source-backed operation lacks a record origin or exact retained artifact |
-  | [$ AES_SOURCE_ARTIFACT_INVALID] | an artifact resolver did not return exact bytes |
-  | [$ AES_SOURCE_INVALID_UTF8] | digest-matching source bytes are not valid UTF-8 |
+  | Code                            | Condition                                                                  |
+  | <--                             | <--                                                                        |
+  | [$ AES_ORIGIN_MISMATCH]         | available source bytes do not match the declared origin digest             |
+  | [$ AES_SOURCE_REQUIRED]         | a source-backed operation lacks a record origin or exact retained artifact |
+  | [$ AES_SOURCE_ARTIFACT_INVALID] | an artifact resolver did not return exact bytes                            |
+  | [$ AES_SOURCE_INVALID_UTF8]     | digest-matching source bytes are not valid UTF-8                           |
   |~ AES v1 table 8
   
   [$ AES_INVALID_SPAN] is also used by a source-backed audit when a range exceeds
