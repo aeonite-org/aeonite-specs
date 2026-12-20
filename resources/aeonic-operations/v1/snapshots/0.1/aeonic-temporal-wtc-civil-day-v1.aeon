@@ -1,0 +1,184 @@
+schemaVersion:string = "1"
+id:string = "aeonic-temporal-wtc-civil-day-v1-snapshot-0-1"
+title:string = "Named-zone WTC Civil-day Shift v1 Snapshot 0.1"
+description:string = "Independent Gregorian day shifting with exact wall-clock text and no authority queries."
+created:date = 2026-12-20
+modified:date = 2026-12-20
+family:string = "aes"
+group:string = "Semantic Language"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aes/v1/aeonic-temporal-wtc-civil-day/snapshot-0.1"
+order:number = 53
+publish:boolean = false
+keywords:list<string> = ["AEON", "WTC", "civil day", "proposal"]
+related:list<string> = ["appendix-sun-dial-profile-v1", "aeonic-temporal-wtc-v1"]
+specSnapshotId:string = "aeonic-temporal-wtc-civil-day-specs-v1-snapshot-0.1"
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Named-zone WTC Civil-day Shift v1 Snapshot 0.1 [# wtc-civil-day]
+
+  Unpublished compatibility snapshot 0.1, frozen 2026-12-20.
+  Matching CTS [$ aeonic-temporal-wtc-civil-day-cts-v1-snapshot-0.1]. This source, the
+  [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/wtc-civil-day-contract.schema.json | structural schema]
+  and [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/wtc-civil-day-resource-defaults.json | defaults]
+  define one complete capability Aeonic.Operations.Temporal.WTC.CivilDayShift.
+  Prior snapshots and existing WTC capabilities remain unchanged. No semantic case opt-outs.
+
+  ## Boundary [# civil-day-boundary]
+
+  The closed request has binding aeonic.operations.temporal.wtc-civil-day.v1,
+  operation shiftCivilDay, input containing only claim, and policy containing
+  required count and optional profile. A host may supply an immutable context
+  with a default profile. An explicit policy profile overrides that default.
+  The only admitted profile is aeon.wtc.civil-day.v1. Neither operation nor
+  operand shape implies it. Context never supplies count. A claim has exactly
+  datatype set to wtc and text containing the original WTC spelling.
+  Accept authored and derived claims equally. Use the schema root for requests
+  and its result definition for responses. Binding identifies the version of
+  both records. Schema checks alone cannot establish eligibility, exact lexical
+  preservation, precedence, capacity or provenance. Do not run an unordered
+  schema validator in place of the diagnostic procedure.
+
+  Successful output has outcome derived, operation, count, claim, derivedClaim,
+  offsetDisposition and work. Return the immediate input claim unchanged.
+  Work contains only calendar, the text digit 0 or 1. Only successful results
+  contain derivedClaim. Errors never create a value, null or partial claim.
+  Neither direction admits authority, policy for resolution, receipts, handles
+  or evidence of prior trust. No timezone lookup, host timezone, callback for
+  authority or automatic resolution is permitted, even at zero. Transport
+  extensions remain outside the closed records.
+
+  ## Calendar and spelling [# civil-day-calendar]
+
+  Use the proleptic Gregorian calendar, including leap years divisible by four
+  except centuries unless divisible by 400. Directly add count to the ordinal
+  date. Never traverse intermediate dates, clamp, wrap or measure elapsed time.
+  All source and target years lie in 0001–9999. Use four year digits, two
+  month and day digits and hyphens. Preserve the entire clock from T through
+  seconds and any decimal point and one to nine fractional digits, including
+  zeroes. Preserve the ampersand and context verbatim, including aliases.
+  Do not canonicalize or consult a registry.
+
+  At zero return the identical claim and disposition preserved after full
+  validation. For a nonzero shift, no offset stays absent with disposition
+  absent. Keep -00:00 with unknownPreserved. Omit every known numeric offset,
+  including +00:00, with knownOffsetOmitted. The source retains that offset.
+  A forward and inverse shift therefore recover the wall reading but cannot
+  reconstitute an omitted offset. Applications retain longer history separately.
+
+  For example, shifting [$ 2025-10-04T02:30:00.250+10:00&Australia/Melbourne]
+  by 1 yields [$ 2025-10-05T02:30:00.250&Australia/Melbourne]. Derive even a
+  reading in a gap or overlap. The resulting claim has no assessment. A caller
+  may submit that exact claim to Sun-dial separately. Any reuse of independent
+  trusted state follows that binding alone.
+
+  ## Resources [# civil-day-resources]
+
+  Import only compact JSON accounting and plain-data admission from
+  [@ https://github.com/aeonite-org/aeonite-specs/blob/d7dedce48917235132886970e1787db5b6512fac/resources/aeonic-operations/v1/snapshots/0.1/aeonic-temporal-wtc-v1.aeon | WTC binding 0.1].
+  Enforce rawInputBytes before strict UTF-8 JSON decoding, without a BOM.
+  Reject duplicate decoded keys at any depth, non-scalar Unicode, JSON numbers
+  and malformed JSON. Native records have no raw input charge. Reject unsupported
+  native types, cycles, holes and accessors without executing user hooks.
+  Shared occurrences count each time. Bound traversal before expansion.
+
+  Charge logicalRequestBytes on compact UTF-8 JSON, textBytes on unescaped
+  keys and string values, nodes on every scalar or container occurrence excluding
+  keys, and depth on containers with root depth one. Use the imported escape
+  rules. Untrusted input cannot change settings. The defaults are 65536 for each
+  input byte and text allowance, depth 32, nodes 8192, countDigits 7,
+  calendarWork 1 and 262144 each for resultBytes and rawOutputBytes.
+  No provider or verification limits apply. Settings are nonnegative host
+  integers through 2147483647 within declared capacity. Select defaults, then
+  trusted context settings, then trusted per-call overrides. Reject unknown,
+  malformed or over-capacity settings as host configuration errors before entry.
+  Budgets reset per invocation. Equality with a limit passes.
+
+  ## Validation and diagnostics [# civil-day-order]
+
+  Stop at the first failure below. Each diagnostic contains outcome diagnostic,
+  reason, stage, location and work. The pairs below give stage and location.
+  Calendar work starts at zero. The fixed diagnostic reserve is 4096 compact
+  UTF-8 bytes independent of success limits. Include claim exactly when all
+  source checks have passed and the whole diagnostic with that source fits.
+  Otherwise omit it entirely. No other fields are permitted.
+
+  1. admission/root. Enforce the raw limit, decoding and logical guards above.
+     Exceeded guards give resource_limit. Invalid data gives invalid_request.
+     Stop traversal at a reached guard. In case of competing structural and
+     scalar faults process each container before its children, arrays by index
+     and object members in received order. For text, finish strict decoding
+     and syntax checks including duplicate keys before logical traversal.
+     Treat a JSON number as a prohibited scalar during logical traversal,
+     without converting it to a host number. On entry to each logical value
+     including the root, reserve its node before inspecting its type. If no
+     node remains, return resource_limit even for a prohibited scalar. With
+     a node available that scalar gives invalid_request. Guard depth before
+     descending into a container. Charge container delimiters on entry and
+     separators, keys and colons before their respective member values.
+     For strings charge quotes first, then each validated Unicode scalar.
+  2. shape/root. Require an object with exactly binding, operation, input and
+     policy, else invalid_request. A wrong binding gives unsupported_binding,
+     then a wrong operation gives unsupported_operation. An unavailable
+     capability gives unsupported_capability. Require input to be an object
+     with only the required claim key, else invalid_request.
+  3. policy/policy. Require an object with only count and optional profile,
+     else invalid_policy. Unknown members give invalid_policy. Missing effective
+     profile gives invalid_policy. A supplied non-string profile gives
+     invalid_policy and an unknown string gives unsupported_profile. Require
+     count on this call as ASCII integer text, either 0 or an optional minus sign followed
+     by a nonzero digit and zero or more further digits. Otherwise return
+     invalid_policy. Then exceeding countDigits gives resource_limit. Count
+     digits only, including the single zero digit. Check length before integer
+     conversion. Magnitudes above 3652058 always overflow but defer that
+     decision to the bounds step.
+  4. input/claim. Incorrect typed claim shape or types give invalid_operand.
+     Validate the complete spelling and every supplied field before testing
+     precision. Malformed fields, missing context, impossible dates and year
+     0000 give malformed_wtc. Apply the lexical rules below. Then check in
+     order second 60 (unsupported_second), more than nine fractional digits
+     (unsupported_fraction_precision), reduced date or clock
+     (incomplete_civil_fields), Z (unsupported_temporal_anchor) and a context
+     outside named-zone eligibility (unsupported_temporal_context).
+  5. calendar/work. If calendarWork is below one return resource_limit.
+     Otherwise charge one immediately, including at zero or on later failure.
+  6. calendar/target. Out-of-domain target gives target_year_out_of_range.
+  7. output/result. Count both complete claims, even if identical, plus every
+     other field in the compact success envelope. Exceeding resultBytes or
+     rawOutputBytes gives resource_limit. Portable output uses compact UTF-8
+     for both checks, including at a native result boundary.
+
+  ## Source recognition [# civil-day-source]
+
+  Use ASCII digits. Accept the full date followed by uppercase T and HH:MM:SS,
+  optionally a dot and one or more digits. Hours are 00–23, minutes 00–59 and
+  seconds 00–60 before eligibility. Recognize YYYY- and YYYY-MM date prefixes
+  and HH, HH: or HH:MM clock forms solely for incomplete-precision diagnostics.
+  No implicit fields are supplied. An optional Z or signed HH:MM offset
+  (hours 00–23, minutes 00–59) precedes one mandatory ampersand and context.
+  No whitespace or extra suffix is allowed.
+
+  Apply the Sun-dial context precedence. Context is one or more nonempty
+  slash-separated components of ASCII letters, digits, underscore, period,
+  plus or minus. Case variants of local other than lowercase are malformed.
+  Exclude local, UTC, TAI, UT1, TT and GPS, any context starting with +/,
+  and geographic coordinates made of two or three slash-separated decimal
+  numbers (optional sign, digits, optional dot followed by digits). The
+  remaining names are eligible without confirming registration. Etc/UTC is
+  distinct from UTC.
+
+  ## Conformance [# civil-day-qualification]
+
+  Require exact complete results, independently observed zero lookups, negative
+  and boundary controls, and actual chained outputs contrasted with zero.
+  Separate integration tests pass actual derived claims to independently
+  provisioned Sun-dial and check ordinary, gap and overlap behavior under
+  pinned rules. Those tests cannot gate a shift-only implementation. A mutable
+  suite or replay alone cannot establish a stable claim.
+`
