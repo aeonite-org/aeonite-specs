@@ -3,7 +3,7 @@ id:string = "aes-compatibility-v1"
 title:string = "Portable AES Compatibility Contract v1"
 description:string = "v1 compatibility, adapter, durable-history, and reader-first rollout contract for portable AES."
 created:date = 2026-09-05
-modified:date = 2026-09-12
+modified:date = 2026-12-20
 family:string = "aes"
 group:string = "AES v1"
 standing:string = "official"
@@ -147,6 +147,33 @@ body:prose = >`
   
   An adapter fails rather than infer header status from an [$ aeon:]-shaped key
   when the legacy contract permits the same spelling as ordinary body data.
+
+  The coordinated v1 document-header cutover introduces a second AES mapping
+  under the same [$ aes.events.v1] and [$ aeon.document.v1] identifiers. A
+  participant MUST bind the exact trusted document-mapping revision used by
+  the input and selected for the exchange or stored stream before interpreting
+  header records. If Film carries the stream, bind its exact record-layout
+  revision independently. Provisioned exchange context, a versioned store,
+  an immutable manifest, or trusted API configuration can supply these pins;
+  a recipient's preferred revision alone cannot classify unmarked input.
+  Missing context or a required pin yields [$ AES_COMPAT_CONTEXT_REQUIRED].
+  An unrecognized pin yields [$ AES_COMPAT_UNSUPPORTED_CONTRACT]. An input pin
+  different from the supported pin selected for the route yields
+  [$ AES_COMPAT_MAPPING_MISMATCH]. These checks precede header interpretation.
+  Do not infer the mapping from address spelling, a carrier preamble,
+  projection identifier, signature, or a successful trial parse. Syntax-only
+  relays may preserve bounded bytes without claiming semantic acceptance.
+
+  Reprojection reads using the pinned source rule and writes using the pinned
+  target rule. The historical first header member has one synthetic [$ aeon:]
+  prefix removed; the revised mapping preserves the native decoded member.
+  Reproject node tags as well as addresses where the selected event mapping
+  requires a tag equal to the terminal member. Preserve body paths, body node
+  tags, and scalar address values. A literal empty first header member cannot
+  be represented by the historical prefixed grammar and yields
+  [$ AES_COMPAT_UNREPRESENTABLE]. Retain [$ origin] and [$ span] only when they
+  still attest the identified original source occurrence. Keep old durable
+  data and frozen CTS snapshots under their exact historical pins.
   
   ### 3.5 Provenance and spans [# 3-5-provenance-and-spans]
   
@@ -236,6 +263,8 @@ body:prose = >`
      durable consumer on the target path;
   2. deploy readers that require explicit contract context and either understand
      the selected portable profile and projection or reject them deterministically;
+     for document projection, require the exact AES mapping pin and, for Film,
+     the independent record-layout pin;
   3. obtain acknowledgement from every required deployment and exercise mixed
      legacy/portable reads, conversion failures, replay, backup, and restore;
   4. observe a healthy reader-canary window;
@@ -266,10 +295,13 @@ body:prose = >`
   A reader acknowledgement names [$ aes.events.v1], each supported profile, and
   each supported projection. Support for [$ aes.complete.v1] does not imply support
   for [$ aes.partial.v1], and body-only support does not imply
-  [$ aeon.document.v1] support.
+  [$ aeon.document.v1] support. For that projection, an acknowledgement also
+  names each exact header-mapping revision supported; Film support separately
+  names each record-layout revision. Historical mapping support does not imply
+  revised mapping support.
   
   Writer activation evidence records the exact contract, profile, projection,
-  adapter versions, reader deployments, target stores or interfaces, canary
+  adapter versions, exact mapping pins, reader deployments, target stores or interfaces, canary
   cohort, monitoring window, and recovery rehearsal. A configuration flag or
   successful unit test alone is not reader readiness.
   
@@ -287,6 +319,7 @@ body:prose = >`
   | <--                                 | <--                                                                                                               |
   | [$ AES_COMPAT_CONTEXT_REQUIRED]     | source or target contract context is absent                                                                       |
   | [$ AES_COMPAT_UNSUPPORTED_CONTRACT] | named source or target contract is unsupported                                                                    |
+  | [$ AES_COMPAT_MAPPING_MISMATCH]     | supported input mapping pin differs from the selected exchange or storage mapping pin                             |
   | [$ AES_COMPAT_AMBIGUOUS_PATH]       | structural context cannot establish path meaning                                                                  |
   | [$ AES_COMPAT_ADDRESS_COLLISION]    | distinct source occurrences map to one target address                                                             |
   | [$ AES_COMPAT_UNREPRESENTABLE]      | a source occurrence has no exact target representation, including zero or multiple heads for a single-head target |

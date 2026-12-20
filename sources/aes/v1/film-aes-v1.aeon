@@ -3,7 +3,7 @@ id:string = "film-aes-v1"
 title:string = "film.aes v1"
 description:string = "Canonical binary v1 encoding for portable AES event streams."
 created:date = 2026-09-12
-modified:date = 2026-12-01
+modified:date = 2026-12-20
 family:string = "aes"
 group:string = "Encodings"
 standing:string = "official"
@@ -58,8 +58,12 @@ body:prose = >`
   statically. Incompatible changes to a released mapping normally require a new
   Film format version. The coordinated tagged-node cutover in
   [@ #tagged-node-development-mapping | section 6.1] is an explicit exception
-  within v1. Each participant selects that revision out of band. The original
-  immutable specifications and their artifacts retain their original mapping.
+  within v1. The coordinated header-projection cutover in section 5.2 is a
+  separate explicit exception within v1. Each participant selects the exact
+  Film record-layout and AES header-mapping revisions out of band. Neither
+  the v1 preamble nor a projection declaration selects either mapping. The
+  original immutable specifications and their artifacts retain their original
+  mappings.
   
   ## 2. Design invariants [# 2-design-invariants]
   
@@ -278,6 +282,22 @@ body:prose = >`
   canonical SANSA syntax, path limits, header-path restrictions, and structural
   meaning. Film v1 has no binary path-segment grammar, prefix compression, or
   reference to a previous address.
+
+  The coordinated AES v1 header-projection cutover uses the same Film v1
+  preamble [$ 4F 5F 5F FF 01] and record framing. For a pinned revised AES
+  mapping, record-control bit [$ 0] selects the header plane and the address
+  string contains its plane-relative canonical AES address. For example,
+  native [$ $.<"aeon">.poem] uses [$ header=$.poem], with [$ $.poem] as the
+  length-prefixed UTF-8 address bytes. A literal native header member
+  [$ aeon:poem] instead uses [$ header=$.\\["aeon:poem"\\]]; a quoted body key
+  of that spelling uses [$ path=$.\\["aeon:poem"\\]]. Recompute address and record
+  lengths when reprojection changes the bytes. Keep the tagged-node kind-code
+  mapping selected independently; header mapping does not select node layout.
+  Require the exact trusted Film and AES mapping pins before semantic decoding
+  or delivery. Complete Film and AES validation before releasing converted
+  bytes; a provisional staging sink is permitted by section 15 only while its
+  output remains unavailable and is discarded on failure. Preserve historical
+  Film streams in pinned legacy contexts.
   
   [$ SansaAddressLiteral], [$ CloneReference], and [$ PointerReference] payloads are
   ordinary value strings. They do not reuse the address field encoding or create
@@ -847,8 +867,10 @@ body:prose = >`
   the CTS authority. The released snapshot is immutable; compatible added coverage
   requires a new CTS snapshot. An incompatible wire change advances the Film
   format version unless this document explicitly defines a coordinated
-  cutover, as in section 6.1. Publish separate pinned authorities for the
-  tagged-node mapping before claiming a released conformance target.
+  cutover, as in sections 5.2 and 6.1. The header-address and tagged-node
+  exceptions require separate pinned authorities and matching conformance
+  targets before claiming support. The revised header mapping has no durable
+  writer approval from this revision; deploy and qualify its readers first.
   
   The immutable [$ film-cts-v1-snapshot-0.2] supplies the language-neutral
   evidence for item 1. It contains 73 vectors and aligns with
