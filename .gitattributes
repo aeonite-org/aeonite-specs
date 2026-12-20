@@ -12,3 +12,9 @@ resources/aeonic-operations/v1/snapshots/0.1/known-offset-materialization-contra
 
 # Preserve the reviewed POEM import bytes in checkouts.
 sources/poem/v1/poem-wire-v1.aeon text eol=lf
+
+# WTC immutable capture and exact mutable inputs are hash-pinned by CTS.
+sources/aes/v1/aeonic-temporal-wtc-v1.aeon text eol=lf
+resources/aeonic-operations/v1/wtc-contract.schema.json text eol=lf
+resources/aeonic-operations/v1/wtc-resource-defaults.json text eol=lf
+resources/aeonic-operations/v1/snapshots/0.1/*wtc* text eol=lf

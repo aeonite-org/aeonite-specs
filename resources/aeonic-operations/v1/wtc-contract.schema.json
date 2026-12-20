@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:aeonic-operations:temporal:wtc:contract:v1:working",
-  "title": "Sun-dial portable Aeonic binding working contract",
+  "$id": "urn:aeonic-operations:temporal:wtc:contract:v1:working-next-0.2",
+  "title": "Sun-dial portable Aeonic binding next 0.2 working contract",
   "description": "Closed mutable contract. Operational invariants and trusted native state require the owning source. Resource settings are trusted native configuration, not portable record numbers.",
   "$ref": "#/$defs/request",
   "$defs": {

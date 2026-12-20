@@ -22,10 +22,11 @@ body:prose = >`
 
   # Sun-dial Portable Aeonic Binding v1 Working Contract [# wtc-binding]
 
-  Status: unpublished normative proposal, mutable next 0.1, 2026-12-20.
+  Status: unpublished normative proposal, mutable next 0.2, 2026-12-20.
   This source and its [@ /artifacts/assets/aeonic-operations/v1/wtc-contract.schema.json | closed schema]
   own the portable binding for published Sun-dial. Existing snapshots remain unchanged.
-  Schema validity is necessary but not semantic conformance. No stable claim is possible.
+  Schema validity is necessary but not semantic conformance. Mutable next cannot
+  establish a stable snapshot claim; use the separately frozen 0.1 resources.
 
   ## Semantic authority and first surface [# wtc-semantic-authority-and-first-surface]
 
@@ -562,10 +563,11 @@ body:prose = >`
   invented handles, partial capability suites and malformed fixture artifacts.
 
   Existing Sun-dial IANA qualification is separately pinned evidence. Synthetic
-  fixture data must be identified as synthetic, never an IANA release. A future
-  snapshot requires genuine JS/Python qualification, exact immutable input pins and
-  independent QA. No implementation, package release or deployment follows from
-  this unpublished mutable proposal.
+  fixture data must be identified as synthetic, never an IANA release. The separate
+  snapshot 0.1 has isolated owning source/schema/defaults and immutable CTS inputs.
+  Genuine JS/Python qualification and independent QA are recorded separately;
+  mutable next may advance without rewriting that capture. No implementation,
+  package release or deployment follows from this unpublished mutable proposal.
 
   ## 12. Adapter data and size scopes [# wtc-adapter-data]
 

@@ -353,13 +353,13 @@ identifies isolated source/schema resources and matching immutable CTS 0.1. Muta
 next advances to 0.2. Complete genuine frozen execution, native capacity and
 consumer adoption remain separate; predecessor frozen assets are unchanged.
 
-## Sun-dial portable binding working draft
+## Sun-dial portable binding snapshot 0.1
 
-The unpublished [portable WTC binding](sources/aes/v1/aeonic-temporal-wtc-v1.aeon)
-and [closed schema](resources/aeonic-operations/v1/wtc-contract.schema.json) bind
-the adopted Sun-dial profile to three complete capabilities: Resolution, Gap
-Materialization and Export. Immutable contexts and recognized assessment/receipt
-state, exact records, finite work/data limits and explicit losses are defined
-separately from native provider provisioning and implementation capacity.
-The mutable CTS lane is `aeonic-temporal-wtc`; no stable claim or new runtime
-implementation is established. Publication remains disabled.
+The unpublished [working WTC binding](sources/aes/v1/aeonic-temporal-wtc-v1.aeon)
+and [closed schema](resources/aeonic-operations/v1/wtc-contract.schema.json) retain
+Resolution, GapMaterialization and Export as independently claimable complete
+capabilities. The [snapshot record](docs/aeonic-temporal-wtc-snapshot-0.1.md)
+identifies immutable source/schema/defaults and matching CTS 0.1; mutable next
+advances to 0.2. Publication remains disabled. Complete frozen execution, independent
+native/source qualification and authority-data provenance are separate. A passing
+protocol transcript or synthetic demo never establishes physical UTC authority.
