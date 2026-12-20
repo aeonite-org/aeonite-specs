@@ -120,10 +120,10 @@ body:prose = >`
   }
   ~~~$
 
-  | Field | Required | Meaning |
-  | <-- | <-- | <-- |
-  | [$ alg] | yes | canonical hash algorithm |
-  | [$ hash] | yes | canonical hash over the envelope-free document body |
+  | Field    | Required | Meaning                                             |
+  | <--      | <--      | <--                                                 |
+  | [$ alg]  | yes      | canonical hash algorithm                            |
+  | [$ hash] | yes      | canonical hash over the envelope-free document body |
   |~ Integrity envelope fields
 
   ### 5.2 [$ signatures] [# signatures]
@@ -140,11 +140,11 @@ body:prose = >`
   ]
   ~~~$
 
-  | Field | Required | Meaning |
-  | <-- | <-- | <-- |
-  | [$ alg] | yes | signature algorithm |
-  | [$ kid] | yes | key identifier |
-  | [$ sig] | yes | signature bytes/text form |
+  | Field   | Required | Meaning                   |
+  | <--     | <--      | <--                       |
+  | [$ alg] | yes      | signature algorithm       |
+  | [$ kid] | yes      | key identifier            |
+  | [$ sig] | yes      | signature bytes/text form |
   |~ Signature envelope fields
 
   ### 5.3 [$ encryption] [# encryption]
@@ -159,11 +159,11 @@ body:prose = >`
   }
   ~~~$
 
-  | Field | Required | Meaning |
-  | <-- | <-- | <-- |
-  | [$ alg] | yes | encryption algorithm |
-  | [$ kid] | yes | recipient or key identifier |
-  | [$ ciphertext] | yes | encrypted payload representation |
+  | Field          | Required | Meaning                          |
+  | <--            | <--      | <--                              |
+  | [$ alg]        | yes      | encryption algorithm             |
+  | [$ kid]        | yes      | recipient or key identifier      |
+  | [$ ciphertext] | yes      | encrypted payload representation |
   |~ Encryption envelope fields
 
 

@@ -39,11 +39,11 @@ body:prose = >`
 
   The convention separates:
 
-  | Concern | Responsibility |
-  | <-- | <-- |
-  | Container syntax and structure | AEON Core |
-  | Collection interpretation policy | [$ aeon.gp.collection.v1] metadata |
-  | Validation and materialization | AEOS, profiles, Tonics, processors, or host runtimes |
+  | Concern                          | Responsibility                                       |
+  | <--                              | <--                                                  |
+  | Container syntax and structure   | AEON Core                                            |
+  | Collection interpretation policy | [$ aeon.gp.collection.v1] metadata                   |
+  | Validation and materialization   | AEOS, profiles, Tonics, processors, or host runtimes |
   |~ Collection convention responsibilities
 
   This convention does not extend AEON Core syntax and does not introduce native runtime collections such as sets, queues, stacks, or dictionaries.
@@ -124,16 +124,16 @@ body:prose = >`
 
   Allowed values:
 
-  | Value | Meaning |
-  | <-- | <-- |
-  | [$ "sequence"] | Ordered collection |
-  | [$ "set"] | Unordered unique collection |
-  | [$ "bag"] | Unordered duplicate-capable collection |
-  | [$ "queue"] | First-in, first-out collection |
-  | [$ "stack"] | Last-in, first-out collection |
-  | [$ "lookup"] | Keyed lookup structure |
-  | [$ "registry"] | Symbolic keyed mapping |
-  | [$ "stream"] | Progressive or lazy sequence |
+  | Value          | Meaning                                |
+  | <--            | <--                                    |
+  | [$ "sequence"] | Ordered collection                     |
+  | [$ "set"]      | Unordered unique collection            |
+  | [$ "bag"]      | Unordered duplicate-capable collection |
+  | [$ "queue"]    | First-in, first-out collection         |
+  | [$ "stack"]    | Last-in, first-out collection          |
+  | [$ "lookup"]   | Keyed lookup structure                 |
+  | [$ "registry"] | Symbolic keyed mapping                 |
+  | [$ "stream"]   | Progressive or lazy sequence           |
   |~ Collection container values
 
   This field is informational unless enforced by a schema, profile, processor, or application policy.
@@ -167,12 +167,12 @@ body:prose = >`
 
   Allowed values:
 
-  | Value | Meaning |
-  | <-- | <-- |
-  | [$ "significant"] | Position matters |
-  | [$ "insignificant"] | Position should not affect meaning |
-  | [$ "stable"] | Insertion or author order should be preserved |
-  | [$ "sorted"] | The collection is expected to be sorted |
+  | Value               | Meaning                                       |
+  | <--                 | <--                                           |
+  | [$ "significant"]   | Position matters                              |
+  | [$ "insignificant"] | Position should not affect meaning            |
+  | [$ "stable"]        | Insertion or author order should be preserved |
+  | [$ "sorted"]        | The collection is expected to be sorted       |
   |~ Collection ordering values
 
   [$ order = "insignificant"] does not permit a Core processor to reorder serialized data. It is an interpretation hint for cooperating consumers and downstream validation or materialization layers.
@@ -197,10 +197,10 @@ body:prose = >`
 
   Allowed values:
 
-  | Value | Meaning |
-  | <-- | <-- |
-  | [$ "allow"] | Duplicates are permitted |
-  | [$ "unique"] | Duplicates are forbidden |
+  | Value           | Meaning                                                         |
+  | <--             | <--                                                             |
+  | [$ "allow"]     | Duplicates are permitted                                        |
+  | [$ "unique"]    | Duplicates are forbidden                                        |
   | [$ "unique-by"] | Uniqueness is determined by a derived property or external rule |
   |~ Collection uniqueness values
 
@@ -231,12 +231,12 @@ body:prose = >`
 
   Allowed values:
 
-  | Value | Meaning |
-  | <-- | <-- |
-  | [$ "index"] | Address by numeric index |
+  | Value       | Meaning                    |
+  | <--         | <--                        |
+  | [$ "index"] | Address by numeric index   |
   | [$ "value"] | Address by contained value |
-  | [$ "key"] | Address by object/map key |
-  | [$ "path"] | Address by canonical path |
+  | [$ "key"]   | Address by object/map key  |
+  | [$ "path"]  | Address by canonical path  |
   |~ Collection addressing values
 
   Example:
@@ -257,12 +257,12 @@ body:prose = >`
 
   Allowed values:
 
-  | Value | Meaning |
-  | <-- | <-- |
-  | [$ "homogeneous"] | Members are expected to share a type or shape |
+  | Value               | Meaning                                       |
+  | <--                 | <--                                           |
+  | [$ "homogeneous"]   | Members are expected to share a type or shape |
   | [$ "heterogeneous"] | Members may intentionally mix types or shapes |
-  | [$ "tuple-like"] | Members have positional roles |
-  | [$ "sparse"] | Gaps or absent positions are meaningful |
+  | [$ "tuple-like"]    | Members have positional roles                 |
+  | [$ "sparse"]        | Gaps or absent positions are meaningful       |
   |~ Collection semantics values
 
   Example:
@@ -279,11 +279,11 @@ body:prose = >`
 
   Allowed values:
 
-  | Value | Meaning |
-  | <-- | <-- |
-  | [$ "mutable"] | Materialized collection may change |
-  | [$ "immutable"] | Materialized collection should not change |
-  | [$ "append-only"] | Materialized collection should only grow |
+  | Value             | Meaning                                   |
+  | <--               | <--                                       |
+  | [$ "mutable"]     | Materialized collection may change        |
+  | [$ "immutable"]   | Materialized collection should not change |
+  | [$ "append-only"] | Materialized collection should only grow  |
   |~ Collection mutability values
 
   AEON Core does not enforce mutability.

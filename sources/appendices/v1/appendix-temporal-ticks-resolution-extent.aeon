@@ -136,13 +136,13 @@ body:prose = >`
 
   The following concepts remain separate:
 
-  | Concept | Meaning |
-  | <-- | <-- |
-  | coarse granularity | subordinate coordinates are outside the represented value |
-  | missing expected information | a schema expected a finer field that was not supplied |
-  | measurement uncertainty | the physical quantity may differ from the reported coordinate within stated bounds |
-  | unresolved mapping | anchoring or authority information is insufficient to map the value |
-  | ambiguity | more than one mapping satisfies the available claims |
+  | Concept                      | Meaning                                                                            |
+  | <--                          | <--                                                                                |
+  | coarse granularity           | subordinate coordinates are outside the represented value                          |
+  | missing expected information | a schema expected a finer field that was not supplied                              |
+  | measurement uncertainty      | the physical quantity may differ from the reported coordinate within stated bounds |
+  | unresolved mapping           | anchoring or authority information is insufficient to map the value                |
+  | ambiguity                    | more than one mapping satisfies the available claims                               |
   |~ Granularity and uncertainty distinctions
 
   A schema or observation convention may state that missing fields represent lost or unknown information. That interpretation is additional metadata; it is not inferred merely from a coarse temporal form.
@@ -172,12 +172,12 @@ body:prose = >`
 
   A tick and an instant answer different questions:
 
-  | Concept | Question |
-  | <-- | <-- |
-  | temporal tick | Which discrete value at granularity [$ G] was expressed? |
-  | tick extent | Which finer coordinates belong to that value? |
-  | instant | Which position on the resolved timeline is identified? |
-  | operational point | Is an operation allowed to ignore the extent? |
+  | Concept           | Question                                                 |
+  | <--               | <--                                                      |
+  | temporal tick     | Which discrete value at granularity [$ G] was expressed? |
+  | tick extent       | Which finer coordinates belong to that value?            |
+  | instant           | Which position on the resolved timeline is identified?   |
+  | operational point | Is an operation allowed to ignore the extent?            |
   |~ Tick and instant distinction
 
   Point-likeness is operationally relative; instant identity is not. A one-second tick may be negligible for a scheduling operation and substantial for high-frequency measurement. In both cases it remains a tick unless the applicable semantics defines the representation as one exact coordinate or explicitly selects a representative instant.
@@ -249,14 +249,14 @@ body:prose = >`
 
   The word **resolution** is overloaded. Specifications should prefer the following terms:
 
-  | Term | Meaning |
-  | <-- | <-- |
-  | temporal granularity | the discrete scale of the represented value |
-  | refinement | expansion of a tick into a finer domain or extent |
-  | temporal mapping | application of anchors and authority rules to obtain a target image |
-  | disambiguation | selection among existing mappings |
-  | measurement resolution | the smallest change an observation system claims to distinguish |
-  | measurement uncertainty | bounds on the unknown difference between observation and quantity |
+  | Term                    | Meaning                                                             |
+  | <--                     | <--                                                                 |
+  | temporal granularity    | the discrete scale of the represented value                         |
+  | refinement              | expansion of a tick into a finer domain or extent                   |
+  | temporal mapping        | application of anchors and authority rules to obtain a target image |
+  | disambiguation          | selection among existing mappings                                   |
+  | measurement resolution  | the smallest change an observation system claims to distinguish     |
+  | measurement uncertainty | bounds on the unknown difference between observation and quantity   |
   |~ Preferred temporal resolution terminology
 
   Fine granularity does not guarantee a resolved mapping or accurate measurement. Coarse granularity does not imply uncertainty.
@@ -265,14 +265,14 @@ body:prose = >`
 
   Future profiles should distinguish at least:
 
-  | Relation domain | Question |
-  | <-- | <-- |
-  | representation equality | Are the authored forms identical under the selected representation rules? |
-  | tick identity | Are domain, coordinate, granularity, alignment, and boundary rules the same? |
-  | extent equality | Do the ticks refine to the same finer-coordinate set? |
-  | containment or overlap | How do their extents relate? |
-  | mapped-image equality | Do they map to the same target-timeline positions or regions under pinned authority data? |
-  | instant equality | Do exact resolved coordinates identify the same timeline position? |
+  | Relation domain         | Question                                                                                  |
+  | <--                     | <--                                                                                       |
+  | representation equality | Are the authored forms identical under the selected representation rules?                 |
+  | tick identity           | Are domain, coordinate, granularity, alignment, and boundary rules the same?              |
+  | extent equality         | Do the ticks refine to the same finer-coordinate set?                                     |
+  | containment or overlap  | How do their extents relate?                                                              |
+  | mapped-image equality   | Do they map to the same target-timeline positions or regions under pinned authority data? |
+  | instant equality        | Do exact resolved coordinates identify the same timeline position?                        |
   |~ Tick-aware equality domains
 
   For example, an hour tick may contain a minute tick without being equal to it and without being chronologically before or after it. Equal mapped images do not necessarily imply equal tick identity or representation.

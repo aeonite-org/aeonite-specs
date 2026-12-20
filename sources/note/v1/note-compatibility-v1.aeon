@@ -35,12 +35,12 @@ body:prose = >`
   is optional and versioned by its provider pins. Examples, fixture error
   names and SDK APIs do not override these contracts.
 
-  | Claim | Required behavior within declared resource limits | Evidence |
-  | <-- | <-- | <-- |
-  | Syntax reader | Read either profile, consume exactly one file, recover profile and positional tree, reject malformed or unsupported input | Wire vectors |
-  | Document reader | Also enforce roles, map uniqueness, ownership and metadata rules. Compare retained trees exactly | Document cases |
-  | Base writer | Validate the complete document, emit the specified bytes for each requested profile, reject invalid trees and unsupported profiles | Both golden encodings per valid document and negative writer cases |
-  | Lossless adapter | State the supported directions and provider versions. Preserve the retained distinctions required by the projection or refuse conversion | Published example and exchange matrix |
+  | Claim            | Required behavior within declared resource limits                                                                                        | Evidence                                                           |
+  | <--              | <--                                                                                                                                      | <--                                                                |
+  | Syntax reader    | Read either profile, consume exactly one file, recover profile and positional tree, reject malformed or unsupported input                | Wire vectors                                                       |
+  | Document reader  | Also enforce roles, map uniqueness, ownership and metadata rules. Compare retained trees exactly                                         | Document cases                                                     |
+  | Base writer      | Validate the complete document, emit the specified bytes for each requested profile, reject invalid trees and unsupported profiles       | Both golden encodings per valid document and negative writer cases |
+  | Lossless adapter | State the supported directions and provider versions. Preserve the retained distinctions required by the projection or refuse conversion | Published example and exchange matrix                              |
   |~ Compatibility guarantees
 
   Evidence links include [@ https://github.com/AltoPelago/note/blob/v1.0/conformance/vectors.json | Wire vectors], [@ https://github.com/AltoPelago/note/blob/v1.0/conformance/documents.json | Document cases], [@ https://github.com/AltoPelago/note/tree/v1.0/conformance/interop | Published example], [@ https://github.com/AltoPelago/note/tree/v1.0/conformance/qualification | exchange matrix].

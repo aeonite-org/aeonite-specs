@@ -155,15 +155,15 @@ body:prose = >`
 
   Effective mode resolution MUST follow this matrix:
 
-  | Declared mode | External effective mode | Result |
-  | --- | --- | --- |
-  | absent | absent | [$ transport] |
-  | [$ transport] | absent | [$ transport] |
-  | [$ strict] | absent | [$ strict] |
-  | [$ custom] | absent | [$ custom] |
-  | any value | [$ transport] | [$ transport] |
-  | any value | [$ strict] | [$ strict] |
-  | any value | [$ custom] | [$ custom] |
+  | Declared mode | External effective mode | Result        |
+  | ---           | ---                     | ---           |
+  | absent        | absent                  | [$ transport] |
+  | [$ transport] | absent                  | [$ transport] |
+  | [$ strict]    | absent                  | [$ strict]    |
+  | [$ custom]    | absent                  | [$ custom]    |
+  | any value     | [$ transport]           | [$ transport] |
+  | any value     | [$ strict]              | [$ strict]    |
+  | any value     | [$ custom]              | [$ custom]    |
   |~ AEON compliance effective mode resolution
 
   In typed modes ([$ strict] and [$ custom]) implementations MUST:

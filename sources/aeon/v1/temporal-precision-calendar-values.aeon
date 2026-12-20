@@ -67,14 +67,14 @@ body:prose = >`
 
   ## 3. Responsibility Boundary [# responsibility-boundary]
 
-  | Layer | Responsibility under this proposal |
-  | <-- | <-- |
-  | AEON Core | Recognize temporal syntax, apply intrinsic ISO date rules and broad clock-field bounds, preserve every authored fractional digit, and classify the literal |
-  | AES and AEOS | Preserve and transport the Core temporal payload and convention-defined calendar structures without inventing temporal truth, causality, or ordering |
-  | Temporal convention | Define calendar-native object vocabulary and shared interpretation metadata |
-  | Temporal profile or schema | Admit specialized datatype forms and define field requirements, authority selection, normalization, comparison, validation, and loss policies |
-  | Authoritative resolver | Use selected calendar, timescale, timezone, location, and versioned reference data to report authority assessment and mapping cardinality without silently selecting or manufacturing an instant |
-  | Tonic or runtime adapter | Map a resolved or unresolved claim into a host type through an exact mapping, an explicit transformation, an explicitly permitted loss, or rejection |
+  | Layer                      | Responsibility under this proposal                                                                                                                                                               |
+  | <--                        | <--                                                                                                                                                                                              |
+  | AEON Core                  | Recognize temporal syntax, apply intrinsic ISO date rules and broad clock-field bounds, preserve every authored fractional digit, and classify the literal                                       |
+  | AES and AEOS               | Preserve and transport the Core temporal payload and convention-defined calendar structures without inventing temporal truth, causality, or ordering                                             |
+  | Temporal convention        | Define calendar-native object vocabulary and shared interpretation metadata                                                                                                                      |
+  | Temporal profile or schema | Admit specialized datatype forms and define field requirements, authority selection, normalization, comparison, validation, and loss policies                                                    |
+  | Authoritative resolver     | Use selected calendar, timescale, timezone, location, and versioned reference data to report authority assessment and mapping cardinality without silently selecting or manufacturing an instant |
+  | Tonic or runtime adapter   | Map a resolved or unresolved claim into a host type through an exact mapping, an explicit transformation, an explicitly permitted loss, or rejection                                             |
   |~ Proposed temporal responsibility boundary
 
   ## 4. Temporal Claims and Anchors [# temporal-claims-and-anchors]
@@ -92,13 +92,13 @@ body:prose = >`
 
   Because "local time" is overloaded, specifications should prefer more precise names:
 
-  | Shape | Recommended description | Carries an instant anchor in its authored syntax? |
-  | <-- | <-- | <-- |
-  | unqualified [$ datetime] | civil date-time claim | no |
-  | [$ datetime&local] | resolver-local civil claim | no; the same fields may resolve differently for different resolvers |
-  | [$ datetime&Australia/Melbourne] | zone-anchored civil claim, or zoned civil value | no; authority-backed mapping may produce zero, one, or multiple instants |
-  | [$ datetime+11:00] or [$ datetimeZ] | instant-anchored offset or UTC claim | yes |
-  | [$ datetimeZ&Australia/Melbourne] | instant-anchored claim with a named-zone projection context, or zoned instant | yes; the zone does not replace the instant anchor |
+  | Shape                               | Recommended description                                                       | Carries an instant anchor in its authored syntax?                        |
+  | <--                                 | <--                                                                           | <--                                                                      |
+  | unqualified [$ datetime]            | civil date-time claim                                                         | no                                                                       |
+  | [$ datetime&local]                  | resolver-local civil claim                                                    | no; the same fields may resolve differently for different resolvers      |
+  | [$ datetime&Australia/Melbourne]    | zone-anchored civil claim, or zoned civil value                               | no; authority-backed mapping may produce zero, one, or multiple instants |
+  | [$ datetime+11:00] or [$ datetimeZ] | instant-anchored offset or UTC claim                                          | yes                                                                      |
+  | [$ datetimeZ&Australia/Melbourne]   | instant-anchored claim with a named-zone projection context, or zoned instant | yes; the zone does not replace the instant anchor                        |
   |~ Recommended temporal naming
 
   In particular, [$ &local] does not mean "civil". It adds resolver-selected local context to civil fields. A value such as [$ 2027-01-31T23:59:59&local] can intentionally describe a rolling set of local expirations: just before midnight in each resolver's local context, rather than one shared instant.
@@ -192,13 +192,13 @@ body:prose = >`
 
   Examples:
 
-  | Spelling | Position after the whole second | Authored resolution |
-  | <-- | <-- | <-- |
-  | [$ .3] | 300 milliseconds | one tenth of a second |
-  | [$ .03] | 30 milliseconds | one hundredth of a second |
-  | [$ .003] | 3 milliseconds | one millisecond |
-  | [$ .000003] | 3 microseconds | one microsecond |
-  | [$ .000000003] | 3 nanoseconds | one nanosecond |
+  | Spelling       | Position after the whole second | Authored resolution       |
+  | <--            | <--                             | <--                       |
+  | [$ .3]         | 300 milliseconds                | one tenth of a second     |
+  | [$ .03]        | 30 milliseconds                 | one hundredth of a second |
+  | [$ .003]       | 3 milliseconds                  | one millisecond           |
+  | [$ .000003]    | 3 microseconds                  | one microsecond           |
+  | [$ .000000003] | 3 nanoseconds                   | one nanosecond            |
   |~ Fractional-second examples
 
   Consequently, [$ 23:59:59.34] is 340 milliseconds after [$ 23:59:59], not 34 milliseconds after it.
@@ -249,11 +249,11 @@ body:prose = >`
 
   Temporal processing distinguishes separate dimensions rather than returning one mutually exclusive [$ valid | invalid | ambiguous | unresolved] status:
 
-  | Dimension | Outcomes | Meaning |
-  | <-- | <-- | <-- |
-  | profile status | [$ admitted], [$ rejected] | Whether the selected profile permits the represented claim |
+  | Dimension            | Outcomes                                        | Meaning                                                                             |
+  | <--                  | <--                                             | <--                                                                                 |
+  | profile status       | [$ admitted], [$ rejected]                      | Whether the selected profile permits the represented claim                          |
   | authority assessment | [$ confirmed], [$ contradicted], [$ unresolved] | Whether selected authority data supports, disproves, or cannot yet decide the claim |
-  | mapping cardinality | [$ zero], [$ one], [$ many], [$ unresolved] | How many temporal candidates the claim maps to under the selected context |
+  | mapping cardinality  | [$ zero], [$ one], [$ many], [$ unresolved]     | How many temporal candidates the claim maps to under the selected context           |
   |~ Temporal processing dimensions
 
   These dimensions may coexist. A timezone overlap can be admitted and authority-confirmed while mapping to many candidates. A timezone or negative-leap gap can be admitted and authority-confirmed while mapping to zero candidates. A future leap-second claim can be admitted while authority assessment and mapping remain unresolved. A profile rejection occurs before authority-backed mapping is attempted.
@@ -357,11 +357,11 @@ body:prose = >`
 
   A timezone identifier, a named place, and geographic coordinates answer different questions:
 
-  | Anchor | Preserved claim | Typical dependency |
-  | <-- | <-- | <-- |
-  | named timezone | the civil reading under a named rule set | timezone database and version |
-  | named location | the place whose applicable rules should be selected | place and boundary authority, timezone database, and effective date |
-  | geographic coordinates | the physical location used for temporal or astronomical resolution | coordinate reference system, datum, epoch, and resolver policy |
+  | Anchor                 | Preserved claim                                                    | Typical dependency                                                  |
+  | <--                    | <--                                                                | <--                                                                 |
+  | named timezone         | the civil reading under a named rule set                           | timezone database and version                                       |
+  | named location         | the place whose applicable rules should be selected                | place and boundary authority, timezone database, and effective date |
+  | geographic coordinates | the physical location used for temporal or astronomical resolution | coordinate reference system, datum, epoch, and resolver policy      |
   |~ Distinct rule and location anchors
 
   These anchors MUST NOT be collapsed merely because they currently produce the same offset. A place may change timezone rules or political jurisdiction. Coordinates may map differently as boundary data changes, and coordinate values themselves depend on a reference system and epoch.
@@ -430,16 +430,16 @@ body:prose = >`
 
   The convention-level field model is:
 
-  | Field | Requirement | Meaning |
-  | <-- | <-- | <-- |
-  | [$ calendar] | required | Calendar system or algorithm identifier |
-  | [$ year] | required | Calendar-native arithmetic year, as defined for the selected calendar |
+  | Field         | Requirement                        | Meaning                                                                                          |
+  | <--           | <--                                | <--                                                                                              |
+  | [$ calendar]  | required                           | Calendar system or algorithm identifier                                                          |
+  | [$ year]      | required                           | Calendar-native arithmetic year, as defined for the selected calendar                            |
   | [$ monthCode] | required for month-based calendars | Stable semantic calendar-specific month identity, including leap-month identity where applicable |
-  | [$ day] | required | Calendar-native day within the identified month |
-  | [$ era] | conditional | Era identifier when required to preserve or interpret the authored year |
-  | [$ eraYear] | conditional | Year within [$ era] when distinct from the arithmetic [$ year] |
-  | [$ month] | optional | Numeric month ordinal within this particular year |
-  | [$ monthName] | optional presentation data | Human-readable localized name; does not establish semantic month identity |
+  | [$ day]       | required                           | Calendar-native day within the identified month                                                  |
+  | [$ era]       | conditional                        | Era identifier when required to preserve or interpret the authored year                          |
+  | [$ eraYear]   | conditional                        | Year within [$ era] when distinct from the arithmetic [$ year]                                   |
+  | [$ month]     | optional                           | Numeric month ordinal within this particular year                                                |
+  | [$ monthName] | optional presentation data         | Human-readable localized name; does not establish semantic month identity                        |
   |~ Proposed calendarDate fields
 
   Calendar identifiers should use registered interoperable identifiers such as [$ iso8601], [$ gregory], [$ hebrew], [$ japanese], or [$ islamic-umalqura]. Aliases may be recognized by a profile, but a convention-aware semantic canonical form should prefer the registered identifier.
@@ -552,12 +552,12 @@ body:prose = >`
 
   A Tonic or runtime adapter MUST select one of four visible outcomes when mapping a temporal claim:
 
-  | Mapping outcome | Requirement |
-  | <-- | <-- |
-  | exact | The host value preserves the admitted semantics and required precision |
-  | explicit transformation | A declared conversion produces a different representation with defined semantics |
-  | explicitly permitted loss | An adopted profile authorizes a documented loss, such as fractional rounding |
-  | rejection | The target cannot safely represent the value under the selected policy |
+  | Mapping outcome           | Requirement                                                                      |
+  | <--                       | <--                                                                              |
+  | exact                     | The host value preserves the admitted semantics and required precision           |
+  | explicit transformation   | A declared conversion produces a different representation with defined semantics |
+  | explicitly permitted loss | An adopted profile authorizes a documented loss, such as fractional rounding     |
+  | rejection                 | The target cannot safely represent the value under the selected policy           |
   |~ Runtime mapping outcomes
 
   Silent truncation, silent leap-second normalization, silent calendar substitution, and silent replacement of an unresolved claim with a host default are not conforming mappings.
@@ -571,15 +571,15 @@ body:prose = >`
 
   A leap-aware Tonic targeting a non-leap-aware system MUST declare an export policy of [$ reject], [$ foldPrevious], [$ foldNext], [$ clampDown], [$ clampUp], or [$ smear]. [$ preserve] is available when the target itself is leap-aware:
 
-  | Policy | Export behavior |
-  | <-- | <-- |
-  | [$ preserve] | Retain the leap-aware value when the target supports it |
-  | [$ reject] | Fail rather than materialize a leap-second instant in the target |
-  | [$ foldPrevious] | Map second [$ 60] onto second [$ 59] while retaining the fractional position; this collides with the previous ordinary second |
-  | [$ foldNext] | Map second [$ 60] onto the following ordinary second while retaining the fractional position; this collides with that following second |
-  | [$ clampDown] | Map the entire leap interval to the greatest target-representable value before the leap boundary; this is explicitly lossy and depends on target precision |
-  | [$ clampUp] | Map the entire leap interval to the first target-representable value after the leap boundary; this is explicitly lossy and depends on target precision |
-  | [$ smear] | Transform using a named smear algorithm, interval, and version |
+  | Policy           | Export behavior                                                                                                                                            |
+  | <--              | <--                                                                                                                                                        |
+  | [$ preserve]     | Retain the leap-aware value when the target supports it                                                                                                    |
+  | [$ reject]       | Fail rather than materialize a leap-second instant in the target                                                                                           |
+  | [$ foldPrevious] | Map second [$ 60] onto second [$ 59] while retaining the fractional position; this collides with the previous ordinary second                              |
+  | [$ foldNext]     | Map second [$ 60] onto the following ordinary second while retaining the fractional position; this collides with that following second                     |
+  | [$ clampDown]    | Map the entire leap interval to the greatest target-representable value before the leap boundary; this is explicitly lossy and depends on target precision |
+  | [$ clampUp]      | Map the entire leap interval to the first target-representable value after the leap boundary; this is explicitly lossy and depends on target precision     |
+  | [$ smear]        | Transform using a named smear algorithm, interval, and version                                                                                             |
   |~ Leap-aware Tonic export policies
 
   Import policy is separately declared. A known smear may be inverted only when its algorithm and interval are available. Folded and clamped values are not uniquely invertible: even with provenance, the original position may be unrecoverable and must remain ambiguous or unresolved. Without adequate clock provenance, a Tonic MUST NOT infer that an ordinary [$ 00-59] value was unsmeared, smeared, folded, or clamped.
@@ -623,12 +623,12 @@ body:prose = >`
 
   This proposal distinguishes four equality questions:
 
-  | Equality domain | Example |
-  | <-- | <-- |
-  | representation equality | Whether [$ .34] and [$ .340] retain the same authored spelling; they do not |
-  | field equality | Whether two calendar objects carry the same calendar identifier and field claims |
-  | temporal semantic equality | Whether two values denote the same exact value or completion set within the same temporal domain; [$ .34] and [$ .340] do |
-  | resolved-result equality | Whether two claims produce the same authority-backed date or instant under an adopted calendar, timescale, timezone, and reference-data policy |
+  | Equality domain            | Example                                                                                                                                        |
+  | <--                        | <--                                                                                                                                            |
+  | representation equality    | Whether [$ .34] and [$ .340] retain the same authored spelling; they do not                                                                    |
+  | field equality             | Whether two calendar objects carry the same calendar identifier and field claims                                                               |
+  | temporal semantic equality | Whether two values denote the same exact value or completion set within the same temporal domain; [$ .34] and [$ .340] do                      |
+  | resolved-result equality   | Whether two claims produce the same authority-backed date or instant under an adopted calendar, timescale, timezone, and reference-data policy |
   |~ Temporal equality domains
 
   Core and AES preserve representation. A temporal profile may define field, temporal semantic, or resolved-result equality. SANSA queries and indexes MUST identify the equality domain they use when more than representation equality is intended. No layer should silently substitute one equality domain for another.
@@ -655,15 +655,15 @@ body:prose = >`
 
   A convention-aware temporal comparison should expose relations rather than force every pair into a three-way scalar comparison:
 
-  | Relation | Meaning |
-  | <-- | <-- |
-  | equal | The temporal semantic completion sets are identical in the selected comparison domain |
-  | before | Every completion of the left operand precedes every completion of the right operand |
-  | after | Every completion of the left operand follows every completion of the right operand |
-  | contains | Every completion of the right operand is included by the left operand, but the sets are not equal |
-  | containedBy | Every completion of the left operand is included by the right operand, but the sets are not equal |
-  | overlaps | The completion sets intersect, but neither contains the other and they are not equal |
-  | incomparable | Context is insufficient or the operands use incompatible temporal domains |
+  | Relation     | Meaning                                                                                           |
+  | <--          | <--                                                                                               |
+  | equal        | The temporal semantic completion sets are identical in the selected comparison domain             |
+  | before       | Every completion of the left operand precedes every completion of the right operand               |
+  | after        | Every completion of the left operand follows every completion of the right operand                |
+  | contains     | Every completion of the right operand is included by the left operand, but the sets are not equal |
+  | containedBy  | Every completion of the left operand is included by the right operand, but the sets are not equal |
+  | overlaps     | The completion sets intersect, but neither contains the other and they are not equal              |
+  | incomparable | Context is insufficient or the operands use incompatible temporal domains                         |
   |~ Precision-aware temporal relations
 
   Therefore [$ 10:Z] contains [$ 10:30Z]. They are not temporally equal, and neither is temporally before or after the other.

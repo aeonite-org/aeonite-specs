@@ -57,17 +57,17 @@ body:prose = >`
 
   ## Example Measurement Systems [# example-measurement-systems]
 
-  | System | Description |
-  | <-- | <-- |
-  | [$ metric] | International System of Units (SI) |
-  | [$ imperial] | British Imperial measurement system |
-  | [$ US-customary] | United States customary measurement system |
-  | [$ avoirdupois] | weight system used for most everyday mass units |
-  | [$ troy] | precious metal weight system |
-  | [$ display] | display, screen, and raster coordinate context |
-  | [$ css] | CSS layout and styling unit context |
-  | [$ typographic] | typography and font-relative measurement context |
-  | [$ print] | print and physical output resolution context |
+  | System           | Description                                      |
+  | <--              | <--                                              |
+  | [$ metric]       | International System of Units (SI)               |
+  | [$ imperial]     | British Imperial measurement system              |
+  | [$ US-customary] | United States customary measurement system       |
+  | [$ avoirdupois]  | weight system used for most everyday mass units  |
+  | [$ troy]         | precious metal weight system                     |
+  | [$ display]      | display, screen, and raster coordinate context   |
+  | [$ css]          | CSS layout and styling unit context              |
+  | [$ typographic]  | typography and font-relative measurement context |
+  | [$ print]        | print and physical output resolution context     |
   |~ Example measurement systems
 
   ---
@@ -76,15 +76,15 @@ body:prose = >`
 
   ### Length [# length]
 
-  | Unit | Typical system |
-  | <-- | <-- |
-  | [$ mm] | metric |
-  | [$ cm] | metric |
-  | [$ m] | metric |
-  | [$ km] | metric |
-  | [$ in] | imperial / US-customary |
-  | [$ ft] | imperial / US-customary |
-  | [$ yd] | imperial |
+  | Unit     | Typical system          |
+  | <--      | <--                     |
+  | [$ mm]   | metric                  |
+  | [$ cm]   | metric                  |
+  | [$ m]    | metric                  |
+  | [$ km]   | metric                  |
+  | [$ in]   | imperial / US-customary |
+  | [$ ft]   | imperial / US-customary |
+  | [$ yd]   | imperial                |
   | [$ mile] | imperial / US-customary |
   |~ Length units and typical systems
 
@@ -98,13 +98,13 @@ body:prose = >`
 
   ### Mass [# mass]
 
-  | Unit | Typical system |
-  | <-- | <-- |
-  | [$ g] | metric |
-  | [$ kg] | metric |
-  | [$ oz] | avoirdupois |
-  | [$ lb] | avoirdupois |
-  | [$ troy oz] | troy |
+  | Unit        | Typical system |
+  | <--         | <--            |
+  | [$ g]       | metric         |
+  | [$ kg]      | metric         |
+  | [$ oz]      | avoirdupois    |
+  | [$ lb]      | avoirdupois    |
+  | [$ troy oz] | troy           |
   |~ Mass units and typical systems
 
   Example:
@@ -117,12 +117,12 @@ body:prose = >`
 
   ### Volume [# volume]
 
-  | Unit | Typical system |
-  | <-- | <-- |
-  | [$ ml] | metric |
-  | [$ l] | metric |
-  | [$ fl oz] | US-customary |
-  | [$ pint] | imperial / US-customary |
+  | Unit       | Typical system          |
+  | <--        | <--                     |
+  | [$ ml]     | metric                  |
+  | [$ l]      | metric                  |
+  | [$ fl oz]  | US-customary            |
+  | [$ pint]   | imperial / US-customary |
   | [$ gallon] | imperial / US-customary |
   |~ Volume units and typical systems
 
@@ -138,18 +138,18 @@ body:prose = >`
 
   Display-oriented units often depend on a rendering context. For example, [$ px] may mean a CSS reference pixel, a raster image pixel, or a device pixel depending on the surrounding profile or schema.
 
-  | Unit | Typical system |
-  | <-- | <-- |
-  | [$ px] | display / css |
-  | [$ em] | css / typographic |
-  | [$ rem] | css / typographic |
-  | [$ pt] | typographic / print |
-  | [$ pc] | typographic / print |
-  | [$ vw] | css |
-  | [$ vh] | css |
-  | [$ dpi] | print / display |
-  | [$ ppi] | display |
-  | [$ dppx] | css / display |
+  | Unit     | Typical system      |
+  | <--      | <--                 |
+  | [$ px]   | display / css       |
+  | [$ em]   | css / typographic   |
+  | [$ rem]  | css / typographic   |
+  | [$ pt]   | typographic / print |
+  | [$ pc]   | typographic / print |
+  | [$ vw]   | css                 |
+  | [$ vh]   | css                 |
+  | [$ dpi]  | print / display     |
+  | [$ ppi]  | display             |
+  | [$ dppx] | css / display       |
   |~ Display and typography units
 
   Examples:

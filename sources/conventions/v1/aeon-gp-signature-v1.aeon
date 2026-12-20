@@ -118,11 +118,11 @@ body:prose = >`
 
   ### Required fields [# required-fields]
 
-  | field | meaning |
-  | <-- | <-- |
+  | field   | meaning                        |
+  | <--     | <--                            |
   | [$ alg] | signature algorithm identifier |
-  | [$ kid] | signer key identifier |
-  | [$ sig] | signature value |
+  | [$ kid] | signer key identifier          |
+  | [$ sig] | signature value                |
   |~ Required signature fields
 
   ### Minimal form [# minimal-form]
@@ -213,12 +213,12 @@ body:prose = >`
 
   The following optional fields may be used if needed.
 
-  | field | meaning |
-  | <-- | <-- |
-  | [$ hashAlg] | hash algorithm used by the signer |
-  | [$ hash] | integrity hash signed by this entry |
-  | [$ time] | signing timestamp label |
-  | [$ issuer] | signer identity label |
+  | field       | meaning                             |
+  | <--         | <--                                 |
+  | [$ hashAlg] | hash algorithm used by the signer   |
+  | [$ hash]    | integrity hash signed by this entry |
+  | [$ time]    | signing timestamp label             |
+  | [$ issuer]  | signer identity label               |
   |~ Optional signature fields
 
   These are optional because the minimal model should stay small.

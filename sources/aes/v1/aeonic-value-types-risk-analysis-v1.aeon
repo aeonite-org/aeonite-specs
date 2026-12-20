@@ -127,13 +127,13 @@ body:prose = >`
 
   For example:
 
-  | Values | AEOS identity | Domain-specific interpretation |
-  |<--|<--|<--|
-  | [$ NaN], [$ NaN] | Equal | IEEE numerical equality: unequal |
-  | [$ !none], [$ !notSet] | Unequal | Both classified as Null |
-  | [$ #0f], [$ #000f] | Unequal | May represent the same integer if explicitly interpreted |
-  | Radix [$ 12.50], [$ 12.5] | Unequal | Same magnitude in base 10 |
-  | [$ é], [$ e\\\\u0301] | Unequal | Equivalent under Unicode canonical normalization |
+  | Values                    | AEOS identity | Domain-specific interpretation                           |
+  | <--                       | <--           | <--                                                      |
+  | [$ NaN], [$ NaN]          | Equal         | IEEE numerical equality: unequal                         |
+  | [$ !none], [$ !notSet]    | Unequal       | Both classified as Null                                  |
+  | [$ #0f], [$ #000f]        | Unequal       | May represent the same integer if explicitly interpreted |
+  | Radix [$ 12.50], [$ 12.5] | Unequal       | Same magnitude in base 10                                |
+  | [$ é], [$ e\\\\u0301]     | Unequal       | Equivalent under Unicode canonical normalization         |
   |~ Value identity and domain-specific interpretation examples
 
   The rightmost column does not always represent an equality operation. It may describe classification, conversion or another domain-specific relationship.
@@ -182,12 +182,12 @@ body:prose = >`
 
   Each type is evaluated across four scored dimensions.
 
-  | Dimension | Meaning |
-  |<--|<--|
-  | R — Representation | Parsing, serialization, canonicalization and round-tripping |
-  | O — Operations | Equality, ordering, arithmetic and transformations |
-  | A — Adequacy risk | Likelihood of being used to represent an insufficiently expressive domain |
-  | P — Portability | Cross-runtime consistency and external dependencies |
+  | Dimension          | Meaning                                                                   |
+  | <--                | <--                                                                       |
+  | R — Representation | Parsing, serialization, canonicalization and round-tripping               |
+  | O — Operations     | Equality, ordering, arithmetic and transformations                        |
+  | A — Adequacy risk  | Likelihood of being used to represent an insufficiently expressive domain |
+  | P — Portability    | Cross-runtime consistency and external dependencies                       |
   |~ Dimensions used to assess value-type complexity and risk
 
   Scores range from 1 to 10.
@@ -202,25 +202,25 @@ body:prose = >`
 
   ### 4. Revised complexity ranking [# 4-revised-complexity-ranking]
 
-  | Rank | Type | R | O | A | P | Overall |
-  |-->|<--|-->|-->|-->|-->|-->|
-  | 1 | Temporal/WTC | 9 | 10 | 10 | 10 | **9.8** |
-  | 2 | Number | 7 | 10 | 7 | 9 | **8.3** |
-  | 3 | String/Symbol | 6 | 9 | 9 | 9 | **8.3** |
-  | 4 | Node | 8 | 8 | 8 | 7 | **7.8** |
-  | 5 | Object | 6 | 8 | 8 | 7 | **7.3** |
-  | 6 | Encoding/Base64 | 8 | 5 | 7 | 8 | **7.0** |
-  | 7 | Null | 3 | 6 | 10 | 5 | **6.0** |
-  | 8 | NaN | 3 | 9 | 6 | 6 | **6.0** |
-  | 9 | Trimtick/Prose | 9 | 4 | 6 | 5 | **6.0** |
-  | 10 | List | 4 | 7 | 7 | 5 | **5.8** |
-  | 11 | Separator | 6 | 4 | 6 | 5 | **5.3** |
-  | 12 | Tuple | 4 | 6 | 6 | 5 | **5.3** |
-  | 13 | Radix | 5 | 5 | 5 | 5 | **5.0** |
-  | 14 | Infinity | 2 | 7 | 5 | 5 | **4.8** |
-  | 15 | Toggles | 2 | 3 | 7 | 3 | **3.8** |
-  | 16 | Boolean | 1 | 2 | 10 | 1 | **3.5** |
-  | 17 | Hex | 2 | 2 | 3 | 4 | **2.8** |
+  | Rank | Type            | R   | O   | A   | P   | Overall |
+  | -->  | <--             | --> | --> | --> | --> | -->     |
+  | 1    | Temporal/WTC    | 9   | 10  | 10  | 10  | **9.8** |
+  | 2    | Number          | 7   | 10  | 7   | 9   | **8.3** |
+  | 3    | String/Symbol   | 6   | 9   | 9   | 9   | **8.3** |
+  | 4    | Node            | 8   | 8   | 8   | 7   | **7.8** |
+  | 5    | Object          | 6   | 8   | 8   | 7   | **7.3** |
+  | 6    | Encoding/Base64 | 8   | 5   | 7   | 8   | **7.0** |
+  | 7    | Null            | 3   | 6   | 10  | 5   | **6.0** |
+  | 8    | NaN             | 3   | 9   | 6   | 6   | **6.0** |
+  | 9    | Trimtick/Prose  | 9   | 4   | 6   | 5   | **6.0** |
+  | 10   | List            | 4   | 7   | 7   | 5   | **5.8** |
+  | 11   | Separator       | 6   | 4   | 6   | 5   | **5.3** |
+  | 12   | Tuple           | 4   | 6   | 6   | 5   | **5.3** |
+  | 13   | Radix           | 5   | 5   | 5   | 5   | **5.0** |
+  | 14   | Infinity        | 2   | 7   | 5   | 5   | **4.8** |
+  | 15   | Toggles         | 2   | 3   | 7   | 3   | **3.8** |
+  | 16   | Boolean         | 1   | 2   | 10  | 1   | **3.5** |
+  | 17   | Hex             | 2   | 2   | 3   | 4   | **2.8** |
   |~ Exploratory complexity ranking by value family
 
   Hex's revised score reflects its deliberately narrow, non-numeric semantics.
@@ -1192,11 +1192,11 @@ body:prose = >`
 
   Number, Radix and Hex illustrate different approaches to representation.
 
-  | Type | Preserved distinctions | Interpretation |
-  |<--|<--|<--|
-  | Number | Defined numeric value | Mathematical/numeric |
-  | Radix | Numeric digits, leading zeros and fractional trailing zeros | Numeric when base is known |
-  | Hex | Canonical lowercase hexadecimal digit sequence and width | Non-numeric until interpreted |
+  | Type   | Preserved distinctions                                      | Interpretation                |
+  | <--    | <--                                                         | <--                           |
+  | Number | Defined numeric value                                       | Mathematical/numeric          |
+  | Radix  | Numeric digits, leading zeros and fractional trailing zeros | Numeric when base is known    |
+  | Hex    | Canonical lowercase hexadecimal digit sequence and width    | Non-numeric until interpreted |
   |~ Preserved representation distinctions and their interpretation
 
   The preservation of representational distinctions is not necessarily redundant.
@@ -1256,17 +1256,17 @@ body:prose = >`
 
   For each type, the register should record:
 
-  | Field | Purpose |
-  |<--|<--|
-  | Type | Identifies the value category |
-  | Intrinsic complexity | Representation and fundamental semantics |
-  | Operational complexity | Equality, ordering and transformations |
-  | Semantic adequacy risk | Potential domain-modelling limitations |
-  | Portability risk | Runtime and external dependencies |
-  | Specification maturity | Completeness of defined behaviour |
-  | Conformance coverage | Tested requirements |
-  | Known defects | Confirmed implementation problems |
-  | Open decisions | Unresolved architectural questions |
+  | Field                  | Purpose                                  |
+  | <--                    | <--                                      |
+  | Type                   | Identifies the value category            |
+  | Intrinsic complexity   | Representation and fundamental semantics |
+  | Operational complexity | Equality, ordering and transformations   |
+  | Semantic adequacy risk | Potential domain-modelling limitations   |
+  | Portability risk       | Runtime and external dependencies        |
+  | Specification maturity | Completeness of defined behaviour        |
+  | Conformance coverage   | Tested requirements                      |
+  | Known defects          | Confirmed implementation problems        |
+  | Open decisions         | Unresolved architectural questions       |
   |~ Fields proposed for the living semantic risk register
 
   Scores should be reviewed as specifications and implementations evolve.

@@ -96,19 +96,48 @@ evidence. POEM v1 retains its frozen mapping, and ADTP stays on hold.
 
 ## Validation
 
-Before committing, run:
+Use Node.js 22 or newer. Install the locked development dependencies once per
+checkout and whenever the lockfile changes.
 
 ```sh
+npm ci --ignore-scripts
+```
+
+Before committing, run
+
+```sh
+npm test
 bash ./scripts/pre-commit-check.sh
 ```
 
 This checks portable paths, the canonical source inventory, required envelope declarations,
 identifier uniqueness, date ordering, related-document IDs, publication links and anchors, referenced
-publication assets, and the contract-resource bundle. Full AEON and &ND parsing, projection tests, and
-website checks run in the consuming publication build. That build validates every
+publication assets, table formatting and the contract-resource bundle. The consuming publication
+build also checks projections and website output. That build validates every
 canonical document, including those with `publish=false`: all tables require a
 nonempty `|~ Caption` immediately after their final row. Source inventory and
 parse-only checks do not replace the publisher's accessibility validation.
+
+### Formatting embedded &ND tables
+
+```sh
+# Preview one complete source without writing it.
+node scripts/format-and-tables.mjs sources/neon/v1/neon-v1-design.aeon
+# Check all sources or write only the files that need formatting.
+npm run check:tables
+npm run format:tables
+# Limit either command to specific files.
+npm run format:tables -- sources/neon/v1/neon-v1-design.aeon
+```
+
+The pre-commit script runs the read-only check. It exits nonzero on formatting
+drift or invalid input. The formatter uses parsed &ND v2 table locations and
+logical column spans, measuring the literal AEON source in display columns.
+It preserves captions, escapes, inline spaces and fenced examples. Before
+writing any files it compares canonical &ND for every proposed edit.
+The default scan covers published and unpublished documents in `sources/`.
+Keep frozen resources unchanged. Padding changes source bytes, so coordinate
+any downstream source digest updates when adopting a new revision.
 
 ## Informative AEON ABNF
 

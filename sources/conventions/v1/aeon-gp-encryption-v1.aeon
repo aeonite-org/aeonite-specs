@@ -90,11 +90,11 @@ body:prose = >`
 
   ### Required fields [# required-fields]
 
-  | field | meaning |
-  | <-- | <-- |
-  | [$ alg] | encryption algorithm |
-  | [$ kid] | recipient key identifier |
-  | [$ ciphertext] | encrypted payload |
+  | field          | meaning                  |
+  | <--            | <--                      |
+  | [$ alg]        | encryption algorithm     |
+  | [$ kid]        | recipient key identifier |
+  | [$ ciphertext] | encrypted payload        |
   |~ Required encryption fields
 
   Minimal form:
@@ -176,12 +176,12 @@ body:prose = >`
 
   Optional metadata may appear if required by the encryption algorithm.
 
-  | field | meaning |
-  | <-- | <-- |
-  | [$ nonce] | encryption nonce |
-  | [$ aad] | additional authenticated data |
-  | [$ tag] | authentication tag |
-  | [$ epk] | ephemeral public key |
+  | field     | meaning                       |
+  | <--       | <--                           |
+  | [$ nonce] | encryption nonce              |
+  | [$ aad]   | additional authenticated data |
+  | [$ tag]   | authentication tag            |
+  | [$ epk]   | ephemeral public key          |
   |~ Optional encryption fields
 
   Example:

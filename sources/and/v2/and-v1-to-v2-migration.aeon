@@ -32,12 +32,12 @@ body:prose = >`
   - a v2-capable parser accepts valid v1 documents without changing their v1 meaning;
   - the source declaration selects the grammar, even when a parser supports both versions.
 
-  | Source | v1 parser | v2-capable parser |
-  | <-- | <-- | <-- |
-  | [$ &ND v1] with v1 syntax | Accept as v1 | Accept as v1 |
-  | [$ &ND v1] with v2 syntax | Reject | Reject as v1 |
-  | [$ &ND v2] with inherited v1 syntax | Reject unsupported declaration | Accept as v2 |
-  | [$ &ND v2] with v2 syntax | Reject unsupported declaration | Accept as v2 |
+  | Source                              | v1 parser                      | v2-capable parser |
+  | <--                                 | <--                            | <--               |
+  | [$ &ND v1] with v1 syntax           | Accept as v1                   | Accept as v1      |
+  | [$ &ND v1] with v2 syntax           | Reject                         | Reject as v1      |
+  | [$ &ND v2] with inherited v1 syntax | Reject unsupported declaration | Accept as v2      |
+  | [$ &ND v2] with v2 syntax           | Reject unsupported declaration | Accept as v2      |
   |~ V1-to-V2 parser compatibility
 
   A v2-capable parser MUST NOT infer v2 from body syntax.
@@ -121,32 +121,32 @@ body:prose = >`
 
   ## 7. Supported v2 Additions [# supported-v2-additions]
 
-  | Form | Core result |
-  | <-- | <-- |
-  | [$ \\[# id\\]] and [$ \\[@ #id \\| label\\]] | Local anchor and resolved local link |
-  | [$ \\[! ...\\]], [$ \\[? ...\\]], [$ \\[+ value\\]] | Advisory, question, and consumer-tag nodes |
-  | [$ \\[~ source \\| alt \\| mode\\]] | Inline image |
-  | [$ \\[- ...\\]], [$ \\[" ...\\]], [$ \\[' ...\\]], [$ \\[= ...\\]], [$ \\[_ ...\\]] | Rich inline presentation nodes |
-  | [$ \\[:type = scalar\\]], [$ \\[: scalar\\]] | AEON typed scalar with an explicit or inferred datatype |
-  | [$ - \\[ \\] content], [$ - \\[x\\] content], [$ - \\[,\\] content], [$ - \\[;\\] content] | First-class todo list and item states |
-  | [$ \\[>\\]], [$ \\[<\\]] | Direction markers; leading unordered-item arrows replace bullets |
-  | [$ \\[.\\]] | Explicit inline line break, never a direction marker |
-  | [$ - \\[?\\] content], [$ - \\[!\\] content] | Hint/attention markers replacing unordered-item bullets while content stays visible |
-  | heading [$ \\[n\\]] | Heading numbering intent |
-  | [$ - \\[n\\] content] | First-class auto-number list |
-  | [$ ~~~$ \\[n\\]], [$ ~~~$ \\[n\\] language] | V2 extension of the v1 dollar code block with numbered-line intent |
-  | [$ <--], [$ -=-], [$ -->] separator cells | Left, center, and right table-column alignment |
-  | adjacent [$ \\|>], [$ \\|>>], … cells | Horizontal table-cell spans |
-  | [$ ~~~\\|] / [$ ~~~\\| title] … [$ ~~~\\|] | Visible card; adding a rich title makes it collapsible |
-  | [$ \\[% content\\]], [$ \\[% (id) content\\]], [$ \\[% (id)\\]] | Anonymous/named footnote definitions and named references |
-  | [$ ~~~=], [$ ~~~*], [$ ~~~/], [$ ~~~_], [$ ~~~?], [$ ~~~!], [$ ~~~'] | Highlight, strong, emphasis, underline, hint, attention, and comment blocks |
-  | [$ ~~~#] … [$ ~~~#] | Header-text block |
-  | [$ ~~~^] … [$ ~~~] | Disclaimer block |
-  | [$ \\[^ ...\\]] | Inline disclaimer |
-  | [$ \\[(id) content\\]] | Inline semantic wrapper with a consumer-owned, hidden-by-default ID |
-  | [$ ~~~(id)] … [$ ~~~] | Semantic block that projects as an ordinary paragraph by default |
-  | closing fence plus [$ (caption)] | Rich authored caption on any fenced block node |
-  | [$ \\\\] before a block opener | Literal block-command text, decoded into an ordinary paragraph |
+  | Form                                                                                       | Core result                                                                         |
+  | <--                                                                                        | <--                                                                                 |
+  | [$ \\[# id\\]] and [$ \\[@ #id \\| label\\]]                                               | Local anchor and resolved local link                                                |
+  | [$ \\[! ...\\]], [$ \\[? ...\\]], [$ \\[+ value\\]]                                        | Advisory, question, and consumer-tag nodes                                          |
+  | [$ \\[~ source \\| alt \\| mode\\]]                                                        | Inline image                                                                        |
+  | [$ \\[- ...\\]], [$ \\[" ...\\]], [$ \\[' ...\\]], [$ \\[= ...\\]], [$ \\[_ ...\\]]        | Rich inline presentation nodes                                                      |
+  | [$ \\[:type = scalar\\]], [$ \\[: scalar\\]]                                               | AEON typed scalar with an explicit or inferred datatype                             |
+  | [$ - \\[ \\] content], [$ - \\[x\\] content], [$ - \\[,\\] content], [$ - \\[;\\] content] | First-class todo list and item states                                               |
+  | [$ \\[>\\]], [$ \\[<\\]]                                                                   | Direction markers; leading unordered-item arrows replace bullets                    |
+  | [$ \\[.\\]]                                                                                | Explicit inline line break, never a direction marker                                |
+  | [$ - \\[?\\] content], [$ - \\[!\\] content]                                               | Hint/attention markers replacing unordered-item bullets while content stays visible |
+  | heading [$ \\[n\\]]                                                                        | Heading numbering intent                                                            |
+  | [$ - \\[n\\] content]                                                                      | First-class auto-number list                                                        |
+  | [$ ~~~$ \\[n\\]], [$ ~~~$ \\[n\\] language]                                                | V2 extension of the v1 dollar code block with numbered-line intent                  |
+  | [$ <--], [$ -=-], [$ -->] separator cells                                                  | Left, center, and right table-column alignment                                      |
+  | adjacent [$ \\|>], [$ \\|>>], … cells                                                      | Horizontal table-cell spans                                                         |
+  | [$ ~~~\\|] / [$ ~~~\\| title] … [$ ~~~\\|]                                                 | Visible card; adding a rich title makes it collapsible                              |
+  | [$ \\[% content\\]], [$ \\[% (id) content\\]], [$ \\[% (id)\\]]                            | Anonymous/named footnote definitions and named references                           |
+  | [$ ~~~=], [$ ~~~*], [$ ~~~/], [$ ~~~_], [$ ~~~?], [$ ~~~!], [$ ~~~']                       | Highlight, strong, emphasis, underline, hint, attention, and comment blocks         |
+  | [$ ~~~#] … [$ ~~~#]                                                                        | Header-text block                                                                   |
+  | [$ ~~~^] … [$ ~~~]                                                                         | Disclaimer block                                                                    |
+  | [$ \\[^ ...\\]]                                                                            | Inline disclaimer                                                                   |
+  | [$ \\[(id) content\\]]                                                                     | Inline semantic wrapper with a consumer-owned, hidden-by-default ID                 |
+  | [$ ~~~(id)] … [$ ~~~]                                                                      | Semantic block that projects as an ordinary paragraph by default                    |
+  | closing fence plus [$ (caption)]                                                           | Rich authored caption on any fenced block node                                      |
+  | [$ \\\\] before a block opener                                                             | Literal block-command text, decoded into an ordinary paragraph                      |
   |~ Supported V2 syntax additions
 
   Consumer-owned behavior layered on these stable Core nodes is defined by

@@ -30,12 +30,12 @@ body:prose = >`
   Structure → Meaning → Policy → Behavior
   ~~~$
 
-  | Layer | Responsibility |
-  | <-- | <-- |
-  | AEON Core | defines structure |
-  | Conventions | define meaning |
-  | Profiles | define policy |
-  | Processors | define behavior |
+  | Layer       | Responsibility    |
+  | <--         | <--               |
+  | AEON Core   | defines structure |
+  | Conventions | define meaning    |
+  | Profiles    | define policy     |
+  | Processors  | define behavior   |
   |~ AEON ecosystem layer responsibilities
 
   ---
@@ -219,12 +219,12 @@ body:prose = >`
 
   Instead AEON defines conventions:
 
-  | Convention | Purpose |
-  | <-- | <-- |
-  | [$ aeon.gp.security.v1] | envelope structure |
-  | [$ aeon.gp.integrity.v1] | canonical hashing |
-  | [$ aeon.gp.signature.v1] | signatures |
-  | [$ aeon.gp.encryption.v1] | encryption |
+  | Convention                | Purpose            |
+  | <--                       | <--                |
+  | [$ aeon.gp.security.v1]   | envelope structure |
+  | [$ aeon.gp.integrity.v1]  | canonical hashing  |
+  | [$ aeon.gp.signature.v1]  | signatures         |
+  | [$ aeon.gp.encryption.v1] | encryption         |
   |~ AEON security conventions
 
   Example envelope:

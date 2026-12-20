@@ -437,10 +437,10 @@ body:prose = >`
 
   Name patterns match complete binding names.
 
-  | Operator | Meaning |
-  | <-- | <-- |
-  | [$ *] | zero or more characters |
-  | [$ ?] | exactly one character |
+  | Operator | Meaning                 |
+  | <--      | <--                     |
+  | [$ *]    | zero or more characters |
+  | [$ ?]    | exactly one character   |
   |~ SANSA name-pattern selector operators
 
   Within the decoded pattern payload, a backslash escapes literal wildcard

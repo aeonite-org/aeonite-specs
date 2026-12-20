@@ -56,6 +56,13 @@ def check_metadata(bundle, root=ROOT, historical_sources=False):
     require(digest(bundle / "aeon.abnf") == manifest["grammar_sha256"], "Grammar digest changed")
     grammar = (bundle / "aeon.abnf").read_text(encoding="ascii")
     source_texts = {}
+    # Keep the published grammar and its evidence immutable. The working tree
+    # has one exact replacement digest per reformatted source, never a fuzzy match.
+    formatted = {}
+    if not historical_sources and manifest["id"] == "aeon-abnf-v1-0.6":
+        padding = read_json(ROOT / "metadata/abnf-table-format.json")
+        require(padding["grammar"] == manifest["id"], "Wrong table formatting record")
+        formatted = padding["sources"]
 
     def source_text(source):
         relative = source["path"]
@@ -67,7 +74,12 @@ def check_metadata(bundle, root=ROOT, historical_sources=False):
                 data = subprocess.check_output(["git", "-C", str(root), "show", f"{revision}:{relative}"])
             else:
                 data = path.read_bytes()
-            require(hashlib.sha256(data).hexdigest() == source["sha256"],
+            expected = source["sha256"]
+            if relative in formatted:
+                require(formatted[relative]["original"] == expected,
+                        f"Mapped source drift: {relative}; original pin changed")
+                expected = formatted[relative]["formatted"]
+            require(hashlib.sha256(data).hexdigest() == expected,
                     f"Mapped source drift: {relative}; review a new grammar revision")
             source_texts[relative] = data.decode("utf-8")
         return source_texts[relative]

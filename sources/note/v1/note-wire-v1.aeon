@@ -59,17 +59,17 @@ body:prose = >`
   zero-based from the first signature byte. The directory immediately follows
   the 28-byte header. Section lengths and offsets count encoded bytes.
 
-  | Offset | Width | Field | Value or rule |
-  | <-- | <-- | <-- | <-- |
-  | 0 | 8 | magic | [$ 4e 4f 54 45 0d 0a 1a 89] |
-  | 8 | 2 | major version | [$ 1] |
-  | 10 | 2 | minor version | [$ 0] |
-  | 12 | 1 | profile | [$ 1] performance, [$ 2] compact |
-  | 13 | 1 | envelope flags | [$ 0] |
-  | 14 | 2 | feature declarations | [$ 0] in 1.0 |
-  | 16 | 8 | total encoded length | exact file length supplied to the reader |
-  | 24 | 2 | section count | at least one |
-  | 26 | 2 | reserved | [$ 0] |
+  | Offset | Width | Field                | Value or rule                            |
+  | <--    | <--   | <--                  | <--                                      |
+  | 0      | 8     | magic                | [$ 4e 4f 54 45 0d 0a 1a 89]              |
+  | 8      | 2     | major version        | [$ 1]                                    |
+  | 10     | 2     | minor version        | [$ 0]                                    |
+  | 12     | 1     | profile              | [$ 1] performance, [$ 2] compact         |
+  | 13     | 1     | envelope flags       | [$ 0]                                    |
+  | 14     | 2     | feature declarations | [$ 0] in 1.0                             |
+  | 16     | 8     | total encoded length | exact file length supplied to the reader |
+  | 24     | 2     | section count        | at least one                             |
+  | 26     | 2     | reserved             | [$ 0]                                    |
   |~ Envelope fields
 
   Each directory entry is 20 bytes: [$ u16 section_id], [$ u16 flags], [$ u64 offset],
@@ -124,59 +124,59 @@ body:prose = >`
   length-prefixed ordered list. Fields are encoded in the listed order with no
   field identifiers or padding.
 
-  | Tag | Kind | Positional fields |
-  | <-- | <-- | <-- |
-  | 1 | document | [$ ?n header, \\[n\\] body] |
-  | 2 | header | [$ \\[n\\] fields] |
-  | 3 | header field | [$ t key, n value] |
-  | 4 | binding | [$ t key, ?t structural_id, ?t datatype, \\[n\\] attributes, n value] |
-  | 5 | attribute entry | [$ t key, n value] |
-  | 6 | attribute | [$ ?t structural_id, ?t datatype, ?n value, \\[n\\] nested_attributes, \\[n\\] object_members] |
-  | 7 | typed value | [$ ?t structural_id, ?t datatype, \\[n\\] attributes, n value] |
-  | 8 | number | [$ t raw] |
-  | 9 | infinity | [$ t raw] |
-  | 10 | NaN | [$ t raw] |
-  | 11 | null | [$ t mode, t value] |
-  | 12 | ordinary string | [$ t value] |
-  | 13 | toggle | [$ t raw] |
-  | 14 | boolean literal | [$ t raw] |
-  | 15 | hexadecimal | [$ t raw] |
-  | 16 | separator | [$ t raw] |
-  | 17 | encoding | [$ t raw] |
-  | 18 | radix | [$ t raw] |
-  | 19 | date | [$ t raw] |
-  | 20 | date-time | [$ t raw] |
-  | 21 | time | [$ t raw] |
-  | 22 | SANSA address value | [$ n address, t raw, t canonical] |
-  | 23 | node | [$ t tag, ?t structural_id, \\[\\[n\\]\\] attribute_blocks, ?t datatype, \\[n\\] children] |
-  | 24 | list | [$ \\[n\\] items] |
-  | 25 | tuple | [$ \\[n\\] items] |
-  | 26 | object | [$ \\[n\\] bindings] |
-  | 27 | reference | [$ t kind, \\[n\\] segments] |
-  | 28 | key segment | [$ t raw] |
-  | 29 | index segment | [$ u value] |
-  | 30 | trimtick string | [$ t value] |
-  | 31 | SANSA | [$ t root, \\[n\\] selectors, ?n qualifier_expression, b is_exact, t canonical] |
-  | 32 | member selector | [$ t name, b quoted] |
-  | 33 | position selector | [$ u index] |
-  | 34 | position range | [$ ?u start, ?u end] |
-  | 35 | parent | no fields |
-  | 36 | attribute space | no fields |
-  | 37 | local space | [$ t raw] |
-  | 38 | direct expansion | no fields |
-  | 39 | descendant expansion | no fields |
-  | 40 | name pattern | [$ t raw] |
-  | 41 | semantic type filter | [$ t raw] |
-  | 42 | representation kind filter | [$ t raw] |
-  | 43 | qualifier expression | [$ \\[n\\] terms] |
-  | 44 | qualifier term | [$ t name, \\[n\\] parameters, \\[\\[n\\]\\] parameter_groups, \\[n\\] arguments] |
-  | 45 | token | [$ t raw] |
-  | 46 | quoted | [$ t raw] |
-  | 47 | attribute reference segment | [$ t raw] |
-  | 48 | symbolic value | [$ t value] |
-  | 49 | Base64 bytes | [$ x raw] |
-  | 50 | inline bytes | [$ x raw] |
-  | 51 | embedded bytes | [$ x raw] |
+  | Tag | Kind                        | Positional fields                                                                              |
+  | <-- | <--                         | <--                                                                                            |
+  | 1   | document                    | [$ ?n header, \\[n\\] body]                                                                    |
+  | 2   | header                      | [$ \\[n\\] fields]                                                                             |
+  | 3   | header field                | [$ t key, n value]                                                                             |
+  | 4   | binding                     | [$ t key, ?t structural_id, ?t datatype, \\[n\\] attributes, n value]                          |
+  | 5   | attribute entry             | [$ t key, n value]                                                                             |
+  | 6   | attribute                   | [$ ?t structural_id, ?t datatype, ?n value, \\[n\\] nested_attributes, \\[n\\] object_members] |
+  | 7   | typed value                 | [$ ?t structural_id, ?t datatype, \\[n\\] attributes, n value]                                 |
+  | 8   | number                      | [$ t raw]                                                                                      |
+  | 9   | infinity                    | [$ t raw]                                                                                      |
+  | 10  | NaN                         | [$ t raw]                                                                                      |
+  | 11  | null                        | [$ t mode, t value]                                                                            |
+  | 12  | ordinary string             | [$ t value]                                                                                    |
+  | 13  | toggle                      | [$ t raw]                                                                                      |
+  | 14  | boolean literal             | [$ t raw]                                                                                      |
+  | 15  | hexadecimal                 | [$ t raw]                                                                                      |
+  | 16  | separator                   | [$ t raw]                                                                                      |
+  | 17  | encoding                    | [$ t raw]                                                                                      |
+  | 18  | radix                       | [$ t raw]                                                                                      |
+  | 19  | date                        | [$ t raw]                                                                                      |
+  | 20  | date-time                   | [$ t raw]                                                                                      |
+  | 21  | time                        | [$ t raw]                                                                                      |
+  | 22  | SANSA address value         | [$ n address, t raw, t canonical]                                                              |
+  | 23  | node                        | [$ t tag, ?t structural_id, \\[\\[n\\]\\] attribute_blocks, ?t datatype, \\[n\\] children]     |
+  | 24  | list                        | [$ \\[n\\] items]                                                                              |
+  | 25  | tuple                       | [$ \\[n\\] items]                                                                              |
+  | 26  | object                      | [$ \\[n\\] bindings]                                                                           |
+  | 27  | reference                   | [$ t kind, \\[n\\] segments]                                                                   |
+  | 28  | key segment                 | [$ t raw]                                                                                      |
+  | 29  | index segment               | [$ u value]                                                                                    |
+  | 30  | trimtick string             | [$ t value]                                                                                    |
+  | 31  | SANSA                       | [$ t root, \\[n\\] selectors, ?n qualifier_expression, b is_exact, t canonical]                |
+  | 32  | member selector             | [$ t name, b quoted]                                                                           |
+  | 33  | position selector           | [$ u index]                                                                                    |
+  | 34  | position range              | [$ ?u start, ?u end]                                                                           |
+  | 35  | parent                      | no fields                                                                                      |
+  | 36  | attribute space             | no fields                                                                                      |
+  | 37  | local space                 | [$ t raw]                                                                                      |
+  | 38  | direct expansion            | no fields                                                                                      |
+  | 39  | descendant expansion        | no fields                                                                                      |
+  | 40  | name pattern                | [$ t raw]                                                                                      |
+  | 41  | semantic type filter        | [$ t raw]                                                                                      |
+  | 42  | representation kind filter  | [$ t raw]                                                                                      |
+  | 43  | qualifier expression        | [$ \\[n\\] terms]                                                                              |
+  | 44  | qualifier term              | [$ t name, \\[n\\] parameters, \\[\\[n\\]\\] parameter_groups, \\[n\\] arguments]              |
+  | 45  | token                       | [$ t raw]                                                                                      |
+  | 46  | quoted                      | [$ t raw]                                                                                      |
+  | 47  | attribute reference segment | [$ t raw]                                                                                      |
+  | 48  | symbolic value              | [$ t value]                                                                                    |
+  | 49  | Base64 bytes                | [$ x raw]                                                                                      |
+  | 50  | inline bytes                | [$ x raw]                                                                                      |
+  | 51  | embedded bytes              | [$ x raw]                                                                                      |
   |~ Positional record tags
 
   Tag 14 stores literal text, distinct from the boolean byte used by tags

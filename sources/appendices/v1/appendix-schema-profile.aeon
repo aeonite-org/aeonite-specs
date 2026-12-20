@@ -207,11 +207,11 @@ body:prose = >`
 
   A Rule Object contains a target and constraints:
 
-  | Key | Required | Meaning |
-  | <-- | <-- | <-- |
-  | [$ path] | XOR | Exact SANSA path target |
-  | [$ selector] | XOR | SANSA selector target |
-  | [$ constraints] | YES | Constraint object applied to each match |
+  | Key             | Required | Meaning                                 |
+  | <--             | <--      | <--                                     |
+  | [$ path]        | XOR      | Exact SANSA path target                 |
+  | [$ selector]    | XOR      | SANSA selector target                   |
+  | [$ constraints] | YES      | Constraint object applied to each match |
   |~ Schema rule object fields
 
   [$ path] MUST NOT contain expansion, pattern, filter, or wildcard selectors.
@@ -221,27 +221,27 @@ body:prose = >`
 
   The [$ constraints] object MAY contain the following keys:
 
-  | Key | Required | Meaning |
-  | <-- | <-- | <-- |
-  | [$ required] | NO | Presence requirement |
-  | [$ type] | NO | Required literal kind |
-  | [$ reference] | NO | Reference allowance policy |
-  | [$ reference_kind] | NO | Required reference kind |
-  | [$ reference_target_path] | NO | Author-friendly reference target path selector |
-  | [$ reference_target_pattern] | NO | AEOS portable-pattern fallback for target path |
-  | [$ follow_reference_form] | NO | Opt in to bounded followed-value checks |
-  | [$ type_is] | NO | Container kind requirement |
-  | [$ length_exact] | NO | Exact tuple/list arity |
-  | [$ sign] | NO | Numeric sign policy |
-  | [$ min_digits] | NO | Minimum integer digit count |
-  | [$ max_digits] | NO | Maximum integer digit count |
-  | [$ min_value] | NO | Minimum numeric value |
-  | [$ max_value] | NO | Maximum numeric value |
-  | [$ min_length] | NO | Minimum string length |
-  | [$ max_length] | NO | Maximum string length |
-  | [$ pattern] | NO | AEOS portable-pattern literal constraint |
-  | [$ datatype] | NO | Datatype label requirement |
-  | [$ apply_pattern] | NO | Pattern reference (string) |
+  | Key                          | Required | Meaning                                        |
+  | <--                          | <--      | <--                                            |
+  | [$ required]                 | NO       | Presence requirement                           |
+  | [$ type]                     | NO       | Required literal kind                          |
+  | [$ reference]                | NO       | Reference allowance policy                     |
+  | [$ reference_kind]           | NO       | Required reference kind                        |
+  | [$ reference_target_path]    | NO       | Author-friendly reference target path selector |
+  | [$ reference_target_pattern] | NO       | AEOS portable-pattern fallback for target path |
+  | [$ follow_reference_form]    | NO       | Opt in to bounded followed-value checks        |
+  | [$ type_is]                  | NO       | Container kind requirement                     |
+  | [$ length_exact]             | NO       | Exact tuple/list arity                         |
+  | [$ sign]                     | NO       | Numeric sign policy                            |
+  | [$ min_digits]               | NO       | Minimum integer digit count                    |
+  | [$ max_digits]               | NO       | Maximum integer digit count                    |
+  | [$ min_value]                | NO       | Minimum numeric value                          |
+  | [$ max_value]                | NO       | Maximum numeric value                          |
+  | [$ min_length]               | NO       | Minimum string length                          |
+  | [$ max_length]               | NO       | Maximum string length                          |
+  | [$ pattern]                  | NO       | AEOS portable-pattern literal constraint       |
+  | [$ datatype]                 | NO       | Datatype label requirement                     |
+  | [$ apply_pattern]            | NO       | Pattern reference (string)                     |
   |~ Schema constraint keys
 
   Any other key is invalid:

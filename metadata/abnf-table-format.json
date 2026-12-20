@@ -1,0 +1,17 @@
+{
+  "grammar": "aeon-abnf-v1-0.6",
+  "sources": {
+    "sources/aeon/v1/AEON-spec-v1.aeon": {
+      "original": "592fada7a25cd12a074c5a0a579207ec586ac92ed086a564748cc4021c9d0429",
+      "formatted": "7a81d879393de91cff6b0a790246d4dbe6cc64dbc29c18adb9f87c7ca88d880e"
+    },
+    "sources/aeon/v1/value-types-v1.aeon": {
+      "original": "610c8d63361bc47859339c06be8053bf9104664bf56b9382d11cc5912e4c1dbc",
+      "formatted": "f0758ca082e02292c96a10b94f9fdf5e27177f5b8fc47ddc591b3f867f8eba7e"
+    },
+    "sources/sansa/v1/addressing-v1.aeon": {
+      "original": "72cf8b7b89f7b215a6a2683af16d0dd86224e70d16b6e1f65e6de9f9cc26e74b",
+      "formatted": "78107731320a893d783190df4c90663b06b4d82e166ffaafa276dfcf1c88d69a"
+    }
+  }
+}

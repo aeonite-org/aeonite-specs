@@ -165,16 +165,16 @@ body:prose = >`
 
   The following lowercase context keys are defined by [$ aeon.gp.context.v1].
 
-  | Key | Purpose |
-  | <-- | <-- |
-  | [$ domain] | broad subject area or knowledge domain |
-  | [$ role] | semantic role of a value within a document or structure |
-  | [$ audience] | intended target audience |
-  | [$ intent] | declared communicative or processing intent |
-  | [$ scope] | contextual boundary or applicability range |
-  | [$ source] | origin classification of the data |
-  | [$ confidence] | declared confidence level |
-  | [$ sensitivity] | handling sensitivity label |
+  | Key             | Purpose                                                 |
+  | <--             | <--                                                     |
+  | [$ domain]      | broad subject area or knowledge domain                  |
+  | [$ role]        | semantic role of a value within a document or structure |
+  | [$ audience]    | intended target audience                                |
+  | [$ intent]      | declared communicative or processing intent             |
+  | [$ scope]       | contextual boundary or applicability range              |
+  | [$ source]      | origin classification of the data                       |
+  | [$ confidence]  | declared confidence level                               |
+  | [$ sensitivity] | handling sensitivity label                              |
   |~ Reserved AEON context keys
 
   These keys are descriptive only.
