@@ -145,7 +145,7 @@ any downstream source digest updates when adopting a new revision.
 
 ## Informative AEON ABNF
 
-[Grammar revision 0.6](resources/grammar/aeon/v1/0.6/aeon.abnf) translates the
+[Grammar revision 0.7](resources/grammar/aeon/v1/0.7/aeon.abnf) translates the
 existing Core v1 syntax into ABNF. Its manifest maps every production to exact
 normative-source sections and catalogues extra constraints and open source/CTS
 discrepancies. Full recognition checks cover pinned released and development

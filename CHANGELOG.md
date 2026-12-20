@@ -17,6 +17,18 @@ This changelog follows the release-governance sections used by the AEON v1 draft
 
 ## Unreleased
 
+- Give structure, profile and instructions comments the same standing as
+  other structured channels. Each consuming format defines local meanings.
+  Adoption by other tools creates no AEON conformance obligation. Informative
+  ABNF revision 0.7 records the updated sources with unchanged productions.
+- **Breaking annotation stream change.** Read `structure`, `profile` and
+  `instructions` directly from `kind` for both line and block forms. Migrate
+  old grouped records by promoting their recognized `subtype` to `kind`
+  and removing `subtype`. The three existing direct kinds, source syntax,
+  attachment and AES remain unchanged. The previous annotation CTS snapshot
+  covers the earlier shape. The development target is
+  `cts/annotations/v1/annotation-stream-cts.v1.next.json`.
+
 - Adopt the bounded Core temporal literal clauses, GP preservation and
   admission clauses, and AEOS §5.14a. The supersession table identifies the
   exact adopted scope. Core and GP retain their document-level draft status,

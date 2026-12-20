@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-compliance"
 title:string = "AEON Core v1 Compliance Specification"
 description:string = "Conformance requirements for implementations, including required syntax support, reference legality, policy controls, and canonical rendering rules."
 created:date = 2026-03-25
-modified:date = 2026-12-17
+modified:date = 2026-12-21
 family:string = "aeon"
 group:string = "Core Specifications"
 standing:string = "official"
@@ -39,7 +39,7 @@ body:prose = >`
     - [$ cts/core/v1/core-cts.v1.snapshot-0.3.json]
     - [$ cts/aes/v1/aes-cts.v1.snapshot-0.3.json]
     - [$ cts/canonical/v1/canonical-cts.v1.json] when canonical formatting is claimed
-    - [$ cts/annotations/v1/annotation-stream-cts.v1.json] when annotation-stream behavior is claimed
+    - the annotations manifest matching the claimed record format when annotation-stream behavior is claimed (see §6)
     - [$ cts/aeos/v1/aeos-validator-cts.v1.json] when AEOS validator conformance is claimed
 
   CTS is the public conformance authority for AEON v1. Stress, smoke, timing, fuzzing, and hardening workflows MAY be used for implementation quality and security review, but they are not separate conformance authorities unless their cases are explicitly promoted into the published CTS manifests.
@@ -141,7 +141,13 @@ body:prose = >`
   6. treat [$ //! format:<id>] as processor-discovery-only metadata in that file-header slot;
   7. keep file-header host directives out of AES, annotation-stream output, and canonical output;
   8. not activate [$ require], [$ feature], [$ profile], or [$ comment.*] directive semantics from [$ //!] comments in v1;
-  9. preserve deterministic binding behavior for annotation channels where emitted.
+  9. preserve deterministic attachment and source order when emitting annotation records.
+
+  Each emitted record MUST identify its channel directly in [$ kind] using [$ doc], [$ annotation], [$ hint], [$ structure], [$ profile] or [$ instructions]. Both line and block forms use the same kind. The record MUST omit [$ subtype]. See [@ document:aeon-core-v1-comments-annotations | Comments and Annotations Reference] §§2 and 8.
+
+  The historical [$ annotation-stream-cts-v1-snapshot-0.1] target in [$ cts/annotations/v1/annotation-stream-cts.v1.json] tests the previous record shape. Its results cannot establish conformance to the revised stream. The development target [$ cts/annotations/v1/annotation-stream-cts.v1.next.json] covers both forms of every kind and the absence of [$ subtype]. Report the exact revision tested when using this mutable target.
+
+  AEON conformance MUST be independent of consumer-defined comment vocabularies. For the same comment form, attachment context and effective Core settings, an implementation MUST apply the same Core rules to familiar and unfamiliar payloads. Existing limits, delimiters and physical newline rules still apply. A consumer that enforces a local convention MUST report violations separately from Core errors.
 
   ## 7. Typed-Mode Requirements [# typed-mode-requirements]
 

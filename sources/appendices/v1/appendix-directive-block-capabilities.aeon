@@ -3,7 +3,7 @@ id:string = "appendix-directive-block-capabilities-v1"
 title:string = "Appendix — Directive Block and Capability Declaration"
 description:string = "Informative v1 reservation for directive-block based capability evolution and future activation."
 created:date = 2026-05-05
-modified:date = 2026-08-23
+modified:date = 2026-12-21
 family:string = "appendices"
 group:string = "Evolution"
 standing:string = "official"
@@ -198,7 +198,7 @@ body:prose = >`
   //! comment.instruction:llm.sound.v1
   ~~~$
 
-  Meaning: declare interpretation profiles for semantic comment channels.
+  A future host could suggest interpretation profiles for semantic comment channels. Only consumers that adopt the convention give these identifiers meaning. This proposal establishes no registry, default vocabulary or Core requirement to recognize any profile. The examples illustrate one possible naming convention.
 
   Candidate rules:
 

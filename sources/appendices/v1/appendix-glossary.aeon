@@ -3,7 +3,7 @@ id:string = "appendix-glossary-v1"
 title:string = "Appendix — Glossary"
 description:string = "Terminology used across AEON Core, AEOS, and companion references."
 created:date = 2026-03-25
-modified:date = 2026-09-08
+modified:date = 2026-12-21
 family:string = "appendices"
 group:string = "Orientation"
 standing:string = "official"
@@ -31,10 +31,10 @@ body:prose = >`
 
   The [* Annotation Stream] is the ordered sequence of structured comment records emitted by AEON Core in parallel to the AES.
 
-  - Contains one record per structured comment ([$ doc], [$ annotation], [$ hint], [$ reserved])
+  - Covers documentation, annotations, hints, structure, profiles and instructions
   - Does NOT affect the AES
   - Is emitted in source order
-  - Records include kind, form, raw content, span, and deterministic target binding
+  - Records include kind, form, raw content, span and deterministic target binding
 
   See [/ Appendix: Annotation Stream].
 
@@ -220,17 +220,7 @@ body:prose = >`
 
   ## Instruction Comment [# instruction-comment]
 
-  An [* Instruction Comment] is an advisory comment intended as side-channel guidance for downstream consumers.
-
-  Instruction comments:
-
-  - may suggest review, update, summarization, routing, or handling intent
-  - do not alter AEON Core semantics
-  - are preserved as comment-side context rather than treated as binding data
-  - may be used by profiles, processors, or direct end consumers subject to trust policy
-
-  Instruction comments are non-authoritative by default.
-
+  An [* Instruction Comment] uses [$ //(] or [$ /( ... )/] to convey directions to a consumer. The consuming format defines their scope and may treat them as advisory or require them for that format. AEON Core preserves the channel and attachment without acting on the directions. Their presence grants no execution authority.
 
   ## Pattern Profile [# pattern-profile]
 
@@ -318,7 +308,7 @@ body:prose = >`
 
   - structured comment records in the Annotation Stream
   - spans
-  - advisory instruction comments
+  - instruction comments
 
   Side-channel material may be consumed by validators, processors, or end applications, but it does not alter Core semantic content by itself.
 

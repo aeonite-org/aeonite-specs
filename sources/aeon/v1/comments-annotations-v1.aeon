@@ -1,9 +1,9 @@
 schemaVersion:string = "1"
 id:string = "aeon-core-v1-comments-annotations"
 title:string = "AEON v1 Comments and Annotations Reference"
-description:string = "Reference for comment forms, structured channels, reserved meanings, deterministic attachment, and annotation-related boundaries."
+description:string = "Comment syntax, intended channel uses, deterministic attachment and the boundary between Core and consumer-defined meaning."
 created:date = 2026-03-25
-modified:date = 2026-11-18
+modified:date = 2026-12-21
 family:string = "aeon"
 group:string = "Core References"
 standing:string = "official"
@@ -22,7 +22,7 @@ body:prose = >`
 
   # AEON v1 Comments and Annotations Reference [# aeon-v1-comments-and-annotations-reference]
 
-  Scope: comment forms, structured channels, reserved meanings, and deterministic attachment behavior.
+  AEON defines how to recognize, classify and attach comments. The consuming format or application defines what their contents mean in its own processing context.
 
   ## 1. Comment Families [# comment-families]
 
@@ -42,6 +42,20 @@ body:prose = >`
   - comment delimiters and non-newline payload text are trivia and do not alter value semantics, canonical path assignment, or reference legality;
   - physical LF newlines, including CRLF, inside block comments retain the same layout and separator significance as physical newlines between other tokens.
 
+  ### 1.1 Consumer-Defined Comment Semantics [# consumer-defined-comment-semantics]
+
+  Channel names describe intended uses so authors can choose consistent forms. AEON defines no universal vocabulary, interpretation model or governance framework for comment contents. The host preamble has the limited discovery rules in §2.5.
+
+  A consumer MAY define its own conventions for any comments, including structured comments. It MAY adopt an existing convention or define a different meaning for the same text. AEON requires no global uniqueness, registration, namespacing or interoperability between comment vocabularies.
+
+  A convention applies only in processing contexts that adopt it. Consumers MUST NOT assume that other consumers share their interpretation. They MUST NOT present a local interpretation as an AEON requirement. Widespread use, shared tooling and implementation defaults confer no normative authority within AEON.
+
+  A parser or shared library that also implements a consumer convention MUST keep that interpretation separate from Core processing. Recognizing a familiar spelling does not activate a convention in Core.
+
+  AEON conformance MUST NOT depend on recognizing, supporting or enforcing a consumer convention. Core MUST apply the same syntax, channel, attachment and data rules whether a convention is familiar, unknown or violated. A consumer MAY require a convention for its own format. It MUST distinguish a failure of that convention from an AEON error.
+
+  For example, a schema authoring tool might read [$ //@ required = true] as a presence constraint. A documentation tool might display the text or ignore it. Both can process the same AEON document. The comment creates no Core presence check, even if every schema authoring tool uses that spelling.
+
   ## 2. Channel Catalog [# channel-catalog]
 
   ### 2.1 Plain [# plain]
@@ -53,10 +67,7 @@ body:prose = >`
   /* plain */
   ~~~$
 
-  Meaning:
-
-  - human-facing commentary only;
-  - not emitted into the structured annotation stream.
+  Plain comments are intended for human readers. Core omits them from the structured annotation stream.
 
   ### 2.2 Documentation Channel [# documentation-channel]
 
@@ -148,41 +159,52 @@ body:prose = >`
   - [$ //! format:<id>] is a tooling side-channel for processor discovery and pre-parser routing only;
   - it does not create bindings, does not modify header fields, and must not appear in AES, annotation-stream output, or canonical output.
 
-  Directive-block reservation note:
+  The [@ document:appendix-directive-block-capabilities-v1 | directive block proposal] describes possible future uses of [$ //! key:value] lines. AEON Core v1 MUST NOT activate [$ require], [$ feature], [$ profile] or [$ comment.*] semantics from [$ //!] comments. The discovery signal establishes no default comment vocabulary.
 
-  - future AEON lines may define a broader directive block using strict [$ //! key:value] lines for capability-based evolution;
-  - in v1, that broader block is reserved and non-operational;
-  - v1 processors MUST NOT activate [$ require], [$ feature], [$ profile], or [$ comment.*] semantics from [$ //!] comments;
-  - see [@ document:appendix-directive-block-capabilities-v1 | [$ appendices/appendix-directive-block-capabilities]] for the informative upgrade strategy.
-
-  ### 2.6 Reserved Channels [# reserved-channels]
-
-  Forms:
+  ### 2.6 Structure Channel [# structure-channel]
 
   ~~~$ aeon
   //{ structure
-  //[ profile
-  //( instructions
-
   /{ structure }/
+  ~~~$
+
+  Annotation kind:
+
+  - [$ structure]
+
+  Intended use:
+
+  - descriptions of organization or shape. A consumer may use it to group related fields in a view. The comment creates no binding or container in AEON.
+
+  ### 2.7 Profile Channel [# profile-channel]
+
+  ~~~$ aeon
+  //[ profile
   /[ profile ]/
+  ~~~$
+
+  Annotation kind:
+
+  - [$ profile]
+
+  Intended use:
+
+  - information about a profile or convention. A consumer decides which profile to apply. Recognizing the channel does not select a profile or change Core processing mode.
+
+  ### 2.8 Instructions Channel [# instructions-channel]
+
+  ~~~$ aeon
+  //( instructions
   /( instructions )/
   ~~~$
 
   Annotation kind:
 
-  - [$ reserved]
-
-  Reserved subtypes:
-
-  - [$ structure]
-  - [$ profile]
   - [$ instructions]
 
-  Current meaning:
+  Intended use:
 
-  - reserved namespace for standardized ecosystem/documentation use;
-  - must not change core parse or reference behavior.
+  - directions to a consumer. A format may use a leading block for document-wide settings or attach instructions to individual elements. The format defines the scope of those directions. Recognizing the channel grants no authority to execute its contents.
 
   ## 3. Non-Influence Rule [# non-influence-rule]
 
@@ -344,12 +366,11 @@ body:prose = >`
 
   ## 8. Source Order and Emission [# source-order-and-emission]
 
-  Structured annotation records are emitted in source order.
+  When annotation emission is enabled, emit one record per structured comment in source order, excluding file-header host directives. Plain comments and the shebang produce no records.
 
-  Current reference implementation behavior:
+  The delimiter determines [$ kind] for both line and block forms. Implementations MUST use exactly one of [$ doc], [$ annotation], [$ hint], [$ structure], [$ profile] or [$ instructions] as specified in §2. A record MUST NOT contain a [$ subtype] field, even with a null value.
 
-  - emits [$ doc], [$ annotation], [$ hint], and [$ reserved];
-  - skips [$ plain] and [$ host] during annotation-stream emission.
+  For example, [$ //( build] and [$ /( build )/] both produce [$ kind] equal to [$ instructions]. Their respective [$ form] values are [$ line] and [$ block]. The word [$ build] has no influence on the kind or attachment rules.
 
   ## 9. Form Preservation [# form-preservation]
 
@@ -361,11 +382,7 @@ body:prose = >`
   - source span
   - resolved target
 
-  Reserved channels also preserve subtype:
-
-  - [$ structure]
-  - [$ profile]
-  - [$ instructions]
+  These fields apply equally to all six kinds, including unbound records. See [@ document:appendix-annotation-stream-v1 | Appendix — Annotation Stream] for examples and migration guidance.
 
   ## 10. Newline and Block Behavior [# newline-and-block-behavior]
 
@@ -381,9 +398,10 @@ body:prose = >`
 
   Implementations targeting the v1 annotation model must at minimum:
 
-  - recognize the official structured channel forms;
-  - preserve line vs block form in annotation records;
-  - attach deterministically using the official target preference order;
-  - preserve reserved subtypes;
+  - recognize the official structured channel forms
+  - preserve line vs block form in annotation records
+  - attach deterministically using the official target preference order
+  - identify each channel directly in [$ kind]
+  - accept unfamiliar comment vocabularies under the same Core rules as familiar ones
   - fail with deterministic unterminated block-comment diagnostics.
 `
