@@ -493,7 +493,11 @@ body:prose = >`
   Use the published greatest-grid-point-before/least-grid-point-at-or-after recipe,
   then verify mapping and apply disambiguation. Report target_year_out_of_range,
   authority_outside_coverage, ambiguous_gap_boundary or target_offset_precision_loss
-  without a value where applicable. Original gap mapping and assessment remain intact.
+  without a value where applicable. A schema-valid unavailable reply to either
+  boundary query reports its exact status (authority_unavailable, zone_unavailable,
+  authority_outside_coverage or target_year_out_of_range) at output/target, after
+  charging the attempted query. It produces no new value or trusted state and does
+  not change the original gap mapping or assessment.
 
   Materialized records are the value-result assessment/target/outputPolicy/
   transformations/losses with record materialization.v1, omitting outcome/work.
@@ -571,6 +575,9 @@ body:prose = >`
   give the half-open invalid local interval start/end containing the assessed gap;
   projection replies supply exact local/offset/zone. For target_year_out_of_range
   projection status, retain the representable instant and omit the projection.
+  For that status from a mapping query, retain unresolved mapping, reject selection
+  and report target_year_out_of_range at selection scope; do not invent gap
+  cardinality or omitted candidates.
   Other unavailable statuses retain their named expected assessment semantics.
   Callback exceptions are not encoded as an expected unavailable status.
 
