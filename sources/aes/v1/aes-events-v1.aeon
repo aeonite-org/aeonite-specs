@@ -429,8 +429,11 @@ body:prose = >`
   root or its parent. Empty members and attributes use ordinary parentage,
   duplicate-address and resource-limit rules; each contributes zero decoded key
   code points while retaining its segment and address bytes. Other names, such
-  as node tags and the required leading header-field name, retain their existing
-  validity rules.
+  as node tags, retain their existing validity rules. Under the revised
+  [$ aeon.document.v1] mapping, the first decoded header member may also be
+  empty when the selected Core contract permits an empty quoted key; render
+  that member as [$ \\[""\\]]. The historical header mapping retains its
+  original nonempty leading-field restriction.
 
   ~~~$ text
   $.[""]
@@ -692,12 +695,15 @@ body:prose = >`
   | [$ aeon:poem = {}]                    | [$ $.<"aeon">.poem]              | [$ header=$.poem]                   |
   | [$ aeon:header = { poem = {} }]       | [$ $.<"aeon">.poem]              | [$ header=$.poem]                   |
   | [$ "aeon:header" = { poem = 2 }]      | [$ $.\\["aeon:header"\\].poem]   | [$ path=$.\\["aeon:header"\\].poem] |
+  | [$ aeon:header = { "" = 1 }]          | [$ $.<"aeon">.\\[""\\]]          | [$ header=$.\\[""\\]]               |
   |~ Revised v1 document-projection controls
 
   The two [$ header=$.poem] rows MUST produce the same canonical portable
   records. The first two rows may coexist in one document. A nested header
   needs its header-plane parent even under [$ aes.partial.v1]; a body parent
   cannot satisfy it. Header records still precede body records.
+  The empty first-member case cannot reproject to the historical prefixed
+  mapping and fails with [$ AES_COMPAT_UNREPRESENTABLE].
   
   Structured and shorthand AEON headers normalize to the same records. Header
   records use the ordinary kind, datatype components, identity, value, and

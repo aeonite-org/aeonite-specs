@@ -87,12 +87,16 @@ ones. Run this repository's validation and consuming publisher checks for change
 
 See [Archival releases](docs/archival-releases.md) for repository editions and Zenodo citations.
 
-## AES header projection cutover draft
+## AES header projection cutover
 
-The [AES, Telex, and Film v1 cutover draft](sources/aes/v1/aes-header-projection-cutover-v1.aeon)
-defines the proposed plane-relative header mapping, revision selection, and
-candidate conformance cases. Adoption requires matched revisions and conformance
-evidence. POEM v1 retains its frozen mapping, and ADTP stays on hold.
+The [AES event contract](sources/aes/v1/aes-events-v1.aeon),
+[Telex](sources/aes/v1/telex-aes-v1.aeon), and
+[Film](sources/aes/v1/film-aes-v1.aeon) specify the coordinated v1
+plane-relative header mapping. The [unpublished proposal](sources/aes/v1/aes-header-projection-cutover-v1.aeon)
+retains its rationale and candidate conformance cases. Semantic use requires
+exact trusted mapping pins; reader qualification and deployment precede durable
+writers. Historical snapshots and POEM v1 retain their frozen mappings, and
+ADTP stays on hold.
 
 ## Validation
 
