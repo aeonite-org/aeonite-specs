@@ -227,7 +227,13 @@ body:prose = >`
   decisions take each distinct ordinary UTC candidate plus a distinct
   intrinsic coordinate needed for conflict handling, in ascending UTC order.
   For an already bound selection use the bound coordinate alone.
-  A unique raw candidate is also bound. A confirmed gap without a selected
+  A unique raw candidate is bound only without an open offset conflict.
+  For an open conflict always include the distinct intrinsic coordinate
+  and all raw candidates, even a singleton, before applying any choice.
+  For example a fresh local 00:30:00+01:00 with a zero-offset named
+  zone needs two units before mapping the previous 23:30Z and then
+  00:30Z. A budget of one fails with no mapping attempts. A confirmed
+  gap without an asserted
   intrinsic instant requires no UTC mapping until a boundary is found.
   Use one mapping phase for each boundary candidate set. Do not
   double charge an intrinsic candidate within that phase. Stop at the first
