@@ -22,7 +22,7 @@ body:prose = >`
 
   # Named-zone WTC Civil-day Shift v1 Working Contract [# wtc-civil-day]
 
-  Unpublished working proposal, next 0.1. This source, the
+  Unpublished working proposal, next 0.2. This source, the
   [@ /artifacts/assets/aeonic-operations/v1/wtc-civil-day-contract.schema.json | structural schema]
   and [@ /artifacts/assets/aeonic-operations/v1/wtc-civil-day-resource-defaults.json | defaults]
   define one complete capability Aeonic.Operations.Temporal.WTC.CivilDayShift.

@@ -375,4 +375,6 @@ The [unpublished proposal](sources/aes/v1/aeonic-temporal-wtc-civil-day-v1.aeon)
 and [defaults](resources/aeonic-operations/v1/wtc-civil-day-resource-defaults.json)
 define an independent calendar shift. It preserves wall-clock text without
 consulting timezone rules. Resolution is a separate explicit operation.
-This mutable target leaves WTC snapshot 0.1 unchanged.
+[Civil-day snapshot 0.1](docs/aeonic-temporal-wtc-civil-day-snapshot-0.1.md)
+preserves the initial rules. The working proposal advances to next 0.2.
+The separate Sun-dial WTC snapshot 0.1 remains unchanged.
