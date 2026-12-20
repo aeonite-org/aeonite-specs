@@ -3,7 +3,7 @@ id:string = "appendix-annotation-stream-v1"
 title:string = "Appendix — Annotation Stream"
 description:string = "Structured annotation channel model and source-order emission behavior."
 created:date = 2026-03-25
-modified:date = 2026-09-05
+modified:date = 2026-12-21
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -33,6 +33,10 @@ body:prose = >`
   - line: [$ //#], [$ //@], [$ //?], [$ //{], [$ //\\[], [$ //(]
   - block: [$ /# ... #/], [$ /@ ... @/], [$ /? ... ?/], [$ /{ ... }/], [$ /\\[ ... \\]/], [$ /( ... )/]
 
+  Read [$ kind] directly to identify the channel. The six values, in the same order as the forms above, are [$ doc], [$ annotation], [$ hint], [$ structure], [$ profile] and [$ instructions]. The independent [$ form] field distinguishes [$ line] from [$ block].
+
+  A consumer interprets the payload in its own context. The stream records the syntactic attachment even when the consumer gives an instruction document-wide scope. The file-header host channel stays outside this stream.
+
   Plain comments:
 
   - line: [$ // ...]
@@ -48,7 +52,7 @@ body:prose = >`
 
   ## 3. Non-influence Rule [# non-influence-rule]
 
-  Comments/annotations/hints MUST NOT alter:
+  No comment channel may alter the following properties.
 
   - AES semantics
   - canonical path assignment
@@ -66,4 +70,22 @@ body:prose = >`
   - Event ordering and canonical paths remain unchanged.
 
   Tooling/lint/editor flows should keep annotation emission enabled.
+
+  ## 5. Migrating Earlier Records [# migrating-earlier-records]
+
+  The earlier annotation snapshot [$ annotation-stream-cts-v1-snapshot-0.1] grouped three channels under [$ kind] equal to [$ reserved]. To migrate an archived record in that format, move its recognized [$ subtype] value into [$ kind] and remove [$ subtype]. This channel conversion preserves the form, raw text, span, logical attachment, placement metadata and source order. Records of kind [$ doc], [$ annotation] and [$ hint] already use the direct representation.
+
+  Check the target namespace separately, including for records that already use direct kinds. Earlier streams used the same path spelling for a header field and a quoted body key. For example, the header field [$ aeon:mode] now has the native path [$ $.<"aeon">.mode]. A quoted body key named [$ "aeon:mode"] keeps its body path. Use the original source or retained header provenance to distinguish them. If neither is available, report the ambiguity instead of guessing from the path string.
+
+  These JSON fragments show the channel fields after migration, in the order structure, profile and instructions.
+
+  ~~~$ json
+  [
+    { "kind": "structure", "form": "line" },
+    { "kind": "profile", "form": "block" },
+    { "kind": "instructions", "form": "block" }
+  ]
+  ~~~$
+
+  If a grouped record lacks a recognized subtype, report a migration error. Do not infer a kind from the payload. Producers and readers of the revised stream can dispatch on [$ kind] alone. No AEON source edits are needed.
 `

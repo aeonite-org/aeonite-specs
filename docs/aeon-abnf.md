@@ -7,8 +7,8 @@ license: CC-BY-4.0
 The formal overview is authored in
 [`appendix-aeon-abnf.aeon`](../sources/appendices/v1/appendix-aeon-abnf.aeon).
 The current independently versioned bundle is
-[`resources/grammar/aeon/v1/0.6/`](../resources/grammar/aeon/v1/0.6/).
-Revisions 0.1 through 0.5 retain their original bytes and observations.
+[`resources/grammar/aeon/v1/0.7/`](../resources/grammar/aeon/v1/0.7/).
+Revisions 0.1 through 0.6 retain their original bytes and observations.
 Normative prose retains authority; a green recognition check does not claim
 full language or SUT conformance.
 
@@ -42,7 +42,7 @@ The released Core 0.5 files remain unchanged.
 For fully offline CI replay, use the exact-byte CTS input evidence archive:
 
 ```sh
-/tmp/aeon-abnf-venv/bin/python scripts/check-aeon-abnf.py --cts-archive resources/grammar/aeon/v1/0.6/cts-inputs.json
+/tmp/aeon-abnf-venv/bin/python scripts/check-aeon-abnf.py --cts-archive resources/grammar/aeon/v1/0.7/cts-inputs.json
 ```
 
 The archive retains the authoritative external manifest/suite bytes, their MIT
@@ -113,6 +113,10 @@ the datatype-policy evidence for the reserved base-16 alias. The released Core
 target retains its historical rejection of the alias. Revision 0.6 refreshes
 the Value Types source pin for the adopted Core year bound and reuses the 0.5
 grammar, CTS inputs, classifications, boundary cases and runtime observations.
+Revision 0.7 records the consumer-defined comment semantics and the current
+formatted source files directly. Channel attachment stays with Core. Payload
+interpretation belongs to each consumer. The grammar, CTS evidence and
+runtime observations are unchanged from 0.6.
 
 The report covers the pinned Core 0.5 target (299 selections), the amended Core
 next target (657 selections), 465 focused cases and bounded lexical oracles.
@@ -122,9 +126,9 @@ performance bounds, annotation attachment or downstream semantics.
 ## Table formatting and exact source pins
 
 The published 0.6 manifest and report retain their original bytes. For the three
-working sources changed by table alignment, [the formatting record](../metadata/abnf-table-format.json)
+0.6 sources changed by table alignment, [the formatting record](../metadata/abnf-table-format.json)
 pairs the original manifest digest with the exact formatted file digest. The
-working check requires both matches. It does not normalize whitespace or accept
+0.6 formatting check requires both matches. It does not normalize whitespace or accept
 arbitrary reformatting. Historical replay still uses the manifest alone. Future
 grammar revisions should pin their own inputs directly.
 

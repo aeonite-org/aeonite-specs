@@ -3,7 +3,7 @@ id:string = "aeon-context-v1"
 title:string = "AEON Context v1"
 description:string = "Draft soft context annotation convention for descriptive metadata such as domain, role, audience, intent, source, confidence, sensitivity, and advisory instruction comments."
 created:date = 2026-03-25
-modified:date = 2026-08-24
+modified:date = 2026-12-21
 family:string = "conventions"
 group:string = "General-Purpose Conventions"
 standing:string = "official"
@@ -40,7 +40,7 @@ body:prose = >`
 
   This convention does [* not] add computation, control flow, or execution semantics to AEON.
 
-  It standardizes a small set of contextual labels and recommends carrying them as structured comments by default.
+  The labels below apply only to consumers that adopt this convention. It recommends carrying the labels as structured comments by default. Other consumers may interpret the same text differently or ignore it. AEON conformance is independent of this choice.
 
   ---
 

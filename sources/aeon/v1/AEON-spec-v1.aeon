@@ -3,7 +3,7 @@ id:string = "aeon-core-v1"
 title:string = "AEON Specification v1"
 description:string = "Start here for the overall AEON Core v1 model, scope, behavior modes, and the companion documents that define the rest of the specification surface."
 created:date = 2026-03-25
-modified:date = 2026-11-18
+modified:date = 2026-12-21
 family:string = "aeon"
 group:string = "Core Specifications"
 standing:string = "official"
@@ -139,11 +139,9 @@ body:prose = >`
 
   ## 7. Comments and Annotation Channels [# comments-and-annotation-channels]
 
-  AEON distinguishes:
+  AEON distinguishes plain comments and structured comments. The documentation, annotation, hint, structure, profile and instructions channels guide consistent use. The host channel has separate file-header placement and processor discovery rules.
 
-  - plain comments
-  - structured annotation channels
-  - reserved structured channels
+  Each consuming format or application owns the interpretation of comment contents in its context. No consumer vocabulary is required for AEON conformance, regardless of how widely it is used.
 
   Comment delimiters and non-newline payload text do not alter value semantics, path identity, reference legality, or assignment ordering. Physical LF newlines inside block comments retain their layout and allowed separator significance.
 
