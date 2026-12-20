@@ -3,7 +3,7 @@ id:string = "telex-aes-v1"
 title:string = "telex.aes v1"
 description:string = "v1 textual interchange encoding for portable AES event streams."
 created:date = 2026-09-05
-modified:date = 2026-10-17
+modified:date = 2026-12-20
 family:string = "aes"
 group:string = "Encodings"
 standing:string = "official"
@@ -47,8 +47,21 @@ body:prose = >`
   diagnostics. [@ document:film-aes-v1 | [$ film.aes]] encodes the same records with different
   physical tradeoffs.
   
-  Format version [$ 1] identifies this published wire contract. An incompatible
-  framing or decoding change requires a new Telex format version.
+  Format version [$ 1] identifies this published wire framing. An incompatible
+  framing or syntax-decoding change requires a new Telex format version. The
+  coordinated AES v1 header-projection revision is an explicit semantic mapping exception within
+  Telex v1. The existing preamble, profile and projection declarations,
+  canonical escaping, field order, and record grammar are unchanged. For a
+  pinned revised [$ aeon.document.v1] mapping, [$ header] carries the
+  plane-relative AES address, such as [$ header=$.poem] for native
+  [$ $.<"aeon">.poem]. The declaration [$ projection=aeon.document.v1] does not
+  select the revision: a participant MUST obtain the exact trusted mapping pin
+  before semantically interpreting a decoded Telex stream. A syntax-only relay
+  may retain bounded bytes without claiming semantic validation. Canonical
+  transcoded output MUST remain unavailable to consumers until the complete
+  stream passes the selected AES mapping. The historical mapping remains
+  available only in its pinned context. This exception does not authorize
+  durable writers.
   
   ## 2. Design constraints [# 2-design-constraints]
   
@@ -452,7 +465,11 @@ body:prose = >`
   independently in the JavaScript and Rust implementations. These snapshots
   are the stable conformance baseline for the published v1 contract. Later
   compatible additions require a new immutable snapshot identifier;
-  incompatible wire changes require a new Telex format version.
+  incompatible wire changes require a new Telex format version except for the
+  explicit coordinated header-mapping exception in section 1. Existing stable
+  snapshots remain immutable and retain their historical mapping. Revised
+  header cases require their own pinned conformance target before a release
+  claim; passing the historical snapshots alone is insufficient.
   
   Transport media types and external registration are outside the v1 format
   decision gates.

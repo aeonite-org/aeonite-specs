@@ -3,7 +3,7 @@ id:string = "aes-integrity-v1"
 title:string = "Portable AES Integrity Contract v1"
 description:string = "Encoding-neutral v1 contract for deterministic AES logical bytes, digests, ordering, coverage, provenance and signature inputs."
 created:date = 2026-09-07
-modified:date = 2026-10-17
+modified:date = 2026-12-20
 family:string = "aes"
 group:string = "AES v1"
 standing:string = "official"
@@ -79,6 +79,19 @@ body:prose = >`
   Every field is present in the logical input. Carrier omission does not become
   integrity-input omission: an omitted AES profile expands to
   [$ aes.complete.v1], and an omitted projection becomes logical null.
+
+  The coordinated v1 header-address cutover leaves this map and its
+  serialization unchanged. Its legacy and revised document mappings share
+  [$ aes.events.v1] and [$ aeon.document.v1]; identical covered records can
+  therefore yield identical digests while denoting different native header
+  members. A verifier using a claim across that cutover MUST require
+  authenticated evidence binding the exact AES document-mapping revision to
+  the same protected stream or verified claim. A digest alone, a projection
+  identifier, or a separately authenticated but unrelated revision label is
+  insufficient. An authenticated envelope covering both the revision and the
+  protected bytes or claim may supply the binding. Historical evidence keeps
+  its pinned verification context; migrated claims are issued under the target
+  context. This rule does not add a field to [$ aes.integrity.v1].
 
   The base digest does not bind a consumer's runtime resource limits. Limits do
   not change AES event meaning. An enclosing application or transaction
