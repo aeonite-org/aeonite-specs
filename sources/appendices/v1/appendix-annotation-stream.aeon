@@ -73,7 +73,9 @@ body:prose = >`
 
   ## 5. Migrating Earlier Records [# migrating-earlier-records]
 
-  The earlier annotation snapshot [$ annotation-stream-cts-v1-snapshot-0.1] grouped three channels under [$ kind] equal to [$ reserved]. To migrate an archived record in that format, move its recognized [$ subtype] value into [$ kind] and remove [$ subtype]. Preserve the form, raw text, span, attachment, placement metadata and source order. Records of kind [$ doc], [$ annotation] and [$ hint] already use the direct representation.
+  The earlier annotation snapshot [$ annotation-stream-cts-v1-snapshot-0.1] grouped three channels under [$ kind] equal to [$ reserved]. To migrate an archived record in that format, move its recognized [$ subtype] value into [$ kind] and remove [$ subtype]. This channel conversion preserves the form, raw text, span, logical attachment, placement metadata and source order. Records of kind [$ doc], [$ annotation] and [$ hint] already use the direct representation.
+
+  Check the target namespace separately, including for records that already use direct kinds. Earlier streams used the same path spelling for a header field and a quoted body key. For example, the header field [$ aeon:mode] now has the native path [$ $.<"aeon">.mode]. A quoted body key named [$ "aeon:mode"] keeps its body path. Use the original source or retained header provenance to distinguish them. If neither is available, report the ambiguity instead of guessing from the path string.
 
   These JSON fragments show the channel fields after migration, in the order structure, profile and instructions.
 
