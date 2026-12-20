@@ -250,23 +250,23 @@ body:prose = >`
   normally. Deadline duration is a separate supported host control, not a required
   wall-clock performance threshold in CTS.
 
-  | Dimension | Default / CTS baseline |
-  | <-- | <-- |
-  | Raw input bytes | 65536 |
-  | Logical request bytes | 65536 |
-  | Container depth | 32 |
-  | Value-node occurrences | 8192 |
-  | Total unescaped key/string UTF-8 bytes | 65536 |
-  | Consumed assessment bytes | 65536 |
-  | Authority candidates per mapping / invocation total | 256 / 512 |
-  | Authority response bytes per query / invocation total | 65536 / 131072 |
-  | Authority-work units | 8 |
-  | Verification-work units | 2 |
-  | Verification input bytes per check / invocation total | 65536 / 131072 |
-  | Verification response bytes per check / invocation total | 65536 / 131072 |
-  | Successful logical envelope bytes | 262144 |
-  | Successful raw output bytes, excluding framing | 262144 |
-  | Failure logical and compact raw envelope bytes | 4096 reserved, each |
+  | Dimension                                                | Default / CTS baseline |
+  | <--                                                      | <--                    |
+  | Raw input bytes                                          | 65536                  |
+  | Logical request bytes                                    | 65536                  |
+  | Container depth                                          | 32                     |
+  | Value-node occurrences                                   | 8192                   |
+  | Total unescaped key/string UTF-8 bytes                   | 65536                  |
+  | Consumed assessment bytes                                | 65536                  |
+  | Authority candidates per mapping / invocation total      | 256 / 512              |
+  | Authority response bytes per query / invocation total    | 65536 / 131072         |
+  | Authority-work units                                     | 8                      |
+  | Verification-work units                                  | 2                      |
+  | Verification input bytes per check / invocation total    | 65536 / 131072         |
+  | Verification response bytes per check / invocation total | 65536 / 131072         |
+  | Successful logical envelope bytes                        | 262144                 |
+  | Successful raw output bytes, excluding framing           | 262144                 |
+  | Failure logical and compact raw envelope bytes           | 4096 reserved, each    |
   |~ Portable WTC binding resource baseline
 
   Input admission depth/node/text guards apply also to portable records returned
