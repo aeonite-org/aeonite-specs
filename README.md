@@ -378,3 +378,14 @@ consulting timezone rules. Resolution is a separate explicit operation.
 [Civil-day snapshot 0.1](docs/aeonic-temporal-wtc-civil-day-snapshot-0.1.md)
 preserves the initial rules. The working proposal advances to next 0.2.
 The separate Sun-dial WTC snapshot 0.1 remains unchanged.
+
+### Named-zone elapsed arithmetic (unpublished working 0.1)
+
+[Working contract](sources/aes/v1/aeonic-temporal-wtc-elapsed-v1.aeon) ·
+[Requests and results](resources/aeonic-operations/v1/wtc-elapsed-contract.schema.json) ·
+[UTC mapping envelope](resources/aeonic-operations/v1/wtc-elapsed-authority.schema.json) ·
+[Resource defaults](resources/aeonic-operations/v1/wtc-elapsed-resource-defaults.json).
+
+Both shiftElapsed and differenceElapsed require continuous TAI and trusted,
+pinned authorities. Structural validation alone cannot establish trust or
+coverage. Existing frozen profiles remain unchanged.
