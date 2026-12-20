@@ -20,7 +20,7 @@ bodyFormat:string = "and-v2"
 body:prose = >`
   &ND v2
 
-  # Named-zone WTC Civil-day Shift v1 [# wtc-civil-day]
+  # Named-zone WTC Civil-day Shift v1 Working Contract [# wtc-civil-day]
 
   Unpublished working proposal, next 0.1. This source, the
   [@ /artifacts/assets/aeonic-operations/v1/wtc-civil-day-contract.schema.json | structural schema]
@@ -111,7 +111,16 @@ body:prose = >`
      Exceeded guards give resource_limit. Invalid data gives invalid_request.
      Stop traversal at a reached guard. In case of competing structural and
      scalar faults process each container before its children, arrays by index
-     and object members in received order. Guard depth before descending.
+     and object members in received order. For text, finish strict decoding
+     and syntax checks including duplicate keys before logical traversal.
+     Treat a JSON number as a prohibited scalar during logical traversal,
+     without converting it to a host number. On entry to each logical value
+     including the root, reserve its node before inspecting its type. If no
+     node remains, return resource_limit even for a prohibited scalar. With
+     a node available that scalar gives invalid_request. Guard depth before
+     descending into a container. Charge container delimiters on entry and
+     separators, keys and colons before their respective member values.
+     For strings charge quotes first, then each validated Unicode scalar.
   2. shape/root. Require an object with exactly binding, operation, input and
      policy, else invalid_request. A wrong binding gives unsupported_binding,
      then a wrong operation gives unsupported_operation. An unavailable
@@ -121,8 +130,8 @@ body:prose = >`
      else invalid_policy. Unknown members give invalid_policy. Missing effective
      profile gives invalid_policy. A supplied non-string profile gives
      invalid_policy and an unknown string gives unsupported_profile. Require
-     count on this call as ASCII integer text, either 0 or a nonzero digit followed by zero or more digits
-     without a leading zero optionally preceded by a minus. Otherwise return
+     count on this call as ASCII integer text, either 0 or an optional minus sign followed
+     by a nonzero digit and zero or more further digits. Otherwise return
      invalid_policy. Then exceeding countDigits gives resource_limit. Count
      digits only, including the single zero digit. Check length before integer
      conversion. Magnitudes above 3652058 always overflow but defer that
