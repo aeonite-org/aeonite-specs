@@ -41,3 +41,12 @@ test('mapping envelope keeps digest outside payload and separates leap identity 
   assert.equal(starts[1]-starts[0], 86401);
   assert.equal(starts[2]-starts[1], 86399);
 });
+
+test('elapsed diagnostics preserve Sun-dial refusals and admission precedes arithmetic', () => {
+  const reasons = defs.diagnosticResult.properties.reason.enum;
+  for (const reason of ['zone_unavailable','zone_gap','ambiguous_gap_boundary','offset_zone_conflict'])
+    assert.ok(reasons.includes(reason));
+  const source = read('sources/aes/v1/aeonic-temporal-wtc-elapsed-v1.aeon');
+  assert.match(source, /Require A strictly positive/);
+  assert.match(source, /magnitude before normalization, including authored zero/);
+});

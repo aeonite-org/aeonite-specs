@@ -90,7 +90,9 @@ body:prose = >`
   Let N(D) be whole Gregorian days from 1970-01-01 to date D. Let M(D)
   equal 86400 times N(D) plus the cumulative offset at D's start. The event
   effective at D changes the length of the preceding day. TAI coverage runs
-  from A = M(S) inclusive to B = M(E) exclusive. Include the effect of an
+  from A = M(S) inclusive to B = M(E) exclusive. Require A strictly positive
+  at configuration even for synthetic authorities. This is a semantic check
+  beyond the signed 32-bit structural range. Include the effect of an
   event at E without admitting E itself. A coordinate on D has value M(D)
   plus its zero-based second index and exact fractional remainder. Use
   M(D) through M(D+1) exclusive for reverse lookup. Index 86399 is absent
@@ -139,7 +141,7 @@ body:prose = >`
      Validate required fields in schema property order then reject extras.
      Recognize malformed records as invalid_operand. For valid deferred forms
      proceed to domain. Admit a well-formed exactRational duration only to
-     reject it there, using the frozen rational arithmetic validity rules.
+     reject it there, using the frozen rational arithmetic 0.2 validity rules at the imported revision.
   5. domain. Reject unsupported forms in operand order with unsupported_domain.
      Require eligible named zones, complete dates and clocks through ordinary
      seconds, at most nine authored fractional digits and Sun-dial source-clock
@@ -209,7 +211,9 @@ body:prose = >`
   Use resolution stage and WTC mapping and projection queries against the
   selected provider. Require coverage only for relevant zone endpoint,
   conflict and boundary work. Missing authority gives authority_unavailable,
-  missing coverage gives authority_coverage_unavailable. Use complete raw
+  missing coverage gives authority_coverage_unavailable. A missing zone
+  gives zone_unavailable. Use resolution for source authority failures and
+  projection for target or reassessment projection failures. Use complete raw
   evidence. Preserve the original assessment including any prior selection.
   For fresh claims obtain the WTC assessment with preserve disambiguation,
   preserve conflict and preserveClaim gap, retaining exact intrinsic information.
@@ -222,7 +226,10 @@ body:prose = >`
   Guard the entire known mapping phase before any conversion. For open
   decisions take each distinct ordinary UTC candidate plus a distinct
   intrinsic coordinate needed for conflict handling, in ascending UTC order.
-  For an already bound selection use the bound coordinate alone. Do not
+  For an already bound selection use the bound coordinate alone.
+  A unique raw candidate is also bound. A confirmed gap without a selected
+  intrinsic instant requires no UTC mapping until a boundary is found.
+  Use one mapping phase for each boundary candidate set. Do not
   double charge an intrinsic candidate within that phase. Stop at the first
   mapping coverage failure. Record deletions separately. Check capacity of
   all valid mapped coordinates only after coverage is established for all,
@@ -235,8 +242,11 @@ body:prose = >`
   selections use only surviving candidates. Apply earlier/later in UTC order.
   Default disambiguation preserves ambiguity, default conflict rejects,
   default gap preserves claim. Use Sun-dial temporal, reference, reject and
-  preserve meanings. A remaining ambiguity, conflict refusal, preserved gap
-  or insufficient evidence for a singleton gives unresolved_instant.
+  preserve meanings. A rejected conflict gives offset_zone_conflict. A preserved or rejected
+  confirmed gap gives zone_gap. A required boundary without a unique
+  authorized occurrence gives ambiguous_gap_boundary. A remaining ordinary
+  ambiguity, preserved conflict or insufficient selection evidence gives
+  unresolved_instant. These failures use selection and the operand key.
   A timezone gap requires confirmed zero cardinality and explicit authorized
   previousValid or nextValid at the stated grid scale. Guard gapBounds and
   verification mapping together as two timezone units. Map the boundary
@@ -251,7 +261,9 @@ body:prose = >`
   coefficient not divisible by ten, zero encoded as two strings 0. Preserve
   authored finite spelling separately. Enforce numericCharacters per supplied
   number (all spelling characters or summed coefficient and exponent lengths).
-  Bound explicit exponent digit count before parsing, excluding sign. Guard
+  Bound explicit exponent digit count excluding sign, then explicit exponent
+  magnitude before normalization, including authored zero. A violation
+  gives resource_limit at operand/duration before any callback. Guard
   normalized coefficient digits, exponent digits and absolute magnitude then
   normalized fractional scale max(0, minus exponent) for nonzero, zero otherwise.
   Also guard supplied authored fractional digits including trailing zeroes on
