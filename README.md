@@ -367,3 +367,12 @@ identifies immutable source/schema/defaults and matching CTS 0.1; mutable next
 advances to 0.2. Publication remains disabled. Complete frozen execution, independent
 native/source qualification and authority-data provenance are separate. A passing
 protocol transcript or synthetic demo never establishes physical UTC authority.
+
+## Named-zone WTC civil-day shift
+
+The [unpublished proposal](sources/aes/v1/aeonic-temporal-wtc-civil-day-v1.aeon),
+[closed schema](resources/aeonic-operations/v1/wtc-civil-day-contract.schema.json)
+and [defaults](resources/aeonic-operations/v1/wtc-civil-day-resource-defaults.json)
+define an independent calendar shift. It preserves wall-clock text without
+consulting timezone rules. Resolution is a separate explicit operation.
+This mutable target leaves WTC snapshot 0.1 unchanged.

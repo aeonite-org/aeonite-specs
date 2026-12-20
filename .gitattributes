@@ -18,3 +18,5 @@ sources/aes/v1/aeonic-temporal-wtc-v1.aeon text eol=lf
 resources/aeonic-operations/v1/wtc-contract.schema.json text eol=lf
 resources/aeonic-operations/v1/wtc-resource-defaults.json text eol=lf
 resources/aeonic-operations/v1/snapshots/0.1/*wtc* text eol=lf
+sources/aes/v1/aeonic-temporal-wtc-civil-day-v1.aeon text eol=lf
+resources/aeonic-operations/v1/wtc-civil-day-*.json text eol=lf
