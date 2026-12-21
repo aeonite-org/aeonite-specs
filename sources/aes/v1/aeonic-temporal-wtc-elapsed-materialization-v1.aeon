@@ -22,7 +22,7 @@ body:prose = >`
 
   # Exact WTC Materialization of Elapsed Instants v1 Working Contract [# elapsed-materialization]
 
-  Unpublished working target 0.1. The independent capability
+  Unpublished working target 0.2. The independent capability
   Aeonic.Operations.Temporal.WTC.ElapsedMaterialization requires both forms
   of materializeElapsed. Use the closed
   [@ /artifacts/assets/aeonic-operations/v1/wtc-elapsed-materialization-contract.schema.json | binding and verification schemas]
