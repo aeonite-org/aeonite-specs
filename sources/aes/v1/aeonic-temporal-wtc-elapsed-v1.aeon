@@ -1,0 +1,363 @@
+schemaVersion:string = "1"
+id:string = "aeonic-temporal-wtc-elapsed-v1"
+title:string = "Named-zone WTC Elapsed Arithmetic v1 Working Contract"
+description:string = "Exact SI-second arithmetic with pinned UTC mapping and named-zone projection."
+created:date = 2026-12-20
+modified:date = 2026-12-20
+family:string = "aes"
+group:string = "Semantic Language"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aes/v1/proposals/aeonic-temporal-wtc-elapsed"
+order:number = 54
+publish:boolean = false
+keywords:list<string> = ["AEON", "WTC", "elapsed time", "proposal"]
+related:list<string> = ["appendix-sun-dial-profile-v1", "aeonic-temporal-wtc-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Named-zone elapsed arithmetic [# elapsed]
+
+  Unpublished working 0.1. Aeonic.Operations.Temporal.WTC.ElapsedArithmetic
+  requires both shiftElapsed and differenceElapsed. This independent capability
+  does not change frozen contracts. Exact AEON materialization is separate.
+  Use the [@ /artifacts/assets/aeonic-operations/v1/wtc-elapsed-contract.schema.json | operation schema],
+  [@ /artifacts/assets/aeonic-operations/v1/wtc-elapsed-authority.schema.json | authority schema]
+  and [@ /artifacts/assets/aeonic-operations/v1/wtc-elapsed-resource-defaults.json | defaults].
+  Each schema is necessary but insufficient for acceptance. Apply the semantic
+  checks below as well. The contract root validates request. Select the named
+  result definition for responses.
+
+  Import the unpublished WTC 0.1 binding at aeonite-specs revision
+  b18246ef915f5e7a58efe7aeac5b29dd5f4a4112 under resources/aeonic-operations/v1/snapshots/0.1
+  (aeonic-temporal-wtc-v1.aeon, wtc-contract.schema.json) for record validity,
+  context classification, raw mappings, logical bytes, provider queries,
+  response checks, verification, compatibility and cancellation checkpoints.
+  Use its pinned Sun-dial profile. Import finite and derived decimal bundle
+  validity from known-offset-arithmetic-contract.schema.json and
+  aeonic-temporal-known-offset-arithmetic-v1.aeon there. Local rules below
+  specialize these imports only for elapsed requests. No assumed POSIX clock,
+  leap smear, implicit ATOMIC to UTC conversion or host timezone fallback.
+
+  ## Configuration before execution [# elapsed-configuration]
+
+  Configure an immutable reusable context with exactly one verified local
+  UTC mapping and independently selectable trusted zone resolvers, policies,
+  provenance verifiers and capacities. Require whole-second zone transitions.
+  Permit trusted per-call choices within capacity. Another mapping or changed
+  pinned resolver identity requires another context. Neither request fields
+  nor portable evidence can register a provider, authorize replacement or
+  establish trust. Invalid configuration, unsupported requested control or
+  unavailable required setup fails before operation entry. Expose supported
+  synchronous or asynchronous execution and control capabilities explicitly.
+
+  Treat authority installation as a separate invocation. Bound raw envelope
+  bytes before strict UTF-8 JSON decoding. Reject duplicate decoded names,
+  unknown fields, unpaired surrogates, noncanonical signed integer tokens
+  (including negative zero, decimal or exponent spellings), and invalid
+  Gregorian dates. Preserve scalar spelling without Unicode normalization.
+  Use WTC container depth, value node and decoded key/string byte accounting
+  on the full authority envelope, allowing the designated JSON integers here.
+  Require nonempty identity fields. Validate adjustment count and schema.
+  Count canonicalBytes on the payload only. Require lowercase SHA-256 hex over
+  RFC 8785 JCS UTF-8 of payload (including authority, release, profile, version,
+  epoch, coverage and events). Digest and external signatures stay outside it.
+
+  Require an independent expected authority identifier, release and digest
+  or successful explicit adapter verification of the exact dataset. Direct
+  pinning costs no verifier work. For a verifier guard one logical unit and
+  the complete JCS envelope bytes before calling. Charge the attempt. Bound
+  its response before accepting the sole Boolean verified field in a closed
+  record. Use compact WTC bytes for that response. Signatures are trusted
+  configuration inputs, external to the portable records. Any failure,
+  including setup capacity, deadline, exception or trust refusal, installs
+  nothing. Never retry, silently update or switch authority. Subsequent
+  arithmetic uses no external UTC mapping callback or repeated setup charge.
+
+  ## Continuous coordinate [# elapsed-tai]
+
+  The only timeline is continuous SI seconds since 1970-01-01T00:00:00 TAI.
+  The epoch grants no coverage. Require midnight UTC boundaries S inclusive,
+  E exclusive, 1972-01-01 or later, S strictly before E. Initial TAI minus UTC
+  already includes events effective at S. Require strictly increasing effective
+  dates after S through E inclusive with changes exactly 1 or -1. Each running
+  offset must fit signed 32 bits. No month whitelist. No extrapolation.
+
+  Let N(D) be whole Gregorian days from 1970-01-01 to date D. Let M(D)
+  equal 86400 times N(D) plus the cumulative offset at D's start. The event
+  effective at D changes the length of the preceding day. TAI coverage runs
+  from A = M(S) inclusive to B = M(E) exclusive. Require A strictly positive
+  at configuration even for synthetic authorities. This is a semantic check
+  beyond the signed 32-bit structural range. Include the effect of an
+  event at E without admitting E itself. A coordinate on D has value M(D)
+  plus its zero-based second index and exact fractional remainder. Use
+  M(D) through M(D+1) exclusive for reverse lookup. Index 86399 is absent
+  on a shortened day. Index 86400 occurs only on an extended day.
+
+  Position tai is a normalized exactNumber. utc and local store the whole
+  ordinary second (UTC with Z, local without suffix), fraction stores the
+  decimal digits after the point without trailing zeroes or the string 0
+  for none. For leap inserted use the preceding ordinary second in both
+  fields and the fraction within the insertion. Preserve original zone
+  spelling and signed integer-text offsetSeconds including sub-minute offsets.
+  For example insertion with +00:19:32 follows local 00:19:31. Project via
+  the containing UTC whole second or that predecessor for insertion. Retain
+  the pre-transition offset throughout an insertion. At following midnight
+  use the new offset, also after deletion. Never ask a whole-second zone
+  authority to interpret an invented local second 60. Require projected
+  Gregorian fields within 0001 through 9999 or fail unrepresentable_result.
+  Always bind both authority identities to the projection.
+
+  ## Admission and operands [# elapsed-admission]
+
+  Process these stages in order. Stop at the first failure. For failures use
+  outcome diagnostic and the exact reason, stage, location, work record.
+  Use root for admission, shape and controls, policy for policy errors,
+  the input key for operand-specific failures and result for interval,
+  arithmetic, target mapping/projection and output failures. Query, mapping
+  and verification failures use their phase and operand or result. Exceeded
+  guards give resource_limit at the guarded stage. No partial payload.
+
+  1. admission. Use WTC 0.1 native plain-data and strict text rules, separate
+     rawInputBytes before decoding, then logicalRequestBytes, depth, nodes
+     and textBytes. Include keys in text, root container depth one and each
+     value occurrence as one node. Reject duplicate decoded keys, malformed
+     UTF-8, unsupported native values and JSON numbers with invalid_request.
+     Apply the civil-day 0.1 admission traversal order from the same revision.
+  2. shape. Require exactly binding, operation, input and policy. Malformed
+     shape gives invalid_request. Check binding literal then operation literal
+     then capability (unsupported_binding, unsupported_operation,
+     unsupported_capability). Require exactly the operation's input keys.
+  3. policy. Require a closed object, explicitly selecting aeon.wtc.elapsed.v1
+     in policy or context. Missing selector or malformed settings give
+     invalid_policy. A different well-formed identifier gives unsupported_profile.
+     Call choices override defaults. No input-driven profile selection.
+  4. operand. Validate shape, spelling, consistency and input limits in
+     source then duration or left then right order before any external work.
+     Validate required fields in schema property order then reject extras.
+     Recognize malformed records as invalid_operand. For valid deferred forms
+     proceed to domain. Admit a well-formed exactRational duration only to
+     reject it there, using the frozen rational arithmetic 0.2 validity rules at the imported revision.
+  5. domain. Reject unsupported forms in operand order with unsupported_domain.
+     Require eligible named zones, complete dates and clocks through ordinary
+     seconds, at most nine authored fractional digits and Sun-dial source-clock
+     eligibility. Reject bare Z, offset-only values, authored second 60,
+     typed nulls, non-instant materializations and non-terminating rational
+     durations. The latter need explicit prior quantization. Trusted derived
+     instants may retain inserted seconds and higher admitted precision.
+  6. Establish one operand completely before starting the next. Check trust,
+     resolve or reuse evidence, validate mapping and select as specified below.
+     On failure stop before any later operand callback. A malformed right
+     input therefore precedes unavailable authority on the left.
+
+  Check explicit settings against structurally identifiable operand form
+  before callbacks, after validating the form and before domain rejection.
+  For a valid local claim allow disambiguation and gap. Permit conflictAuthority
+  only for a known numeric offset. Preserve absent and unknown -00:00 distinctly.
+  Z with named zone is eligible but forbids all three. Established instants
+  forbid all three. Unused applicable settings and unused context defaults
+  are harmless. Violations give invalid_policy at policy/policy. Decisions
+  depending on portable assessment contents wait until trust is established.
+  Only genuinely open decisions may receive follow-on settings. Check those
+  before reassessment or resolution. Retain completed choices. A changed
+  default cannot reinterpret an instant. Fresh resolution of the original
+  claim is a separate operation.
+
+  ## Trust and authority changes [# elapsed-trust]
+
+  Use trust stage for provenance and compatibility. An assessment, authorized
+  instant materialization or elapsedInstant.v1 record is evidence, never a
+  credential. Require a recognized opaque immutable handle or successful
+  trusted verification binding that complete record to its identities and
+  policies. Verify a separate required gap authorization proof as a second
+  check after assessment verification. A null receipt confers no such right.
+  For portable boundary materializations require the assessment and the
+  authorization, including target and policy. Never trust a serialized handle.
+  Missing or rejected verification gives untrusted_provenance. Reassessment
+  cannot override that failure.
+
+  Check internal consistency before issuing or recognizing state, including
+  canonical exact text, source assessment semantics, zone preservation,
+  chronology, offset and local/UTC relationship, projection identity and
+  matching sticky flags. Where the pinned mapping is available require exact
+  position agreement. Historical facts outside the current context require
+  trusted evidence. Do not replay prior computations or completed lookups.
+  Apply current consumed-record and normalized coordinate limits on reuse.
+
+  Trust-compatible contexts may share evidence. Compare UTC mapping profile,
+  version, authority identifier, release, digest, timeline and epoch.
+  Both difference operands require this same active mapping. Different trusted
+  timezone authorities are allowed. Keep the source timezone authority for
+  shifts. Reuse compatible results without charging completed work. If a
+  required change cannot be explicitly authorized and performed, return
+  assessment_context_mismatch. A bare unresolved assessment cannot be
+  relabeled as an established instant under another resolver.
+
+  Reassessment preserves the verified exact TAI instant on the same timeline
+  and epoch. A mapping change costs one reverse conversion then one fresh
+  zone projection. A timezone-only replacement reuses verified UTC and costs
+  one projection. Replacing both together costs one conversion and one
+  projection. Guard phases independently and commit atomically. Unchanged
+  identities and compatible settings cost neither. Use new authority identities
+  thereafter. Never mutate original evidence or recalculate an original
+  reading from current defaults.
+
+  ## Establishment [# elapsed-resolution]
+
+  Use resolution stage and WTC mapping and projection queries against the
+  selected provider. Require coverage only for relevant zone endpoint,
+  conflict and boundary work. Missing authority gives authority_unavailable,
+  missing coverage gives authority_coverage_unavailable. A missing zone
+  gives zone_unavailable. Use resolution for source authority failures and
+  projection for target or reassessment projection failures. Use complete raw
+  evidence. Preserve the original assessment including any prior selection.
+  For fresh claims obtain the WTC assessment with preserve disambiguation,
+  preserve conflict and preserveClaim gap, retaining exact intrinsic information.
+  Apply effective elapsed choices to raw evidence separately. For Z, map
+  the intrinsic UTC coordinate before zone projection. For ordinary local
+  claims obtain the raw mapping before selecting. No guessed singleton
+  from incomplete evidence. WTC conflict rules precede fallback overlap
+  and gap handling. A matching authored offset binds the occurrence.
+
+  Guard the entire known mapping phase before any conversion. For open
+  decisions take each distinct ordinary UTC candidate plus a distinct
+  intrinsic coordinate needed for conflict handling, in ascending UTC order.
+  For an already bound selection use the bound coordinate alone.
+  A unique raw candidate is bound only without an open offset conflict.
+  For an open conflict always include the distinct intrinsic coordinate
+  and all raw candidates, even a singleton, before applying any choice.
+  For example a fresh local 00:30:00+01:00 with a zero-offset named
+  zone needs two units before mapping the previous 23:30Z and then
+  00:30Z. A budget of one fails with no mapping attempts. A confirmed
+  gap without an asserted
+  intrinsic instant requires no UTC mapping until a boundary is found.
+  Use one mapping phase for each boundary candidate set. Do not
+  double charge an intrinsic candidate within that phase. Stop at the first
+  mapping coverage failure. Record deletions separately. Check capacity of
+  all valid mapped coordinates only after coverage is established for all,
+  before any open disambiguation. Exceeding any one fails the operation.
+  Use mapping stage for these checks. Never treat missing data as deletion.
+
+  At selection stage, a bound occurrence removed by a negative leap, all
+  candidates removed, or a deleted authorized gap boundary gives
+  nonexistent_utc_coordinate. Never substitute another occurrence. For open
+  selections use only surviving candidates. Apply earlier/later in UTC order.
+  Default disambiguation preserves ambiguity, default conflict rejects,
+  default gap preserves claim. Use Sun-dial temporal, reference, reject and
+  preserve meanings. A rejected conflict gives offset_zone_conflict. A preserved or rejected
+  confirmed gap gives zone_gap. A required boundary without a unique
+  authorized occurrence gives ambiguous_gap_boundary. A remaining ordinary
+  ambiguity, preserved conflict or insufficient selection evidence gives
+  unresolved_instant. These failures use selection and the operand key.
+  A timezone gap requires confirmed zero cardinality and explicit authorized
+  previousValid or nextValid at the stated grid scale. Guard gapBounds and
+  verification mapping together as two timezone units. Map the boundary
+  candidates under the same UTC rules. Never move a deleted boundary again.
+  For selected intrinsic instants lacking a projection, query it separately.
+  Keep the raw assessment unchanged.
+
+  ## Exact evaluation [# elapsed-evaluation]
+
+  Duration and TAI coordinate are exact decimal SI seconds. Use canonical
+  coefficient and exponent text, no redundant sign or leading zeroes, nonzero
+  coefficient not divisible by ten, zero encoded as two strings 0. Preserve
+  authored finite spelling separately. Enforce numericCharacters per supplied
+  number (all spelling characters or summed coefficient and exponent lengths).
+  Bound explicit exponent digit count excluding sign, then explicit exponent
+  magnitude before normalization, including authored zero. A violation
+  gives resource_limit at operand/duration before any callback. Guard
+  normalized coefficient digits, exponent digits and absolute magnitude then
+  normalized fractional scale max(0, minus exponent) for nonzero, zero otherwise.
+  Also guard supplied authored fractional digits including trailing zeroes on
+  claims and finite amounts. Apply normalized checks per consumed coordinate,
+  including admitted historical positions. Never round. Keep exponent comparisons
+  compact even for very large configured capacities.
+
+  1. coverage. Charge one mapping unit per operation even on zero or failure.
+     For source TAI t and duration d require A minus t at most d and d strictly
+     less than B minus t. Compare exactly without expanding an exponent or
+     charging alignment workspace. Compare signs, adjusted digit positions,
+     significant digits and implicit zero runs. Only admitted coordinate and
+     boundary sizes bound this preflight. For difference check both endpoints
+     against the continuous mapping bounds. Reject insufficient coverage with
+     authority_coverage_unavailable before workspace. Do not charge per event.
+  2. arithmetic. Add t and d for shifts, subtract right TAI from left TAI for
+     differences. Apply zero identities including zero minus x and exact
+     cancellation first, requiring zero workspace. Otherwise let E be the
+     lesser exponent and D for each operand be its unsigned coefficient digit
+     count plus its exponent minus E. Require workspaceDigits at least one
+     plus the larger D before alignment. For example 123.45 plus 0.0001 needs
+     eight digits. Guard normalized output in the same digit and precision
+     order. All shortcuts retain history, coverage, projection and output checks.
+  3. mapping then projection for shifts only. Charge one inverse UTC mapping
+     and one target projection even at zero, each guarded separately. No
+     additional interval charge. Preserve source zone spelling and the newly
+     established offset in whole seconds. Differences require no target lookup.
+  4. output. Guard complete compact result bytes then raw output bytes on
+     text emission. Publish only after final control and trust checks.
+
+  ## State and failure accounting [# elapsed-accounting]
+
+  A successful shift returns the instantRecord value and a corresponding
+  opaque handle outside JSON. Difference returns a derivedAmount value
+  and independent left and right instantRecord summaries in metadata. Retain
+  the original assessment and effective resolution choices. For open choices
+  merge explicit overrides over trusted defaults. For fixed choices retain
+  the original. Record inert defaults reject, preserve, preserveClaim for
+  inapplicable fresh settings. For authorized adjustment retain action and
+  scale, original claim and gapAdjusted. Origin is the first established
+  position. On establishment current equals original, history is none-declared,
+  lastShift and previous positions are null, reassessment flags false.
+  With each authority replacement save the prior current position including
+  both identities in the corresponding previous field and set the corresponding
+  sticky flag. Leave the other history untouched unless its identity changes.
+  Keep original fixed. Ordinary shifts update current and replace lastShift
+  with the duration bundle as supplied. Carry gapAdjusted and reassessment
+  flags. Evaluation is exact-for-operands. Numeric history is approximation-declared
+  if any contributing numeric or instant history indicates approximation,
+  otherwise none-declared. Missing finite history means none-declared. Adjustment
+  and reassessment alone imply no approximation. Never recursively embed prior
+  results. Literal export and materialization require a separate capability.
+
+  Use defaults for the corresponding configuration and operation budgets.
+  Trusted integer overrides from zero through 2147483647 within declared
+  capacity may replace individual defaults. Reject unknown or invalid settings
+  before work. Share allowances across both operands, callbacks and reassessment
+  with no resets. Apply WTC byte and candidate limits per query and in total.
+  Use assessmentBytes per consumed or generated WTC assessment. Check the
+  entire known workload of each phase before starting. Charge only attempted
+  logical units including failed attempts. Apply verification byte limits per
+  check and cumulatively on complete WTC verification inputs and responses.
+  For an elapsed record use a closed input with record and evidence (opaque
+  text), and a closed Boolean verified response. Use the same for separate
+  instant authorization proofs with the materialization record. Check input
+  before attempting, then response size before interpreting it. Reject
+  invalid response structure or consistency as invalid_verifier_response or
+  invalid_provider_response. Distinguish unexpected verifier_failure and
+  provider_failure from ordinary negative verification or expected absence.
+
+  Count one verification per portable record or additional required proof,
+  independently per occurrence. Recognized handles cost none. One authority
+  unit per WTC logical query, one mapping unit per UTC to TAI or TAI to UTC
+  conversion and one mapping unit per interval check. Reused compatible
+  completed coordinates need no conversion. Cache and batching cannot change
+  logical work. Report actual providerCallbacks and verifierCallbacks separately.
+  All counters are canonical unsigned text. Apply the WTC stop checkpoints
+  and one monotonic deadline. Keep the first observed reason, cancelled before
+  deadline_exceeded on ties, at execution/root. No partial state, fallback,
+  automatic retry or raw exception output. Failure always preserves existing
+  trusted state. Use an independent 4096-byte diagnostic allowance including
+  charged counts. No full input, value or handle on failure.
+
+  ## Conformance [# elapsed-conformance]
+
+  Test the complete capability against synthetic verified mappings including
+  both leap signs, endpoint changes, coincident zone transitions and separate
+  authority identities. Verify exact results, refusals, precedence, actual
+  chains and work including negative controls. A mutable target, replay or
+  mock authority alone establishes no stable implementation claim.
+`
