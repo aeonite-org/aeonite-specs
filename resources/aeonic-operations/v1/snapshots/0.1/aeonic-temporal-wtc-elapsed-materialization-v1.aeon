@@ -1,0 +1,182 @@
+schemaVersion:string = "1"
+id:string = "aeonic-temporal-wtc-elapsed-materialization-v1-snapshot-0-1"
+title:string = "Exact WTC Materialization of Elapsed Instants v1 Snapshot 0.1"
+description:string = "Format an established elapsed instant exactly in its local or UTC frame."
+created:date = 2026-12-21
+modified:date = 2026-12-21
+family:string = "aes"
+group:string = "Semantic Language"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aes/v1/aeonic-temporal-wtc-elapsed-materialization/snapshot-0.1"
+order:number = 55
+publish:boolean = false
+keywords:list<string> = ["AEON", "WTC", "materialization", "elapsed time"]
+related:list<string> = ["aeonic-temporal-wtc-elapsed-v1", "aeonic-temporal-wtc-v1"]
+specSnapshotId:string = "aeonic-temporal-wtc-elapsed-materialization-specs-v1-snapshot-0.1"
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Exact WTC Materialization of Elapsed Instants v1 Snapshot 0.1 [# elapsed-materialization]
+
+  Unpublished snapshot 0.1. The independent capability
+  Aeonic.Operations.Temporal.WTC.ElapsedMaterialization requires both forms
+  of materializeElapsed. Use the closed
+  [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/wtc-elapsed-materialization-contract.schema.json | binding and verification schemas]
+  and [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/wtc-elapsed-materialization-resource-defaults.json | resource defaults].
+  The schema root selects request. Select result for responses. Structural
+  validation alone cannot certify an instant, authority or correct spelling.
+
+  Import the elapsedInstant.v1 record, established-instant invariants,
+  numeric guards and common WTC transport and stop rules from elapsed
+  arithmetic snapshot 0.1 at Specs f3070620496194fe5630502acf6b6752984d59b5
+  and its pinned dependencies. This operation consumes established coordinates.
+  It performs no UTC conversion, timezone query, shift, resolution, gap
+  authorization, reassessment or authority dataset loading.
+
+  ## Context and requests [# materialization-request]
+
+  Use an immutable context with an explicit allowlist of authorityPair
+  records, recognized producers, optional trusted verifier, optional profile
+  and finite limits. An empty list approves nothing. Reject malformed trusted
+  configuration, unsupported host controls and unknown or over-capacity limit
+  overrides before callbacks as host configuration errors. Use operationLimits
+  for trusted partial overrides, per call over context over defaults. Limits
+  are host integers from zero through 2147483647. Never clamp or accept
+  authority identities, receipts or handles as policy. Supply opaque evidence
+  text separately to the verifier, default empty, and a native handle only
+  through the trusted binding. No serialized record grants trust by itself.
+
+  Require binding aeonic.operations.temporal.wtc-elapsed-materialization.v1,
+  operation materializeElapsed and the complete input.instant even with a
+  native handle. Select aeon.wtc.elapsed-materialization.v1 explicitly in
+  policy.profile or context. Per-call profile wins. Always supply policy.form
+  and policy.fractionScale. Neither inherits a default.
+
+  ## Precedence [# materialization-precedence]
+
+  Stop on first failure. Use the diagnosticResult shape. A breached guard
+  gives resource_limit at its own stage and location. Use these stages in order.
+
+  1. admission/root. Apply elapsed 0.1 request admission including the
+     civil-day traversal order. Check rawInputBytes on wire text before strict
+     UTF-8 decoding. Reject malformed JSON, duplicate decoded keys, numbers
+     and unsupported native values with invalid_request. Apply compact
+     logicalRequestBytes, depth, nodes and textBytes equally to native and
+     decoded requests. Count keys in text, root container depth one, each
+     occurrence of a value one node. Use the frozen WTC compact UTF-8 JSON
+     byte model for all logical counts.
+  2. shape/root. Require exactly binding, operation, input and policy.
+     Require nonempty string identifiers. Malformed shape gives invalid_request.
+     Check binding, operation then capability availability, respectively
+     unsupported_binding, unsupported_operation, unsupported_capability.
+     Require input to contain exactly instant.
+  3. policy/policy. Require a closed object. Check effective profile first.
+     Missing, empty or non-string gives invalid_policy. An unknown nonempty
+     string gives unsupported_profile. Check form then fractionScale against
+     the schema. All other policy failures give invalid_policy.
+  4. operand/instant. Require the complete frozen record shape, then canonical
+     spellings, real Gregorian dates and consistency as specified below.
+     Use invalid_operand for defects. Then enforce current assessmentBytes on
+     the embedded assessment and all numeric guards, even with a handle.
+  5. trust/instant. Establish verified provenance, then check the current pair.
+  6. output/result. Determine exact representability first. Then check
+     literalCharacters on literal.text in Unicode scalar values, resultBytes
+     on the entire compact success including literal, record, metadata and
+     work, and rawOutputBytes on the encoded success for text bindings
+     using compact UTF-8 JSON without framing. Native handles never count.
+
+  ## Evidence and budgets [# materialization-trust]
+
+  Apply the frozen structural and consistency rules to the whole record.
+  Check the admitted source assessment and decisions, complete named zone,
+  original identity and retained reassessment flags and positions, approximation
+  history and lastShift. All positions retain the claim's zone spelling.
+  For every position require canonical TAI, UTC, local and fractional text,
+  the same fractional remainder in TAI, whole-second local equal to the stored
+  UTC base plus offsetSeconds, and inserted only on UTC base 23:59:59.
+  The base denotes the preceding ordinary second for an insertion. Facts
+  requiring authority data, including the leap schedule and historical offsets,
+  must be covered by provenance. Never reconstruct these from host data.
+
+  Apply elapsed 0.1 numericCharacters per supplied TAI pair and lastShift
+  number, exponentDigits and exponentMagnitude before and after normalization,
+  coefficientDigits on normalized coefficients and fractionDigits on normalized
+  scale, supplied finite and authored fractions and every stored remainder
+  (zero remainder counts zero). These guards are independent of output scale.
+  Include original, current and non-null previous positions. No alignment
+  workspace or elapsed arithmetic is required.
+
+  A supplied native handle must be recognized, immutable and bound to the
+  entire input record by structural equality. A mismatch or unknown handle
+  yields untrusted_provenance without fallback. A match costs zero verification.
+  Otherwise require a trusted verifier. Unavailable verification or a negative
+  verdict gives untrusted_provenance. Verification covers the entire record,
+  including all retained history, authorization of adjustments and identities.
+  One verification suffices. No separate gap or receipt checks apply.
+
+  Check verificationWork, then verificationInputBytes and its Total limit
+  on the complete verificationInput before attempting. Charge one logical
+  verification per attempt, even on cache hit, failure or cancellation.
+  Count actual verifierCallbacks separately. Check verificationResponseBytes
+  and its Total limit during admission of the complete reply before interpreting
+  the verdict. Use verificationResponse with a Boolean verified member.
+  Invalid replies give invalid_verifier_response, unexpected exceptions
+  verifier_failure. Do not retry. One budget spans the invocation, including
+  callbacks. Check the verified current mappingAuthority and timezoneAuthority
+  together against one allowlist entry by full structural equality. No match
+  gives assessment_context_mismatch. Prior pairs need no current approval.
+
+  ## Exact spelling [# materialization-spelling]
+
+  Use current, never original or previous. For local-wtc take local and
+  format offsetSeconds as signed HH:MM with mandatory sign, two digits per
+  field and range minus 23:59 through plus 23:59. Require whole minutes.
+  Use +00:00 for zero. For utc-wtc take utc without its final Z and append
+  Z as suffix regardless of the local offset's representability. In both
+  forms retain the full four-digit year, date and clock through seconds.
+  For an inserted second require the selected base to end in :59 and replace
+  only those two digits with 60. Preserve the established pre-transition
+  projection. Never carry, smear or synthesize a removed coordinate. Admission
+  of authored leap seconds into arithmetic remains deferred.
+
+  Interpret fraction equal to the single digit 0 as empty digits. Otherwise
+  take all its canonical digits including leading zeroes. Scale minimal uses
+  their exact length. A decimal digit supplied as text requests that exact
+  width. Require width at least the digit count and at most nine. Right-pad
+  with zeroes. Append a decimal point and digits before the suffix only for
+  positive width. Append the ampersand and original zone spelling after the
+  suffix, retaining aliases. Never substitute a canonical zone. Any inability
+  to represent the selected form exactly gives unrepresentable_result.
+  No rounding, truncation, switching forms or implicit loss permission.
+
+  For example, the same established instant can produce
+  [$ 2025-10-05T09:00:00+11:00&Australia/Melbourne] or
+  [$ 2025-10-04T22:00:00Z&Australia/Melbourne] with minimal scale.
+
+  ## Publication and conformance [# materialization-publication]
+
+  Return valueResult with the derived WTC literal, structurally unchanged
+  instant, effective profile, requested form and scale, and exact-for-operands
+  evaluation even with approximation-declared history. Return the corresponding
+  immutable native handle alongside the portable result. A newly verified record
+  acquires a handle only on success. Continue from the record and handle.
+  Bare literal text loses provenance and may be inadmissible to arithmetic.
+
+  All work counters are unsigned text. Authority, providerCallbacks and
+  mapping are always zero. Apply the elapsed stop checkpoints and monotonic
+  deadline across the entire invocation. First observed reason wins, with
+  cancelled winning a tie over deadline_exceeded at execution/root.
+  Preserve charges and previous state. Failures carry only the complete
+  diagnostic including work, with a separate 4096-byte allowance independent
+  of success caps. No value or new trusted state on failure.
+
+  Standalone CTS requires both forms, controlled verification, exact literal,
+  record and work checks and zero authority calls. Separately exercise actual
+  arithmetic handle chains through ordinary and inserted seconds where both
+  capabilities are implemented. A mutable run awards no stable claim.
+`
