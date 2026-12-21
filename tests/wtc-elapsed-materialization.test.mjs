@@ -11,6 +11,8 @@ test('unpublished materialization imports the frozen instant and every dependenc
   const source = read('sources/aes/v1/aeonic-temporal-' + name + '-v1.aeon');
   assert.match(source, /^publish:boolean = false$/m);
   assert.match(source, /^lifecycle:string = "proposal"$/m);
+  const title = source.match(/^title:string = "(.+)"$/m)[1];
+  assert.equal(source.match(/^  # (.+?) \[#/m)[1], title);
   const snapshot = load('snapshots/0.1/wtc-elapsed-contract.schema').$defs;
   const pending = new Set(['instantRecord']);
   for (const key of pending) {

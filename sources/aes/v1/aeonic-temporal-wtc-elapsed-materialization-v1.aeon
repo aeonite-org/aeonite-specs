@@ -20,7 +20,7 @@ bodyFormat:string = "and-v2"
 body:prose = >`
   &ND v2
 
-  # Exact WTC materialization [# elapsed-materialization]
+  # Exact WTC Materialization of Elapsed Instants v1 Working Contract [# elapsed-materialization]
 
   Unpublished working target 0.1. The independent capability
   Aeonic.Operations.Temporal.WTC.ElapsedMaterialization requires both forms
