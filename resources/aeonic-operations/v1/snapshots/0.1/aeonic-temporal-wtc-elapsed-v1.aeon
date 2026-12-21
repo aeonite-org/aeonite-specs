@@ -26,9 +26,9 @@ body:prose = >`
   Unpublished snapshot 0.1. Aeonic.Operations.Temporal.WTC.ElapsedArithmetic
   requires both shiftElapsed and differenceElapsed. This independent capability
   does not change frozen contracts. Exact AEON materialization is separate.
-  Use the [@ /artifacts/assets/aeonic-operations/v1/wtc-elapsed-contract.schema.json | operation schema],
-  [@ /artifacts/assets/aeonic-operations/v1/wtc-elapsed-authority.schema.json | authority schema]
-  and [@ /artifacts/assets/aeonic-operations/v1/wtc-elapsed-resource-defaults.json | defaults].
+  Use the [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/wtc-elapsed-contract.schema.json | operation schema],
+  [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/wtc-elapsed-authority.schema.json | authority schema]
+  and [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/wtc-elapsed-resource-defaults.json | defaults].
   Each schema is necessary but insufficient for acceptance. Apply the semantic
   checks below as well. The contract root validates request. Select the named
   result definition for responses.
