@@ -3,7 +3,7 @@ id:string = "aeonic-temporal-wtc-elapsed-v1"
 title:string = "Named-zone WTC Elapsed Arithmetic v1 Working Contract"
 description:string = "Exact SI-second arithmetic with pinned UTC mapping and named-zone projection."
 created:date = 2026-12-20
-modified:date = 2026-12-20
+modified:date = 2026-12-21
 family:string = "aes"
 group:string = "Semantic Language"
 standing:string = "official"
@@ -22,7 +22,7 @@ body:prose = >`
 
   # Named-zone elapsed arithmetic [# elapsed]
 
-  Unpublished working 0.1. Aeonic.Operations.Temporal.WTC.ElapsedArithmetic
+  Unpublished working 0.2. Aeonic.Operations.Temporal.WTC.ElapsedArithmetic
   requires both shiftElapsed and differenceElapsed. This independent capability
   does not change frozen contracts. Exact AEON materialization is separate.
   Use the [@ /artifacts/assets/aeonic-operations/v1/wtc-elapsed-contract.schema.json | operation schema],
