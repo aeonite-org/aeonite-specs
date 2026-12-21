@@ -20,7 +20,7 @@ bodyFormat:string = "and-v2"
 body:prose = >`
   &ND v2
 
-  # Named-zone elapsed arithmetic [# elapsed]
+  # Named-zone WTC Elapsed Arithmetic v1 Working Contract [# elapsed]
 
   Unpublished working 0.2. Aeonic.Operations.Temporal.WTC.ElapsedArithmetic
   requires both shiftElapsed and differenceElapsed. This independent capability
