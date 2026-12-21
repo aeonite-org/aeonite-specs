@@ -391,3 +391,12 @@ pinned authorities. Structural validation alone cannot establish trust or
 coverage. Existing frozen profiles remain unchanged.
 [Elapsed snapshot 0.1](docs/aeonic-temporal-wtc-elapsed-snapshot-0.1.md)
 preserves the initial contract. Working 0.2 starts with the same rules.
+
+### Exact materialization of elapsed instants · unpublished working 0.1
+
+[Contract](sources/aes/v1/aeonic-temporal-wtc-elapsed-materialization-v1.aeon) ·
+[Request, result and verification schemas](resources/aeonic-operations/v1/wtc-elapsed-materialization-contract.schema.json) ·
+[Limits](resources/aeonic-operations/v1/wtc-elapsed-materialization-resource-defaults.json)
+
+The independent capability formats verified elapsed instants as local or
+UTC-anchored WTC. Existing elapsed arithmetic and Sun-dial snapshots stay frozen.
