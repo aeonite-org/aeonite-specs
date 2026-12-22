@@ -145,7 +145,7 @@
         "value": {
           "type": "string",
           "minLength": 1,
-          "pattern": "^[+-]?(?:(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?(?![\\s\\S])"
+          "pattern": "^[+-]?(?:(?:0|[1-9](?:_?[0-9])*)(?:\\.[0-9](?:_?[0-9])*)?|\\.[0-9](?:_?[0-9])*)(?:[eE][+-]?[0-9](?:_?[0-9])*)?(?![\\s\\S])"
         },
         "metadata": {
           "$ref": "#/$defs/metadata"
@@ -933,75 +933,384 @@
       "additionalProperties": false
     },
     "value": {
-      "oneOf": [
+      "type": "object",
+      "required": [
+        "category"
+      ],
+      "properties": {
+        "category": {
+          "enum": [
+            "string",
+            "boolean",
+            "finiteNumber",
+            "trimtick",
+            "infinity",
+            "nan",
+            "null",
+            "toggle",
+            "hex",
+            "radix",
+            "encoding",
+            "date",
+            "time",
+            "datetime",
+            "wtc",
+            "sep",
+            "symbol",
+            "sansa",
+            "reference",
+            "list",
+            "tuple",
+            "object",
+            "node"
+          ]
+        }
+      },
+      "allOf": [
         {
-          "$ref": "#/$defs/string"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "string"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/string"
+          }
         },
         {
-          "$ref": "#/$defs/boolean"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "boolean"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/boolean"
+          }
         },
         {
-          "$ref": "#/$defs/finiteNumber"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "finiteNumber"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/finiteNumber"
+          }
         },
         {
-          "$ref": "#/$defs/trimtick"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "trimtick"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/trimtick"
+          }
         },
         {
-          "$ref": "#/$defs/infinity"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "infinity"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/infinity"
+          }
         },
         {
-          "$ref": "#/$defs/nan"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "nan"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/nan"
+          }
         },
         {
-          "$ref": "#/$defs/null"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "null"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/null"
+          }
         },
         {
-          "$ref": "#/$defs/toggle"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "toggle"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/toggle"
+          }
         },
         {
-          "$ref": "#/$defs/hex"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "hex"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/hex"
+          }
         },
         {
-          "$ref": "#/$defs/radix"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "radix"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/radix"
+          }
         },
         {
-          "$ref": "#/$defs/encoding"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "encoding"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/encoding"
+          }
         },
         {
-          "$ref": "#/$defs/date"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "date"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/date"
+          }
         },
         {
-          "$ref": "#/$defs/time"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "time"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/time"
+          }
         },
         {
-          "$ref": "#/$defs/datetime"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "datetime"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/datetime"
+          }
         },
         {
-          "$ref": "#/$defs/wtc"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "wtc"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/wtc"
+          }
         },
         {
-          "$ref": "#/$defs/sep"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "sep"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/sep"
+          }
         },
         {
-          "$ref": "#/$defs/symbol"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "symbol"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/symbol"
+          }
         },
         {
-          "$ref": "#/$defs/sansa"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "sansa"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/sansa"
+          }
         },
         {
-          "$ref": "#/$defs/reference"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "reference"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/reference"
+          }
         },
         {
-          "$ref": "#/$defs/list"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "list"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/list"
+          }
         },
         {
-          "$ref": "#/$defs/tuple"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "tuple"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/tuple"
+          }
         },
         {
-          "$ref": "#/$defs/object"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "object"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/object"
+          }
         },
         {
-          "$ref": "#/$defs/node"
+          "if": {
+            "required": [
+              "category"
+            ],
+            "properties": {
+              "category": {
+                "const": "node"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/node"
+          }
         }
       ]
     },

@@ -20,12 +20,21 @@ test('unpublished list binding covers all operations and limits', () => {
 });
 
 test('elements preserve metadata and exclude intermediate numbers', () => {
-  for (const variant of defs.value.oneOf) {
-    const name = variant.$ref.split('/').pop();
+  const names = defs.value.properties.category.enum;
+  assert.equal(defs.value.allOf.length, names.length);
+  for (const name of names) {
+    const matches = defs.value.allOf.filter(x => x.if.properties.category.const === name);
+    assert.deepEqual(matches.map(x => x.then.$ref), ['#/$defs/' + name]);
     assert.ok(!['exactNumber', 'exactRational'].includes(name));
     assert.equal(defs[name].properties.metadata.$ref, '#/$defs/metadata');
     assert.equal(defs[name].additionalProperties, false);
   }
   assert.ok(defs.node.required.includes('tag'));
   assert.equal(defs.freshList.properties.metadata, undefined);
+});
+
+test('finiteNumber admits Core separators only between digits', () => {
+  const re = new RegExp(defs.finiteNumber.properties.value.pattern, 'u');
+  for (const s of ['1_000', '-1_2.3_4E+0_1', '.1_2']) assert.ok(re.test(s));
+  for (const s of ['_1', '1_', '1__2', '1_.0', '1e_3']) assert.ok(!re.test(s));
 });

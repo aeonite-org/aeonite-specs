@@ -89,7 +89,8 @@ body:prose = >`
   sep, symbol and sansa for their corresponding Core forms. Use wtc for a
   temporal literal carrying an ampersand temporal context. Use time or
   datetime as applicable for clocks without such context, including offsets.
-  Check lexical and structural validity only. Do not resolve zones,
+  Check lexical and structural validity including intrinsic calendar and
+  clock ranges only. Do not resolve zones,
   evaluate addresses, interpret encodings or infer application semantics.
 
   Lists and tuples use categories list and tuple with an elements array.
@@ -159,6 +160,8 @@ body:prose = >`
   bound work even for shared native subtrees. Count each occurrence and
   never invoke application conversion hooks.
 
+  Dispatch by category before descending into nested values. Run bounded
+  admission before any general schema validator.
   Count every logical occurrence even when reusing verified immutable data.
   Apply current limits on each call. Structural validation is separate
   from listWork. inputElements sums immediate lengths of list operands.
