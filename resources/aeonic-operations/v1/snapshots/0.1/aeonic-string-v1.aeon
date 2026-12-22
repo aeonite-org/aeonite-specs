@@ -1,0 +1,170 @@
+schemaVersion:string = "1"
+id:string = "aeonic-string-v1-snapshot-0-1"
+title:string = "Aeonic String Operations v1 Snapshot 0.1"
+description:string = "Portable literal operations on decoded Unicode scalar values."
+created:date = 2026-12-22
+modified:date = 2026-12-22
+family:string = "aes"
+group:string = "Semantic Language"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aes/v1/aeonic-string/snapshot-0.1"
+order:number = 56
+publish:boolean = false
+keywords:list<string> = ["AEON", "strings", "Unicode", "proposal"]
+related:list<string> = ["aeonic-arithmetic-v1", "aeonic-rational-arithmetic-v1"]
+specSnapshotId:string = "aeonic-string-specs-v1-snapshot-0.1"
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Aeonic String Operations v1 Snapshot 0.1 [# string-operations]
+
+  Unpublished snapshot 0.1. One StringOperations claim requires all six
+  operations under aeon.string.scalar.v1. No per-case exclusions. Use the
+  [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/string-contract.schema.json | request and result schema]
+  and [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/string-resource-defaults.json | default limits].
+  The schema describes supported shapes. Apply the ordered checks below
+  for diagnostics, canonical numbers and exact results.
+
+  ## Interface [# string-interface]
+
+  Closed requests contain binding aeonic.operations.string.v1, operation,
+  input with only an ordered operands array, and optional policy. The only
+  policy fields are optional profile and, for trim alone, optional mode.
+  Select the explicit policy profile, otherwise a trusted reusable context
+  profile, otherwise aeon.string.scalar.v1. Context cannot supply trim mode.
+
+  ~~~$ json
+  {"binding":"aeonic.operations.string.v1","operation":"charAt","input":{"operands":[{"category":"string","value":"A😀B"},{"category":"finiteNumber","value":"-2"}]}}
+  ~~~$
+
+  ~~~$ json
+  {"outcome":"value","operation":"charAt","value":{"category":"string","value":"😀"},"work":"4"}
+  ~~~$
+
+  Return the ordinary value immediately in this closed success envelope.
+  Use string with decoded value text, boolean with JSON Boolean value or
+  finiteNumber with canonical unsigned integer text (zero is 0). No implicit
+  conversion, normalization, case folding, locale lookup or regex matching.
+  Count and compare Unicode scalar values, including controls, noncharacters,
+  combining marks and unassigned scalars. Decode surrogate pairs in JSON
+  escapes as one scalar. Reject isolated surrogates. Do not split a scalar.
+
+  ## Operations [# string-functions]
+
+  - concat takes at least two strings. Join them in order without separators.
+  - length takes one string. Return its scalar count as a Number.
+  - charAt takes a string and index. Return the one-scalar string at that
+    position. There is no position in an empty string.
+  - slice takes a string, start and optional end. After resolving negative
+    positions, clamp each bound independently to zero through length. The
+    start is inclusive, end exclusive. Missing end means length. Return an
+    empty string when end is at or before start.
+  - contains takes haystack and needle strings. Return true exactly for a
+    contiguous scalar subsequence, including across newlines. An empty
+    needle always matches. This computes a Boolean directly. Existing
+    symbolic comparison and temporal relation rules remain unchanged.
+  - trim takes one string. Remove maximal White_Space runs from the leading
+    edge for start, trailing edge for end, or both edges for both (default).
+    Preserve all other scalars. Use Unicode 16.0.0
+    [@ https://www.unicode.org/Public/16.0.0/ucd/PropList.txt | White_Space].
+    The complete set in hexadecimal is 0009 through 000D, 0020, 0085, 00A0,
+    1680, 2000 through 200A, 2028, 2029, 202F, 205F and 3000.
+    In particular 180E, 200B and FEFF remain.
+
+  ## Numerical positions [# string-positions]
+
+  Positions start at zero. For a strictly negative index add the scalar
+  length once. Use the exact integer value. All spellings of zero denote
+  position zero. Accept a finiteNumber descriptor or the number and history
+  bundle of rational arithmetic snapshot 0.2. Authored finiteNumber accepts
+  optional history. Derived exactNumber and exactRational require history.
+  Bare finiteNumber and bundled finiteNumber accept the same spellings.
+  A declared approximation never changes the present numerical value.
+  No history field is attached to the ordinary output.
+
+  Follow the schema for ASCII decimal syntax. An exactNumber represents
+  coefficient times ten to the exponent. For exactRational additionally
+  divide by denominator. Require canonical descriptors, including coefficient
+  relatively prime to denominator. Every valid exactRational is nonintegral.
+  A fractional value gives invalid_index even if its magnitude would clamp.
+  Never round. Evaluate integrality and compare magnitude to the string
+  length using compact decimal digits. For finite decimal values only,
+  remove the point, subtract the original
+  fractional digit count from the explicit exponent (default zero), then
+  increase it once for each trailing coefficient zero removed from a
+  nonzero value. A nonzero value is integral exactly when the resulting decimal
+  exponent is nonnegative. Do not expand by an unbounded power of ten,
+  use floating point or impose a host integer range on the mathematical
+  index. Huge positive integers clamp to length in slice and fail charAt.
+
+  ## Resource model [# string-resources]
+
+  The defaults file names all limits. Each is an integer from zero through
+  2147483647 within declared capacity. Apply trusted context then per-call
+  overrides. Reject unknown, null, Boolean, fractional and over-capacity
+  settings as host configuration errors before entry. Budgets apply to
+  one invocation. Equality passes. Exceeding a limit gives resource_limit.
+
+  Use compact UTF-8 JSON without BOM or optional whitespace. Escape quote
+  and reverse solidus, use short escapes for backspace, tab, newline,
+  form feed and carriage return, lowercase four-digit Unicode escapes for
+  remaining C0 controls and literal scalars otherwise. Count keys as well
+  as values. Logical byte size is independent of member order. Depth counts
+  containers on a path with root container depth one. Nodes count all values
+  including root and containers, excluding keys. textBytes sums decoded
+  UTF-8 bytes of keys and string values before escaping. Admission must
+  bound work even for shared native subtrees. Count each occurrence and
+  never invoke application conversion hooks.
+
+  inputScalars sums the lengths of string operands, including the needle.
+  numericBytes sums UTF-8 bytes of numerical payload fields value or
+  coefficient, exponent and denominator, including signs and punctuation.
+  concatOperands limits concat arity alone. For every operation charge
+  stringWork equal to one plus inputScalars consumed (the total count,
+  including when a search could stop early). This portable charge is
+  independent of algorithms. Check before executing and retain the charge
+  on bounds or output failure. Report work as canonical unsigned decimal
+  text, zero before a successful work check. outputScalars counts string
+  outputs alone. resultBytes covers the complete compact success envelope.
+
+  ## First failure wins [# string-validation]
+
+  Return exactly outcome diagnostic, stage, reason and work. No value,
+  truncation or partial result. Reserve 4096 separate diagnostic bytes.
+
+  1. admission. Check rawInputBytes on raw UTF-8 input before decoding.
+     Reject invalid UTF-8, BOM, malformed JSON and duplicate decoded keys
+     as invalid_request. Native requests must be acyclic plain JSON data.
+     In logical traversal check nodes on entry, depth on container entry,
+     then reject JSON numbers or isolated surrogates as invalid_request.
+     Visit members in received order, keys before values, arrays in order.
+     Check aggregate textBytes and logicalRequestBytes after traversal.
+  2. shape. Require an object with the specified keys, else invalid_request.
+     Wrong binding gives unsupported_binding. Unknown operation gives
+     unsupported_operation. Unavailable capability gives unsupported_capability.
+     Check input shape and arity next, else invalid_request.
+  3. policy. Reject wrong policy shape, unknown keys and non-string profile
+     as invalid_policy, then unknown effective profile as unsupported_profile,
+     then bad trim mode as invalid_policy.
+  4. operand. Guard concatOperands first. Visit operands in order. Accept
+     structurally valid string, boolean, finiteNumber or numeric bundle as
+     described above. Other object operands tagged with
+     a nonempty string category outside
+     these and the two derived numeric tags are deferred, with opaque
+     payload, and give incompatible_operand. Malformed supported descriptors,
+     unbundled derived descriptors, malformed bundles and all remaining
+     inputs (including null) give invalid_operand.
+     Check schema shape and syntax first, then cumulative numericBytes,
+     then relative primality. Wrong family gives incompatible_operand.
+     For a matching family guard cumulative inputScalars or require
+     integrality (invalid_index) before proceeding to the next operand.
+  5. work. Guard stringWork, then charge it.
+  6. bounds. An adjusted charAt index below zero or at least the length
+     gives index_out_of_range.
+  7. output. Check outputScalars then resultBytes. Publish only on success.
+`
