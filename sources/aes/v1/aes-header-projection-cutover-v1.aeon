@@ -27,8 +27,9 @@ body:prose = >`
   This coordinated draft specifies the revised mapping of [$ aeon.document.v1]
   under [$ aes.events.v1], [$ telex.aes=1], and Film format version [$ 1].
   The revised mapping applies only to a deployment that explicitly adopts its
-  pinned specification revision. Historical specifications, immutable CTS
-  snapshots, and the published POEM v1 bindings retain their original mapping.
+  pinned specification revision. Historical specifications and immutable CTS
+  snapshots retain their original mapping. Active POEM v1 bindings adopt
+  the canonical mapping under their own coordinated wire contract.
   The draft establishes no default selection, implementation conformance claim,
   durable writer approval, or ADTP adoption.
 

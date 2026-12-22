@@ -95,8 +95,9 @@ The [AES event contract](sources/aes/v1/aes-events-v1.aeon),
 plane-relative header mapping. The [unpublished proposal](sources/aes/v1/aes-header-projection-cutover-v1.aeon)
 retains its rationale and candidate conformance cases. Semantic use requires
 exact trusted mapping pins; reader qualification and deployment precede durable
-writers. Historical snapshots and POEM v1 retain their frozen mappings, and
-ADTP stays on hold.
+writers. Active [POEM v1](sources/poem/v1/poem-wire-v1.aeon) peers must
+upgrade together to `header=$.poem`. Historical snapshots, including POEM
+0.1, retain their original mappings. ADTP stays on hold.
 
 ## Validation
 
