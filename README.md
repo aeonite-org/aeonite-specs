@@ -402,3 +402,9 @@ preserves the initial contract. Working 0.2 starts with the same rules.
 
 The independent capability formats verified elapsed instants as local or
 UTC-anchored WTC. Existing elapsed arithmetic and Sun-dial snapshots stay frozen.
+
+### String operations (unpublished working proposal)
+
+[Six scalar operations](sources/aes/v1/aeonic-string-v1.aeon) ·
+[Request and result schemas](resources/aeonic-operations/v1/string-contract.schema.json) ·
+[Defaults](resources/aeonic-operations/v1/string-resource-defaults.json)
