@@ -8,7 +8,7 @@
     "check:tables": "node scripts/format-and-tables.mjs --check"
   },
   "devDependencies": {
-    "@altopelago/aeon-sdk": "0.18.1",
+    "@altopelago/aeon-sdk": "0.21.0",
     "and-core": "https://codeload.github.com/AltoPelago/and-core/tar.gz/1df3b3c94fefaf11704df3d93ec1cfb01ec85042",
     "string-width": "7.2.0"
   }
