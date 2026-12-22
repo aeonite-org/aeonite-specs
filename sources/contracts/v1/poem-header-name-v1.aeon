@@ -1,9 +1,9 @@
 schemaVersion:string = "1"
 id:string = "aeon-poem-header-name-v1"
 title:string = "AEON Header Name Assignment for POEM"
-description:string = "Assignment of the AEON document header name aeon:poem, its next Core address, and its existing AES document projection."
+description:string = "Assignment of the AEON document header name aeon:poem, its next Core address, and its canonical AES document projection."
 created:date = 2026-12-10
-modified:date = 2026-12-16
+modified:date = 2026-12-22
 family:string = "contracts"
 group:string = "Contracts Overview"
 standing:string = "official"
@@ -46,8 +46,15 @@ body:prose = >`
   [$ header] field.
 
   ~~~$ text
-  $.["aeon:poem"]
+  $.poem
   ~~~$
+
+  Both HTTP and WebSocket bindings select the canonical AES header mapping
+  [$ 08397dcbd5a77ab3357906befac4757b9c07496e] by contract. The header
+  field already selects the namespace. A literal header member named
+  [$ aeon:poem] cannot supply the assigned member [$ poem]. Implementations
+  must reject the former POEM root and must not infer a mapping from bytes.
+  This change breaks wire compatibility with POEM CTS snapshot 0.1.
 
   The default body-only projection omits the header. The existing projection
   rules govern header completeness, record ordering, and integrity scope.
