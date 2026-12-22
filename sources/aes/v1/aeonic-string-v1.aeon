@@ -92,7 +92,8 @@ body:prose = >`
   relatively prime to denominator. Every valid exactRational is nonintegral.
   A fractional value gives invalid_index even if its magnitude would clamp.
   Never round. Evaluate integrality and compare magnitude to the string
-  length using compact decimal digits. Remove the point, subtract the original
+  length using compact decimal digits. For finite decimal values only,
+  remove the point, subtract the original
   fractional digit count from the explicit exponent (default zero), then
   increase it once for each trailing coefficient zero removed from a
   nonzero value. A nonzero value is integral exactly when the resulting decimal
@@ -151,10 +152,12 @@ body:prose = >`
      then bad trim mode as invalid_policy.
   4. operand. Guard concatOperands first. Visit operands in order. Accept
      structurally valid string, boolean, finiteNumber or numeric bundle as
-     described above. Other nonempty string category names outside
+     described above. Other object operands tagged with
+     a nonempty string category outside
      these and the two derived numeric tags are deferred, with opaque
      payload, and give incompatible_operand. Malformed supported descriptors,
-     unbundled derived descriptors and malformed bundles give invalid_operand.
+     unbundled derived descriptors, malformed bundles and all remaining
+     inputs (including null) give invalid_operand.
      Check schema shape and syntax first, then cumulative numericBytes,
      then relative primality. Wrong family gives incompatible_operand.
      For a matching family guard cumulative inputScalars or require
