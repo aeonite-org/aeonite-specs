@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:aeonic-operations:list-contract:v1:working-next-0.1",
-  "title": "Aeonic List Operations working 0.1",
+  "$id": "urn:aeonic-operations:list-contract:v1:working-next-0.2",
+  "title": "Aeonic List Operations working 0.2",
   "$ref": "#/$defs/request",
   "$defs": {
     "scalarString": {

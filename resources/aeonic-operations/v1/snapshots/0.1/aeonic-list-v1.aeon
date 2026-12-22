@@ -1,0 +1,213 @@
+schemaVersion:string = "1"
+id:string = "aeonic-list-v1-snapshot-0-1"
+title:string = "Aeonic List Operations v1 Snapshot 0.1"
+description:string = "Portable one-level operations on ordered AEON lists."
+created:date = 2026-12-22
+modified:date = 2026-12-22
+family:string = "aes"
+group:string = "Semantic Language"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aes/v1/aeonic-list/snapshot-0.1"
+order:number = 57
+publish:boolean = false
+keywords:list<string> = ["AEON", "lists", "collections", "proposal"]
+related:list<string> = ["aeonic-arithmetic-v1", "aeonic-rational-arithmetic-v1"]
+specSnapshotId:string = "aeonic-list-specs-v1-snapshot-0.1"
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # List Operations v1 [# list-operations]
+
+  Unpublished snapshot 0.1. One ListOperations claim covers
+  length, at, slice, reverse and concat without exclusions. Use the
+  [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/list-contract.schema.json | request and result schema]
+  and [@ /artifacts/assets/aeonic-operations/v1/snapshots/0.1/list-resource-defaults.json | limits].
+  The schema checks shape. Apply the following lexical, structural, relational
+  and ordered diagnostic rules even for schema-valid records.
+
+  Pin aeonite-org/aeonite-specs revision
+  29dfe6444c4db43d671560db6189fd5a9a37b7a9 for sources/aeon/v1 Core
+  structure-syntax-v1, value-types-v1, addressing-references-v1 and
+  sansa-address-literals, with node-model-revision-candidate controlling
+  node syntax in case of conflict. Use those .aeon documents for grammar,
+  literal-family classification and decoded equality. Changing this pin
+  requires a new contract revision. Every snapshot must carry its own pin.
+
+  ## Interface [# list-interface]
+
+  Closed records use binding aeonic.operations.list.v1, operation and input
+  with just ordered operands. Optional policy admits only profile and
+  referencePolicy. Select the explicit profile, otherwise trusted context
+  profile, otherwise aeon.list.v1. The only reference policy is preservePath
+  (default). Never infer a policy from data. No other capability is required.
+
+  ~~~$ json
+  {"binding":"aeonic.operations.list.v1","operation":"at","input":{"operands":[{"category":"list","elements":[{"category":"finiteNumber","value":"1.0"}]},{"category":"finiteNumber","value":"-1"}]}}
+  ~~~$
+
+  ~~~$ json
+  {"outcome":"value","operation":"at","value":{"category":"finiteNumber","value":"1.0"},"metadata":{"referencesPresent":false},"work":"1"}
+  ~~~$
+
+  - length takes one list. Return a bare finiteNumber with canonical
+    nonnegative decimal integer text. Charge one unit.
+  - at takes a list and index. Return the entire selected descriptor
+    directly. Charge one unit even on bounds failure.
+  - slice takes a list, start and optional end. Clamp each adjusted
+    position to zero through length. Include start and exclude end
+    (default length). An end at or below start selects nothing.
+    Charge one plus the selected count.
+  - reverse takes one list. Reverse immediate elements only. Charge one
+    plus the immediate input count.
+  - concat takes at least two lists. Join immediate elements in operand
+    order. Charge one plus the sum of their immediate counts.
+
+  Accept empty and heterogeneous lists. No coercion, flattening or mutation.
+  Slice, reverse and concat return a fresh list without outer metadata.
+  Preserve all returned elements recursively, including lexical distinctions,
+  order and optional field presence. Logical independence from caller
+  mutations is required even with sharing. Destination constraints are
+  checked by the application.
+
+  ## Value descriptors [# list-values]
+
+  Only materialized AEON values can occupy element, child or entry value
+  positions. Every value has category and optional nonempty metadata.
+  All fields described below are required unless marked optional.
+  Decode ordinary string and trimtick into separate categories string
+  and trimtick with decoded value text. Preserve every Unicode scalar
+  without normalization. Quoting and escape choices are serialization
+  details. Boolean uses category boolean and a JSON Boolean value.
+  All other scalar descriptors use exact literal text in value, comprising
+  exactly one complete token without surrounding trivia, in its own family.
+  Use finiteNumber for finite numeric literals, infinity, nan, null (including
+  its reason), toggle, hex, radix, encoding, date, time, datetime, wtc,
+  sep, symbol and sansa for their corresponding Core forms. Use wtc for a
+  temporal literal carrying an ampersand temporal context. Use time or
+  datetime as applicable for clocks without such context, including offsets.
+  Check lexical and structural validity including intrinsic calendar and
+  clock ranges only. Do not resolve zones,
+  evaluate addresses, interpret encodings or infer application semantics.
+
+  Lists and tuples use categories list and tuple with an elements array.
+  Objects use object with an entries array. Each entry is a decoded string
+  key and a recursive value field. Nodes use node with mandatory decoded
+  tag (including empty quoted tags) and children array, even if empty.
+  Children are direct ordered values. Keyed nodes require tag equal to key.
+  Positional tags may repeat. Preserve array order throughout. Apply pinned
+  Core decoded key uniqueness separately within each object and attribute
+  block. No added normalization, locale comparison or case folding.
+  A colon in a key or an ns attribute implies no namespace processing.
+
+  Metadata admits only optional datatype (complete authored descriptor
+  text after the colon, including generic arguments), attributes (ordered
+  entry array), identity (name inside structural identity delimiters).
+  Validate datatype grammar including custom names without resolving types
+  or checking compatibility. A typed null carries its datatype here.
+  Identity names comprise one or more ASCII letters, decimal digits,
+  underscores or hyphens. Require exact name uniqueness over the entire
+  operand including the root and attributes, separately per operand, then
+  over the complete result. Never rename identities. The application must
+  additionally check uniqueness in the destination document.
+
+  A reference has category reference, kind clone or pointer and value
+  equal to the complete authored reference. Validate Core syntax and kind
+  agreement. Preserve spelling even after positions change. No lookup,
+  rewriting, target evidence or resolution occurs here. On every success
+  set metadata.referencesPresent to the Boolean existence of a reference
+  descriptor anywhere in the returned value, including attributes. Do not
+  count discarded descriptors or reference-like strings. Before materializing
+  into a document, the application must reject illegal references including
+  missing, forward or self targets. Require continuity of target occurrence
+  even when values compare equal. A changed or unverifiable target requires
+  explicit application rebinding permission. Path preservation grants none.
+
+  ## Indices [# list-indices]
+
+  Follow frozen String Operations 0.1 numerical positions at the pinned
+  revision, substituting immediate list length and at for scalar length
+  and charAt. For finiteNumber syntax use the list schema, allowing
+  Core separators between digits. Count separators in numericBytes
+  and ignore them only during numerical evaluation. A bare finiteNumber (including optional value metadata)
+  or the schema index bundle is allowed. Validate any metadata as above.
+  Derived exactNumber and exactRational require history in the bundle.
+  Ignore approximation history for position selection. Require a finite
+  exact integer. A canonical nonterminating rational gives invalid_index.
+  Validate canonical form and coprimality. Count only numerical value,
+  coefficient, exponent and denominator text of indices toward numericBytes,
+  including punctuation and signs. Never expand huge powers or use host
+  floating point. Positions are zero-based. Add length once to strictly
+  negative indices. Signed zeros both select position zero.
+
+  ## Limits [# list-limits]
+
+  The defaults file names all limits. Each is an integer from zero through
+  2147483647 within declared capacity. Apply trusted context then per-call
+  overrides. Reject unknown, null, Boolean, fractional and over-capacity
+  settings as host configuration errors before entry. Budgets apply to
+  one invocation. Equality passes. Exceeding a limit gives resource_limit.
+
+  Use compact UTF-8 JSON without BOM or optional whitespace. Escape quote
+  and reverse solidus, use short escapes for backspace, tab, newline,
+  form feed and carriage return, lowercase four-digit Unicode escapes for
+  remaining C0 controls and literal scalars otherwise. Count keys as well
+  as values. Logical byte size is independent of member order. Depth counts
+  containers on a path with root container depth one. Nodes count all values
+  including root and containers, excluding keys. textBytes sums decoded
+  UTF-8 bytes of keys and string values before escaping. Admission must
+  bound work even for shared native subtrees. Count each occurrence and
+  never invoke application conversion hooks.
+
+  Dispatch by category before descending into nested values. Run bounded
+  admission before any general schema validator.
+  Count every logical occurrence even when reusing verified immutable data.
+  Apply current limits on each call. Structural validation is separate
+  from listWork. inputElements sums immediate lengths of list operands.
+  outputElements counts immediate elements whenever the returned value is
+  a list, including at. Nested content contributes to request depth, nodes
+  and bytes and to success bytes when retained. resultBytes measures the
+  complete compact success envelope. Work is unsigned canonical decimal
+  text, zero until the work check passes, then the full charge even on
+  failure. Reserve a separate fixed 4096 bytes for diagnostics.
+
+  ## First failure wins [# list-validation]
+
+  Report only outcome diagnostic, stage, reason and work. No partial value.
+  Stage strings are the lowercase names below.
+
+  1. admission. Check rawInputBytes on raw UTF-8 input before decoding.
+     Reject invalid UTF-8, BOM, malformed JSON and duplicate decoded keys
+     as invalid_request. Native requests must be acyclic plain JSON data.
+     In logical traversal check nodes on entry, depth on container entry,
+     then reject JSON numbers or isolated surrogates as invalid_request.
+     Visit members in received order, keys before values, arrays in order.
+     Check aggregate textBytes and logicalRequestBytes after traversal.
+  2. shape. Require an object with the specified keys, else invalid_request.
+     Wrong binding gives unsupported_binding. Unknown operation gives
+     unsupported_operation. Unavailable capability gives unsupported_capability.
+     Check input shape and arity next, else invalid_request.
+  3. policy. Reject wrong policy shape, unknown fields and non-string
+     profile with invalid_policy. Reject unknown effective profile with
+     unsupported_profile. Any referencePolicy other than preservePath
+     (including collapse and preserveTarget) gives invalid_policy.
+  4. operand. Guard concatOperands for concat only. Validate operands
+     left to right, including unselected branches. For each operand check
+     complete descriptor shape, syntax, known categories and key/tag rules
+     first (invalid_operand), then cumulative numericBytes for numeric
+     index forms, then coprimality (invalid_operand), then recursive identity
+     uniqueness (duplicate_identity). A well-formed materialized value or
+     numeric index bundle in the wrong operand position gives
+     incompatible_operand. Nested bundles and unknown categories give
+     invalid_operand. Guard cumulative inputElements for each list or
+     require index integrality (invalid_index) before the next operand.
+  5. work. Guard listWork then charge it.
+  6. bounds. For at reject adjusted positions below zero or at least
+     length with index_out_of_range.
+  7. identity. Reject duplicate result identities with duplicate_identity.
+  8. output. Guard outputElements then resultBytes. Publish only on success.
+`

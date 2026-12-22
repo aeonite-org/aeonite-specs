@@ -412,10 +412,12 @@ UTC-anchored WTC. Existing elapsed arithmetic and Sun-dial snapshots stay frozen
 [Request and result schemas](resources/aeonic-operations/v1/string-contract.schema.json) ·
 [Defaults](resources/aeonic-operations/v1/string-resource-defaults.json)
 
-### Aeonic List Operations (unpublished working 0.1)
+### Aeonic List Operations (unpublished)
+
+[Snapshot 0.1](docs/aeonic-list-snapshot-0.1.md) is immutable. Working 0.2 follows below.
 
 [Five list operations](sources/aes/v1/aeonic-list-v1.aeon) ·
 [Closed binding](resources/aeonic-operations/v1/list-contract.schema.json) ·
 [Resource defaults](resources/aeonic-operations/v1/list-resource-defaults.json).
 The schema validates shape. Apply the pinned Core syntax and ordered checks
-in the proposal for complete validation. No stable snapshot is claimed.
+in the working proposal for complete validation.

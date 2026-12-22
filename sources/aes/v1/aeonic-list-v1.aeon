@@ -22,7 +22,7 @@ body:prose = >`
 
   # List Operations v1 [# list-operations]
 
-  Unpublished working contract for 0.1. One ListOperations claim covers
+  Unpublished working contract for 0.2. One ListOperations claim covers
   length, at, slice, reverse and concat without exclusions. Use the
   [@ /artifacts/assets/aeonic-operations/v1/list-contract.schema.json | request and result schema]
   and [@ /artifacts/assets/aeonic-operations/v1/list-resource-defaults.json | limits].
