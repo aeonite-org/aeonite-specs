@@ -22,7 +22,7 @@ body:prose = >`
 
   # Aeonic String Operations v1 Working Contract [# string-operations]
 
-  Unpublished mutable proposal. One StringOperations claim requires all six
+  Unpublished working target 0.2. One StringOperations claim requires all six
   operations under aeon.string.scalar.v1. No per-case exclusions. Use the
   [@ /artifacts/assets/aeonic-operations/v1/string-contract.schema.json | request and result schema]
   and [@ /artifacts/assets/aeonic-operations/v1/string-resource-defaults.json | default limits].

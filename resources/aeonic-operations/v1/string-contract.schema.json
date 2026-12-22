@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:aeonic-operations:string-contract:v1:working",
-  "title": "String operations v1 working request and result",
+  "$id": "urn:aeonic-operations:string-contract:v1:working-next-0.2",
+  "title": "String operations v1 working 0.2 request and result",
   "$ref": "#/$defs/request",
   "$defs": {
     "scalarString": {

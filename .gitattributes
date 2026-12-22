@@ -27,3 +27,4 @@ sources/aes/v1/aeonic-temporal-wtc-elapsed-materialization-v1.aeon text eol=lf
 
 sources/aes/v1/aeonic-string-v1.aeon text eol=lf
 resources/aeonic-operations/v1/string-*.json text eol=lf
+resources/aeonic-operations/v1/snapshots/0.1/*string* text eol=lf
