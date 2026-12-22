@@ -130,7 +130,9 @@ body:prose = >`
 
   Follow frozen String Operations 0.1 numerical positions at the pinned
   revision, substituting immediate list length and at for scalar length
-  and charAt. A bare finiteNumber (including optional value metadata)
+  and charAt. For finiteNumber syntax use the list schema, allowing
+  Core separators between digits. Count separators in numericBytes
+  and ignore them only during numerical evaluation. A bare finiteNumber (including optional value metadata)
   or the schema index bundle is allowed. Validate any metadata as above.
   Derived exactNumber and exactRational require history in the bundle.
   Ignore approximation history for position selection. Require a finite
