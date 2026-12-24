@@ -67,8 +67,13 @@ compares freshly computed evidence with the checked-in report. The dependency-fr
 `--metadata-only` mode checks current source pins, anchors, production mappings
 and any recorded evidence hashes in pre-commit checks. It skips recognition.
 
-The optional scoped runtime probe requires built TypeScript modules and Python
-sources in an AEON checkout:
+The optional runtime probe defaults to 0.7 and reads its historical sources
+from the Git tree above. It requires built TypeScript modules and Python
+sources in an AEON checkout. Selecting draft 0.8 explicitly reports that
+runtime cases are pending before either implementation runs. Use an implementation
+matching the historical cases, such as AEON 0.17.0
+(`b477b6689b7b7f9f3363c77a4297303b038e2ca0`). Later grammars can reject
+legacy node syntax in those cases.
 
 ```sh
 /tmp/aeon-abnf-venv/bin/python scripts/probe-aeon-abnf-runtimes.py --aeon-root ../../altopelago/aeon

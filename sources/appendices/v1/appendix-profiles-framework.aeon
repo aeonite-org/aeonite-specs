@@ -32,7 +32,7 @@ body:prose = >`
   Profiles exist so AEON can support domain-specific behavior:
 
   - Output transforms (e.g., JSON)
-  - Optional syntactic features (e.g., node trees)
+  - Optional interpretation of node trees
   - Domain-specific typing or validation
   - Host integration rules
 
@@ -93,10 +93,10 @@ body:prose = >`
 
   ### 3.4 Feature Enablement [# feature-enablement]
 
-  Profiles activate optional syntax or behavior:
+  A selected profile can constrain or interpret values after Core parsing. A document claim alone activates no features.
 
-  - Node profile enables node syntax [$ <tag(...)>] / [$ <tag>]
-  - Spreadsheet profile enables separator literals
+  - A node profile may restrict allowed tags or interpret children.
+  - A spreadsheet profile may interpret separator literals as cell data.
 
 
   ## 4. Profile Contract [# profile-contract]

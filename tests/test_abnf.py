@@ -23,8 +23,19 @@ class EvidenceTests(unittest.TestCase):
         cls.manifest, grammar = check.check_metadata(check.DEFAULT_BUNDLE)
         cls.matches = staticmethod(check.recognizer(grammar))
 
+    def test_runtime_probe_uses_last_evidence_and_rejects_pending_draft(self):
+        spec = importlib.util.spec_from_file_location("probe_abnf", SCRIPT.with_name("probe-aeon-abnf-runtimes.py"))
+        probe = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(probe)
+        manifest, cases = probe.probe_inputs(probe.PROBE_BUNDLE)
+        self.assertEqual(manifest["id"], "aeon-abnf-v1-0.7")
+        self.assertEqual(len(cases), 317)
+        with self.assertRaisesRegex(ValueError, "Runtime cases pending"):
+            probe.probe_inputs(check.DEFAULT_BUNDLE)
+
     def test_header_forms(self):
         for source in [
+            ':x@{<mark>}=1', ':x=[<"a.b">]', ':x@{<"">}=1', ':<"a.b">', ':x={<mark>}',
             ':n=3', ':n=[:n=3]\no=3', ':a=1,:b=2,:c=3,:d=4',
             ': /* header */ aeon = { mode:symbol = |strict| }',
             ':\nmode=|transport|, :<extra>, :<"aeon:extra">, <body>',
@@ -36,6 +47,7 @@ class EvidenceTests(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertTrue(self.matches(source))
         for source in [
+            ':x@{<>}=1', ':x=[<>]', ':x@{:<mark>}=1', ':x@{<mark> <other>}=1',
             ':aeon={}', ':aeon={/* empty */}', ':aeon=1', ':aeon:object={x=1}',
             ':aeon@{x=1}={x=1}', ':aeon\\id\\={x=1}', ':aeon={x=1},:aeon={y=1}',
             ':a=1,:aeon={x=1}', ':aeon={x=1},:a=1', 'x=1,:\ny=2',
@@ -47,6 +59,19 @@ class EvidenceTests(unittest.TestCase):
         for key in ['a', 'ae', 'aeo', 'Aeon', 'aEon', 'aeOn', 'aeoN', 'aeon1', 'aeon_x']:
             with self.subTest(key=key):
                 self.assertTrue(self.matches(f':{key}=1'))
+
+    def test_line_comment_suffix_cannot_become_a_binding(self):
+        for end in ['\n', '\r\n']:
+            for first in [':x=1', ':aeon={x=1}']:
+                for text in ['test', 'test.', 'hint:object', '# doc', 'a\rb']:
+                    prefix = first + end + '//' + text + end
+                    with self.subTest(prefix=prefix):
+                        self.assertFalse(self.matches(prefix + ':aeon={y=2}'))
+                        self.assertTrue(self.matches(prefix + 'y=2'))
+                        self.assertTrue(self.matches(first + '//test' + end + 'y=2'))
+        self.assertTrue(self.matches(':x=1// test'))
+        self.assertTrue(self.matches('#!host\n// test\n:version=^1.0'))
+        self.assertFalse(self.matches(':x=1// text\n:aeon={y=2}'))
 
     def test_format_line_matching_has_no_implicit_trimming(self):
         for line in ['//! format:aeon', '//! format:aeon.test.v1 \t', '//! format:aeon.v1']:

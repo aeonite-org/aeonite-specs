@@ -409,7 +409,7 @@ body:prose = >`
 
   Implementations MUST:
 
-  1. accept node forms [$ <tag(...)>] and empty-node shorthand [$ <tag>]. In named scopes require a bare or quoted tag as the key, including the empty quoted key. A missing tag remains invalid.
+  1. accept node forms [$ <tag(...)>] and empty-node shorthand [$ <tag>]. Require a bare or quoted tag in named and indexed positions, including support for an empty quoted tag. A missing tag remains invalid. In named scopes use the decoded tag as the key.
   2. require the closing [$ >] for child-bearing node forms and reject [$ <tag(...)] deterministically;
   3. in strict mode, reject inline node-head datatypes outside the reserved [$ node] family; [$ :node] and [$ :node<T>] are accepted;
   4. in transport/custom modes, continue to accept non-[$ node] inline node-head datatypes as syntax, for example [$ <tag:pair("x", "y")>];

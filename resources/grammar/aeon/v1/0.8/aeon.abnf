@@ -10,7 +10,8 @@
 ; A comment without LF cannot supply a separator; literal content is unchanged.
 ; Zero bindings is intentional: empty, layout-only and comment-only documents
 ; are accepted. Structured comments without a target remain unbound.
-aeon = [bom] [shebang] gap [contents] gap
+; A comment without a terminating LF is legal only at end of input.
+aeon = [bom] (shebang / [shebang newline] gap [contents] gap [line-comment])
 contents = header [separator [bindings]] / bindings
 header = expanded / shorthand *(separator shorthand)
 expanded = ":" gap %s"aeon" gap "=" gap "{" gap bindings gap "}"
@@ -46,13 +47,13 @@ element = value / anonymous-head "=" gap value
 anonymous-head = identity gap [attributes gap] [type-annotation gap]
 anonymous-head =/ attributes gap [type-annotation gap] / type-annotation gap
 node = "<" gap key gap head-tail ["(" gap [elements] gap ")" gap] ">"
-separator = hgap ("," gap / newline gap ["," gap] / newline-block gap ["," gap])
+separator = hgap ("," gap / [line-comment] newline gap ["," gap] / newline-block gap ["," gap])
 gap = *(layout / comment)
 hgap = *(space / tab / cr-char / comment)
 layout = space / tab / cr-char / newline
 newline = ascii-crlf / lf-char
 bom = %xFEFF
-shebang = "#!" *line-char [newline]
+shebang = "#!" *line-char
 ; Independent host probe over one eligible line without its terminator.
 ; For AEON recognition every discovery line is still a comment.
 format-line = %s"//! format:" (ascii-letter / ascii-digit) *(ascii-letter / ascii-digit / "." / "_" / "-") *(space / tab)
@@ -130,9 +131,9 @@ sansa-clarifiers = "[" (double-string / number) *("," (double-string / number)) 
 
 ; Line comments include all structured line channels. Block bodies end at the
 ; first matching closer and do not nest. LF payload retains separator significance.
-comment = line-comment / plain-block / doc-block / annotation-block / hint-block / structure-block / profile-block / instructions-block
+comment = line-comment newline / plain-block / doc-block / annotation-block / hint-block / structure-block / profile-block / instructions-block
 line-comment = "//" *line-char
-line-char = %x00-09 / %x0B-0C / %x0E-D7FF / %xE000-10FFFF
+line-char = %x00-09 / %x0B-D7FF / %xE000-10FFFF
 plain-block = "/*" *(plain-other / 1*"*" plain-after) *"*" "*/"
 plain-other = %x0-29 / %x2B-D7FF / %xE000-10FFFF
 plain-after = %x0-29 / %x2B-2E / %x30-D7FF / %xE000-10FFFF

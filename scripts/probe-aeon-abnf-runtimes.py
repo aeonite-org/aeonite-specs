@@ -15,6 +15,9 @@ spec = importlib.util.spec_from_file_location("check_aeon_abnf", Path(__file__).
 check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check)
 
+# The draft grammar has no runtime fixtures until the coordinated CTS update.
+PROBE_BUNDLE = check.DEFAULT_BUNDLE.with_name("0.7")
+
 NODE_PROBE = r'''
 const {pathToFileURL} = await import('node:url');
 const {resolve} = await import('node:path');
@@ -53,12 +56,20 @@ def assert_expectations(cases, rows, name, manifest):
     return disagreements
 
 
-def probe(bundle, aeon_root, implementation_revision=None):
-    manifest, grammar = check.check_metadata(bundle)
+def probe_inputs(bundle):
+    info = check.read_json(bundle / "manifest.json")
+    check.require(info["cts"].get("status") != "pending",
+                  "Runtime cases pending for this draft. Select a pinned grammar bundle.")
+    manifest, grammar = check.check_metadata(bundle, historical_sources=info["id"] in check.HISTORICAL_TREES)
     matches = check.recognizer(grammar)
     cases = [case for case in check.read_json(bundle / "boundary-cases.json")["cases"] if "runtime_expected" in case]
     for case in cases:
         check.require(matches(case["source"]) == case["grammar_matches"], f"Grammar regression: {case['id']}")
+    return manifest, cases
+
+
+def probe(bundle, aeon_root, implementation_revision=None):
+    manifest, cases = probe_inputs(bundle)
     result = subprocess.run(["node", "--input-type=module", "-e", NODE_PROBE, str(aeon_root)],
                             input=json.dumps(cases), text=True, capture_output=True, check=True)
     ts_rows = json.loads(result.stdout)
@@ -102,12 +113,15 @@ def probe(bundle, aeon_root, implementation_revision=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bundle", type=Path, default=check.DEFAULT_BUNDLE)
+    parser.add_argument("--bundle", type=Path, default=PROBE_BUNDLE)
     parser.add_argument("--aeon-root", type=Path, required=True)
     parser.add_argument("--write-report", type=Path)
     parser.add_argument("--implementation-revision", help="Exact isolated implementation commit; tracked content must match")
     args = parser.parse_args()
-    report = probe(args.bundle, args.aeon_root.resolve(), args.implementation_revision)
+    try:
+        report = probe(args.bundle, args.aeon_root.resolve(), args.implementation_revision)
+    except ValueError as error:
+        parser.error(str(error))
     if args.write_report:
         args.write_report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"{report['grammar_id']}: {report['cases_per_implementation']} cases per TypeScript/Python implementation, {len(report['reviewed_disagreements'])} reviewed disagreements, zero unexplained mismatches")

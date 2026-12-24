@@ -60,7 +60,7 @@ body:prose = >`
   ~~~$ ebnf
   Attribute ::= "@{" AttributeEntryList? "}"
   AttributeEntryList ::= AttributeEntry (AttributeSep AttributeEntry)* AttributeSep?
-  AttributeEntry ::= Key StructuralIdentity? Attribute? TypeAnnotation? "=" Value
+  AttributeEntry ::= KeyedBinding | NamedNode
   AttributeSep ::= "," | Newline
   ~~~$ (Attributes)
 
@@ -103,7 +103,7 @@ body:prose = >`
   Expanded       ::= ":" "aeon" "=" NonemptyObject
   Shorthand      ::= ":" ( FieldKey BindingTail | NamedNode )
   Binding        ::= KeyedBinding | NamedNode
-  NamedNode      ::= "<" Key [ StructuralIdentity ] [ Attribute ] [ TypeAnnotation ] [ "(" [ Children ] ")" ] ">"
+  NamedNode      ::= Node
   Body           ::= Binding { Separator Binding }
   NonemptyObject ::= "{" Binding { Separator Binding } [ Separator ] "}"
   ~~~$
@@ -245,13 +245,13 @@ body:prose = >`
   ~~~$ ebnf
   Attribute ::= "@{" AttributeEntryList? "}"
   AttributeEntryList ::= AttributeEntry (AttributeSep AttributeEntry)* AttributeSep?
-  AttributeEntry ::= Key Attribute? TypeAnnotation? "=" Value
+  AttributeEntry ::= KeyedBinding | NamedNode
   AttributeSep ::= "," | Newline
   ~~~$
 
   Nuances:
 
-  - attribute entries are key/value pairs;
+  - an attribute entry is a keyed assignment or a named node. In [$ :x@{<mark>} = 1] the tag supplies the attribute name [$ mark]. A second entry with the same decoded key or tag is a duplicate.
   - attribute entry heads may themselves carry attributes;
   - attribute entry datatypes are allowed;
   - attribute containers may be empty: [$ @{}];
@@ -475,14 +475,16 @@ body:prose = >`
   Grammar summary:
 
   ~~~$ ebnf
-  Node ::= "<" Identifier StructuralIdentity? Attribute? TypeAnnotation? ( ">" | "(" (NodeChild NodeSep?)* ")" ">" )
+  Node ::= "<" Key StructuralIdentity? Attribute? TypeAnnotation? ("(" Children? ")")? ">"
+  Children ::= NodeChild (NodeSep NodeChild)* NodeSep?
   NodeChild ::= Value | TypedValue
   NodeSep ::= "," | Newline
   ~~~$
 
   Nuances:
 
-  - node children accept comma and newline separators;
+  - node children accept comma and newline separators.
+  - bare and quoted tags use the same key grammar in named and indexed positions. In [$ :x = \\[<"a.b">\\]] the node has tag [$ a.b] and occupies [$ $.<"aeon">.x\\[0\\]].
   - anonymous typed/headed node children use [$ \\\\id\\\\@{...}:type = value]; the head metadata is local to the immediate child value;
   - empty-node shorthand uses [$ >] immediately after the tag metadata and is equivalent to an empty child list;
   - child-bearing nodes require a closing [$ >] after the closing [$ )];

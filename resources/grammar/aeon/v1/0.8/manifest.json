@@ -14,7 +14,7 @@
   "entry_rule": "aeon",
   "spec_repository": "https://github.com/aeonite-org/aeonite-specs",
   "spec_revision": "c1431b2bdfbe3fcadaa291ac4f9c8c6ee1c8220b",
-  "grammar_sha256": "c73079b851a8b7320271446976401a45a91314bf629ebded7680a5c309fed88c",
+  "grammar_sha256": "8deef63a937429eb67793670d8f17556cc3767485a4dd2920b4b681f1743306a",
   "sources": {
     "core": {
       "path": "sources/aeon/v1/AEON-spec-v1.aeon",
@@ -25,7 +25,7 @@
     },
     "structure": {
       "path": "sources/aeon/v1/structure-syntax-v1.aeon",
-      "sha256": "d38d3ac47d3799fe2e94080e45edbd919e47e4eeddee9c5d94b9eacb0a8ea7b7",
+      "sha256": "a8ee4225d4f7df992c8f496b8b5f7f03ce9e7d2ead7eaa1d21e98b395fea48f4",
       "document_id": "aeon-core-v1-structure-syntax",
       "normativity": "normative",
       "lifecycle": "published"
@@ -77,7 +77,7 @@
       "document_id": "aeon-core-v1-compliance",
       "normativity": "normative",
       "lifecycle": "draft",
-      "sha256": "dfc529f6f80e6e6bc79eb154ec8582ec2f8027d98b6eeface6359032a597ccf1"
+      "sha256": "3ac1aaa41b7b952dd900af80dad1a87eaf55a500814ae2c04e23d09cb6216134"
     },
     "nodes": {
       "path": "sources/aeon/v1/node-model-revision-candidate.aeon",
@@ -744,7 +744,7 @@
         "comments#comment-families",
         "comments#newline-and-block-behavior"
       ],
-      "note": "First matching closer, no nesting. newline-block is the subset with at least one physical LF, including CRLF. Those newlines retain surrounding layout/separator significance. Annotation attachment remains C-comments.",
+      "note": "Line comments end at LF, CRLF or end of input. Block comments end at the first matching closer without nesting. newline-block is the subset with at least one physical LF, including CRLF. Those newlines retain surrounding layout/separator significance. Annotation attachment remains C-comments.",
       "constraints": [
         "C-comments",
         "C-token-boundary"

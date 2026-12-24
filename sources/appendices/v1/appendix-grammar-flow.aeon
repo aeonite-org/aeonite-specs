@@ -48,14 +48,16 @@ body:prose = >`
 
   ## 2. Binding Head Flow [# binding-head-flow]
 
-  Canonical binding head order is:
+  Keyed assignments use the following head order.
 
   ~~~$ aeon
   key\\identity\\@{attributes}:type = value
   ~~~$
 
   ~~~$ ebnf
-  Binding ::= Key [Identity] [Attributes] [TypeAnnotation] "=" Value
+  Binding ::= KeyedBinding | NamedNode
+  NamedNode ::= Node
+  KeyedBinding ::= Key [Identity] [Attributes] [TypeAnnotation] "=" Value
   ~~~$ (AEON binding-head grammar)
 
   Legal:
@@ -78,19 +80,19 @@ body:prose = >`
 
   ## 3. Attribute Entry Flow [# attribute-entry-flow]
 
-  Attribute entries reuse the binding-head shape, but live inside [$ @{...}]:
+  An attribute block accepts keyed assignments and named nodes. For a keyed assignment, use the ordinary binding head.
 
   ~~~$ aeon
   a@{entry@{nested=1}:type = value} = payload
   ~~~$
 
   ~~~$ ebnf
-  AttributeEntry ::= Key [Identity] [NestedAttributes] [TypeAnnotation] "=" Value
+  AttributeEntry ::= KeyedBinding | NamedNode
   ~~~$ (AEON attribute-entry grammar)
 
   Rules:
 
-  - duplicate keys inside one attribute map fail closed with [$ DUPLICATE_KEY];
+  - a named node supplies its decoded tag as the key. Duplicate keys or tags within one attribute map fail with [$ DUPLICATE_KEY].
   - one nested attribute head is legal when [$ max_attribute_depth] allows it;
   - repeated heads on one attribute entry are illegal, even when depth is raised;
   - [$ key\\\\id\\\\@{...}:type = value] is legal; [$ key:type@{...} = value] and [$ key@{...}\\\\id\\\\:type = value] are not.
@@ -179,11 +181,12 @@ body:prose = >`
   ## 7. Node Head Flow [# node-head-flow]
 
   ~~~$ ebnf
-  Node ::= "<" Tag [StructuralIdentity] [Attributes] [NodeType] (">" | "(" [Value {Separator Value}] ")" ">")
+  Node ::= "<" Key [Identity] [Attributes] [TypeAnnotation] [ "(" [Children] ")" ] ">"
   ~~~$ (AEON node grammar)
 
   Rules:
 
+  - a tag may be bare or quoted in both named and positional declarations.
   - node heads may have one attribute block;
   - repeated node head attribute blocks are illegal;
   - child-bearing nodes require the final [$ >] after the child list closes.
