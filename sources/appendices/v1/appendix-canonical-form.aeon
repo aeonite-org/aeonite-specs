@@ -69,11 +69,9 @@ body:prose = >`
   Canonical layout uses LF (U+000A) for generated line separators. Literal
   payload characters are governed by the string rules below.
 
-  Canonical layout is structure-sensitive:
+  Outside an attribute head, every object uses block layout, including a body binding with one member or an empty object. Write the opening brace at the value position, then LF. Write each member one indentation step deeper, followed by LF, without commas. Align the closing brace with the binding or element. Body bindings also use LF without commas. The header separator follows the rule in [@ document:appendix-canonical-form-v1#whitespace | Whitespace].
 
-  - attribute heads require inline layout throughout their contents, including nested containers and prose
-  - when an enclosing object or list is rendered as multiline canonical layout, nested object values also canonically expand to multiline object blocks rather than remaining inline;
-  - key sorting still applies at every level regardless of whether the object is rendered inline or multiline.
+  Attribute heads require inline layout throughout their contents. Write [$ @{] and [$ }] with no inner padding. Separate entries with a comma and one ASCII space. An object inside an attribute has one space after its opening brace and one before its closing brace, including both spaces for an empty object. Use the same comma separator between its members. Never add a trailing comma. Apply reference-safe ordering at every level.
 
   ### Reference Safe Key Ordering [# reference-safe-key-ordering]
 
@@ -128,7 +126,28 @@ body:prose = >`
 
   ## Lists and tuples [# lists]
 
-  Preserve list and tuple order. Render sequences of simple scalars inline. Where block layout is allowed, expand a list or tuple containing a complex element, including a single multiline prose element. Assess each element after construction, through any datatype annotation. A nested expanded container also forces the containing sequence to expand. Expand object elements in multiline sequences. A required inline context takes precedence throughout its subtree.
+  Preserve list, tuple and node child order. Use square brackets for lists and parentheses for tuples and nonempty node child groups. Omit the child group on an empty node. Treat every scalar except multiline prose as simple, including references and ordinary strings. Prose is simple exactly when the established value has no LF. Classify the underlying value through any anonymous head. Objects, sequences and nodes are complex elements.
+
+  - Inside an attribute head use inline layout recursively, even for multiline prose.
+  - Otherwise expand a sequence or child group containing any complex element or multiline prose. For a direct element of an expanded list or tuple, also expand any list, tuple or nonempty node child group at that element. In other cases use inline layout.
+  - Inline sequences and node child groups have no padding inside the delimiters. Separate adjacent items with a comma and one ASCII space. Omit any trailing comma.
+  - In expanded layout write LF after the opener. Indent each item one step, append a comma to its last line only if another item follows, then write LF. Align the closer with the binding or element. For node children the closer is [$ )>].
+
+  ### Container bytes [# container-bytes]
+
+  These JSON strings give complete canonical outputs for a root object containing prose, an empty object, a simple list, a nested list, inline objects in attributes and a tuple containing prose.
+
+  ~~~$ json
+  [
+    "x = {\\n  p = >\`Hello\`\\n}\\n",
+    "x = {\\n}\\n",
+    "x = [1, 2]\\n",
+    "x = [\\n  [\\n    1,\\n    2\\n  ],\\n  3\\n]\\n",
+    "x@{meta = { a = 1, b = 2 }} = 0\\n",
+    "x@{meta = {  }} = 0\\n",
+    "x = (>\`Hello\`, 42)\\n"
+  ]
+  ~~~$
 
   In these two examples a single multiline prose element forces expansion.
 
@@ -351,8 +370,8 @@ body:prose = >`
 
   ~~~$ aeon
   user = {
-    name = "Patrik"
     age = 49
+    name = "Patrik"
   }
   ~~~$
 

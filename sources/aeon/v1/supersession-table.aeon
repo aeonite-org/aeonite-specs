@@ -14,7 +14,7 @@ path:string = "specification/aeon-v1-documentation/supersession-table"
 order:number = 100
 publish:boolean = true
 keywords:list<string> = ["AEON", "supersession", "precedence", "appendices", "canonical documents"]
-related:list<string> = ["aeon-v1-official-index", "aeon-v1-consolidation-source-map", "aeon-core-v1-compliance", "aes-events-v1", "aeon-gp-temporal-v1", "aeos-v1"]
+related:list<string> = ["aeon-v1-official-index", "aeon-v1-consolidation-source-map", "aeon-core-v1-compliance", "aes-events-v1", "aeon-gp-temporal-v1", "aeos-v1", "appendix-canonical-form-v1", "aeon-gp-integrity-v1", "aeon-gp-security-envelope-v1", "aes-integrity-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -47,6 +47,8 @@ body:prose = >`
   For the current Core v1.0 target, [@ document:aeon-core-v1-structure-syntax#document-grammar | document grammar] and [@ document:aeon-core-v1-compliance#standard-fields | standard fields] supersede prefixed header conventions and the header typing exemption. Use the node revision's named declaration in named scopes. [@ document:aeon-core-v1-addressing-references#canonical-path-model | Native addresses] supersede the address candidate's legacy prefix mapping.
 
   [@ document:aeon-core-v1-value-types#prose-normalisation | Prose construction] supersedes the LF-only, first-line gutter algorithm and the reserved trimtick label. Earlier carrier, profile and canonical examples cannot redefine Core input, typing or value kinds. Frozen evidence retains its original interpretation. Changes to downstream contracts and their conformance targets are versioned separately.
+
+  When canonical emission is requested, [@ document:aeon-core-v1-compliance#canonical-rendering-requirements | Compliance §7.3] requires [@ document:appendix-canonical-form-v1 | Canonical AEON Form]. For GP signatures, [@ document:aeon-gp-integrity-v1#canonical-hashing-input | GP Integrity] uses those bytes after [@ document:aeon-gp-security-envelope-v1#envelope-binding | envelope recognition] and exclusion. No AES projection is required. Only [@ document:aes-integrity-v1 | AES evidence] requires the AES contract, profile, projection, scope, provenance and ordering policy.
 
   ## Superseded Top-Level Docs [# superseded-top-level-docs]
 
@@ -124,7 +126,7 @@ body:prose = >`
   | [$ appendix-annotation-stream.md]                | informative summary                                             | [$ comments-annotations-v1.md]                                                                                                             |
   | [$ appendix-bindings.md]                         | informative summary                                             | [$ AEON-spec-v1.md], [$ structure-syntax-v1.md]                                                                                            |
   |                                                  |                                                                 | [$ addressing-references-v1.md]                                                                                                            |
-  | [$ appendix-canonical-form.md]                   | informative appendix                                            | canonical-form rules remain appendix-scoped                                                                                                |
+  | [$ appendix-canonical-form.md]                   | informative appendix                                            | required for canonical emission by Compliance §7.3                                                                                         |
   | [$ appendix-error-model.md]                      | informative summary                                             | [$ AEON-v1-compliance.md], [$ AEOS-spec-v1.md]                                                                                             |
   | [$ appendix-glossary.md]                         | informative glossary                                            | canonical terms anchored by the canonical v1 spec set                                                                                      |
   | [$ appendix-spans.md]                            | informative summary                                             | [$ AEOS-spec-v1.md], companion refs as applicable                                                                                          |
@@ -134,7 +136,7 @@ body:prose = >`
   | [$ appendix-aeos-charter.md]                     | informative charter                                             | [$ AEOS-spec-v1.md] and [$ aes.events.v1] own current behavior                                                                             |
   | [$ appendix-altopelago-core-profile.md]          | informative profile appendix                                    | extension profile, not baseline core spec                                                                                                  |
   | [$ appendix-insane-profiles.md]                  | informative appendix                                            | non-normative                                                                                                                              |
-  | [$ appendix-integrity-envelope.md]               | informative integration appendix                                | signature scope must select an explicit AES contract, profile, projection, and order                                                       |
+  | [$ appendix-integrity-envelope.md]               | informative integration appendix                                | GP Security Envelope and GP Integrity govern GP coverage. AES Integrity governs separate event evidence.                                   |
   | [$ appendix-json-profile.md]                     | informative profile appendix                                    | JSON materialization profile                                                                                                               |
   | [$ appendix-node-model.md]                       | informative AEON projection appendix                            | AEON owns source-node syntax; [$ aes.events.v1] owns portable node events and addresses                                                    |
   | [$ appendix-pattern-profile.md]                  | implementation-ahead appendix                                   | no stable canonical replacement yet                                                                                                        |

@@ -14,7 +14,7 @@ path:string = "specification/appendices/appendix-glossary-v1"
 order:number = 130
 publish:boolean = true
 keywords:list<string> = ["AEON", "AEOS", "glossary", "terminology", "definitions", "orientation"]
-related:list<string> = ["aeon-core-v1", "aeos-v1", "aes-events-v1", "aeon-v1-official-index"]
+related:list<string> = ["aeon-core-v1", "aeos-v1", "aes-events-v1", "aeon-v1-official-index", "aeon-gp-integrity-v1", "aes-integrity-v1", "aeon-gp-security-envelope-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -47,7 +47,7 @@ body:prose = >`
   - Immutable once emitted
   - Unique per canonical path (no duplicates allowed)
 
-  Assignment Events are the basis for canonical hashing, schema validation, and reference resolution.
+  Assignment Events support AES integrity, schema validation and reference resolution.
 
 
   ## Assignment Event Stream (AES) [# assignment-event-set-aes]
@@ -70,15 +70,7 @@ body:prose = >`
 
   ## Body [# body]
 
-  The [* Body] of an AEON document is the set of bindings that define its meaning.
-
-  - Parsed after headers
-  - Interpreted through AEON Core structure plus any applicable conventions, schemas, profiles, and consumer policy
-  - Validated by schemas when validation is applied
-  - Covered by canonical hashing
-
-  The body MUST NOT include integrity material.
-
+  The [* Body] consists of top-level bindings after the optional header. A GP envelope is a body binding, even though the GP digest excludes it. The selected conventions, schemas and profiles determine how consumers interpret the body.
 
   ## Canonical Path [# canonical-path]
 
@@ -151,14 +143,7 @@ body:prose = >`
 
   ## Envelope [# envelope]
 
-  An [* Envelope] is a top-level object binding typed as [$ :envelope].
-
-  - In the baseline GP security model, [$ close:envelope] is the recommended conventional spelling
-  - Appears only at document end when used for GP integrity/signature/encryption conventions
-  - In the baseline GP security model, contains [$ integrity], [$ signatures], and optional [$ encryption]
-  - Excluded from canonical hashing when selected as the document envelope
-  - Inert and non-semantic
-
+  The [@ document:aeon-gp-security-envelope-v1#envelope-binding | GP security envelope] is the final body binding [$ "aeon:envelope":securityEnvelope]. Its subtree is excluded from GP integrity coverage after validation. An ordinary object typed [$ :envelope] has no such effect.
 
   ## Guarantee [# guarantee]
 
@@ -281,15 +266,7 @@ body:prose = >`
 
   ## Semantic Content [# semantic-content]
 
-  [* Semantic Content] is the meaning-bearing portion of an AEON document.
-
-  Consists of:
-
-  - Assignment Events from the body
-  - Excluding headers and envelope
-
-  Canonical hashing operates over semantic content.
-
+  [* Semantic Content] depends on the selected representation. A body-only stream says nothing about the presence of a header. [@ document:aeon-gp-integrity-v1#coverage | GP Integrity] covers the supplied header and body except the designated final envelope. [@ document:aes-integrity-v1 | AES Integrity] selects its own scope over records.
 
   ## Side Channel [# side-channel]
 

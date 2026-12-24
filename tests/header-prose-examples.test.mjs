@@ -25,6 +25,32 @@ const [outputs] = jsonBlocks(section('appendices/v1/appendix-canonical-form', 'w
 const gp = anchor => section('conventions/v1/aeon-gp-integrity-v1', anchor);
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
+// Read complete data rows so a correct digest in a different row cannot satisfy a case.
+function digestRows(text) {
+  const lines = text.split('\n').filter(line => line.startsWith('|') && line.endsWith('|'));
+  const [head, , ...rows] = lines.map(line => line.slice(1, -1).split('|').map(cell => cell.trim()));
+  assert.deepEqual(head.slice(-2), ['Bytes', 'SHA-256']);
+  return rows;
+}
+
+function aeonExample(text) {
+  const blocks = text.split('~~~$ aeon\n');
+  assert.equal(blocks.length, 2);
+  return blocks[1].split('\n~~~$')[0];
+}
+
+function withEnvelope(source, bytes) {
+  return [
+    source,
+    '"aeon:envelope":securityEnvelope = {',
+    '  integrity:integrityBlock = {',
+    '    alg:string = "sha256"',
+    '    hash:bytes = #' + sha256(bytes),
+    '  }',
+    '}',
+  ].join('\n');
+}
+
 test('the document projection preserves prose, declaration presence and exact canonical layout', () => {
   assert.deepEqual(records, [
     { header: '$.profile', kind: 'StringLiteral', datatype: 'string', generics: [], clarifiers: [], value: 'core' },
@@ -34,9 +60,22 @@ test('the document projection preserves prose, declaration presence and exact ca
   assert.deepEqual(outputs, ['', 'n = ^1\n', ':aeon = {\n  profile:string = "core"\n}\n',
     ':aeon = {\n  profile:string = "core"\n}\n\nn = ^1\n']);
   assert.equal(canonical, ':aeon = {\n  profile:string = "core"\n  summary = >`\n    First\n      Second\n  `\n}\n\nn = ^1\n');
-  const [shorthand, expanded] = example.split('~~~$ aeon\n')[1].split('\n~~~$')[0].split('\n\n');
+  const [shorthand, expanded] = aeonExample(example).split('\n\n');
+  assert.equal(shorthand, ':profile = "core"\n:summary = >`  First\\n    Second`\nn=^1');
   assert.equal(expanded.replace('}\nn', '}\n\nn') + '\n', canonical);
-  assert.ok(gp('source-document').includes(shorthand + '\n\n' + shorthand + '\n"aeon:envelope"'));
+});
+
+test('canonical objects and sequences have a single default layout', () => {
+  const [containers] = jsonBlocks(section('appendices/v1/appendix-canonical-form', 'container-bytes'));
+  assert.deepEqual(containers, [
+    'x = {\n  p = >`Hello`\n}\n',
+    'x = {\n}\n',
+    'x = [1, 2]\n',
+    'x = [\n  [\n    1,\n    2\n  ],\n  3\n]\n',
+    'x@{meta = { a = 1, b = 2 }} = 0\n',
+    'x@{meta = {  }} = 0\n',
+    'x = (>`Hello`, 42)\n',
+  ]);
 });
 
 test('canonical prose examples preserve payload spaces and escape inline text once', () => {
@@ -49,15 +88,19 @@ test('canonical prose examples preserve payload spaces and escape inline text on
 });
 
 test('GP examples hash exact covered bytes including the last LF when present', () => {
-  assert.deepEqual(jsonBlocks(gp('final-canonical-state')), [canonical]);
+  const state = gp('final-canonical-state');
+  assert.deepEqual(jsonBlocks(state), [canonical]);
+  const length = Buffer.byteLength(canonical);
+  assert.ok(state.includes('Hash the ' + length + ' UTF-8 bytes'));
+  assert.ok(state.includes('final LF is byte ' + length + '.'));
+  const [source] = aeonExample(example).split('\n\n');
+  assert.equal(aeonExample(gp('source-document')), source + '\n\n' + withEnvelope(source, canonical));
   const body = section('appendices/v1/appendix-integrity-envelope', 'minimal-full-example');
-  for (const [text, size, evidence] of [
-    [canonical, 88, gp('source-document')], [outputs[1], 7, body],
-    [outputs[2], 38, gp('coverage-boundaries')], [outputs[0], 0, gp('coverage-boundaries')],
-  ]) {
-    assert.equal(Buffer.byteLength(text), size);
-    assert.ok(evidence.includes(sha256(text)));
-  }
+  assert.equal(aeonExample(body), withEnvelope('n=^1', outputs[1]));
+  assert.deepEqual(digestRows(gp('coverage-boundaries')), [
+    ['Header only', String(Buffer.byteLength(outputs[2])), '[$ ' + sha256(outputs[2]) + ']'],
+    ['None', String(Buffer.byteLength(outputs[0])), '[$ ' + sha256(outputs[0]) + ']'],
+  ]);
 });
 
 // AES Integrity §7 for these logical examples. All map keys here are ASCII.
@@ -71,6 +114,7 @@ function encode(value) {
 
 test('AES structural inputs bind scope and projection independently of GP bytes', () => {
   const table = section('aes/v1/aes-integrity-v1', 'worked-digest-inputs');
+  const expected = [];
   for (const [projection, scope, size] of [
     ['aeon.document.v1', 'aes.scope.document.v1', 524],
     ['aeon.document.v1', 'aes.scope.body.v1', 333],
@@ -83,8 +127,7 @@ test('AES structural inputs bind scope and projection independently of GP bytes'
     };
     const bytes = 'aes.integrity.v1\0' + encode(input);
     assert.equal(Buffer.byteLength(bytes), size);
-    const row = table.split('\n').find(line => line.includes(sha256(bytes)));
-    assert.ok(row, scope);
-    assert.deepEqual(row.split('|').slice(1, 4).map(x => x.trim()), [String(projection), scope, String(size)]);
+    expected.push([String(projection), scope, String(size), '[$ ' + sha256(bytes) + ']']);
   }
+  assert.deepEqual(digestRows(table), expected);
 });
