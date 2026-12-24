@@ -3,7 +3,7 @@ id:string = "appendix-glossary-v1"
 title:string = "Appendix — Glossary"
 description:string = "Terminology used across AEON Core, AEOS, and companion references."
 created:date = 2026-03-25
-modified:date = 2026-12-21
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Orientation"
 standing:string = "official"
@@ -176,16 +176,7 @@ body:prose = >`
 
   ## Header [# header]
 
-  A [* Header] is AEON metadata declared in the [$ aeon:] namespace.
-
-  Headers express:
-
-  - Document identity and versioning
-  - Convention, contract, schema, and profile intent
-  - Encoding
-
-  Headers are inspectable before evaluation and advisory (not authoritative).
-
+  An optional initial group of document fields occupies [$ $.<"aeon">]. Write one nonempty [$ :aeon] wrapper or a sequence of colon-led fields. Direct version, mode and profile claims have [@ document:aeon-core-v1-compliance#standard-fields | Core constraints]. Processor policy governs support and trust. No field changes source decoding.
 
   ## Index Segment [* (v1 baseline update)] [# index-segment-v1-baseline-update]
 

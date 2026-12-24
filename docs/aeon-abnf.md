@@ -6,11 +6,20 @@ license: CC-BY-4.0
 
 The formal overview is authored in
 [`appendix-aeon-abnf.aeon`](../sources/appendices/v1/appendix-aeon-abnf.aeon).
-The current independently versioned bundle is
-[`resources/grammar/aeon/v1/0.7/`](../resources/grammar/aeon/v1/0.7/).
-Revisions 0.1 through 0.6 retain their original bytes and observations.
-Normative prose retains authority; a green recognition check does not claim
-full language or SUT conformance.
+[Draft revision 0.8](../resources/grammar/aeon/v1/0.8/) maps the current
+Core v1.0 header and prose rules. The default metadata check verifies exact
+source hashes, anchors and production mappings. The unit tests exercise the
+root grammar, discovery line and adjacent prose opener. A grammar match does
+not validate standard fields, mode, annotation attachment or normalisation.
+Add CTS inputs, classifications and evidence only after the coordinated Core
+target is available.
+
+[Revision 0.7](../resources/grammar/aeon/v1/0.7/) is the last bundle with
+pinned CTS evidence. Revisions 0.1 through 0.7 retain their original bytes.
+For 0.7, historical replay reads exact mapped sources from local Git tree
+`c1431b2bdfbe3fcadaa291ac4f9c8c6ee1c8220b`. The manifest records the earlier
+base of the amendment. A shallow checkout needs the amended tree as well.
+The historical checks below do not establish coverage for 0.8.
 
 Revision 0.3 adopted the explicit working specification amendment: physical LF,
 including LF in CRLF, inside any completed block-comment channel counts wherever
@@ -30,7 +39,7 @@ optional Python implementation probes:
 python3 -m venv /tmp/aeon-abnf-venv
 /tmp/aeon-abnf-venv/bin/python -m pip install -r scripts/requirements-abnf.txt
 /tmp/aeon-abnf-venv/bin/python -m unittest discover -s tests -p 'test_abnf.py'
-/tmp/aeon-abnf-venv/bin/python scripts/check-aeon-abnf.py --cts-root ../aeonite-cts
+/tmp/aeon-abnf-venv/bin/python scripts/check-aeon-abnf.py --bundle resources/grammar/aeon/v1/0.7 --historical-sources --cts-root ../aeonite-cts
 bash scripts/pre-commit-check.sh
 ```
 
@@ -42,7 +51,7 @@ The released Core 0.5 files remain unchanged.
 For fully offline CI replay, use the exact-byte CTS input evidence archive:
 
 ```sh
-/tmp/aeon-abnf-venv/bin/python scripts/check-aeon-abnf.py --cts-archive resources/grammar/aeon/v1/0.7/cts-inputs.json
+/tmp/aeon-abnf-venv/bin/python scripts/check-aeon-abnf.py --bundle resources/grammar/aeon/v1/0.7 --historical-sources --cts-archive resources/grammar/aeon/v1/0.7/cts-inputs.json
 ```
 
 The archive retains the authoritative external manifest/suite bytes, their MIT
@@ -53,13 +62,18 @@ and direct checkout produce the same report. This avoids a cross-repository CI
 dependency on a future CTS merge.
 
 The Python ABNF backend and package version are fixed. Parser exceptions fail
-the run rather than being counted as syntax rejections. The default command
+the run rather than being counted as syntax rejections. The historical replay command
 compares freshly computed evidence with the checked-in report. The dependency-free
 `--metadata-only` mode checks current source pins, anchors, production mappings
-and evidence hashes in pre-commit checks; it explicitly does not run recognition.
+and any recorded evidence hashes in pre-commit checks. It skips recognition.
 
-The optional scoped runtime probe requires built TypeScript modules and Python
-sources in an AEON checkout:
+The optional runtime probe defaults to 0.7 and reads its historical sources
+from the Git tree above. It requires built TypeScript modules and Python
+sources in an AEON checkout. Selecting draft 0.8 explicitly reports that
+runtime cases are pending before either implementation runs. Use an implementation
+matching the historical cases, such as AEON 0.17.0
+(`b477b6689b7b7f9f3363c77a4297303b038e2ca0`). Later grammars can reject
+legacy node syntax in those cases.
 
 ```sh
 /tmp/aeon-abnf-venv/bin/python scripts/probe-aeon-abnf-runtimes.py --aeon-root ../../altopelago/aeon
@@ -113,7 +127,7 @@ the datatype-policy evidence for the reserved base-16 alias. The released Core
 target retains its historical rejection of the alias. Revision 0.6 refreshes
 the Value Types source pin for the adopted Core year bound and reuses the 0.5
 grammar, CTS inputs, classifications, boundary cases and runtime observations.
-Revision 0.7 records the consumer-defined comment semantics and the current
+Revision 0.7 records the consumer-defined comment semantics and the then-current
 formatted source files directly. Channel attachment stays with Core. Payload
 interpretation belongs to each consumer. The grammar, CTS evidence and
 runtime observations are unchanged from 0.6.

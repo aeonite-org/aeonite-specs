@@ -3,7 +3,7 @@ id:string = "appendix-processing-model-v1"
 title:string = "Appendix — Processing Model"
 description:string = "Conceptual phase pipeline from lexing through finalization, including assignment events."
 created:date = 2026-03-25
-modified:date = 2026-09-05
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -42,6 +42,10 @@ body:prose = >`
 
   Implementations should read these phases as a conceptual pipeline. Normative phase ownership and conformance requirements live in the canonical v1 specs and compliance documents.
 
+  For AEON input, [@ document:aeon-core-v1#input-order | Core §3.1] governs phases 1–3. Validate UTF-8 or host scalars, inspect discovery, collect the whole provisional header and select the effective mode. Validate earlier fields as well as later ones. Establish prose at decoding and keep the source spans. Resolve native paths in the selected namespace and check reference legality in body source order before projection. Phase 7 evaluates references already checked for legality.
+
+  Canonical output is optional. Apply [@ document:aeon-core-v1-compliance#claim-verification | independent claim verification] on the original for canonicalisation and by default before AEOS document schema checks. Assignment emission depends on projection. The header root has no record. A body-only stream cannot certify header absence or the document's claim.
+
   +++graph
   ["lexing", "Phase 1: Lexing\\nInput → Tokens\\nClassify Comment Channels", 50, 4]
   ["parse", "Phase 2: Structural Parse\\nTokens → AST; Emit TupleLiteral", 50, 17]
@@ -75,7 +79,7 @@ body:prose = >`
   │   v1: assign indexed segments to list/tuple elements ($.foo[0])         │
   ├─────────────────────────────────────────────────────────────────────────┤
   │ Phase 4: Assignment Event Emission                                      │
-  │   Exactly one event per binding                                         │
+  │   One event per projected binding                                      │
   │   v1: emit annotation stream records for structured comments            │
   ├─────────────────────────────────────────────────────────────────────────┤
   │ Phase 5: Profile Interpretation                                         │
@@ -241,6 +245,8 @@ body:prose = >`
 
 
   ## 6. Reference Evaluation Phase [# reference-evaluation-phase]
+
+  Only body occurrences participate in clone and pointer lookup. A header source is forbidden even in attribute metadata. The explicit SANSA local space is unavailable in AEON reference syntax.
 
   ### 6.1 Binding Visibility Rule [# binding-visibility-rule]
 

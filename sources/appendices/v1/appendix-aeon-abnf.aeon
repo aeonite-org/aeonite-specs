@@ -3,7 +3,7 @@ id:string = "appendix-aeon-abnf-v1"
 title:string = "Appendix — Informative AEON ABNF"
 description:string = "Versioned informative AEON Core v1 ABNF with normative-source mappings, additional constraints, open discrepancies, and pinned CTS recognition evidence."
 created:date = 2026-11-18
-modified:date = 2026-12-21
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Appendices"
 standing:string = "official"
@@ -24,13 +24,15 @@ body:prose = >`
 
   ## 1. Status and Authority [# status-and-authority]
 
-  Grammar revision [$ aeon-abnf-v1-0.7] is an informative translation of the existing AEON Core v1 normative sources. It is a reviewable syntax reference, not a new conformance target, an executable AEON validator, or a normative replacement for the source documents. The mapped sources include published and draft documents; their lifecycle and normativity are recorded independently in the manifest.
+  Draft [$ aeon-abnf-v1-0.8] translates the revised AEON Core v1.0 syntax. The grammar is informative. Only the mapped Core sources define language validity. A grammar match gives no evidence of mode compliance, version support or established prose text.
 
   The [@ document:aeon-core-v1-structure-syntax | Structure Syntax Reference] and other mapped normative sources retain authority. Any unresolved disagreement is recorded explicitly. Grammar recognition neither establishes AEON validity nor proves that the translation covers every valid AEON document.
 
   ## 2. Versioned Resources [# versioned-resources]
 
-  The versioned bundle contains:
+  The working [@ /artifacts/assets/grammar/aeon/v1/0.8/aeon.abnf | 0.8 grammar] and [@ /artifacts/assets/grammar/aeon/v1/0.8/manifest.json | mapping manifest] cover the optional initial header, named fields and tags, bare wrapper exclusion, discovery line recognition and adjacent prose opener. The matching CTS target, fixture pins and evidence are pending.
+
+  The last evidence bundle, revision 0.7, contains the following historical resources.
 
   - [@ /artifacts/assets/grammar/aeon/v1/0.7/aeon.abnf | AEON ABNF]: the grammar, with entry rule [$ aeon];
   - [@ /artifacts/assets/grammar/aeon/v1/0.7/manifest.json | source and constraint manifest]: exact source revision and hashes, production-to-source section mappings, additional constraints and unresolved discrepancies;
@@ -40,7 +42,7 @@ body:prose = >`
   - [@ /artifacts/assets/grammar/aeon/v1/0.7/runtime-evidence.json | scoped runtime observations]: TypeScript and Python probes, with artifact hashes and verification limits;
   - [@ /artifacts/assets/grammar/aeon/v1/0.7/validation-report.json | validation report]: reproducible recognition counts, exclusions and verification limits.
 
-  Revisions [$ 0.1] through [$ 0.6] are retained byte for byte. Revision [$ 0.3] adopted the working normative amendment that physical LF/CRLF inside completed block comments counts wherever newline separators are permitted. Empty, whitespace-only and comment-only documents remain accepted. Bare years and hours remain numbers; trailing hyphen and colon markers distinguish reduced-precision date and time values.
+  Revisions [$ 0.1] through [$ 0.7] are retained byte for byte. Revision [$ 0.3] adopted the working normative amendment that physical LF/CRLF inside completed block comments counts wherever newline separators are permitted. Empty, whitespace-only and comment-only documents remain accepted. Bare years and hours remain numbers; trailing hyphen and colon markers distinguish reduced-precision date and time values.
 
   Each revision versions the grammar artifact independently of the language version, implementation packages and CTS snapshots. Shared revisions retain their bytes. Substantive corrections require a new grammar revision. A new revision must not silently rewrite an earlier CTS or specification snapshot.
 
@@ -51,6 +53,10 @@ body:prose = >`
   The grammar distinguishes inter-token layout from binding and element separators, compact literal payloads, and comment bodies. A block comment containing physical LF can supply a newline separator; a comment without LF cannot. Literal payload newlines keep their own rules. A single leading BOM and the permitted file-header shebang slot are represented explicitly. Unicode escapes still require decoded scalar validation.
 
   ABNF alternatives are unordered. Their textual order is not lexer precedence, a longest-token algorithm or a promise of an unambiguous syntax tree. The grammar is not a production-parser architecture requirement.
+
+  Apply [$ format-line] only to the eligible physical line, excluding its terminator. Its match establishes identifier syntax. Use [@ document:aeon-core-v1-comments-annotations#format-discovery | host discovery] to decide routing. The [$ aeon] entry still accepts non-signals as comments.
+
+  The root admits zero bindings and either part alone. Apply the [@ document:aeon-core-v1-compliance#validation-decisions | Core checks] to decoded names and authored declarations. A source such as [$ :version = ^1..0] can match this grammar yet fail validation. The grammar recognises the adjacent prose opener and escaped payload. Construction and established-value checks belong to [@ document:aeon-core-v1-value-types#prose-normalisation | Value Types].
 
   ## 4. Additional Constraints [# additional-constraints]
 
@@ -65,16 +71,16 @@ body:prose = >`
   - [$ C-reference]: authored-order availability, missing and self-reference rejection, and namespace rules;
   - [$ C-limits]: configured resource limits and capability policy;
   - [$ C-token-boundary] and [$ C-sansa]: compact-token consumption and SANSA-owned address validity;
-  - [$ C-trimtick] and [$ C-comments]: value normalization and comment classification and attachment;
+  - [$ C-prose] and [$ C-comments]: value normalization and comment classification and attachment;
   - [$ C-downstream]: separately governed schema, profile, materialization and consumer semantics.
 
   These are logical responsibilities, not mandated parser passes. Some invalid inputs are rejected directly by the grammar; matching invalid inputs require an applicable additional check. Recognition tooling classifies these checks but does not execute them.
 
   ## 5. CTS Evidence and Open Discrepancies [# cts-evidence-and-open-discrepancies]
 
-  The current bundle identifies its exact source amendments by file hashes and pins the coordinated CTS commit. Its specification baseline revision is provenance, not a claim that the baseline already contains this PR. A read-only exact-byte CTS evidence archive enables offline replay without assigning conformance ownership to this grammar. Revision [$ 0.5] retains the grammar productions and updates the evidence for the reserved [$ radix16] datatype.
+  The following observations apply only to earlier editions. The 0.7 bundle identifies its exact source amendments by file hashes and pins the coordinated CTS commit. Its specification baseline revision is provenance, not a claim that the baseline already contains this PR. A read-only exact-byte CTS evidence archive enables offline replay without assigning conformance ownership to this grammar. Revision [$ 0.5] retains the grammar productions and updates the evidence for the reserved [$ radix16] datatype.
 
-  Revision [$ 0.7] records the current source text for consumer-defined comment semantics. Core classifies and attaches comments independently of consumer vocabularies. The productions, CTS inputs and runtime observations are unchanged from [$ 0.6].
+  Revision [$ 0.7] records the then-current source text for consumer-defined comment semantics. Core classifies and attaches comments independently of consumer vocabularies. The productions, CTS inputs and runtime observations are unchanged from [$ 0.6].
 
   Revision [$ 0.6] refreshes the Value Types source pin for the adopted Core year bound. It reuses the grammar, CTS evidence and scoped runtime observations from revision [$ 0.5]. It checks every selected case in the pinned released [$ core-cts-v1-snapshot-0.5] target and the pinned experimental development [$ core-next-cts-v1-snapshot-0.1] target. Manifest exclusions remain explicit. Their expected verdicts, modes and options are preserved; no CTS files are changed by this translation.
 

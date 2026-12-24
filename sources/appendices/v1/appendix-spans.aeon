@@ -3,7 +3,7 @@ id:string = "appendix-spans-v1"
 title:string = "Appendix — Spans"
 description:string = "Source span representation and diagnostic location semantics."
 created:date = 2026-03-25
-modified:date = 2026-09-08
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -55,6 +55,10 @@ body:prose = >`
   - an astral scalar occupies four UTF-8 bytes
 
   When source text is supplied directly in a local call, that input binds the span to its source artifact implicitly. A span transported outside that source-bound call requires an origin identity under the applicable transport profile. Portable AES uses [$ origin] for this purpose.
+
+  For an expanded header, span from the opening colon through the closing brace. Each shorthand declaration starts at its own colon. Expanded fields start at their key or node opener. End a field just after its value or node closer, excluding trailing separators and trivia. Never assign a synthetic wrapper span to shorthand. Use these authored spans for [@ document:aeon-core-v1-comments-annotations#header-attachment | attachment] before any expansion or sorting.
+
+  A prose literal spans its marker through the closing backtick, including all original escapes and physical line endings. Normalisation cannot move endpoints. For example, after one BOM the source [$ :n = 3] spans bytes 3 through 8 inclusive, with end offset 9. A text-only caller may report offsets in the UTF-8 encoding of the supplied scalar sequence, identifying that artifact explicitly.
 
   ## 3. Purpose [# purpose]
 

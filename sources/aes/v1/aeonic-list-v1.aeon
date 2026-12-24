@@ -3,7 +3,7 @@ id:string = "aeonic-list-v1"
 title:string = "Aeonic List Operations v1 Working Contract"
 description:string = "Portable one-level operations on ordered AEON lists."
 created:date = 2026-12-22
-modified:date = 2026-12-22
+modified:date = 2026-12-25
 family:string = "aes"
 group:string = "Semantic Language"
 standing:string = "official"
@@ -20,7 +20,7 @@ bodyFormat:string = "and-v2"
 body:prose = >`
   &ND v2
 
-  # List Operations v1 [# list-operations]
+  # Aeonic List Operations v1 Working Contract [# list-operations]
 
   Unpublished working contract for 0.2. One ListOperations claim covers
   length, at, slice, reverse and concat without exclusions. Use the

@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-compliance"
 title:string = "AEON Core v1 Compliance Specification"
 description:string = "Conformance requirements for implementations, including required syntax support, reference legality, policy controls, and canonical rendering rules."
 created:date = 2026-03-25
-modified:date = 2026-12-21
+modified:date = 2026-12-25
 family:string = "aeon"
 group:string = "Core Specifications"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/aeon-v1-documentation/aeon-core-v1-compliance-speci
 order:number = 20
 publish:boolean = true
 keywords:list<string> = ["AEON", "AEON Core v1", "compliance", "conformance", "CTS", "normative requirements"]
-related:list<string> = ["aeon-core-v1", "aeos-v1", "aeon-v1-conformance-matrix", "aes-events-v1", "appendix-error-model-v1"]
+related:list<string> = ["aeon-core-v1", "aeos-v1", "aeon-v1-conformance-matrix", "aes-events-v1", "appendix-error-model-v1", "aeon-core-v1-structure-syntax", "aeon-core-v1-value-types", "aeon-core-v1-comments-annotations"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -35,7 +35,7 @@ body:prose = >`
   - language requirements in [@ document:aeon-core-v1 | [$ AEON-spec-v1]]
   - requirements in this compliance document
   - [$ cts.protocol.v1] runner and lane requirements in [$ cts/protocol/v1]
-  - all REQUIRED CTS suites in the published v1 lane manifests relevant to the claimed surface:
+  - all REQUIRED suites for the exact target claimed. The following earlier manifests remain evidence only for their own revisions. They do not certify the revised header or prose rules (see §16).
     - [$ cts/core/v1/core-cts.v1.snapshot-0.3.json]
     - [$ cts/aes/v1/aes-cts.v1.snapshot-0.3.json]
     - [$ cts/canonical/v1/canonical-cts.v1.json] when canonical formatting is claimed
@@ -90,14 +90,15 @@ body:prose = >`
   4. accept empty quoted property keys in document, object-member and attribute-entry bindings, while enforcing ordinary decoded-key uniqueness within each scope;
   5. reject malformed quoted-key escape sequences;
   6. preserve key/path disambiguation between dotted traversal ([$ a.b]) and quoted single-key ([$ \\["a.b"\\]]);
-  7. recognize the document header only at the start of the document;
-  8. reject a structured header ([$ aeon:header = { ... }]) that appears after any body binding.
+  7. follow the [@ document:aeon-core-v1#input-order | input and validation order] and [@ document:aeon-core-v1-structure-syntax#document-grammar | document grammar], allowing absence, one nonempty untyped wrapper or one initial sequence of shorthand fields.
+  8. Reject late roots and invalid wrappers with [$ SYNTAX_ERROR]. Reject repeated or mixed headers with [$ HEADER_CONFLICT] at the second declaration. Report duplicate decoded field names, including key and tag collisions, with [$ DUPLICATE_KEY].
+  9. Require the adjacent prose opener and apply [@ document:aeon-core-v1-value-types#trimtick-2 | prose normalisation] after escape decoding in every mode. Preserve the resulting kind independently of datatype. An established prose value MUST already satisfy the fixed-point test.
 
   ## 4. Addressing and Reference Requirements [# addressing-and-reference-requirements]
 
   Implementations MUST:
 
-  1. support canonical path identity segments for member and index;
+  1. distinguish the implicit header root [$ $.<"aeon">] from the body, support member and index segments in both, and restrict clone and pointer sources and targets to the body;
   2. support quoted member segments and quoted attribute selectors in addressing expressions;
   3. support attribute reference forms through the attribute address-space transition (for example [$ ~a.@.b]);
   4. support mixed member traversal with quoted bracket member segments after [$ .] (for example [$ ~a.\\[\\\\"b.c\\\\"\\]], [$ ~a.@.meta.\\[\\\\"x.y\\\\"\\]], [$ ~a.@.\\[\\\\"x.y\\\\"\\].z]);
@@ -119,7 +120,7 @@ body:prose = >`
 
   Implementations MUST:
 
-  1. expose [$ max_attribute_depth], [$ max_separator_depth], and [$ max_generic_depth] controls;
+  1. count corresponding header and body field values at equal depth, excluding the wrapper, and expose [$ max_attribute_depth], [$ max_separator_depth], and [$ max_generic_depth] controls;
   2. provide capability floor of at least [$ 8] for all three controls;
   3. default all three controls to lock value [$ 1];
   4. fail closed when configured limits are exceeded;
@@ -135,13 +136,13 @@ body:prose = >`
 
   1. treat [$ /* ... */] as plain comments;
   2. support slash-channel structured block forms ([$ /# #/], [$ /@ @/], [$ /? ?/], [$ /{ }/], [$ /\\[ \\]/], [$ /( )/]);
-  3. before Phase 1 parsing, ignore at most one leading UTF BOM before any comment or preamble inspection;
+  3. ignore one initial U+FEFF if present before comment or preamble inspection. Reject a second mark as invalid layout.
   4. accept [$ #!...] as a plain comment only at line 1, column 1 after any ignored leading BOM;
   5. recognize [$ //!] as a host/file-header directive only at line 1, column 1, or line 2, column 1 when line 1 is a shebang, after any ignored leading BOM;
-  6. treat [$ //! format:<id>] as processor-discovery-only metadata in that file-header slot;
+  6. apply the exact [@ document:aeon-core-v1-comments-annotations#format-discovery | discovery rule] only in that slot;
   7. keep file-header host directives out of AES, annotation-stream output, and canonical output;
   8. not activate [$ require], [$ feature], [$ profile], or [$ comment.*] directive semantics from [$ //!] comments in v1;
-  9. preserve deterministic attachment and source order when emitting annotation records.
+  9. preserve deterministic attachment and source order, including expanded wrapper targets at [$ $.<"aeon">], without synthesising a shorthand wrapper span.
 
   Each emitted record MUST identify its channel directly in [$ kind] using [$ doc], [$ annotation], [$ hint], [$ structure], [$ profile] or [$ instructions]. Both line and block forms use the same kind. The record MUST omit [$ subtype]. See [@ document:aeon-core-v1-comments-annotations | Comments and Annotations Reference] §§2 and 8.
 
@@ -153,23 +154,19 @@ body:prose = >`
 
   Core distinguishes [* declared mode] from [* effective mode]:
 
-  - [$ aeon:mode] / [$ aeon:header.mode] is the declared document mode.
-  - The effective mode is the mode selected by the processor for enforcement.
-  - A processor MAY use the declared document mode as the effective mode when no external policy is supplied.
-  - External processor/runtime policy MUST be authoritative when it supplies an effective mode.
-  - A document-declared mode MUST NOT force a processor to become stricter, looser, or custom-enabled against processor policy.
+  Collect the entire provisional header. Validate the direct [$ mode] field even under an external override. The processor MUST select the external mode if supplied, otherwise the declared mode if present, otherwise transport. Keep the declared value unchanged. Never fall back after validation fails.
 
   Effective mode resolution MUST follow this matrix:
 
-  | Declared mode | External effective mode | Result        |
-  | ---           | ---                     | ---           |
-  | absent        | absent                  | [$ transport] |
-  | [$ transport] | absent                  | [$ transport] |
-  | [$ strict]    | absent                  | [$ strict]    |
-  | [$ custom]    | absent                  | [$ custom]    |
-  | any value     | [$ transport]           | [$ transport] |
-  | any value     | [$ strict]              | [$ strict]    |
-  | any value     | [$ custom]              | [$ custom]    |
+  | Declared mode              | External effective mode | Result        |
+  | ---                        | ---                     | ---           |
+  | absent                     | absent                  | [$ transport] |
+  | [$ transport]              | absent                  | [$ transport] |
+  | [$ strict]                 | absent                  | [$ strict]    |
+  | [$ custom]                 | absent                  | [$ custom]    |
+  | any valid claim or absence | [$ transport]           | [$ transport] |
+  | any valid claim or absence | [$ strict]              | [$ strict]    |
+  | any valid claim or absence | [$ custom]              | [$ custom]    |
   |~ AEON compliance effective mode resolution
 
   In typed modes ([$ strict] and [$ custom]) implementations MUST:
@@ -186,8 +183,10 @@ body:prose = >`
 
   1. validate explicit datatype/literal compatibility independent of mode;
   2. allow untyped bindings in transport mode;
-  3. require datatype presence on non-header bindings and value-carrying attribute entries in typed modes ([$ strict] and [$ custom]);
+  3. require datatype presence on keyed assignments in both header and body, including nested bindings and value-carrying attribute entries, in typed modes ([$ strict] and [$ custom]);
   4. emit deterministic mismatch diagnostics when an explicit reserved datatype does not match the bound literal kind.
+
+  Standard shorthand declarations satisfy presence intrinsically. The wrapper is outside the binding rule. Named node delimiters establish node kind under the node rules. Anonymous elements retain their own optional annotations. Neither a container descriptor nor a field constraint supplies an omitted declaration. Preserve omissions in semantic projections and canonical output. Adding a datatype or changing a claim requires a separately authorised transformation.
 
   #### 7.1.1 Generic Parameter Semantics [# generic-parameter-semantics]
 
@@ -216,6 +215,93 @@ body:prose = >`
 
   Core conformance checks can verify the accepted descriptor and the preserved value family and payload. Checks that depend on an additional schema, profile, or convention belong to the corresponding validation target.
 
+  #### Standard header fields [# standard-fields]
+
+  After key or tag decoding, apply these rules only to exact, case-sensitive direct header names. In shorthand the grammar declares the listed descriptor even when unwritten. In the expanded form apply ordinary datatype presence rules. An omitted descriptor in transport stays absent. In both forms a written descriptor MUST be exactly the listed base name with no generic arguments or clarifiers. Reject aliases, custom substitutes and named nodes in these three positions.
+
+  | Field   | Descriptor | Required kind    | Additional Core check                           |
+  | ---     | ---        | ---              | ---                                             |
+  | version | kadot      | SeparatorLiteral | Raw ASCII dotted digit runs                     |
+  | mode    | symbol     | SymbolicLiteral  | Exact decoded transport, strict or custom       |
+  | profile | string     | StringLiteral    | At least one scalar outside Unicode White_Space |
+  |~ Direct header constraints in every mode
+
+  An incorrect standard descriptor or incompatible literal kind produces [$ DATATYPE_LITERAL_MISMATCH]. Apply the mode check below before enforcing required presence.
+
+  For [$ version], first validate separator syntax. After mode resolution check datatype presence, exact descriptor and literal family, then match the entire raw payload after the caret against the following ASCII pattern.
+
+  ~~~$ text
+  [0-9]+([.][0-9]+)*
+  ~~~$
+
+  Accept [$ ^1], [$ ^01.0] and [$ ^3.0] as identifiers. Preserve all digits and dots exactly. Do not parse numbers, decode quoted segments, compare version ranges or substitute a supported claim. [$ ^"1.0"], [$ ^1..0] and [$ ^1.] fail with [$ INVALID_VERSION]. An ordinary [$ time:kadot = ^10:00:00] still passes the Core family check. Only a well-formed claim reaches capability comparison. Report [$ UNSUPPORTED_VERSION] separately and leave severity and continuation to the consumer. Never claim validation against unsupported rules. Absence alone has no diagnostic. An incomplete scan or unparseable earlier field leaves the version undiscovered.
+
+  For [$ mode], compare the decoded symbol without trimming or folding case. The string [$ "strict"] fails the family check. The symbol [$ |STRICT|] fails the value check. Resolve the mode after checking this declaration's form and value, then enforce presence even on the declaration itself.
+
+  For [$ profile], ordinary quoted and backtick strings qualify. Reject prose, empty text and whitespace-only text. White_Space comprises U+0009–000D, 0020, 0085, 00A0, 1680, 2000–200A, 2028, 2029, 202F, 205F and 3000. Preserve accepted text exactly. Other fields, including [$ encoding], [$ schema], [$ schemas] and [$ poem], follow ordinary binding rules. None can activate a decoder, processor or schema.
+
+  #### Independent claim verification [# claim-verification]
+
+  Canonicalisation is optional. When requested, require effective validation plus independent validation of the original header and body under any declared mode with its default datatype policy. Apply the same gate by default before AEOS document schema checks. An external override cannot relax the independent check. Reuse a result when source and rules coincide. Different mode names alone do not indicate failure. With no declaration there is no second check. Preserve the artifact, policy and phase associated with each result.
+
+  On either failure canonicalisation MUST return no bytes, including no prefix. A successful empty document yields zero bytes. Inspection under external transport may succeed despite a failed strict claim. Neither inspection nor a projection alone certifies that claim.
+
+  #### Parsing and validation decisions [# validation-decisions]
+
+  Each row starts without external settings or a mode claim unless indicated. The kind column shows the relevant field or literal kind even when a subsequent check fails. A dash indicates an unreached step or no error. Output means eligibility after these Core checks. Consumer policy can further restrict use.
+
+  | Input                                                     | Mode source → effective               | Declaration       | Kind             | First stage and code                  | Original span   | Output                              |
+  | ---                                                       | ---                                   | ---               | ---              | ---                                   | ---             | ---                                 |
+  | Empty input                                               | default → transport                   | absent            | none             | —                                     | —               | Yes, empty                          |
+  | Invalid UTF-8                                             | —                                     | —                 | —                | input INVALID_UTF8                    | offending bytes | No                                  |
+  | [$ :aeon = {}]                                            | —                                     | —                 | —                | syntax SYNTAX_ERROR                   | closing brace   | No                                  |
+  | [$ m = 3, :n = 3]                                         | —                                     | —                 | —                | syntax SYNTAX_ERROR                   | late colon      | No                                  |
+  | [$ :<n>, :n = 3]                                          | —                                     | —                 | —                | structure DUPLICATE_KEY               | second name     | No                                  |
+  | [$ :n = 3]                                                | default → transport                   | omitted           | NumberLiteral    | —                                     | —               | Yes                                 |
+  | [$ :version = ^1.0]                                       | external → strict                     | intrinsic kadot   | SeparatorLiteral | —                                     | —               | Yes                                 |
+  | [$ :aeon = {version = ^1.0}]                              | default → transport                   | omitted           | SeparatorLiteral | —                                     | —               | Yes, keep omission                  |
+  | [$ :aeon = {version = ^1..0, mode:symbol = \\|strict\\|}] | declared → strict                     | omitted           | SeparatorLiteral | presence UNTYPED_VALUE_IN_STRICT_MODE | version binding | No                                  |
+  | Same input                                                | external → transport                  | omitted           | SeparatorLiteral | value INVALID_VERSION                 | [$ ^1..0]       | No                                  |
+  | [$ :version = "1.0"]                                      | default → transport                   | intrinsic kadot   | StringLiteral    | family DATATYPE_LITERAL_MISMATCH      | quoted value    | No                                  |
+  | [$ :version = ^3.0] with only 1.0 supported               | default → transport                   | intrinsic kadot   | SeparatorLiteral | capability UNSUPPORTED_VERSION        | [$ ^3.0]        | Policy decides                      |
+  | [$ :profile = " "]                                        | default → transport                   | intrinsic string  | StringLiteral    | value INVALID_PROFILE                 | quoted value    | No                                  |
+  | [$ :mode = \\|STRICT\\|]                                  | external strict supplied → unresolved | intrinsic symbol  | SymbolicLiteral  | declaration INVALID_MODE              | symbol          | No                                  |
+  | [$ :mode = \\|strict\\|, x = 1]                           | external → transport                  | x omitted         | NumberLiteral    | claim UNTYPED_VALUE_IN_STRICT_MODE    | x binding       | Inspection only, no canonical bytes |
+  | [$ :mode = \\|custom\\|, x:copy = >\` a\`]                | declared → custom                     | explicit copy     | ProseLiteral     | —                                     | —               | Yes                                 |
+  | [$ x = > \`a\`]                                           | default → transport                   | omitted           | —                | syntax SYNTAX_ERROR                   | marker          | No                                  |
+  | [$ x:string = >\`a\`]                                     | default → transport                   | explicit string   | ProseLiteral     | family DATATYPE_LITERAL_MISMATCH      | prose literal   | No                                  |
+  | Host text with a lone surrogate                           | —                                     | —                 | —                | input INVALID_UNICODE_SCALAR          | host unit       | No                                  |
+  | [$ :n=3, :aeon={x=1}]                                     | —                                     | —                 | —                | structure HEADER_CONFLICT             | second colon    | No                                  |
+  | [$ :aeon:object={n=3}]                                    | —                                     | —                 | —                | syntax SYNTAX_ERROR                   | datatype colon  | No                                  |
+  | [$ :m = ~n]                                               | default → transport                   | omitted           | CloneReference   | reference MISSING_REFERENCE_TARGET    | [$ ~n]          | No                                  |
+  | [$ :aeon = {mode = \\|custom\\|}]                         | declared → custom                     | omitted           | SymbolicLiteral  | presence UNTYPED_VALUE_IN_STRICT_MODE | mode binding    | No                                  |
+  | [$ :profile = >\`core\`]                                  | default → transport                   | intrinsic string  | ProseLiteral     | family DATATYPE_LITERAL_MISMATCH      | prose literal   | No                                  |
+  | [$ x = \` a\`]                                            | default → transport                   | omitted           | StringLiteral    | —                                     | —               | Yes, retain initial space           |
+  | [$ x = >\` a\`]                                           | default → transport                   | omitted           | ProseLiteral     | —                                     | —               | Yes, text is a                      |
+  | [$ x:trimtick = >\`a\`]                                   | external → strict                     | explicit trimtick | ProseLiteral     | policy CUSTOM_DATATYPE_NOT_ALLOWED    | type name       | No                                  |
+  | [$ x:prose = "a"]                                         | default → transport                   | explicit prose    | StringLiteral    | family DATATYPE_LITERAL_MISMATCH      | quoted value    | No                                  |
+  |~ Core decision examples under the default datatype policies
+
+  In the strict version example, writing [$ version:kadot] exposes [$ INVALID_VERSION] under strict too. Moving [$ mode] to the front changes neither result. A malformed separator such as [$ ^ 1] fails lexical validation before any version checks.
+
+  #### Declaration equivalence [# declaration-equivalence]
+
+  Compare these three transport documents independently. The first two have the same field declarations. The third satisfies the same value constraints but retains both omissions and fails typed presence under external strict or custom processing.
+
+  ~~~$ aeon
+  // Intrinsic shorthand
+  :version = ^1.0
+  :mode = |transport|
+
+  // Explicit expansion
+  :aeon = { version:kadot = ^1.0, mode:symbol = |transport| }
+
+  // Ordinary omitted declarations
+  :aeon = { version = ^1.0, mode = |transport| }
+  ~~~$
+
+  For an extension such as [$ :sku = "RN-42"], expansion preserves [$ sku = "RN-42"]. Supplying [$ :string] would invent a declaration.
+
   ### 7.2 Mode-Driven Datatype Acceptance [# mode-driven-datatype-acceptance]
 
   Under the effective mode, implementations MUST:
@@ -234,7 +320,7 @@ body:prose = >`
   2. preserve canonical node-head ordering [$ tag\\\\id\\\\@{...}:datatype];
   3. elide redundant explicit root prefixes in rendered references ([$ ~$.a] [>] [$ ~a], [$ ~>$.a] [>] [$ ~>a]);
   4. collapse quoted reference selectors to bare identifier form when the decoded segment is already a canonical bare identifier;
-  5. preserve the ordinary-string versus trimtick literal-family boundary in every canonical layout: ordinary strings use escaped double quotes, while trimticks retain the [$ >] marker and backtick delimiters, including in inline contexts;
+  5. preserve the distinct StringLiteral and ProseLiteral kinds in every canonical layout. Ordinary strings use escaped double quotes and prose retains the [$ >] marker and backtick delimiters, including in inline contexts;
   6. render nested object values as multiline canonical blocks when the enclosing canonical object or list layout is multiline, while still sorting keys lexicographically at every level.
 
   ## 8. Radix and Encoding Literal Requirements [# radix-and-encoding-literal-requirements]
@@ -271,7 +357,7 @@ body:prose = >`
   9. resume ordinary comment and grammar-boundary handling once a separator payload ends outside quoted segments;
   10. reject unterminated quoted segments and any raw payload that requires disallowed characters outside quotes;
   11. accept unparameterized [$ sep] datatypes when the bound value is a separator literal;
-  12. accept unparameterized [$ kadot] datatypes when the bound value is a separator literal, without enforcing the kadot payload shape in Core.
+  12. accept unparameterized [$ kadot] datatypes when the bound value is a separator literal, with the additional identifier check only for the direct header field [$ version] (§7.1).
 
   ## 9.1 Symbol-Literal Requirements [# symbol-literal-requirements]
 
@@ -323,7 +409,7 @@ body:prose = >`
 
   Implementations MUST:
 
-  1. accept node forms [$ <tag(...)>] and empty-node shorthand [$ <tag>];
+  1. accept node forms [$ <tag(...)>] and empty-node shorthand [$ <tag>]. Require a bare or quoted tag in named and indexed positions, including support for an empty quoted tag. A missing tag remains invalid. In named scopes use the decoded tag as the key.
   2. require the closing [$ >] for child-bearing node forms and reject [$ <tag(...)] deterministically;
   3. in strict mode, reject inline node-head datatypes outside the reserved [$ node] family; [$ :node] and [$ :node<T>] are accepted;
   4. in transport/custom modes, continue to accept non-[$ node] inline node-head datatypes as syntax, for example [$ <tag:pair("x", "y")>];
@@ -343,7 +429,7 @@ body:prose = >`
     - tuple elements
     - node children
 
-  3. reject those forms at the root and inside objects without keys;
+  3. reject anonymous heads inside objects and at the root. An initial root [$ :n = 3] is instead a header binding under §3. The same spelling after a body binding is invalid.
   4. reject nested anonymous-head recursion such as [$ :n = :n = 3];
   5. preserve canonical ordering of anonymous heads as [$ @{...}:type = value] when both are present;
   6. allow at most one attribute block in a binding head, node head, or anonymous child head;

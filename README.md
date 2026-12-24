@@ -146,11 +146,11 @@ any downstream source digest updates when adopting a new revision.
 
 ## Informative AEON ABNF
 
-[Grammar revision 0.7](resources/grammar/aeon/v1/0.7/aeon.abnf) translates the
-existing Core v1 syntax into ABNF. Its manifest maps every production to exact
-normative-source sections and catalogues extra constraints and open source/CTS
-discrepancies. Full recognition checks cover pinned released and development
-Core targets; they do not claim semantic or SUT conformance. See the
+[Draft grammar 0.8](resources/grammar/aeon/v1/0.8/aeon.abnf) translates the
+Core v1.0 header and prose changes. Its manifest pins the mapped spec inputs.
+Focused syntax tests run independently of the pending coordinated CTS target.
+[Revision 0.7](resources/grammar/aeon/v1/0.7/) retains the historical recognition
+evidence. See the
 [maintenance and validation guide](docs/aeon-abnf.md).
 
 ## Public repositories

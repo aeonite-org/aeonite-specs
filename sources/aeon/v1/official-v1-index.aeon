@@ -3,7 +3,7 @@ id:string = "aeon-v1-official-index"
 title:string = "Official v1 Index"
 description:string = "Index of canonical normative documentation for AEON v1."
 created:date = 2026-08-21
-modified:date = 2026-12-21
+modified:date = 2026-12-25
 family:string = "aeon"
 group:string = "Publication"
 standing:string = "official"
@@ -36,6 +36,8 @@ body:prose = >`
   - [@ document:aeon-core-v1-structure-syntax | [$ structure-syntax-v1]]
   - [@ document:aeon-core-v1-addressing-references | [$ addressing-references-v1]]
   - [@ document:aeon-core-v1-comments-annotations | [$ comments-annotations-v1]]
+
+  The current v1.0 header and prose revision starts at [@ document:aeon-core-v1#input-order | input order], [@ document:aeon-core-v1-structure-syntax#document-grammar | root grammar], [@ document:aeon-core-v1-compliance#validation-decisions | validation decisions] and [@ document:aeon-core-v1-value-types#prose-normalisation | prose normalisation]. Earlier CTS results are specific to their targets.
 
   ## Conformance [# conformance]
 

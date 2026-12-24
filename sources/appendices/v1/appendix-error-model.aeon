@@ -3,7 +3,7 @@ id:string = "appendix-error-model-v1"
 title:string = "Appendix — Error Model"
 description:string = "Error code shape, failure classes, and deterministic diagnostic reporting conventions."
 created:date = 2026-03-25
-modified:date = 2026-09-30
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -47,8 +47,18 @@ body:prose = >`
   | [$ UNTERMINATED_SYMBOLIC_LITERAL] | SyntaxError               | lex                      | symbolic literal crosses a raw newline or EOF before closing [$ \\|]                          |
   | [$ FINALIZE_JSON_PROFILE_SYMBOL]  | FinalizationError/Warning | JSON materialization     | symbolic literal would lose its value-kind distinction in JSON                                |
   | [$ UNTYPED_TOGGLE_LITERAL]        | ModeError                 | mode enforcement         | strict toggle literal not typed as [$ toggle]                                                 |
-  | [$ UNTYPED_VALUE_IN_STRICT_MODE]  | ModeError                 | mode enforcement         | strict-mode value lacks required typing                                                       |
+  | [$ UNTYPED_VALUE_IN_STRICT_MODE]  | ModeError                 | mode enforcement         | typed-mode assignment lacks required typing                                                   |
   |~ AEON Core policy and behavior diagnostics
+
+  ### Header and prose precedence [# header-diagnostics]
+
+  Use the [@ document:aeon-core-v1-compliance#validation-decisions | Core decision table]. Report the original half-open byte span and native path where available. A host scalar error identifies the invalid host unit when no UTF-8 artifact exists.
+
+  1. Reject malformed bytes with [$ INVALID_UTF8] at the offending sequence or invalid host text with [$ INVALID_UNICODE_SCALAR]. Routing success is independent.
+  2. Report lexical and structural errors first. Use [$ SYNTAX_ERROR] at the offending marker or token for broken prose openers, wrapper metadata, empty wrappers and late roots. Preserve specific escape errors. Use [$ HEADER_CONFLICT] at the second declaration's colon for mixed forms or repeated wrappers, and [$ DUPLICATE_KEY] on a second decoded field name or tag within a scope.
+  3. Check the direct mode descriptor and kind, then the decoded symbol. Use [$ INVALID_MODE] on an unknown symbol. Resolve mode before checking required presence, including on that field.
+  4. For each field check required presence, descriptor and family before additional value constraints. Use [$ UNTYPED_VALUE_IN_STRICT_MODE] on the untyped binding in either typed mode, [$ DATATYPE_LITERAL_MISMATCH] on a disallowed standard descriptor or incompatible literal, [$ INVALID_PROFILE] on blank profile text and [$ INVALID_VERSION] on a malformed identifier. Include delimiters in literal spans. Use [$ MISSING_REFERENCE_TARGET] on an otherwise well-formed clone or pointer inside the header.
+  5. Only a valid version reaches [$ UNSUPPORTED_VERSION] at the version literal. This capability result is subject to consumer policy. Independent declared-mode verification reports the underlying failure and its authored span with the claim phase identified.
 
   AEOS validation diagnostics use lowercase snake case:
 

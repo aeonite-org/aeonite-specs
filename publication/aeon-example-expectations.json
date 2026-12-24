@@ -3,6 +3,7 @@
   "defaultClassification": "valid-document",
   "classifications": {
     "illustrative-fragment": [
+      "aeon-v1-header-address-space#source-reference-legality:1",
       "aeon-core-v1-addressing-references#canonical-path-model:1",
       "aeon-core-v1-addressing-references#member-traversal:1",
       "aeon-core-v1-addressing-references#member-traversal:2",
@@ -101,6 +102,11 @@
       "appendix-whitespace-boundaries-v1#rejected-compact-token-splits:2"
     ],
     "independent-examples": [
+      "aeon-core-v1-comments-annotations#header-attachment:1",
+      "aeon-core-v1-compliance#declaration-equivalence:1",
+      "aeon-core-v1-structure-syntax#document-grammar:1",
+      "appendix-transport-v1#headers-as-control-surface:1",
+      "appendix-profiles-framework-v1#declaring-a-profile:1",
       "aeon-core-v1-structure-syntax#attributes:3",
       "aeon-core-v1-structure-syntax#lists:1",
       "aeon-core-v1-structure-syntax#tuples:1",

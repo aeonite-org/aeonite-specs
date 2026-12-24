@@ -3,7 +3,7 @@ id:string = "appendix-json-profile-v1"
 title:string = "Appendix — AEON JSON Profile"
 description:string = "Informative appendix describing the AEON-to-JSON interoperability profile and transformation expectations."
 created:date = 2026-03-25
-modified:date = 2026-09-30
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Profiles and Extensions"
 standing:string = "official"
@@ -32,12 +32,7 @@ body:prose = >`
 
   ## Declaration [# declaration]
 
-  ~~~$ aeon
-  aeon:header = {
-    profile = "json"
-  }
-  ~~~$
-
+  The transport declaration [$ :profile = "json"] expands to [$ :aeon = { profile:string = "json" }]. Consumers select the profile under their own policy.
 
   ## Transformation Rules [# transformation-rules]
 

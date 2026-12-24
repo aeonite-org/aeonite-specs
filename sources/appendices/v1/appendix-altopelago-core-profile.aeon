@@ -3,7 +3,7 @@ id:string = "appendix-altopelago-core-profile-v1"
 title:string = "Appendix — Core Profile v1"
 description:string = "Informative profile appendix describing the `core` profile and its minimal form-oriented behavior."
 created:date = 2026-03-25
-modified:date = 2026-09-05
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Profiles and Extensions"
 standing:string = "official"
@@ -42,18 +42,7 @@ body:prose = >`
 
   ## 2. Profile Declaration [# profile-declaration]
 
-  ~~~$ aeon
-  aeon:header = {
-    profile = "core"
-  }
-  ~~~$
-
-  Or shorthand:
-
-  ~~~$ aeon
-  aeon:profile = "core"
-  ~~~$
-
+  Write [$ :profile = "core"] in transport or include [$ profile:string = "core"] in the expanded [$ :aeon] header.
 
   ## 3. Enabled Features [# enabled-features]
 

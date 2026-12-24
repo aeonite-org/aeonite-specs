@@ -3,7 +3,7 @@ id:string = "appendix-annotation-stream-v1"
 title:string = "Appendix — Annotation Stream"
 description:string = "Structured annotation channel model and source-order emission behavior."
 created:date = 2026-03-25
-modified:date = 2026-12-21
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -50,6 +50,8 @@ body:prose = >`
 
   Indexed element preference behavior for container comments remains deterministic and CTS-enforced.
 
+  Follow [@ document:aeon-core-v1-comments-annotations#header-attachment | header attachment] on the authored source. The expanded wrapper can receive prefix and same-line trailing comments at [$ $.<"aeon">]. A comment inside its head prefers the first eligible field. Shorthand fields keep their own targets. Root attachment emits an annotation only.
+
   ## 3. Non-influence Rule [# non-influence-rule]
 
   No comment channel may alter the following properties.
@@ -75,7 +77,7 @@ body:prose = >`
 
   The earlier annotation snapshot [$ annotation-stream-cts-v1-snapshot-0.1] grouped three channels under [$ kind] equal to [$ reserved]. To migrate an archived record in that format, move its recognized [$ subtype] value into [$ kind] and remove [$ subtype]. This channel conversion preserves the form, raw text, span, logical attachment, placement metadata and source order. Records of kind [$ doc], [$ annotation] and [$ hint] already use the direct representation.
 
-  Check the target namespace separately, including for records that already use direct kinds. Earlier streams used the same path spelling for a header field and a quoted body key. For example, the header field [$ aeon:mode] now has the native path [$ $.<"aeon">.mode]. A quoted body key named [$ "aeon:mode"] keeps its body path. Use the original source or retained header provenance to distinguish them. If neither is available, report the ambiguity instead of guessing from the path string.
+  Check the target namespace separately, including for records that already use direct kinds. Earlier streams used the same path spelling for a header field and a quoted body key. For example, the header field [$ mode] now has the native path [$ $.<"aeon">.mode]. A quoted body key named [$ "aeon:mode"] keeps its body path. Use the original source or retained header provenance to distinguish them. If neither is available, report the ambiguity instead of guessing from the path string.
 
   These JSON fragments show the channel fields after migration, in the order structure, profile and instructions.
 

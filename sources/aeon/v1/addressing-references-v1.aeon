@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-addressing-references"
 title:string = "AEON v1 Addressing, SANSA Literals, and References Reference"
 description:string = "Reference for AEON canonical paths, SANSA address literal adoption, reference forms, and reference legality in AEON Core v1."
 created:date = 2026-03-25
-modified:date = 2026-11-15
+modified:date = 2026-12-25
 family:string = "aeon"
 group:string = "Core References"
 standing:string = "official"
@@ -49,10 +49,9 @@ body:prose = >`
 
   ## 1. Canonical Path Model [# canonical-path-model]
 
-  Canonical path identity in AEON v1 is the exact-path subset used for AES identity and reference targets. It uses only:
+  Select the body at [$ $] or, only for a present header, its implicit local space [$ $.<"aeon">]. The latter is an annotation target with no assignment of its own. Within either namespace use member and index segments and the existing explicit attribute transition.
 
-  - member segments
-  - index segments
+  Both [$ :profile = "core"] and [$ :aeon = { profile:string = "core" }] put the field at [$ $.<"aeon">.profile]. Extend decoded names in the ordinary way. For example, the inner element of [$ :n = \\[ :n = 3 \\]] occupies [$ $.<"aeon">.n\\[0\\]]. The body member [$ $.aeon.profile] and the single quoted member [$ $.\\["aeon:profile"\\]] remain distinct from that field and each other. Preserve every literal [$ aeon:] prefix.
 
   Examples:
 
@@ -295,7 +294,9 @@ body:prose = >`
 
   ## 6. Reference Legality [# reference-legality]
 
-  Reference legality is deterministic in Core v1.
+  Clone and pointer references may occur only in the body. Reject either in any header field, descendant or metadata, including attributes, with [$ MISSING_REFERENCE_TARGET]. A source reference cannot contain a local-space transition. For example, [$ ~>$.<"aeon">.profile] is invalid syntax. A SANSA address carried as data remains legal.
+
+  Resolve references only against actual body occurrences in original order. In [$ :n = 3, copy = ~n] the target is missing. Adding a body [$ n = 4] before [$ copy] selects that value. Adding it afterwards produces a forward reference. Apply the same restriction to pointer linking, datatype following and clone materialisation. No header presence, absence or sorting changes lookup.
 
   Invalid:
 
@@ -391,7 +392,7 @@ body:prose = >`
   - the binding that owns the node has a canonical path for the node value;
   - node child ordering is structural and reflected through bracket indices such as [$ $.page\\[0\\]];
   - object members inside node children continue normal member traversal, for example [$ $.page\\[0\\].title];
-  - node tags are not independent canonical path segments.
+  - in a named declaration the tag supplies the member key exactly once. A positional node adds no tag segment.
 
   ## 10. Minimum Conformance Reminders [# minimum-conformance-reminders]
 

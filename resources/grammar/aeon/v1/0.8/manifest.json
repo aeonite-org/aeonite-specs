@@ -1,0 +1,1061 @@
+{
+  "schema_version": 1,
+  "id": "aeon-abnf-v1-0.8",
+  "grammar_version": "0.8",
+  "language_line": "AEON Core v1",
+  "normativity": "informative",
+  "created": "2026-12-25",
+  "license": "CC-BY-4.0",
+  "dialect": [
+    "RFC 5234",
+    "RFC 7405"
+  ],
+  "input": "Unicode scalar values decoded from well-formed UTF-8",
+  "entry_rule": "aeon",
+  "spec_repository": "https://github.com/aeonite-org/aeonite-specs",
+  "spec_revision": "c1431b2bdfbe3fcadaa291ac4f9c8c6ee1c8220b",
+  "grammar_sha256": "8deef63a937429eb67793670d8f17556cc3767485a4dd2920b4b681f1743306a",
+  "sources": {
+    "core": {
+      "path": "sources/aeon/v1/AEON-spec-v1.aeon",
+      "sha256": "406336d944b723340aa2c503390592f616df8c26c9ec6341f2b0f69dfd728449",
+      "document_id": "aeon-core-v1",
+      "normativity": "normative",
+      "lifecycle": "draft"
+    },
+    "structure": {
+      "path": "sources/aeon/v1/structure-syntax-v1.aeon",
+      "sha256": "a8ee4225d4f7df992c8f496b8b5f7f03ce9e7d2ead7eaa1d21e98b395fea48f4",
+      "document_id": "aeon-core-v1-structure-syntax",
+      "normativity": "normative",
+      "lifecycle": "published"
+    },
+    "values": {
+      "path": "sources/aeon/v1/value-types-v1.aeon",
+      "sha256": "70ec942339af6820384ece0f5edb049437b9b9c9896b51fc157f98dccffc5dc2",
+      "document_id": "aeon-core-v1-value-types",
+      "normativity": "normative",
+      "lifecycle": "draft"
+    },
+    "references": {
+      "path": "sources/aeon/v1/addressing-references-v1.aeon",
+      "sha256": "eaa5ccd8c5e974b63d91a258622f65fe17af03d0cac4e25a8c31cd0e8637b230",
+      "document_id": "aeon-core-v1-addressing-references",
+      "normativity": "normative",
+      "lifecycle": "published"
+    },
+    "comments": {
+      "path": "sources/aeon/v1/comments-annotations-v1.aeon",
+      "sha256": "505928032ba93dbb86c81fb6191af7a61133a116377baae003bab59d5879d433",
+      "document_id": "aeon-core-v1-comments-annotations",
+      "normativity": "normative",
+      "lifecycle": "published"
+    },
+    "sansa": {
+      "path": "sources/sansa/v1/addressing-v1.aeon",
+      "sha256": "d651d9ada6faad0581f0afd6411221b9241712cdcb9d8f846b35af6d76b7a4eb",
+      "document_id": "sansa-v1-addressing",
+      "normativity": "normative",
+      "lifecycle": "draft"
+    },
+    "rfc5234": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5234",
+      "sections": [
+        "2",
+        "3",
+        "B.1"
+      ]
+    },
+    "rfc7405": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7405",
+      "sections": [
+        "2"
+      ]
+    },
+    "compliance": {
+      "path": "sources/aeon/v1/AEON-v1-compliance.aeon",
+      "document_id": "aeon-core-v1-compliance",
+      "normativity": "normative",
+      "lifecycle": "draft",
+      "sha256": "3ac1aaa41b7b952dd900af80dad1a87eaf55a500814ae2c04e23d09cb6216134"
+    },
+    "nodes": {
+      "path": "sources/aeon/v1/node-model-revision-candidate.aeon",
+      "document_id": "aeon-v1-node-model-revision",
+      "normativity": "normative",
+      "lifecycle": "proposal",
+      "sha256": "e297a7a44b91579d9217c02c623c1ea73eb3a303e24786095178875dcdcd8f9a"
+    },
+    "newlines": {
+      "path": "sources/aeon/v1/string-newline-convention.aeon",
+      "document_id": "aeon-v1-string-newline-convention",
+      "normativity": "normative",
+      "lifecycle": "draft",
+      "sha256": "5e4046a272f0caeec2b60cd30aeb7147ffaeb12e83b0cf9651fdc94b62800084"
+    }
+  },
+  "production_mappings": [
+    {
+      "rules": [
+        "aeon",
+        "bindings",
+        "binding",
+        "head-tail",
+        "contents",
+        "header",
+        "expanded",
+        "shorthand",
+        "field-key",
+        "id-start",
+        "id-next"
+      ],
+      "sources": [
+        "core#document-model",
+        "structure#binding-shape",
+        "structure#document-grammar",
+        "compliance#standard-fields",
+        "nodes#declarations"
+      ],
+      "note": "A header precedes an optional body. Only a bare aeon key selects the nonempty wrapper. Validate decoded names and standard fields separately.",
+      "constraints": [
+        "C-header",
+        "C-input",
+        "C-mode",
+        "C-keys",
+        "C-reference"
+      ],
+      "intentional_overacceptance": [
+        "C-header",
+        "C-input",
+        "C-mode"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "aeon": "aeon-core-v1/aeon",
+        "bindings": "aeon-core-v1/bindings",
+        "binding": "aeon-core-v1/binding",
+        "head-tail": "aeon-core-v1/head-tail",
+        "contents": "aeon-core-v1/contents",
+        "header": "aeon-core-v1/header",
+        "expanded": "aeon-core-v1/expanded",
+        "shorthand": "aeon-core-v1/shorthand",
+        "field-key": "aeon-core-v1/field-key",
+        "id-start": "aeon-core-v1/id-start",
+        "id-next": "aeon-core-v1/id-next"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "identity"
+      ],
+      "sources": [
+        "structure#structural-identities"
+      ],
+      "note": "Name spelling only; document-wide identity uniqueness is C-identity.",
+      "constraints": [
+        "C-identity"
+      ],
+      "intentional_overacceptance": [
+        "C-identity"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "identity": "aeon-core-v1/identity"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "attributes"
+      ],
+      "sources": [
+        "structure#attributes"
+      ],
+      "note": "Entries reuse full binding heads, including a structural identity; nested metadata policy is C-limits.",
+      "constraints": [
+        "C-keys",
+        "C-limits",
+        "C-mode"
+      ],
+      "intentional_overacceptance": [
+        "C-keys",
+        "C-limits",
+        "C-mode"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "attributes": "aeon-core-v1/attributes"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "type-annotation",
+        "type-descriptor",
+        "generic-args",
+        "clarifiers",
+        "clarifier-value"
+      ],
+      "sources": [
+        "structure#binding-shape",
+        "structure#datatype-clarifiers"
+      ],
+      "note": "Recursive descriptors, one clarifier list, quoted string/number arguments. Name-dependent restrictions require C-generics. Inter-token layout follows the accepted normative examples; see G-clarifier-layout.",
+      "constraints": [
+        "C-datatype",
+        "C-generics",
+        "C-limits"
+      ],
+      "intentional_overacceptance": [
+        "C-datatype",
+        "C-generics",
+        "C-limits"
+      ],
+      "discrepancies": [
+        "G-clarifier-layout"
+      ],
+      "production_ids": {
+        "type-annotation": "aeon-core-v1/type-annotation",
+        "type-descriptor": "aeon-core-v1/type-descriptor",
+        "generic-args": "aeon-core-v1/generic-args",
+        "clarifiers": "aeon-core-v1/clarifiers",
+        "clarifier-value": "aeon-core-v1/clarifier-value"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "key",
+        "identifier"
+      ],
+      "sources": [
+        "structure#supported-key-forms"
+      ],
+      "note": "ASCII bare keys; decoded quoted keys may be empty. All identifier roles remain nonempty.",
+      "constraints": [
+        "C-keys",
+        "C-unicode"
+      ],
+      "intentional_overacceptance": [
+        "C-keys",
+        "C-unicode"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "key": "aeon-core-v1/key",
+        "identifier": "aeon-core-v1/identifier"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "object",
+        "list",
+        "tuple",
+        "elements",
+        "element",
+        "anonymous-head",
+        "node"
+      ],
+      "sources": [
+        "structure#assignment-and-element-separators",
+        "structure#binding-shape",
+        "nodes#declarations"
+      ],
+      "note": "Anonymous heads only in sequence children. Required separators follow prose; optional-separator EBNF is recorded as G-element-separators.",
+      "constraints": [
+        "C-generics",
+        "C-limits",
+        "C-mode"
+      ],
+      "intentional_overacceptance": [
+        "C-generics",
+        "C-limits",
+        "C-mode"
+      ],
+      "discrepancies": [
+        "G-element-separators"
+      ],
+      "production_ids": {
+        "object": "aeon-core-v1/object",
+        "list": "aeon-core-v1/list",
+        "tuple": "aeon-core-v1/tuple",
+        "elements": "aeon-core-v1/elements",
+        "element": "aeon-core-v1/element",
+        "anonymous-head": "aeon-core-v1/anonymous-head",
+        "node": "aeon-core-v1/node"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "separator",
+        "gap",
+        "hgap",
+        "layout",
+        "newline"
+      ],
+      "sources": [
+        "structure#newline-rules",
+        "structure#top-level-and-object-bindings",
+        "comments#non-influence-rule"
+      ],
+      "note": "A separator requires comma, an external LF/CRLF, or a completed block comment containing LF. Bare CR is layout. Unordered recognition may leave a newline-bearing comment for newline-block rather than hgap.",
+      "constraints": [
+        "C-token-boundary"
+      ],
+      "intentional_overacceptance": [
+        "C-token-boundary"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "separator": "aeon-core-v1/separator",
+        "gap": "aeon-core-v1/gap",
+        "hgap": "aeon-core-v1/hgap",
+        "layout": "aeon-core-v1/layout",
+        "newline": "aeon-core-v1/newline"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "bom",
+        "shebang",
+        "format-line"
+      ],
+      "sources": [
+        "comments#host-channel",
+        "comments#format-discovery",
+        "core#input-order"
+      ],
+      "note": "Apply format-line to the entire eligible physical line independently. A nonmatch has no routing effect.",
+      "constraints": [
+        "C-header",
+        "C-input",
+        "C-mode"
+      ],
+      "intentional_overacceptance": [
+        "C-header",
+        "C-input",
+        "C-mode"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "bom": "aeon-core-v1/bom",
+        "shebang": "aeon-core-v1/shebang",
+        "format-line": "aeon-core-v1/format-line"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "value"
+      ],
+      "sources": [
+        "values#value-kind-catalog"
+      ],
+      "note": "Union of literal families. Datatype family compatibility is C-datatype; address validity is C-sansa.",
+      "constraints": [
+        "C-datatype",
+        "C-downstream",
+        "C-token-boundary"
+      ],
+      "intentional_overacceptance": [
+        "C-datatype",
+        "C-downstream",
+        "C-token-boundary"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "value": "aeon-core-v1/value"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "quoted-string",
+        "double-string",
+        "single-string",
+        "double-char",
+        "single-char",
+        "escape",
+        "unicode-escape"
+      ],
+      "sources": [
+        "values#string-2",
+        "structure#supported-key-forms"
+      ],
+      "note": "Escapes are shaped here; scalar validity, surrogate pairing and decoded identity require C-unicode.",
+      "constraints": [
+        "C-unicode"
+      ],
+      "intentional_overacceptance": [
+        "C-unicode"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "quoted-string": "aeon-core-v1/quoted-string",
+        "double-string": "aeon-core-v1/double-string",
+        "single-string": "aeon-core-v1/single-string",
+        "double-char": "aeon-core-v1/double-char",
+        "single-char": "aeon-core-v1/single-char",
+        "escape": "aeon-core-v1/escape",
+        "unicode-escape": "aeon-core-v1/unicode-escape"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "raw-string",
+        "raw-char",
+        "prose"
+      ],
+      "sources": [
+        "values#string-2",
+        "values#trimtick-2",
+        "values#prose-normalisation",
+        "newlines#trimticks"
+      ],
+      "note": "Ordinary backticks and adjacent prose openers share escape syntax. Only prose undergoes intrinsic normalisation.",
+      "constraints": [
+        "C-prose",
+        "C-unicode"
+      ],
+      "intentional_overacceptance": [
+        "C-prose",
+        "C-unicode"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "raw-string": "aeon-core-v1/raw-string",
+        "raw-char": "aeon-core-v1/raw-char",
+        "prose": "aeon-core-v1/prose"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "symbol",
+        "symbol-char"
+      ],
+      "sources": [
+        "values#symbolic-literal"
+      ],
+      "note": "Nonempty pipe-delimited payload, string-style escapes plus escaped pipe, no raw CR or LF.",
+      "constraints": [
+        "C-datatype",
+        "C-unicode"
+      ],
+      "intentional_overacceptance": [
+        "C-datatype",
+        "C-unicode"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "symbol": "aeon-core-v1/symbol",
+        "symbol-char": "aeon-core-v1/symbol-char"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "number",
+        "integer",
+        "digits",
+        "nonzero",
+        "sign",
+        "exponent"
+      ],
+      "sources": [
+        "values#number-2"
+      ],
+      "note": "Digit separators only between digits; integer mantissas have no redundant leading zero. Exponents permit leading zeroes. Numeric interpretation is not supplied by the grammar.",
+      "constraints": [
+        "C-datatype",
+        "C-limits"
+      ],
+      "intentional_overacceptance": [
+        "C-datatype",
+        "C-limits"
+      ],
+      "discrepancies": [
+        "G-number-lexicon"
+      ],
+      "production_ids": {
+        "number": "aeon-core-v1/number",
+        "integer": "aeon-core-v1/integer",
+        "digits": "aeon-core-v1/digits",
+        "nonzero": "aeon-core-v1/nonzero",
+        "sign": "aeon-core-v1/sign",
+        "exponent": "aeon-core-v1/exponent"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "infinity",
+        "nan",
+        "null",
+        "boolean",
+        "toggle"
+      ],
+      "sources": [
+        "values#infinity-2",
+        "values#nan-2",
+        "values#null-2",
+        "values#boolean-2",
+        "values#toggle-2"
+      ],
+      "note": "Case-sensitive terminals. Decoded null reason constraints require C-null.",
+      "constraints": [
+        "C-datatype",
+        "C-mode",
+        "C-null"
+      ],
+      "intentional_overacceptance": [
+        "C-datatype",
+        "C-mode",
+        "C-null"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "infinity": "aeon-core-v1/infinity",
+        "nan": "aeon-core-v1/nan",
+        "null": "aeon-core-v1/null",
+        "boolean": "aeon-core-v1/boolean",
+        "toggle": "aeon-core-v1/toggle"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "hex",
+        "radix",
+        "radix-digits",
+        "radix-digit",
+        "encoding"
+      ],
+      "sources": [
+        "values#hex-2",
+        "values#radix-2",
+        "values#encoding-2"
+      ],
+      "note": "Encoding grammar is lexical only; explicit base64 claims additionally require C-base64. Radix base meaning remains downstream.",
+      "constraints": [
+        "C-base64",
+        "C-datatype"
+      ],
+      "intentional_overacceptance": [
+        "C-base64",
+        "C-datatype"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "hex": "aeon-core-v1/hex",
+        "radix": "aeon-core-v1/radix",
+        "radix-digits": "aeon-core-v1/radix-digits",
+        "radix-digit": "aeon-core-v1/radix-digit",
+        "encoding": "aeon-core-v1/encoding"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "separator-literal",
+        "separator-char"
+      ],
+      "sources": [
+        "values#separator-literal",
+        "structure#datatype-clarifiers"
+      ],
+      "note": "Contiguous raw or quoted segments; punctuation and container boundaries require C-token-boundary.",
+      "constraints": [
+        "C-token-boundary"
+      ],
+      "intentional_overacceptance": [
+        "C-token-boundary"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "separator-literal": "aeon-core-v1/separator-literal",
+        "separator-char": "aeon-core-v1/separator-char"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "temporal",
+        "date",
+        "time",
+        "clock",
+        "fraction",
+        "offset",
+        "temporal-context"
+      ],
+      "sources": [
+        "values#date-time-datetime-wtc",
+        "values#temporal-year-range-and-future-expansion"
+      ],
+      "note": "Field widths and uppercase markers only; C-temporal covers intrinsic ranges, leap-second shape and temporal context validity. YYYY- and HH: are intentional disambiguation markers; bare YYYY and HH remain numbers.",
+      "constraints": [
+        "C-datatype",
+        "C-temporal"
+      ],
+      "intentional_overacceptance": [
+        "C-datatype",
+        "C-temporal"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "temporal": "aeon-core-v1/temporal",
+        "date": "aeon-core-v1/date",
+        "time": "aeon-core-v1/time",
+        "clock": "aeon-core-v1/clock",
+        "fraction": "aeon-core-v1/fraction",
+        "offset": "aeon-core-v1/offset",
+        "temporal-context": "aeon-core-v1/temporal-context"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "reference",
+        "ref-start",
+        "ref-segment",
+        "attribute-key",
+        "index"
+      ],
+      "sources": [
+        "references#canonical-path-model",
+        "references#key-segment-forms",
+        "references#attribute-address-space"
+      ],
+      "note": "Exact member/index/attribute subset; reference legality is C-reference. Legacy bracketed member traversal is unresolved G-reference-brackets.",
+      "constraints": [
+        "C-keys",
+        "C-limits",
+        "C-reference"
+      ],
+      "intentional_overacceptance": [
+        "C-keys",
+        "C-limits",
+        "C-reference"
+      ],
+      "discrepancies": [
+        "G-reference-brackets"
+      ],
+      "production_ids": {
+        "reference": "aeon-core-v1/reference",
+        "ref-start": "aeon-core-v1/ref-start",
+        "ref-segment": "aeon-core-v1/ref-segment",
+        "attribute-key": "aeon-core-v1/attribute-key",
+        "index": "aeon-core-v1/index"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "sansa",
+        "sansa-selector",
+        "qualifier-expression",
+        "qualifier-term",
+        "sansa-clarifiers"
+      ],
+      "sources": [
+        "values#sansa-address-literal",
+        "sansa#lexical-model",
+        "sansa#exact-selectors",
+        "sansa#non-exact-selectors",
+        "sansa#filter-selectors",
+        "sansa#qualified-address-literals"
+      ],
+      "note": "SANSA retains grammar ownership. Clarifiers follow the later prose restriction to one string/number list; conflicting sketches are G-sansa-qualifiers. C-sansa still applies.",
+      "constraints": [
+        "C-sansa",
+        "C-token-boundary"
+      ],
+      "intentional_overacceptance": [
+        "C-sansa",
+        "C-token-boundary"
+      ],
+      "discrepancies": [
+        "G-sansa-qualifiers"
+      ],
+      "production_ids": {
+        "sansa": "aeon-core-v1/sansa",
+        "sansa-selector": "aeon-core-v1/sansa-selector",
+        "qualifier-expression": "aeon-core-v1/qualifier-expression",
+        "qualifier-term": "aeon-core-v1/qualifier-term",
+        "sansa-clarifiers": "aeon-core-v1/sansa-clarifiers"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "comment",
+        "line-comment",
+        "line-char",
+        "plain-block",
+        "plain-other",
+        "plain-after",
+        "doc-block",
+        "doc-other",
+        "doc-after",
+        "annotation-block",
+        "annotation-other",
+        "annotation-after",
+        "hint-block",
+        "hint-other",
+        "hint-after",
+        "structure-block",
+        "structure-other",
+        "structure-after",
+        "profile-block",
+        "profile-other",
+        "profile-after",
+        "instructions-block",
+        "instructions-other",
+        "instructions-after",
+        "newline-block",
+        "plain-newline-block",
+        "plain-line-other",
+        "plain-line-after",
+        "doc-newline-block",
+        "doc-line-other",
+        "doc-line-after",
+        "annotation-newline-block",
+        "annotation-line-other",
+        "annotation-line-after",
+        "hint-newline-block",
+        "hint-line-other",
+        "hint-line-after",
+        "structure-newline-block",
+        "structure-line-other",
+        "structure-line-after",
+        "profile-newline-block",
+        "profile-line-other",
+        "profile-line-after",
+        "instructions-newline-block",
+        "instructions-line-other",
+        "instructions-line-after"
+      ],
+      "sources": [
+        "comments#comment-families",
+        "comments#newline-and-block-behavior"
+      ],
+      "note": "Line comments end at LF, CRLF or end of input. Block comments end at the first matching closer without nesting. newline-block is the subset with at least one physical LF, including CRLF. Those newlines retain surrounding layout/separator significance. Annotation attachment remains C-comments.",
+      "constraints": [
+        "C-comments",
+        "C-token-boundary"
+      ],
+      "intentional_overacceptance": [
+        "C-comments",
+        "C-token-boundary"
+      ],
+      "discrepancies": [],
+      "production_ids": {
+        "comment": "aeon-core-v1/comment",
+        "line-comment": "aeon-core-v1/line-comment",
+        "line-char": "aeon-core-v1/line-char",
+        "plain-block": "aeon-core-v1/plain-block",
+        "plain-other": "aeon-core-v1/plain-other",
+        "plain-after": "aeon-core-v1/plain-after",
+        "doc-block": "aeon-core-v1/doc-block",
+        "doc-other": "aeon-core-v1/doc-other",
+        "doc-after": "aeon-core-v1/doc-after",
+        "annotation-block": "aeon-core-v1/annotation-block",
+        "annotation-other": "aeon-core-v1/annotation-other",
+        "annotation-after": "aeon-core-v1/annotation-after",
+        "hint-block": "aeon-core-v1/hint-block",
+        "hint-other": "aeon-core-v1/hint-other",
+        "hint-after": "aeon-core-v1/hint-after",
+        "structure-block": "aeon-core-v1/structure-block",
+        "structure-other": "aeon-core-v1/structure-other",
+        "structure-after": "aeon-core-v1/structure-after",
+        "profile-block": "aeon-core-v1/profile-block",
+        "profile-other": "aeon-core-v1/profile-other",
+        "profile-after": "aeon-core-v1/profile-after",
+        "instructions-block": "aeon-core-v1/instructions-block",
+        "instructions-other": "aeon-core-v1/instructions-other",
+        "instructions-after": "aeon-core-v1/instructions-after",
+        "newline-block": "aeon-core-v1/newline-block",
+        "plain-newline-block": "aeon-core-v1/plain-newline-block",
+        "plain-line-other": "aeon-core-v1/plain-line-other",
+        "plain-line-after": "aeon-core-v1/plain-line-after",
+        "doc-newline-block": "aeon-core-v1/doc-newline-block",
+        "doc-line-other": "aeon-core-v1/doc-line-other",
+        "doc-line-after": "aeon-core-v1/doc-line-after",
+        "annotation-newline-block": "aeon-core-v1/annotation-newline-block",
+        "annotation-line-other": "aeon-core-v1/annotation-line-other",
+        "annotation-line-after": "aeon-core-v1/annotation-line-after",
+        "hint-newline-block": "aeon-core-v1/hint-newline-block",
+        "hint-line-other": "aeon-core-v1/hint-line-other",
+        "hint-line-after": "aeon-core-v1/hint-line-after",
+        "structure-newline-block": "aeon-core-v1/structure-newline-block",
+        "structure-line-other": "aeon-core-v1/structure-line-other",
+        "structure-line-after": "aeon-core-v1/structure-line-after",
+        "profile-newline-block": "aeon-core-v1/profile-newline-block",
+        "profile-line-other": "aeon-core-v1/profile-line-other",
+        "profile-line-after": "aeon-core-v1/profile-line-after",
+        "instructions-newline-block": "aeon-core-v1/instructions-newline-block",
+        "instructions-line-other": "aeon-core-v1/instructions-line-other",
+        "instructions-line-after": "aeon-core-v1/instructions-line-after"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    },
+    {
+      "rules": [
+        "ascii-letter",
+        "ascii-digit",
+        "hexdigit",
+        "space",
+        "tab",
+        "cr-char",
+        "lf-char",
+        "ascii-crlf",
+        "ascii-dquote"
+      ],
+      "sources": [
+        "rfc5234#B.1",
+        "rfc7405#2"
+      ],
+      "note": "Explicit ASCII core-rule equivalents avoid shared built-in rule mutation in recognizers. Quoted alphabetic keywords use RFC 7405 case-sensitive strings.",
+      "constraints": [],
+      "intentional_overacceptance": [],
+      "discrepancies": [],
+      "production_ids": {
+        "ascii-letter": "aeon-core-v1/ascii-letter",
+        "ascii-digit": "aeon-core-v1/ascii-digit",
+        "hexdigit": "aeon-core-v1/hexdigit",
+        "space": "aeon-core-v1/space",
+        "tab": "aeon-core-v1/tab",
+        "cr-char": "aeon-core-v1/cr-char",
+        "lf-char": "aeon-core-v1/lf-char",
+        "ascii-crlf": "aeon-core-v1/ascii-crlf",
+        "ascii-dquote": "aeon-core-v1/ascii-dquote"
+      },
+      "status": "informative translation; source lifecycle is inherited only as provenance"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "C-input",
+      "layer": "Input decoding",
+      "statement": "Decode well-formed UTF-8 before recognition. The grammar alphabet is Unicode scalar values; reject surrogate code points. No Unicode normalization is introduced. A single BOM is permitted only in the initial preamble slot.",
+      "sources": [
+        "values#string-2",
+        "comments#host-channel",
+        "core#input-order"
+      ]
+    },
+    {
+      "id": "C-unicode",
+      "layer": "Core validation",
+      "statement": "Validate decoded string/key/symbol escapes: braced values must be scalar values at most U+10FFFF; fixed-width high surrogates require an immediately following fixed-width low surrogate. Reject lone surrogates and braced surrogate spellings. Compare decoded keys without inventing normalization.",
+      "sources": [
+        "values#string-2",
+        "references#duplicate-identity-and-decoding"
+      ]
+    },
+    {
+      "id": "C-keys",
+      "layer": "Core validation",
+      "statement": "Check decoded keys and named tags together within each header, body, object and attribute scope. Preserve literal prefixes and empty quoted keys.",
+      "sources": [
+        "structure#supported-key-forms",
+        "structure#attributes",
+        "references#duplicate-identity-and-decoding"
+      ]
+    },
+    {
+      "id": "C-identity",
+      "layer": "Core validation",
+      "statement": "Structural identities are unique document-wide across all headed occurrences, including node heads and anonymous children; identities are metadata, not scalar values or canonical path segments.",
+      "sources": [
+        "structure#structural-identities"
+      ]
+    },
+    {
+      "id": "C-header",
+      "layer": "Core validation",
+      "statement": "Apply unparameterised standard descriptors and literal-family constraints to decoded direct fields, then check mode, dotted ASCII version syntax and nonblank profile. Support policy is separate.",
+      "sources": [
+        "structure#document-grammar",
+        "compliance#standard-fields"
+      ]
+    },
+    {
+      "id": "C-mode",
+      "layer": "Core validation",
+      "statement": "Resolve external mode, declared mode, then transport. Apply presence to both namespaces and attributes, including earlier fields. Only standard shorthand declares its descriptor intrinsically. Check declared claims independently where required.",
+      "sources": [
+        "compliance#typed-mode-requirements",
+        "compliance#standard-fields",
+        "compliance#claim-verification"
+      ]
+    },
+    {
+      "id": "C-datatype",
+      "layer": "Core validation",
+      "statement": "Validate reserved datatype/literal-family compatibility in every applicable mode; number is finite-only, symbol differs from string, and only prose is reserved for ProseLiteral. Core does not generally enforce numeric width, integer-only claims or container child schema claims.",
+      "sources": [
+        "values#binding-forms",
+        "values#value-kind-catalog"
+      ]
+    },
+    {
+      "id": "C-generics",
+      "layer": "Core validation",
+      "statement": "Enforce datatype-dependent generic admission and argument restrictions, including node<T> binding claims and node-head generic restrictions. Syntactically well-shaped descriptors do not imply that their claimed datatype permits those arguments.",
+      "sources": [
+        "structure#datatype-clarifiers",
+        "structure#node-children"
+      ]
+    },
+    {
+      "id": "C-null",
+      "layer": "Core validation",
+      "statement": "Quoted custom null reasons must decode to nonempty, non-ASCII-whitespace-only strings and must not collide with a reserved sentinel name; reserved spellings are exact.",
+      "sources": [
+        "values#null-2"
+      ]
+    },
+    {
+      "id": "C-base64",
+      "layer": "Core validation",
+      "statement": "Explicit base64 claims require decodable Base64URL: nonempty data, valid length, at most two trailing padding characters, consistent final quantum and zero unused tail bits. Opaque encoding/inline/embed claims retain their lexical contract.",
+      "sources": [
+        "values#encoding-2"
+      ]
+    },
+    {
+      "id": "C-temporal",
+      "layer": "Core validation",
+      "statement": "Validate four-digit years 0001 through 9999, calendar dates, clock fields, numeric offsets and temporal contexts. Preserve reduced precision and offset spelling. Second 60 has structural restrictions; leap-table truth, coordinate ranges and zone resolution are downstream. Reject local case variants and malformed contiguous WTC contexts rather than splitting them into comments.",
+      "sources": [
+        "values#date-time-datetime-wtc",
+        "values#temporal-year-range-and-future-expansion"
+      ]
+    },
+    {
+      "id": "C-reference",
+      "layer": "Core validation",
+      "statement": "Reject references in the header, including descendants and metadata. Resolve clone and pointer targets only in the body in authored order. Reject missing, forward and self references.",
+      "sources": [
+        "references#reference-legality",
+        "references#reference-forms"
+      ]
+    },
+    {
+      "id": "C-limits",
+      "layer": "Processor policy",
+      "statement": "Apply configured resource and capability policies, including input size, nesting, attributes, generics, clarifiers, path/key/string lengths, item counts and event counts. Resource rejection does not make an otherwise matching source grammatically invalid.",
+      "sources": [
+        "core#deterministic-policy-knobs",
+        "structure#datatype-clarifiers",
+        "structure#attributes"
+      ]
+    },
+    {
+      "id": "C-token-boundary",
+      "layer": "Core validation",
+      "statement": "Enforce compact-token boundaries and context-dependent closing delimiters. ABNF alternative order is not lexer precedence or maximal-munch policy; do not accept a partial scalar prefix followed by another token without a legal boundary. Comment markers inside symbolic, quoted and contiguous WTC payloads retain the owning token rules.",
+      "sources": [
+        "structure#newline-forbidden-in-compact-tokens",
+        "values#separator-literal",
+        "values#sansa-address-literal"
+      ]
+    },
+    {
+      "id": "C-sansa",
+      "layer": "Core validation",
+      "statement": "Validate embedded addresses against SANSA and the AEON host surface, including nonempty local-space names, qualifier restrictions, configured index bounds and compact-token consumption. The ABNF translation is not an independent authority for SANSA. No address evaluation or authorization is performed here.",
+      "sources": [
+        "values#sansa-address-literal",
+        "sansa#lexical-model",
+        "sansa#local-address-space",
+        "sansa#qualified-address-literals"
+      ]
+    },
+    {
+      "id": "C-prose",
+      "layer": "Value interpretation",
+      "statement": "Decode escapes once, then apply N to the whole prose payload. Established ProseLiteral text must already be a fixed point. Preserve ordinary string whitespace.",
+      "sources": [
+        "values#prose-normalisation",
+        "newlines#trimticks"
+      ]
+    },
+    {
+      "id": "C-comments",
+      "layer": "Comment classification and attachment",
+      "statement": "Classify and attach structured comments without changing value meaning, canonical paths or reference legality. Physical LF/CRLF inside block comments retains layout and allowed separator significance in every surrounding context. Non-newline comment payload does not create separators. Host-slot restrictions remain in effect. Core conformance is independent of consumer-defined comment vocabularies. Emitted annotation records identify each channel directly in kind and omit subtype.",
+      "sources": [
+        "comments#host-channel",
+        "comments#non-influence-rule",
+        "comments#deterministic-attachment-rules",
+        "comments#consumer-defined-comment-semantics",
+        "comments#source-order-and-emission",
+        "comments#format-discovery",
+        "comments#header-attachment"
+      ]
+    },
+    {
+      "id": "C-downstream",
+      "layer": "Downstream validation",
+      "statement": "AEOS schemas, profiles, domain claims, reference materialization, SANSA evaluation and temporal authority lookup have their own contracts. Grammar acceptance establishes none of these.",
+      "sources": [
+        "values#binding-forms",
+        "core#phase-boundaries"
+      ]
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "G-reference-brackets",
+      "sources": [
+        "references#canonical-path-model",
+        "references#key-segment-forms"
+      ],
+      "description": "The domain CTS fixture core-domain-002 uses ~obj[\"key with space\"][\"inner.dot\"]. Current normative sketches describe dot-bracket quoted member traversal and explicitly reject root-bracket members. Revision 0.1 keeps the documented subset and records this positive CTS mismatch; it does not silently adopt the legacy extension."
+    },
+    {
+      "id": "G-sansa-qualifiers",
+      "sources": [
+        "sansa#qualified-address-literals"
+      ],
+      "description": "The qualifier EBNF permits repeated argument groups and broad raw arguments; later prose forbids repeated clarifier lists and requires strings or numbers. The informative translation follows the later prose, preserves repeated parameter groups, and leaves C-sansa validation explicit. This does not revise SANSA."
+    },
+    {
+      "id": "G-clarifier-layout",
+      "sources": [
+        "structure#datatype-clarifiers",
+        "structure#newline-forbidden-in-compact-tokens"
+      ],
+      "description": "The compact-token list says no newlines in datatype clarifiers, but the same normative source explicitly allows newline layout inside sep clarifier brackets. The translation follows the concrete accepted examples and treats each argument token as compact."
+    },
+    {
+      "id": "G-element-separators",
+      "sources": [
+        "structure#lists",
+        "structure#tuples",
+        "structure#node-children"
+      ],
+      "description": "Sequence EBNF fragments make element separators optional; surrounding prose specifies comma/newline separation. This translation requires a separator. Adjacency behavior needs explicit normative reconciliation before promotion."
+    },
+    {
+      "id": "G-number-lexicon",
+      "sources": [
+        "values#number-2"
+      ],
+      "description": "The Number reference describes examples, underscores and leading-dot forms but does not provide a complete token production or explicitly state the integer leading-zero restriction. This translation uses the CTS-covered zero/nonzero integer distinction and separate exponent digit rules; normative promotion requires completing the source contract."
+    }
+  ],
+  "cts": {
+    "status": "pending",
+    "scope": "No CTS inputs, classifications or runtime evidence until the coordinated Core target is available."
+  },
+  "previous_revision": "aeon-abnf-v1-0.7",
+  "spec_inputs_status": "Draft with exact source hashes for the header and prose amendments to the recorded base."
+}

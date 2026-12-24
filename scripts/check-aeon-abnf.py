@@ -21,7 +21,10 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_BUNDLE = ROOT / "resources/grammar/aeon/v1/0.7"
+DEFAULT_BUNDLE = ROOT / "resources/grammar/aeon/v1/0.8"
+# The 0.7 manifest records the pre-amendment base. Its exact source hashes
+# first coexist in the amended tree. Preserve both the manifest and report.
+HISTORICAL_TREES = {"aeon-abnf-v1-0.7": "c1431b2bdfbe3fcadaa291ac4f9c8c6ee1c8220b"}
 PARSER_VERSION = "2.9.0"
 
 
@@ -69,7 +72,7 @@ def check_metadata(bundle, root=ROOT, historical_sources=False):
         if relative not in source_texts:
             path = within(root, relative)
             if historical_sources:
-                revision = manifest["spec_revision"]
+                revision = HISTORICAL_TREES.get(manifest["id"], manifest["spec_revision"])
                 require(re.fullmatch(r"[0-9a-f]{40}", revision), "Invalid historical source revision")
                 data = subprocess.check_output(["git", "-C", str(root), "show", f"{revision}:{relative}"])
             else:
@@ -98,7 +101,7 @@ def check_metadata(bundle, root=ROOT, historical_sources=False):
     require(len({d["id"] for d in manifest["discrepancies"]}) == len(manifest["discrepancies"]), "Duplicate discrepancy ID")
     if "archive" in manifest["cts"]:
         require(digest(within(bundle, manifest["cts"]["archive"])) == manifest["cts"]["archive_sha256"], "CTS archive digest changed")
-    if "mechanical_audit" in manifest:
+    if "mechanical_audit" in manifest or manifest["cts"].get("status") == "pending":
         constraint_ids = {item["id"] for item in manifest["constraints"]}
         discrepancy_ids = {item["id"] for item in manifest["discrepancies"]}
         for group in manifest["production_mappings"]:
@@ -106,6 +109,7 @@ def check_metadata(bundle, root=ROOT, historical_sources=False):
             require(set(group["constraints"]) <= constraint_ids, "Unknown mapped constraint")
             require(set(group["intentional_overacceptance"]) <= set(group["constraints"]), "Unmapped overacceptance")
             require(set(group["discrepancies"]) <= discrepancy_ids, "Unknown mapped discrepancy")
+    if "mechanical_audit" in manifest:
         audit = manifest["mechanical_audit"]
         require(digest(within(bundle, audit["runtime_evidence"])) == audit["runtime_evidence_sha256"], "Recorded runtime evidence drift")
     for source_id, source in manifest["sources"].items():
@@ -302,6 +306,8 @@ def main():
             print(f"{manifest['id']}: source pins and production mappings checked (recognition not run)")
             return
         require((args.cts_root is not None) != (args.cts_archive is not None), "Pass exactly one of --cts-root or --cts-archive")
+        require(read_json(args.bundle / "manifest.json")["cts"].get("status") != "pending",
+                "CTS evidence pending for this draft. Use --metadata-only or select a pinned --bundle.")
         if args.cts_archive:
             with tempfile.TemporaryDirectory() as temporary:
                 destination = Path(temporary).resolve()

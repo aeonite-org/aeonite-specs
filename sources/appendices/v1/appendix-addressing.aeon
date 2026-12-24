@@ -3,7 +3,7 @@ id:string = "appendix-addressing-v1"
 title:string = "Appendix — Addressing"
 description:string = "Detailed path addressing examples and canonical segment traversal clarifications."
 created:date = 2026-03-25
-modified:date = 2026-08-23
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -47,6 +47,8 @@ body:prose = >`
 
   - [$ a = { b = 1 }] [>] [$ $.a] and [$ ~a] resolve the object; [$ $.a.b] and [$ ~a.b] resolve [$ 1].
   - [$ "a.b" = 2] [>] [$ $.\\["a.b"\\]] and [$ ~\\["a.b"\\]] resolve [$ 2] (single quoted member key, not traversal).
+
+  For native AEON addresses, select the namespace before rendering segments. [$ $.<"aeon">.mode] is a header field. [$ $.aeon.mode] and [$ $.\\["aeon:mode"\\]] are separate body paths. Only the latter two can be source reference targets. The local-space transition creates no assignment.
 
   ## 2. Attribute Segment Rule [# attribute-segment-rule]
 
