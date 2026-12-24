@@ -53,7 +53,7 @@
     },
     "sansa": {
       "path": "sources/sansa/v1/addressing-v1.aeon",
-      "sha256": "d651d9ada6faad0581f0afd6411221b9241712cdcb9d8f846b35af6d76b7a4eb",
+      "sha256": "15806764934f57598ada6d7f8e0bf40ae5ea4cade34af3778991014c99ac472b",
       "document_id": "sansa-v1-addressing",
       "normativity": "normative",
       "lifecycle": "draft"

@@ -3,7 +3,7 @@ id:string = "aeon-gp-temporal-v1"
 title:string = "AEON GP Temporal v1"
 description:string = "Draft temporal convention for interpreting Core temporal and WTC literals with explicit reference, timescale, timezone database, calendar, clock-realization, smear-provenance, ambiguity, and conflict policy."
 created:date = 2026-05-13
-modified:date = 2026-12-17
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "General-Purpose Conventions"
 standing:string = "official"
@@ -58,7 +58,7 @@ body:prose = >`
   Documents using this convention should declare it in the header:
 
   ~~~$ aeon
-  aeon:header = {
+  :aeon = {
     conventions = [
       "aeon.gp.temporal.v1"
     ]

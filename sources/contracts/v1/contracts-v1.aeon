@@ -3,7 +3,7 @@ id:string = "aeon-v1-contracts"
 title:string = "AEON v1 Contracts Specification"
 description:string = "Contract-layer specification covering contract identifiers, artifact shapes, registry format, and the boundary between core processing, contracts, and consumer policy."
 created:date = 2026-03-25
-modified:date = 2026-11-27
+modified:date = 2026-12-25
 family:string = "contracts"
 group:string = "Contracts Overview"
 standing:string = "official"
@@ -163,7 +163,7 @@ body:prose = >`
   clarifier from [$ 2] through [$ 64]. [$ separator_chars] requires one or more string
   clarifiers. [$ encoding_name] requires exactly one string clarifier.
 
-  The GP profile artifact version [$ 1.1.0] declares generic admission through
+  The GP profile artifact version [$ 1.2.0] declares generic admission through
   [$ generic_admission]. When trusted policy selects this GP profile, apply its
   generic admission rules alongside the effective datatype policy and the
   separate clarifier rules in [$ datatype_semantics].
@@ -186,11 +186,15 @@ body:prose = >`
   symbolic value. The [$ time] argument is a datatype claim. GP rejects
   explicit clarifiers on [$ symbol] and on node heads.
 
+  Profile 1.2.0 and schema 1.1.0 add explicit [$ string] and [$ prose] family entries under the v1 contract IDs. Pin both artifacts by version and registry digest with the revised Core and AES vocabulary. The entries constrain declared labels. They supply no missing declarations and never convert text. A custom label is subject to the active datatype policy.
+
+  The profile defaults apply only under trusted selection. A header claim does not load a contract. Keep Core validation of [$ version], [$ mode] and [$ profile] and default [@ document:aeos-v1#document-validation | AEOS document checks] independent of schema lookup. The version field's dotted-digit rule leaves general [$ kadot] policy unchanged.
+
   Current GP profile artifact:
 
   ~~~$ aeon
   profile_id = "aeon.gp.profile.v1"
-  profile_version = "1.1.0"
+  profile_version = "1.2.0"
   core_id = "aeon.core.v1"
   description = "General-purpose AEON profile baseline for v1."
   mode_default = "strict"
@@ -223,6 +227,14 @@ body:prose = >`
     }
   }
   datatype_semantics = {
+    string = {
+      literal_family = "StringLiteral"
+      clarifiers = "none"
+    }
+    prose = {
+      literal_family = "ProseLiteral"
+      clarifiers = "none"
+    }
     radix = {
       literal_family = "RadixLiteral"
       clarifiers = "radix_base"
@@ -314,9 +326,9 @@ body:prose = >`
 
   Rules:
 
-  - only these canonical metadata keys are valid in v1.0.0
+  - only these canonical metadata keys are valid in this schema revision
   - unknown top-level metadata keys fail closed
-  - transitional aliases are not allowed in v1.0.0
+  - transitional aliases are not allowed in this schema revision
   - if [$ world] is omitted, AEOS treats the schema as [$ open]
   - the published [$ aeon.gp.schema.v1] artifact declares [$ world = "open"] explicitly so the GP baseline policy is visible in the artifact itself
   - [$ aeon.test.temporal.leap-aware.v1], [$ aeon.test.temporal.tz-transition.v1], and [$ aeon.test.temporal.calendar-precision.v1] are published test-only profiles with paired [$ .schema.v1] identifiers; they are conformance probes and MUST NOT be inferred as default production policy
@@ -332,7 +344,7 @@ body:prose = >`
 
   ~~~$ aeon
   schema_id = "aeon.gp.schema.v1"
-  schema_version = "1.0.0"
+  schema_version = "1.1.0"
   world = "open"
   rules = [
     { selector = "$.**%DateLiteral", constraints = { temporal_min_year = 1, temporal_max_year = 9999 } }
@@ -341,6 +353,8 @@ body:prose = >`
     { selector = "$.**%WTCDateTimeLiteral", constraints = { temporal_max_second = 59, temporal_max_fraction_digits = 9, temporal_min_year = 1, temporal_max_year = 9999, temporal_context_policy = "aeon.gp.temporal.v1" } }
   ]
   datatype_rules = {
+    string = { type = "StringLiteral" }
+    prose = { type = "ProseLiteral" }
     int = { type = "IntegerLiteral" }
     uint = { type = "IntegerLiteral", sign = "unsigned" }
     int8 = { type = "IntegerLiteral", min_value = -128, max_value = 127 }
@@ -384,7 +398,7 @@ body:prose = >`
       {
         "id": "aeon.gp.profile.v1",
         "kind": "profile",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "path": "profiles/aeon.gp.profile.v1.aeon",
         "sha256": "…",
         "status": "active"

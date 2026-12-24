@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:aeonic-operations:comparison-contract:v1:working",
-  "title": "Aeonic Operations comparison v1 working contract",
+  "$id": "urn:aeonic-operations:comparison-contract:v1:working-next-0.2",
+  "title": "Aeonic Operations comparison v1 working 0.2 contract",
   "description": "Working operation shapes owned by Aeonic Semantic Language. Proposal lifecycle; no released snapshot. Staged validation, resources and ordering laws are specified by the accompanying source.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -47,6 +47,44 @@
         "value"
       ],
       "additionalProperties": false
+    },
+    "prose": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "const": "prose"
+        },
+        "value": {
+          "$ref": "#/$defs/establishedProse"
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "establishedProse": {
+      "$ref": "#/$defs/scalarString",
+      "description": "Core N(value) = value. Empty or LF-delimited with no boundary blank lines, no whitespace-only nonempty lines and no common space or tab prefix among nonblank lines.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "not": {
+            "pattern": "\\r|^\\n|\\n(?![\\s\\S])|(?:^|\\n)[ \\t]+(?:\\n|(?![\\s\\S]))"
+          },
+          "allOf": [
+            {
+              "pattern": "(?:^|\\n)[^ \\n]"
+            },
+            {
+              "pattern": "(?:^|\\n)[^\\t\\n]"
+            }
+          ]
+        }
+      ]
     },
     "boolean": {
       "type": "object",
@@ -116,6 +154,9 @@
         },
         {
           "$ref": "#/$defs/string"
+        },
+        {
+          "$ref": "#/$defs/prose"
         },
         {
           "$ref": "#/$defs/boolean"

@@ -22,6 +22,12 @@ This repository is authoritative for:
 It does not own implementation code, official CTS ownership, website presentation, generated
 projections, or deployment configuration.
 
+## Note 2.0 draft
+
+The [2.0 draft](sources/note/v2/note-standard-v2.aeon) specifies both
+storage profiles and optional interchange for absent or nonempty headers
+and established prose. Its examples use the new version pair.
+
 ## Note 1.0
 
 The [frozen edition](sources/note/v1/note-standard-v1.aeon) covers the
@@ -49,6 +55,7 @@ sources/
   sansa/v1/
   neon/v1/
   note/v1/
+  note/v2/
   poem/v1/
   and/v1/
   and/v2/

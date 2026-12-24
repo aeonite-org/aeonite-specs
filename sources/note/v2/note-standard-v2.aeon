@@ -1,0 +1,76 @@
+schemaVersion:string = "1"
+id:string = "note-standard-v2"
+title:string = "Note 2.0 • headers and prose"
+description:string = "Format 2.0 document model, storage profiles, equality and interchange with AEON and AES."
+created:date = 2026-12-25
+modified:date = 2026-12-25
+family:string = "note"
+group:string = "Note 2.0"
+standing:string = "official"
+lifecycle:string = "draft"
+normativity:string = "normative"
+license:string = "MIT"
+path:string = "specification/note/v2/standard"
+order:number = 10
+publish:boolean = true
+keywords:list<string> = ["Note", ".note", "AEON", "prose", "AES"]
+related:list<string> = ["note-standard-v1", "note-wire-v1", "note-document-v1", "note-interchange-v1", "aeon-core-v1-value-types", "aes-events-v1", "telex-aes-v1", "film-aes-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Note 2.0 • headers and prose [# note-standard-v2]
+
+  ## Wire version and profiles [# wire-version]
+
+  Note 2.0 incorporates [@ document:note-wire-v1 | Note 1.0 wire sections 1–4] and the record roles, values, addresses and equivalence of the [@ document:note-document-v1 | document model] with the following replacements. The [@ document:note-standard-v1 | 1.0 edition] and its qualification evidence remain frozen.
+
+  At offset 8 write major 2 and minor 0 as two little-endian unsigned 16-bit integers ([$ 02 00 00 00]). Require this exact pair. Keep zero feature declarations, profile 1 (performance) and profile 2 (compact). Both use the same positional tree and deterministic base writers. Check the document after wire decoding and decompression, and before either writer emits bytes. A syntax-only read cannot certify a document.
+
+  ## Document and equality [# document-equality]
+
+  - Tag 1 has an optional header and an ordered body. An absent header uses presence byte zero. A present header uses one followed by tag 2 with at least one ordered field of tag 3. Reject a zero field count. This restriction applies only to the header. Empty documents, header-only documents and empty values remain representable.
+  - Tag 12 carries the exact ordinary string. Tag 30 carries established prose. Both store length-prefixed UTF-8, including empty text. At every depth, with or without metadata, require [@ document:aeon-core-v1-value-types#prose-normalisation | N] of the tag 30 text to equal that text. Reject failures without repair or retagging. Never apply this test to tag 12.
+  - Compare valid trees recursively by exact tag, field and list order, presence and content, including Unicode scalar sequences and wrapper metadata. Equal text under tags 12 and 30 gives unequal documents. A present empty header has no equality case. Profile, compression choices and unknown optional sections remain outside document equality.
+
+  ## Optional interchange [# interchange]
+
+  Apply the [@ document:note-interchange-v1#conversion-rules | conversion rules] with these replacements. Validate the document on every boundary, including before export. Failure produces no converted output.
+
+  1. Compile the revised AEON source. Retain an absent header or combine initial shorthand fields into the same ordered plane as the expanded [$ :aeon] object. Store field metadata in tag 7 wrappers, preserving intrinsic and explicit declarations and every omission. Never store a namespace binding. Map ordinary strings to tag 12 and constructed prose to tag 30. On export use expanded header syntax only when present, preserve literal families and require recompilation to an equal document.
+  2. Use [@ document:telex-aes-v1#format-two | Telex 2] or [@ document:film-aes-v1#format-two | Film 2], complete AES with indexed heads and the [@ document:aes-events-v1#document-example | revised document mapping]. Emit ordered header records before body records. Zero header records means absent in this projection. A body-only import creates a headerless document without proving source absence. Reject body-only export of a header. Preserve tag 12 as [$ StringLiteral] and tag 30 as [$ ProseLiteral] in both directions. Preserve the descriptor independently.
+  3. Reject an unrepresentable tree or stream, including any loss of field order, wrappers, optional declarations or raw spellings required by document equality. Require exact document equality on export and reimport and reproduction of canonical records on AES import and re-export.
+
+  ## Worked documents [# worked-documents]
+
+  The positional payloads below are hexadecimal. For these short inputs there are no four-byte matches. The performance section is the payload itself. The compact section consists of the eight-byte decoded length, one literal token equal to length minus one and the same bytes. Use the 2.0 envelope even for rejection cases.
+
+  | Input or tree                   | Positional bytes                           | Document result    |
+  | ---                             | ---                                        | ---                |
+  | Empty document                  | [$ 01 00 00]                               | Accept             |
+  | [$ x = 42]                      | [$ 01 00 01 04 01 78 00 00 00 08 02 34 32] | Accept             |
+  | [$ :x = >\`A\`]                 | [$ 01 01 02 01 03 01 78 1E 01 41 00]       | Accept             |
+  | [$ :x = "A"]                    | [$ 01 01 02 01 03 01 78 0C 01 41 00]       | Accept as distinct |
+  | Present empty header            | [$ 01 01 02 00 00]                         | Reject             |
+  | Header prose with leading space | [$ 01 01 02 01 03 01 78 1E 02 20 41 00]    | Reject             |
+  |~ Note 2.0 document checks
+
+  For the header-only prose example above, these are the complete base-writer files in performance and compact order. Both decode to the same document.
+
+  ~~~$ text
+  4E 4F 54 45 0D 0A 1A 89 02 00 00 00 01 00 00 00
+  3B 00 00 00 00 00 00 00 01 00 00 00 01 00 01 00
+  30 00 00 00 00 00 00 00 0B 00 00 00 00 00 00 00
+  01 01 02 01 03 01 78 1E 01 41 00
+  ~~~$
+
+  ~~~$ text
+  4E 4F 54 45 0D 0A 1A 89 02 00 00 00 02 00 00 00
+  44 00 00 00 00 00 00 00 01 00 00 00 01 00 01 00
+  30 00 00 00 00 00 00 00 14 00 00 00 00 00 00 00
+  0B 00 00 00 00 00 00 00 0A 01 01 02 01 03 01 78 1E 01 41 00
+  ~~~$
+
+  Generate current artifacts and fixtures for both profiles from revised sources or generators. Never relabel an old file or reinterpret a 1.0 tag under this contract. No historical reader, converter or in-place upgrade is defined.
+`

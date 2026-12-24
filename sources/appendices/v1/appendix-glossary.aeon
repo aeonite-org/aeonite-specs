@@ -200,7 +200,7 @@ body:prose = >`
 
   ## Pattern Profile [# pattern-profile]
 
-  The [* Pattern Profile] defines a deterministic DSL for validating [$ StringLiteral] values.
+  The [* Pattern Profile] defines a deterministic DSL for validating [$ StringLiteral] and [$ ProseLiteral] values.
 
   Features:
 

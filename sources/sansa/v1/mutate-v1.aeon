@@ -3,7 +3,7 @@ id:string = "sansa-v1-mutate"
 title:string = "SANSA.Mutate v1"
 description:string = "Proposal-stage boundary and conservative core model for deterministic semantic mutation intent."
 created:date = 2026-07-22
-modified:date = 2026-11-21
+modified:date = 2026-12-25
 family:string = "sansa"
 group:string = "SANSA"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/sansa/v1/proposals/mutate"
 order:number = 140
 publish:boolean = true
 keywords:list<string> = ["SANSA", "mutation", "intent", "determinism", "conflicts"]
-related:list<string> = ["sansa-v1-addressing", "sansa-v1-resolve", "sansa-v1-query", "sansa-v1-instruction", "sansa-v1-conformance", "sansa-v1-meaning-validation-integration"]
+related:list<string> = ["sansa-v1-addressing", "sansa-v1-resolve", "sansa-v1-query", "sansa-v1-instruction", "sansa-v1-conformance", "sansa-v1-meaning-validation-integration", "aeon-core-v1-value-types"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -560,6 +560,24 @@ body:prose = >`
 
   Copy, clone, rebind, reference redirection, recursive merge, structural patch,
   and implicit coercion are outside the conservative core.
+
+  ### Established prose at the AEON target [# established-prose]
+
+  Keep [$ kind] and [$ datatype] independently, including omissions. [$ kind=prose] selects the prose family with an absent, reserved or compatible custom label. The reserved [$ datatype=prose] requires prose even without a kind hint. [$ trimtick] has no reserved datatype meaning. Reject conflicting hints, including [$ datatype=string] with [$ kind=prose] and the converse.
+
+  ~~~$ json
+  {"op":"replace","target":"$.description","kind":"prose","datatype":"productDescription","value":"Hello"}
+  ~~~$
+
+  The value is established text. Require a Unicode scalar string satisfying [@ document:aeon-core-v1-value-types#prose-normalisation | N(value) = value] before apply. Empty text succeeds. A leading blank line, an extra trailing LF or common indentation fails. Never repair the value, interpret it as source or silently change its kind. For example, the following operation fails even with no kind hint.
+
+  ~~~$ json
+  {"op":"replace","target":"$.description","datatype":"prose","value":"  Hello"}
+  ~~~$
+
+  Report [$ SANSA_MUTATE_TARGET_UNSUPPORTED_VALUE] for invalid prose or conflicting family intent and leave the target unchanged. A successful check grants no authority to retype or write. A target unable to retain kind and optional declaration must reject lossless transfer. Only explicitly authorised loss may proceed with a retained warning. Apply [@ document:sansa-v1-instruction#lossless-lowering | the child check] before flattening.
+
+  Where header writes are supported, address fields through [$ $.<"aeon">]. The namespace is never a replaceable binding. Preserve header order, standard field constraints and reference isolation. Never synthesise a declaration from a kind hint or write an empty header. Validate the resulting document under the applicable Core rules before committing.
 
   ## 12. Apply And Result Contract [# apply-and-result-contract]
 

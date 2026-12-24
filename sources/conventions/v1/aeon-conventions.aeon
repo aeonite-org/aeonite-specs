@@ -3,7 +3,7 @@ id:string = "aeon-conventions-overview"
 title:string = "AEON Conventions Overview"
 description:string = "Overview of what conventions are, how they relate to core syntax, and how documents declare them."
 created:date = 2026-05-27
-modified:date = 2026-09-04
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "Convention Overview"
 standing:string = "official"
@@ -84,11 +84,10 @@ body:prose = >`
   Example:
 
   ~~~$ aeon
-  aeon:header = {
-
-    encoding = "utf-8"
-    mode = "strict"
-    conventions = [
+  :aeon = {
+    encoding:string = "utf-8"
+    mode:symbol = |strict|
+    conventions:list<string> = [
       "aeon.gp.document.v1"
       "aeon.gp.context.v1"
       "aeon.gp.collection.v1"
@@ -101,12 +100,12 @@ body:prose = >`
   }
   ~~~$
 
-  This declaration informs consumers which interpretation rules may apply.
+  The conventions identify interpretation rules a consumer may apply. The extension [$ encoding] cannot switch the UTF-8 decoder.
 
   ### Single Convention [# single-convention]
 
   ~~~$ aeon
-  aeon:header = {
+  :aeon = {
     convention = "aeon.gp.document.v1"
   }
   ~~~$
@@ -114,7 +113,7 @@ body:prose = >`
   ### Multiple Conventions [# multiple-conventions]
 
   ~~~$ aeon
-  aeon:header = {
+  :aeon = {
     conventions = [
       "aeon.gp.document.v1"
       "aeon.gp.measurement.v1"
@@ -241,7 +240,7 @@ body:prose = >`
   Example:
 
   ~~~$ aeon
-  aeon:header = {
+  :aeon = {
     conventions = [
       "aeon.gp.document.v1"
       "aeon.gp.context.v1"

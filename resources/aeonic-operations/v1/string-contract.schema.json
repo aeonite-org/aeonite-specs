@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:aeonic-operations:string-contract:v1:working-next-0.2",
-  "title": "String operations v1 working 0.2 request and result",
+  "$id": "urn:aeonic-operations:string-contract:v1:working-next-0.3",
+  "title": "String operations v1 working 0.3 request and result",
   "$ref": "#/$defs/request",
   "$defs": {
     "scalarString": {
@@ -23,6 +23,54 @@
         "value"
       ],
       "additionalProperties": false
+    },
+    "prose": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "const": "prose"
+        },
+        "value": {
+          "$ref": "#/$defs/establishedProse"
+        }
+      },
+      "required": [
+        "category",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "establishedProse": {
+      "$ref": "#/$defs/scalarString",
+      "description": "Core N(value) = value. Empty or LF-delimited with no boundary blank lines, no whitespace-only nonempty lines and no common space or tab prefix among nonblank lines.",
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "not": {
+            "pattern": "\\r|^\\n|\\n(?![\\s\\S])|(?:^|\\n)[ \\t]+(?:\\n|(?![\\s\\S]))"
+          },
+          "allOf": [
+            {
+              "pattern": "(?:^|\\n)[^ \\n]"
+            },
+            {
+              "pattern": "(?:^|\\n)[^\\t\\n]"
+            }
+          ]
+        }
+      ]
+    },
+    "textOperand": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/string"
+        },
+        {
+          "$ref": "#/$defs/prose"
+        }
+      ]
     },
     "boolean": {
       "type": "object",
@@ -254,7 +302,7 @@
               "type": "array",
               "minItems": 2,
               "items": {
-                "$ref": "#/$defs/string"
+                "$ref": "#/$defs/textOperand"
               }
             }
           },
@@ -292,7 +340,7 @@
               "maxItems": 1,
               "prefixItems": [
                 {
-                  "$ref": "#/$defs/string"
+                  "$ref": "#/$defs/textOperand"
                 }
               ],
               "items": false
@@ -332,7 +380,7 @@
               "maxItems": 2,
               "prefixItems": [
                 {
-                  "$ref": "#/$defs/string"
+                  "$ref": "#/$defs/textOperand"
                 },
                 {
                   "$ref": "#/$defs/index"
@@ -375,7 +423,7 @@
               "maxItems": 3,
               "prefixItems": [
                 {
-                  "$ref": "#/$defs/string"
+                  "$ref": "#/$defs/textOperand"
                 },
                 {
                   "$ref": "#/$defs/index"
@@ -421,10 +469,10 @@
               "maxItems": 2,
               "prefixItems": [
                 {
-                  "$ref": "#/$defs/string"
+                  "$ref": "#/$defs/textOperand"
                 },
                 {
-                  "$ref": "#/$defs/string"
+                  "$ref": "#/$defs/textOperand"
                 }
               ],
               "items": false
@@ -464,7 +512,7 @@
               "maxItems": 1,
               "prefixItems": [
                 {
-                  "$ref": "#/$defs/string"
+                  "$ref": "#/$defs/textOperand"
                 }
               ],
               "items": false

@@ -3,7 +3,7 @@ id:string = "sansa-v1-instruction"
 title:string = "SANSA Instruction v1"
 description:string = "Proposal-stage human-authored instruction surface combining SANSA Addressing, Query, and Mutate vocabulary."
 created:date = 2026-07-26
-modified:date = 2026-11-21
+modified:date = 2026-12-25
 family:string = "sansa"
 group:string = "SANSA"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/sansa/v1/proposals/instruction"
 order:number = 150
 publish:boolean = true
 keywords:list<string> = ["SANSA", "instruction", "query", "mutation", "human-authored"]
-related:list<string> = ["sansa-v1-addressing", "sansa-v1-resolve", "sansa-v1-query", "sansa-v1-mutate", "aeonic-semantic-language-v1"]
+related:list<string> = ["sansa-v1-addressing", "sansa-v1-resolve", "sansa-v1-query", "sansa-v1-mutate", "aeonic-semantic-language-v1", "aeon-core-v1-value-types"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -206,31 +206,25 @@ body:prose = >`
   datatype annotation. It is a readability delimiter between datatype intent and
   the value payload; it is not a general instruction separator.
 
-  Container value literals may contain nested Instruction values, so their parsed
-  AST and canonical source can retain nested datatype annotations. The
-  conservative structured Mutate operation, however, carries the plain container
-  payload plus top-level value intent only. Per-child datatype intent for newly
-  created nested bindings is outside this conservative slice unless expressed as
-  separate exact operations or by a later structured value-intent model.
-  Nested datatype intent should still be checked for compatibility with the nested
-  literal representation before lowering. Compatible nested datatype intent should
-  surface a non-fatal diagnostic when it is flattened during conservative
-  lowering; incompatible nested datatype intent should be rejected rather than
-  silently dropped. Nested non-plain literal representation families, such as
-  temporal literals, references, SANSA address literals, tuples, nodes,
-  separators, symbols, radix, encoding, null, NaN, Infinity, and toggle literals,
-  should also surface a
-  non-fatal diagnostic when their representation family is flattened without an
-  explicit datatype annotation.
-  Target-surface validation then evaluates the conservative flattened plan; it
-  does not treat nested datatype annotations as executable per-child binding
-  metadata unless a later structured value-intent model defines that behavior.
-  For example, nested [$ :tuple, (...)] intent inside an object is visible in the
-  Instruction parse tree and should warn during lowering, but the conservative
-  Mutate operation carries a list-shaped nested value. Likewise, nested custom
-  qualifier intent such as [$ :relationship<sibling>\\["brother"\\], "Bob"] warns and
-  lowers to the plain scalar payload unless expressed as a separate exact
-  operation or a future structured value-intent form.
+  ### Prose and lossless lowering [# lossless-lowering]
+
+  When reading an AEON prose literal, decode escapes and apply [@ document:aeon-core-v1-value-types#prose-normalisation | Core construction] once. Carry [$ kind=prose] independently of the datatype. Quoted strings and ordinary backticks carry [$ kind=string]. Preserve omitted annotations, including on nested values.
+
+  ~~~$ sansa
+  create $.article.content with { introduction = >\`  Hello\` }
+  ~~~$
+
+  The parsed child has prose kind, established text [$ Hello] and no declaration. A plain object containing only a host string would lose that kind. The conservative structured operation has only top-level value hints.
+
+  Before flattening any container, validate compatibility of every declaration with its literal. Reject conflicts even when loss is authorised. For lossless lowering, check that the plan can preserve each kind and each complete declaration or omission recursively. On failure identify the affected child (here [$ value.introduction]), issue a lowering error, produce no executable plan for the operation and leave the target unchanged. Apply this rule to tuples, symbols, custom declarations and other families too. A plain untyped string that survives unchanged passes.
+
+  Only explicit caller authorisation for the specific loss permits flattening with a retained warning identifying the child and lost intent. This choice concerns representation only and grants no write authority. Apply all remaining target, policy and schema checks. Never split the operation automatically. If the parent already exists the author can instead issue one direct child operation.
+
+  ~~~$ sansa
+  create $.article.content.introduction with >\`Hello\`
+  ~~~$
+
+  This lowers to [$ kind=prose] with no datatype and is subject to [@ document:sansa-v1-mutate#established-prose | target validation]. No recursive structured payload extension is required.
 
   ### 4.1 Type-First Rationale [# type-first-rationale]
 
@@ -274,6 +268,7 @@ body:prose = >`
   create count with 10
   create state with yes
   create stage with |in review|
+  create introduction with >\`Hello\`
   create selector with $.inventory.items.*
   create "display name" with "Adapter"
   create $.inventory.@.selector with :sansa, $.inventory.items.*
@@ -839,6 +834,7 @@ body:prose = >`
 
   Instruction lowering diagnostics include:
 
+  - loss of representation kind or datatype presence at a child of a proposed value without explicit authorisation;
   - candidate selector produced a Resolve diagnostic;
   - candidate selector produced no candidates where the consumer requires at
     least one;
@@ -1049,10 +1045,10 @@ body:prose = >`
   | [$ create $.inventory.pair with :tuple, ("sku", 7)] against a JSON target                                                                 | target surface rejects tuple datatype intent                                                                        |
   | [$ create $.inventory.badge with :node, <badge("new", 3)>] against a JSON target                                                          | target surface rejects node datatype intent                                                                         |
   | [$ create $.inventory.copy with :number, ~target] against a JSON target                                                                   | target surface rejects reference-family payload                                                                     |
-  | [$ create $.inventory.nestedPair with :object, { pair = :tuple, ("sku", 7) }] against a JSON target                                       | lowering warns that nested tuple intent was flattened; target surface sees a plain nested list                      |
-  | [$ create $.inventory.payload with :object, { "bad.key" = :node, <badge("new")> }] against a JSON target                                  | target surface reports quoted nested value path [$ value\\["bad.key"\\]]                                            |
-  | [$ create $.inventory.payload with :object, { "quote\\\\"key" = :node, <badge("new")> }] against a JSON target                            | target surface escapes the decoded quoted field name in the nested value path [$ value\\["quote\\\\"key"\\]]        |
-  | [$ create $.inventory.nestedRelationship with :object, { sibling = :relationship<sibling>\\["brother"\\], "Bob" }] against an AEON target | lowering warns that nested custom datatype intent was flattened; target surface sees a plain nested string          |
+  | [$ create $.inventory.nestedPair with :object, { pair = :tuple, ("sku", 7) }] against a JSON target                                       | lossless lowering fails at [$ value.pair] before flattening tuple intent                                            |
+  | [$ create $.inventory.payload with :object, { "bad.key" = :node, <badge("new")> }] against a JSON target                                  | lossless lowering reports quoted nested value path [$ value\\["bad.key"\\]]                                         |
+  | [$ create $.inventory.payload with :object, { "quote\\\\"key" = :node, <badge("new")> }] against a JSON target                            | lossless lowering escapes the decoded quoted field name in the nested value path [$ value\\["quote\\\\"key"\\]]     |
+  | [$ create $.inventory.nestedRelationship with :object, { sibling = :relationship<sibling>\\["brother"\\], "Bob" }] against an AEON target | lossless lowering fails at [$ value.sibling] before losing the custom descriptor                                    |
   |~ Negative SANSA target-surface seeds
 
   ### 13.4 Negative Lowering Seeds [# negative-lowering-seeds]

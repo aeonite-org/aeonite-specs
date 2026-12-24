@@ -1,9 +1,9 @@
 schemaVersion:string = "1"
 id:string = "telex-aes-v1"
 title:string = "telex.aes v1"
-description:string = "v1 textual interchange encoding for portable AES event streams."
+description:string = "Includes the format 2 draft for established prose. v1 textual interchange encoding for portable AES event streams."
 created:date = 2026-09-05
-modified:date = 2026-12-20
+modified:date = 2026-12-25
 family:string = "aes"
 group:string = "Encodings"
 standing:string = "official"
@@ -25,12 +25,37 @@ body:prose = >`
   Scope: textual framing, escaping, canonical encoding, and decoding of
   portable AES event streams.
   
-  Format version: [$ 1]
+  Published format version: [$ 1]. Draft format version: [@ #format-two | 2].
   
   File suffix: [$ .telex.aes]
   
   Portable event contract: [@ document:aes-events-v1 | [$ aes.events.v1]]
   
+  ## Format 2 binding (draft) [# format-two]
+
+  The numbered sections below specify format 1. Format 2 inherits their framing, order, limits, canonicality and diagnostics except for the changes here. Version 1 retains its pre-prose vocabulary and existing conformance claims. Reject an unsupported preamble without fallback. Version 2 requires separate reader and writer qualification.
+
+  The first line is exactly [$ telex.aes=2] with the ordinary line terminator. Encode [$ kind=ProseLiteral] with one required [$ value] line. Use §4.4 escapes once. An empty [$ value=] is present. A syntax reader can retain arbitrary kind text, but a semantic reader rejects an unknown kind with [$ AES_UNKNOWN_KIND], including prose under version 1. A version 1 writer cannot encode prose.
+
+  ~~~$ text
+  telex.aes=2
+  projection=aeon.document.v1
+
+  header=$.intro
+  kind=ProseLiteral
+  value=Hello\\nworld
+
+  path=$.message
+  kind=StringLiteral
+  value=hello
+  ~~~$
+
+  Under the separately pinned tagged-node model, include [$ tag] immediately after [$ kind] in canonical field order for [$ NodeLiteral]. Preserve a present empty tag where admitted. Do not mix this model with indexed [$ NodeHead] records.
+
+  The preamble statically binds the [@ document:aes-events-v1#prose-values | 2026-12-25 AES vocabulary] including prose at the exact revision pinned in [@ document:aes-compatibility-v1#carrier-vocabulary | AES compatibility]. Establish the node model and, for [$ aeon.document.v1], the exact header mapping independently. The revised mapping carries ordered plane-relative header records before body records, with no root or empty marker. Neither a projection declaration nor support for prose establishes that mapping.
+
+  Preserve descriptor presence independently of kind, including absent and custom declarations. After physical decoding validate established prose in both planes, including partial streams. Reject prose that fails [$ N(value) = value] with [$ AES_INVALID_VALUE] without trimming, decoding AEON escapes, retagging or emitting a converted stream. Apply the same checks before encoding. An opaque relay can retain bounded bytes without claiming semantic support.
+
   ## 1. Purpose [# 1-purpose]
   
   [$ telex.aes] is the textual interchange encoding for an ordered Assignment

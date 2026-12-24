@@ -3,7 +3,7 @@ id:string = "aeonic-semantic-language-v1"
 title:string = "Aeonic Semantic Language"
 description:string = "Architectural proposal for deterministic value behavior shared across AES consumers, including equality, comparison, ordering, conversion, measurement, and future arithmetic."
 created:date = 2026-07-21
-modified:date = 2026-11-21
+modified:date = 2026-12-25
 family:string = "aes"
 group:string = "Semantic Language"
 standing:string = "official"
@@ -400,7 +400,7 @@ body:prose = >`
   | AEON family or label                                                                 | Semantic basis                                                  | Minimum shared behavior                                                                                                                                                          | Profile or consumer surface                                                                                                                                                                                                                          |
   | <--                                                                                  | <--                                                             | <--                                                                                                                                                                              | <--                                                                                                                                                                                                                                                  |
   | [$ string]                                                                           | string                                                          | exact decoded string equality; string ordering only through active string profile                                                                                                | locale collation, natural sort, normalization, case mapping                                                                                                                                                                                          |
-  | [$ trimtick], [$ prose]                                                              | string plus formatting convention                               | string value after trimtick normalization                                                                                                                                        | prose format semantics such as Markdown belong to conventions or applications                                                                                                                                                                        |
+  | [$ prose]                                                                            | established text                                                | [$ ProseLiteral] after intrinsic normalisation                                                                                                                                   | retain its kind independently of the optional datatype                                                                                                                                                                                               |
   | [$ number], [$ n]                                                                    | numeric                                                         | finite numeric equality and ordering                                                                                                                                             | precision, decimal policy, arithmetic                                                                                                                                                                                                                |
   | [$ int], [$ int8], [$ int16], [$ int32], [$ int64]                                   | numeric plus integer/profile constraints                        | inherit finite numeric comparison after compatibility is established                                                                                                             | integer-only validation, width, signed range, overflow policy                                                                                                                                                                                        |
   | [$ uint], [$ uint8], [$ uint16], [$ uint32], [$ uint64]                              | numeric plus unsigned/profile constraints                       | inherit finite numeric comparison after compatibility is established                                                                                                             | integer-only validation, unsigned range, width, overflow policy                                                                                                                                                                                      |
@@ -901,7 +901,7 @@ body:prose = >`
   - positive infinity;
   - negative infinity;
   - NaN;
-  - string;
+  - string (ordinary and prose representations);
   - symbol;
   - Boolean;
   - toggle;
@@ -929,6 +929,12 @@ body:prose = >`
 
   Finite numbers, infinities, strings, symbols, Booleans, toggles, temporal values, lexical structured scalars, SANSA address literals, container values, and legal reference forms are concrete values for [$ isValue(...)] purposes.
 
+  ### Text values and representation [# text-values]
+
+  [$ StringLiteral] and [$ ProseLiteral] share the string domain for equality, ordering and text operations below. Check [@ document:aes-events-v1#prose-values | established prose] first. Compare the resulting scalar sequences under the same active string profile, irrespective of declaration, including a permitted custom label. Equality, membership and recursive structural equality use exact established text. Do not compare canonical source, apply another normalisation pass or include symbols in this domain. Equal text does not imply identical records, stored documents or integrity inputs.
+
+  Computing text yields an ordinary [$ string] ([$ StringLiteral] in AES), even with prose-only inputs or a result that could be prose. Preserve the computed text exactly without inheriting a datatype. Predicates and measurements keep their usual result categories. Selecting an existing value preserves its complete descriptor. Check destination constraints separately. A prose destination requires explicit construction when the result is a string.
+
   ### 7.2 Equality [# equality]
 
   The minimum equality surface is:
@@ -938,7 +944,7 @@ body:prose = >`
   | finite number and finite number   | allowed                  | Numeric value equality.                                                                                                    |
   | infinity and finite number        | allowed                  | Positive and negative infinity are not equal to finite numeric values.                                                     |
   | infinity and infinity             | allowed                  | Positive infinity equals positive infinity; negative infinity equals negative infinity; opposite infinities are not equal. |
-  | string and string                 | allowed                  | Exact decoded string equality under the active string equality profile.                                                    |
+  | string and string                 | allowed                  | Exact established scalar equality across ordinary strings and prose.                                                       |
   | symbol and symbol                 | allowed                  | Exact decoded symbol-payload identity.                                                                                     |
   | symbol and string                 | error                    | No implicit conversion between symbolic and textual values.                                                                |
   | Boolean and Boolean               | allowed                  | [$ true] equals [$ true]; [$ false] equals [$ false].                                                                      |
@@ -1316,7 +1322,7 @@ body:prose = >`
 
   Status: proposal-stage working contract, added 2026-11-09. This section defines a new profile family and typed comparison boundary. It does not redefine the legacy aeon.value profiles, release a snapshot, or promote this document's lifecycle.
 
-  The first working surface supports finite numbers, strings, Booleans and symbols. Equality returns the symbols |equal| or |notEqual|; ordering returns |less|, |equal| or |greater|. Boolean false precedes true without numeric coercion. Ordinary strings and default symbols compare decoded Unicode scalar sequences without normalization; symbols and strings remain distinct domains. Declared symbol ordering is a separately selectable capability. Failed or unavailable operations return one diagnostic and no value. Arithmetic, sorting, locale-sensitive collation and temporal operations remain outside this surface.
+  Comparison working revision 0.2 supports finite numbers, ordinary strings, prose, Booleans and symbols. Equality returns the symbols |equal| or |notEqual|; ordering returns |less|, |equal| or |greater|. Boolean false precedes true without numeric coercion. Text values and default symbols compare decoded Unicode scalar sequences without normalization; symbols and strings remain distinct domains. Declared symbol ordering is a separately selectable capability. Failed or unavailable operations return one diagnostic and no value. Arithmetic, sorting, locale-sensitive collation and temporal operations remain outside this surface.
 
   The operation request/result schema is the repository resource [@ ../assets/aeonic-operations/v1/comparison-contract.schema.json | comparison v1 working schema]. The associated mutable conformance target is aeonic-operations-cts.v1.next.json in aeonite-cts. Its CTS input/output binding is owned by that repository. Logical request text uses strict JSON: duplicate member names and non-JSON constants are rejected; admission byte/depth guards precede decoding failures. Reusable context, operation policy, profile selections and declaration objects reject unknown configuration fields. Operation results are also closed. Diagnostics may include an optional human-readable message.
 
@@ -1472,9 +1478,9 @@ body:prose = >`
   Every successful result has exactly [$ outcome], [$ value], and [$ metadata] at the operation-result level. [$ outcome] is [$ "value"]; [$ value] is a typed symbol from the selected primitive's vocabulary. [$ metadata.effectivePolicy] contains:
 
   - [$ profile]: the resolved outer profile identifier.
-  - [$ domain]: the admitted operand category shared by both operands.
+  - [$ domain]: the shared comparison domain. Report [$ string] for all ordinary and prose pairings, including prose with prose.
   - [$ comparison]: [$ "exact-numeric"], [$ "boolean"], [$ "string-profile"], or [$ "declared-order"], as applicable.
-  - [$ strings]: the resolved ordinary-string selection.
+  - [$ strings]: the resolved string selection for both textual kinds.
   - [$ symbols]: the resolved symbol selection, independently from [$ strings].
 
   For string-profile symbols, metadata contains their profile identifier. For declared-order symbols, metadata contains [$ mode: "declared-order"], the semantic profile identifier [$ aeonic.operations.symbol.declared-order.v1], and the complete resolved typed-symbol [$ order]. If selected by reference, it also includes [$ reference: {"id": "...", "version": "..."}]. Thus an inline order can be reproduced and a named order can be audited without access to the caller's original registry. Complete selected-order metadata was agreed on 2026-11-09. An identifier or hash alone cannot replace the resolved order; sharing immutable objects internally is permitted.
@@ -1496,7 +1502,7 @@ body:prose = >`
 
   ### 14.7 Operand grammar and deferred families [# operations-comparison-11]
 
-  The four admitted descriptors have exactly [$ category] and [$ value]. [$ finiteNumber.value] is a nonempty ASCII numerical string matching:
+  The five admitted descriptors have exactly [$ category] and [$ value]. [$ finiteNumber.value] is a nonempty ASCII numerical string matching:
 
   ~~~$ text
   ^[+-]?(?:(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$
@@ -1504,7 +1510,9 @@ body:prose = >`
 
   Require a full-string match; a regex engine's allowance for matching just before a final newline must not admit trailing whitespace. This accepts integer, decimal, exponent, leading-dot, and signed-zero forms already supported by the existing exact comparator. It excludes surrounding whitespace, underscores, trailing decimal points, redundant integer leading zeroes, NaN, and infinity. A source adapter handles AEON lexical normalization before this logical boundary; normalized exact text is not obtained through a host float. Exponents are compared exactly without expanding a huge power of ten into a dense number. A resource limit is reported separately from invalid text.
 
-  [$ string.value] and [$ symbol.value] are decoded sequences of Unicode scalar values: reject unpaired UTF-16 surrogate code units or equivalent invalid Unicode representations. Strings may be empty; symbolic payloads must be nonempty. No whitespace trimming, case folding, or Unicode normalization occurs at this boundary. [$ boolean.value] is a JSON Boolean; strings such as [$ "false"] and numbers such as [$ 0] are not Boolean descriptors.
+  [$ string.value], [$ prose.value] and [$ symbol.value] are decoded sequences of Unicode scalar values: reject unpaired UTF-16 surrogate code units or equivalent invalid Unicode representations. Strings may be empty; symbolic payloads must be nonempty. No whitespace trimming, case folding, or Unicode normalization occurs at this boundary. [$ boolean.value] is a JSON Boolean; strings such as [$ "false"] and numbers such as [$ 0] are not Boolean descriptors.
+
+  A closed [$ {"category":"prose","value":"Hello"}] descriptor compares equal to [$ {"category":"string","value":"Hello"}]. During stage 4 apply the string scalar limits to both and require [$ N(value) = value] for prose. Invalid prose gives [$ invalid_operand] before stage 5, even against an incompatible domain. Apply the same ordering, policy resolution and resource accounting to all four textual pairings. Descriptor equality remains separate.
 
   For negative domain-support fixtures, recognize the existing logical category tags [$ positiveInfinity], [$ negativeInfinity], [$ nan], [$ explicitNull], [$ explicitAbsence], [$ toggle], [$ hex], [$ radix], [$ encoding], [$ separator], [$ sansaAddress], [$ referenceForm], [$ temporal], and [$ container] as deferred families. At stage 4 their descriptors require a nonempty recognized [$ category] and an object shape; family-specific payload fields remain opaque. Stage 5 reports [$ unsupported_domain] without parsing or claiming validity of their deferred lexical/structural payloads. This validates a family-tagged transport descriptor, not a claim that arbitrary opaque payload bytes are valid AEON. Tests of their actual value semantics remain outside this surface. An unknown/misspelled category or non-object descriptor is [$ invalid_operand]. This roster defines the first working support boundary.
 
@@ -1517,7 +1525,7 @@ body:prose = >`
   3. **Policy shape:** inspect [$ context], then [$ policy]; within either use [$ profile], [$ strings], [$ symbols], [$ declarations] in that order where allowed. Check object field names before their contents, array entries by index, and declaration fields as [$ id], [$ version], [$ order] (or [$ reference.id], [$ reference.version] for references). Reject duplicate declaration identities/symbols at their first repeated entry. Unknown keys are inspected in Unicode-scalar order, not host-map iteration order. All supplied shapes and inline/registry order definitions must be valid, including definitions later overridden. Shape/local-definition errors produce [$ invalid_policy].
   4. **Effective policy resolution, still stage 3:** apply the precedence in this working comparison contract, then resolve the selected outer profile, ordinary-string profile, and symbol profile/declaration, in that order. Validate the selected definitions in the same order. Availability checks concern effective selections only: a well-formed but unavailable context profile superseded by an operation override is not resolved merely to generate an error. Definitions are supplied data, not executable callbacks or implicit external lookups.
   5. **Operands, stage 4:** validate the left descriptor completely before the right; within a descriptor check [$ category], field names, payload type, then payload content. Apply the deferred-family boundary in this working comparison contract.
-  6. **Domains, stage 5:** check left domain support, then right, then pair compatibility. All four admitted families remain separate domains; no symbol/string or Boolean/number equivalence is inferred.
+  6. **Domains, stage 5:** check left domain support, then right, then pair compatibility. String and prose share a domain. The other three domains are distinct. Never infer symbol/string or Boolean/number equivalence.
   7. **Membership, stage 6:** if declared ordering applies, look up the left payload, then the right payload. Missing membership is [$ undeclared_symbol] even for an equality request over two matching undeclared payloads.
   8. **Execution, stage 7:** perform the selected comparison and construct the typed-symbol result and complete effective-policy metadata.
 

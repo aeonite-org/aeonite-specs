@@ -3,17 +3,17 @@
     {
       "id": "aeon.gp.profile.v1",
       "kind": "profile",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "path": "profiles/aeon.gp.profile.v1.aeon",
-      "sha256": "85cdce9e20ff7407431825c51ea18b1013a738f0d2b60d72760a85a6910f438d",
+      "sha256": "ebe5cc7e30434895fe3ee06627bd3a0e3f98b8c11cd6f9970e546a7ee1eb5717",
       "status": "active"
     },
     {
       "id": "aeon.gp.schema.v1",
       "kind": "schema",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "schemas/aeon.gp.schema.v1.aeon",
-      "sha256": "fae69bce4d9a102a3c43ccdbf3a948a7353ae60b46c4b247067c900e63ac583e",
+      "sha256": "97dba838546f274d2d112ce2e6c46df1e5727bfc6fc800ebdba770e235ae12fb",
       "status": "active"
     },
     {

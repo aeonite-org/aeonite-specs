@@ -3,7 +3,7 @@ id:string = "sansa-v1-query"
 title:string = "SANSA.Query v1"
 description:string = "Proposal-stage read-only semantic query model built on SANSA.Resolve."
 created:date = 2026-07-14
-modified:date = 2026-09-30
+modified:date = 2026-12-25
 family:string = "sansa"
 group:string = "SANSA"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/sansa/v1/proposals/query"
 order:number = 110
 publish:boolean = true
 keywords:list<string> = ["SANSA", "query", "read-only", "resolution", "semantic selection"]
-related:list<string> = ["sansa-v1-addressing", "sansa-v1-resolve", "aeonic-semantic-language-v1"]
+related:list<string> = ["sansa-v1-addressing", "sansa-v1-resolve", "aeonic-semantic-language-v1", "aes-events-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -456,7 +456,8 @@ body:prose = >`
   .@.origin       explicit attribute-space traversal
   .<"params">     explicit local address-space traversal
   #number         semantic type filter on the current Binding Set
-  %string         representation kind filter on the current Binding Set
+  %StringLiteral  ordinary string representation filter
+  %ProseLiteral   prose representation filter
   ~~~$
 
   Position ranges are selector expressions, not slice clauses. They select bindings by addressable position before scalar consumption. [$ \\[..\\]] is invalid because it does not state either bound. Negative positions are not part of SANSA Address v1.
@@ -680,6 +681,29 @@ body:prose = >`
   split separator payloads into fields unless a trusted profile supplies that
   meaning.
 
+  ### Ordinary strings and prose [# text-values]
+
+  Use [@ document:aeonic-semantic-language-v1#text-values | the ASL string domain] for both textual kinds, including untyped and custom-typed values. Require [@ document:aes-events-v1#prose-values | valid established prose] before evaluation. Equality, membership and recursive structural equality compare exact Unicode scalar sequences without conversion. Order both kinds under the same active string profile and keep candidate order for equal keys. Symbols and separators remain outside this domain.
+
+  ~~~$ aeon
+  content = {
+    a:string = "Hello"
+    b:prose = >\`Hello\`
+    c = >\`  Hello\`
+    d:string = "  Hello"
+  }
+  ~~~$
+
+  ~~~$ sansa
+  from $.content.*
+  where . == "Hello"
+  select .
+  ~~~$
+
+  The result contains [$ a], [$ b] and [$ c]. Only the ordinary string [$ d] retains two initial spaces. With that predicate, [$ $.content.*%ProseLiteral] selects [$ b] and [$ c]. The declared datatype filter [$ $.content.*#prose] selects only [$ b]. Selection preserves the distinction.
+
+  ### Symbols [# query-symbols]
+
   Symbol query literals preserve the AEON symbol source family:
 
   ~~~$ text
@@ -845,7 +869,9 @@ body:prose = >`
   - NaN and infinity are passed only to functions that declare special numeric handling;
   - unsupported scalar types produce a function-argument diagnostic.
 
-  The initial built-in string functions are [$ contains], [$ startsWith], [$ endsWith], [$ lower], [$ upper], and [$ concat]. They require string arguments and do not accept explicit null, NaN, infinity, Boolean, number, object, reference form, or Binding Set arguments.
+  The initial built-in string functions are [$ contains], [$ startsWith], [$ endsWith], [$ lower], [$ upper], and [$ concat]. They accept ordinary strings or prose in every string position and do not accept explicit null, NaN, infinity, Boolean, number, object, reference form, or Binding Set arguments.
+
+  [$ concat], [$ lower] and [$ upper] compute ordinary strings, including on prose-only input. Preserve the exact result with no inherited declaration or further prose normalisation. Predicates still return Booleans. For example, concatenating prose [$ Hello] and a string containing LF produces a six-scalar [$ StringLiteral] ending in LF.
 
   String comparison, ordering, and case mapping are value-semantics concerns. Until the Aeonic Semantic Language canonical string and case-mapping profiles are locked, the initial evaluator slice uses Unicode scalar-value ordering for string comparison and [$ order by]. Normative behavior must not depend on host locale, process locale, database collation, or host-language defaults. Case mapping for [$ lower(...)] and [$ upper(...)] remains tied to the shared value-semantics profile; implementations must document any provisional behavior.
 
@@ -1044,7 +1070,7 @@ body:prose = >`
 
   Projection may preserve existing bindings or construct derived results.
 
-  Binding projection preserves identity, address, and provenance.
+  Binding projection preserves identity, address, provenance, kind and the full datatype descriptor or its absence. In an AEON document view, [$ $.<"aeon">.title] selects a header member and [$ $.title] selects body data. Never infer a header from a prefix or fall back between planes. The namespace itself contributes no binding.
 
   For a binding projection:
 

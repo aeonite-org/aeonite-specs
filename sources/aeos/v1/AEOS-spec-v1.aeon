@@ -3,7 +3,7 @@ id:string = "aeos-v1"
 title:string = "AEOS Specification v1"
 description:string = "Validation-layer specification for AEOS, covering schema authority, active-schema evaluation, diagnostics, and result-envelope rules."
 created:date = 2026-03-25
-modified:date = 2026-12-17
+modified:date = 2026-12-25
 family:string = "aeos"
 group:string = "Core Specifications"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/aeon-v1-documentation/aeos-specification-v1"
 order:number = 10
 publish:boolean = true
 keywords:list<string> = ["AEOS", "AEON v1", "schema validation", "constraints", "diagnostics", "result envelope"]
-related:list<string> = ["aeon-core-v1", "aeon-core-v1-compliance", "aeon-v1-conformance-matrix", "aeos-v1-compliance", "aeon-v1-contracts"]
+related:list<string> = ["aeon-core-v1", "aeon-core-v1-compliance", "aeon-v1-conformance-matrix", "aeos-v1-compliance", "aeon-v1-contracts", "aes-events-v1", "appendix-schema-profile-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -28,14 +28,14 @@ body:prose = >`
 
   AEOS is the schema and representation-validation layer for AEON.
 
-  AEOS operates on AES, not on raw source text. It validates representational form and schema-declared constraints after AEON Core has already completed:
+  AEOS validates representational form and schema-declared constraints on AES. In a document workflow Core first completes these checks.
 
   - lexing
   - parsing
   - canonical path assignment
   - reference legality
 
-  AEOS does not redefine Core behavior. It consumes Core output.
+  Core also checks header placement, standard fields and applicable mode requirements. [@ #document-validation | Schema-only evaluation] of supplied AES makes no claim about source validation.
 
   ## 2. Authority Boundary [# authority-boundary]
 
@@ -100,9 +100,25 @@ body:prose = >`
   - SchemaV1
   - optional validator options
 
+  ### Document validation and schema-only validation [# document-validation]
+
+  For an AEON document, require successful Core processing under the effective rules and, by default, [@ document:aeon-core-v1-compliance#claim-verification | independent verification of the declared mode] before schema checks. Check the original header and body, including the presence of declarations. Reuse trusted Core evidence only for the same input and required rules. No canonical representation is needed.
+
+  For example, under external transport both documents below can be inspected. Only the second satisfies its strict claim. For the first document, default validation reports the Core error [$ UNTYPED_VALUE_IN_STRICT_MODE] at [$ $.name] even with an empty schema. Schema evaluation has not run for that document.
+
+  ~~~$ aeon
+  :aeon = { mode:symbol = |strict| }
+  name = "Example"
+
+  :aeon = { mode:symbol = |strict| }
+  name:string = "Example"
+  ~~~$
+
+  Schema-only validation applies the selected schema to supplied AES. It cannot certify a mode claim. Report a requested document check as unavailable when both the source and sufficient trusted evidence are missing. A body-only stream cannot establish absence of a claim. Distinguish a schema-only pass from verified document success.
+
   ### 3.1 AES Input [# aes-input]
 
-  AEOS consumes AES events keyed by canonical paths.
+  AEOS consumes AES events keyed by canonical paths. Validate [@ document:aes-events-v1#prose-values | established AES values] before testing schema constraints, including alternatives. Preserve plane identity. For example, [$ header=$.schema] denotes [$ $.<"aeon">.schema] in a native document view. It cannot satisfy a body rule for [$ $.schema]. Neither a missing header nor its implicit root contributes a binding. Preserve literal prefixes and distinguish absent descriptors from explicit and intrinsic ones.
 
   Relevant AEOS assumptions:
 
@@ -135,7 +151,7 @@ body:prose = >`
       - example: [$ reference_target_path]
 
   2. Document header schema declaration layer
-    - used by documents that declare intended schema contracts in [$ aeon:header]
+    - used by documents that declare intended schema contracts in the initial header ([$ :aeon] or shorthand)
     - canonical fields:
       - [$ schema]
       - optional [$ schemas]
@@ -264,11 +280,12 @@ body:prose = >`
 
   ### 4.3 ConstraintsV1 [# constraintsv1]
 
-  Active shipped constraint surface:
+  Constraint surface for this revision:
 
   ~~~$ ts
   interface ConstraintsV1 {
     readonly required?: boolean;
+    readonly any_of?: readonly ConstraintsV1[];
     readonly type?: string;
     readonly nullable?: boolean;
     readonly allow_infinity?: boolean;
@@ -364,6 +381,7 @@ body:prose = >`
   Representative accepted names include:
 
   - [$ StringLiteral]
+  - [$ ProseLiteral]
   - [$ BooleanLiteral]
   - [$ NullLiteral]
   - [$ NumberLiteral]
@@ -638,16 +656,18 @@ body:prose = >`
   - [$ max_length]
   - [$ pattern]
 
+  For strings and prose, use established text exactly. Never trim, normalise or decode it again.
+
   Length semantics:
 
-  - applies to normalized string-like literal values:
-    [$ StringLiteral], [$ SymbolicLiteral], [$ SeparatorLiteral], [$ NullLiteral], [$ EncodingLiteral], and temporal literal forms
+  - applies to established string-like literal values:
+    [$ StringLiteral], [$ ProseLiteral], [$ SymbolicLiteral], [$ SeparatorLiteral], [$ NullLiteral], [$ EncodingLiteral], and temporal literal forms
 
   - measured in UTF-16 code units ([$ JavaScript string.length])
 
   Pattern semantics:
 
-  - applies to normalized string-like literal values
+  - applies to established string-like literal values
   - AEOS portable pattern strings
   - full-string match semantics
   - if anchors are omitted, AEOS adds [$ ^] and [$ $]
@@ -737,6 +757,30 @@ body:prose = >`
 
   - [$ unknown_constraint_key] for invalid [$ pattern] constraints.
   - [$ invalid_reference_constraint] for invalid [$ reference_target_pattern] constraints.
+
+  ### Alternatives and text kinds [# text-alternatives]
+
+  [$ type] matches [$ StringLiteral] and [$ ProseLiteral] separately. A prose value with no declaration, a custom declaration or the reserved [$ prose] declaration has the same kind. [$ datatype] tests the declared label independently. Never infer a label from a kind, or admit prose through a string-only constraint.
+
+  For a present value, require the common constraints and at least one matching constraint object in [$ any_of]. Check the same event in each alternative. Respect [$ max_any_of_cases] and schema resource limits. No matching branch gives [$ type_mismatch]. Keep presence and other shared requirements outside the list. A branch cannot cancel an outer restriction.
+
+  The following rule accepts nonempty established text of either family regardless of declaration.
+
+  ~~~$ json
+  {
+    "path": "$.contact.description",
+    "constraints": {
+      "required": true,
+      "min_length": 1,
+      "any_of": [
+        {"type": "StringLiteral"},
+        {"type": "ProseLiteral"}
+      ]
+    }
+  }
+  ~~~$
+
+  To require a declared [$ string] only for ordinary strings, add [$ datatype] to the first branch alone. Schema generators introducing alternatives MUST move branch-specific type and datatype filters into the corresponding branch. Leaving either filter outside can exclude a valid alternative.
 
   ### 5.16 [$ datatype] [# datatype]
 
@@ -842,7 +886,7 @@ body:prose = >`
 
   [$ max_string_length_default] is reserved as the default string-like payload
   budget. Explicit [$ min_length] and [$ max_length] constraints remain the
-  normative way to validate string, trimtick/prose, separator, encoding, WTC,
+  normative way to validate string, prose, separator, encoding, WTC,
   and custom null payload lengths.
 
   Validation failures emit:
@@ -920,7 +964,7 @@ body:prose = >`
 
   In particular:
 
-  - CLI or editor output may expose declared contract metadata read from [$ aeon:header]
+  - CLI or editor output may expose declared contract metadata read from the initial header ([$ :aeon] or shorthand)
   - runtime bind flows may expose both declared and applied contract ids
   - such metadata is consumer/tooling provenance, not AEOS validator state
 
@@ -983,7 +1027,7 @@ body:prose = >`
 
   ### 9.1 [$ strict] [# strict]
 
-  Reserved for future AEOS-specific behavior.
+  Reserved for future AEOS-specific behavior. This validator option neither selects Core strict mode nor disables independent verification of a document claim.
 
   Current validator does not materially change rule semantics based on this flag.
 

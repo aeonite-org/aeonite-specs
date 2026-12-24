@@ -14,7 +14,7 @@ path:string = "specification/aes/v1/proposals/aeonic-list"
 order:number = 57
 publish:boolean = false
 keywords:list<string> = ["AEON", "lists", "collections", "proposal"]
-related:list<string> = ["aeonic-arithmetic-v1", "aeonic-rational-arithmetic-v1"]
+related:list<string> = ["aeonic-arithmetic-v1", "aeonic-rational-arithmetic-v1", "aeon-core-v1-value-types", "aeonic-semantic-language-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -22,7 +22,7 @@ body:prose = >`
 
   # Aeonic List Operations v1 Working Contract [# list-operations]
 
-  Unpublished working contract for 0.2. One ListOperations claim covers
+  Unpublished working contract for 0.3. One ListOperations claim covers
   length, at, slice, reverse and concat without exclusions. Use the
   [@ /artifacts/assets/aeonic-operations/v1/list-contract.schema.json | request and result schema]
   and [@ /artifacts/assets/aeonic-operations/v1/list-resource-defaults.json | limits].
@@ -30,7 +30,7 @@ body:prose = >`
   and ordered diagnostic rules even for schema-valid records.
 
   Pin aeonite-org/aeonite-specs revision
-  29dfe6444c4db43d671560db6189fd5a9a37b7a9 for sources/aeon/v1 Core
+  cb24ff6c8985b2b9a4d81411fb0cbb191bbbaaa3 for sources/aeon/v1 Core
   structure-syntax-v1, value-types-v1, addressing-references-v1 and
   sansa-address-literals, with node-model-revision-candidate controlling
   node syntax in case of conflict. Use those .aeon documents for grammar,
@@ -73,14 +73,20 @@ body:prose = >`
   mutations is required even with sharing. Destination constraints are
   checked by the application.
 
+  For example, [$ at] with index zero on this list returns the first descriptor intact. Reversing the list preserves both categories. Concatenating lists never computes text.
+
+  ~~~$ json
+  {"category":"list","elements":[{"category":"prose","value":"Hello"},{"category":"string","value":"Hello"}]}
+  ~~~$
+
+  Invalid established prose anywhere in an operand gives [$ invalid_operand] at its descriptor check. Valid prose in a list or index position gives [$ incompatible_operand]. Neither failure charges work.
+
   ## Value descriptors [# list-values]
 
   Only materialized AEON values can occupy element, child or entry value
   positions. Every value has category and optional nonempty metadata.
   All fields described below are required unless marked optional.
-  Decode ordinary string and trimtick into separate categories string
-  and trimtick with decoded value text. Preserve every Unicode scalar
-  without normalization. Quoting and escape choices are serialization
+  Use category [$ string] for [$ StringLiteral] and [$ prose] for [$ ProseLiteral]. Reject the historical [$ trimtick] category. Preserve established text and optional metadata at every depth, including attributes and unselected elements. Require [@ document:aeon-core-v1-value-types#prose-normalisation | N(value) = value] for prose. Quoting and escape choices are serialization
   details. Boolean uses category boolean and a JSON Boolean value.
   All other scalar descriptors use exact literal text in value, comprising
   exactly one complete token without surrounding trivia, in its own family.
@@ -196,7 +202,7 @@ body:prose = >`
      (including collapse and preserveTarget) gives invalid_policy.
   4. operand. Guard concatOperands for concat only. Validate operands
      left to right, including unselected branches. For each operand check
-     complete descriptor shape, syntax, known categories and key/tag rules
+     complete descriptor shape, syntax, established prose, known categories and key/tag rules
      first (invalid_operand), then cumulative numericBytes for numeric
      index forms, then coprimality (invalid_operand), then recursive identity
      uniqueness (duplicate_identity). A well-formed materialized value or

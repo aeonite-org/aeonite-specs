@@ -3,7 +3,7 @@ id:string = "poem-wire-v1"
 title:string = "POEM v1 Wire Contract"
 description:string = "POEM v1 interaction policies and their Telex bindings over HTTP/1.1 and WebSocket."
 created:date = 2026-12-16
-modified:date = 2026-12-22
+modified:date = 2026-12-25
 family:string = "poem"
 group:string = "Interaction Protocols"
 standing:string = "official"
@@ -36,7 +36,7 @@ body:prose = >`
   ## Representation and header plane [# representation]
 
   Each POEM message is exactly one canonical UTF-8
-  [@ document:telex-aes-v1 | Telex v1] document. The document explicitly
+  [@ document:telex-aes-v1 | Telex] document in the selected binding version. The document explicitly
   declares [$ profile=aes.complete.v1] and [$ projection=aeon.document.v1].
   Under the [@ document:aes-events-v1 | Portable AES Event Contract], header
   records precede application body records. Validate the bounded carrier and
@@ -44,14 +44,12 @@ body:prose = >`
   dispatching application work. Rejected framing, representation, policy,
   metadata or roles confer no application admission.
 
-  Initial shorthand [$ aeon:poem] and the [$ poem] member of initial
-  [$ aeon:header] identify the same assigned header member. The next Core v1
-  target addresses it at [$ $.<"aeon">.poem]. The AES document projection
+  In AEON, [$ :poem = { … }] and the member [$ poem] in [$ :aeon = { … }] designate [$ $.<"aeon">.poem]. The AES document projection
   writes the root address below in the [$ header] field. The same textual
   address in the [$ path] field is application data and cannot supply header
   metadata. Body-only projection omits the header. Body-only integrity omits
   POEM metadata. The header supplies no authentication or authorization
-  authority. The next Core target confines source clones and pointers to
+  authority. Core confines source clones and pointers to
   body bindings.
 
   ~~~$ text
@@ -69,6 +67,55 @@ body:prose = >`
   payload bytes, 4,096 bytes per line, 64 records and path depth 16. Carrier and
   AES provider limits also apply. A carrier can terminate an exchange before
   the complete representation reaches POEM validation.
+
+  ## Binding versions [# binding-versions]
+
+  The HTTP and WebSocket sections specify binding 1. Keep its Telex 1 preamble and original AES vocabulary. The binding 2 draft inherits every rule of the corresponding transport, including its limits and acknowledgements, with these substitutions.
+
+  - HTTP binding 2 uses [$ application/vnd.aeon.poem-experiment.v2+telex] for both initiation and Telex terminal, with the same parameter and content coding restrictions. Match the configured binding before decoding.
+  - WebSocket binding 2 offers and selects only [$ poem.telex.v2]. Require this selection before exchanging messages.
+  - Require [@ document:telex-aes-v1#format-two | Telex 2] with the 2026-12-25 vocabulary, indexed node heads and the same plane-relative header mapping above. Keep both explicit declarations. Reject version mismatches before dispatch or settlement. Never retry a different binding or downgrade prose.
+
+  The [$ poem.v1] protocol and both policy identifiers stay unchanged. A binding 2 application can admit [$ ProseLiteral] at [$ path=$.article]. Validate its established value even without a datatype. Both bindings require [$ StringLiteral] at [$ path=$.message] for the reference FIFO. Every envelope scalar below remains an ordinary string. Equal prose or a symbolic role fails. Do not add declarations or other header members. Canonical Telex and ordered AES suffice throughout. No AEON reconstruction or canonical AEON step is required.
+
+  ### Binding 2 example [# binding-two-example]
+
+  These independent source documents give the same HTTP one-way initiation for an application that accepts article prose. The shorthand and expanded header each project to the four ordered records below. The fifth record belongs to the body.
+
+  ~~~$ aeon
+  :poem = { protocol = "poem.v1", policy = "poem.oneway.v1", role = "initiation" }
+  article = >\`  Hello\`
+
+  :aeon = {
+    poem = { protocol = "poem.v1", policy = "poem.oneway.v1", role = "initiation" }
+  }
+  article = >\`Hello\`
+  ~~~$
+
+  ~~~$ text
+  telex.aes=2
+  profile=aes.complete.v1
+  projection=aeon.document.v1
+
+  header=$.poem
+  kind=ObjectNode
+
+  header=$.poem.protocol
+  kind=StringLiteral
+  value=poem.v1
+
+  header=$.poem.policy
+  kind=StringLiteral
+  value=poem.oneway.v1
+
+  header=$.poem.role
+  kind=StringLiteral
+  value=initiation
+
+  path=$.article
+  kind=ProseLiteral
+  value=Hello
+  ~~~$
 
   ## Ordered envelope [# ordered-envelope]
 
@@ -280,8 +327,8 @@ body:prose = >`
   one-time breaking exception within v1. Both peers must upgrade together
   using the pinned mapping above. The v1 identifiers stay unchanged and
   there is no fallback to snapshot 0.1. Any other incompatible change
-  requires a new affected protocol, policy or binding version. The HTTP media type
-  retains its literal [$ -experiment] suffix.
+  requires a new affected protocol, policy or binding version. The binding 1 HTTP media type
+  retains the literal [$ -experiment] component.
 
   ## POEM source license [# poem-source-license]
 

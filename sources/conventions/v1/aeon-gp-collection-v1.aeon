@@ -3,7 +3,7 @@ id:string = "aeon-gp-collection-v1"
 title:string = "AEON GP Collection v1"
 description:string = "Draft general-purpose convention for describing collection intent, ordering, uniqueness, addressing, and materialization hints without extending AEON Core containers."
 created:date = 2026-05-29
-modified:date = 2026-08-24
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "General-Purpose Conventions"
 standing:string = "official"
@@ -51,7 +51,7 @@ body:prose = >`
   Documents using this convention should declare it in the header:
 
   ~~~$ aeon
-  aeon:header = {
+  :aeon = {
     conventions = [
       "aeon.gp.collection.v1"
     ]

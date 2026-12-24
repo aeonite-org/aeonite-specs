@@ -3,7 +3,7 @@ id:string = "sansa-v1-conformance"
 title:string = "SANSA v1 Conformance and Capabilities"
 description:string = "Proposal-stage conformance profiles and capability naming for SANSA implementations."
 created:date = 2026-07-22
-modified:date = 2026-08-23
+modified:date = 2026-12-25
 family:string = "sansa"
 group:string = "SANSA"
 standing:string = "official"
@@ -120,6 +120,14 @@ body:prose = >`
   - subscription;
   - history;
   - consumer-specific domain functions.
+
+  ### Header and prose checks [# header-prose-checks]
+
+  Apply each check to its claimed capability under the revised vocabulary. The Query profile does not require write support.
+
+  - Distinguish header and body fields with the same name. Preserve kind and declaration independently through filters and projection. Check mixed string and prose equality, membership, stable ordering, nested comparison and computed string results.
+  - For [@ document:sansa-v1-instruction#lossless-lowering | Instruction], verify rejection at the child before flattening an object or list containing prose, a symbol or a declaration that would be lost. Require no executable plan. Test explicitly authorised loss with its warning, and rejection of conflicts even then.
+  - For [@ document:sansa-v1-mutate#established-prose | AEON targets], exercise omitted, custom and reserved declarations. Reject non-fixed text without mutation, including a leading or trailing LF and a whitespace-only interior line containing spaces. Accept differing initial space and tab prefixes with no shared indent. Check the direct child operation separately.
 
   ## 3. Core, Optional, and Experimental Surface [# core-optional-and-experimental-surface]
 

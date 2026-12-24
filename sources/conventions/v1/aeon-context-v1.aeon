@@ -3,7 +3,7 @@ id:string = "aeon-context-v1"
 title:string = "AEON Context v1"
 description:string = "Draft soft context annotation convention for descriptive metadata such as domain, role, audience, intent, source, confidence, sensitivity, and advisory instruction comments."
 created:date = 2026-03-25
-modified:date = 2026-12-21
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "General-Purpose Conventions"
 standing:string = "official"
@@ -72,7 +72,7 @@ body:prose = >`
   ### Single convention [# single-convention]
 
   ~~~$ aeon
-  aeon:header = {
+  :aeon = {
     convention = "aeon.gp.context.v1"
   }
   ~~~$
@@ -80,7 +80,7 @@ body:prose = >`
   ### With related conventions [# with-related-conventions]
 
   ~~~$ aeon
-  aeon:header = {
+  :aeon = {
     conventions = [
       "aeon.gp.document.v1"
       "aeon.gp.measurement.v1"
@@ -506,15 +506,21 @@ body:prose = >`
 
   ## 12. Example Document [# example-document]
 
+  The header comes first.
+
   ~~~$ aeon
-  aeon:header = {
+  :aeon = {
     conventions = [
       "aeon.gp.document.v1"
       "aeon.gp.measurement.v1"
       "aeon.gp.context.v1"
     ]
   }
+  ~~~$
 
+  The body follows in the same document.
+
+  ~~~$ aeon
   type@{ns="aeon"} = "document"
 
   //@ context(role="headline", audience="executive", intent="inform")
