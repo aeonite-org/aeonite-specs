@@ -3,7 +3,7 @@ id:string = "aeon-quick-mental-model"
 title:string = "AEON Quick Mental Model"
 description:string = "High-level mental model of the AEON stack across structure, meaning, policy, and processing behavior."
 created:date = 2026-05-27
-modified:date = 2026-08-24
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "Convention Overview"
 standing:string = "official"
@@ -63,20 +63,19 @@ body:prose = >`
 
   ## 2. The Three Parts of an AEON Document [# the-three-parts-of-an-aeon-document]
 
-  Most AEON documents follow this conceptual layout:
+  A document using the optional GP envelope follows this layout.
 
   ~~~$ text
-  aeon:header
+  optional :aeon header
   document body
-  aeon:envelope
+  "aeon:envelope":securityEnvelope
   ~~~$
 
   Example:
 
   ~~~$ aeon
-  aeon:header = {
-    encoding = "utf-8"
-    mode = "strict"
+  :aeon = {
+    mode = |transport|
   }
 
   data = {
@@ -90,7 +89,7 @@ body:prose = >`
 
   ### Header [# header]
 
-  Processing metadata.
+  Optional processing metadata. Core checks the direct standard fields. Extensions may carry ordinary strings or prose where permitted.
 
   ### Body [# body]
 
@@ -98,7 +97,7 @@ body:prose = >`
 
   ### Envelope [# envelope]
 
-  Security closure (optional).
+  Optional final body binding. For GP Integrity, validate the original and remove this binding from coverage before canonical ordering.
 
   ---
 
@@ -137,17 +136,14 @@ body:prose = >`
 
   ## 4. Conventions Add Meaning [# conventions-add-meaning]
 
-  AEON core does not interpret fields.
-
-  Instead, documents declare conventions.
+  Conventions give meaning to extension fields. The following excerpt shows a header declaration.
 
   Example:
 
   ~~~$ aeon
-  aeon:header = {
+  :aeon = {
 
-    encoding = "utf-8"
-    mode = "strict"
+    mode = |transport|
     conventions = [
       "aeon.gp.measurement.v1"
     ]
@@ -189,7 +185,7 @@ body:prose = >`
 
   ## 6. Canonicalization Matters [# canonicalization-matters]
 
-  AEON guarantees that documents have a [* deterministic canonical structure].
+  Canonical AEON is optional. Its deterministic bytes retain supplied header fields, datatype omissions and the distinction between ordinary strings and prose.
 
   Example:
 
@@ -307,9 +303,8 @@ body:prose = >`
   ## 12. A Small Example [# a-small-example]
 
   ~~~$ aeon
-  aeon:header = {
-    encoding = "utf-8"
-    mode = "strict"
+  :aeon = {
+    mode = |transport|
     conventions = [
       "aeon.gp.measurement.v1"
       "aeon.gp.security.v1"

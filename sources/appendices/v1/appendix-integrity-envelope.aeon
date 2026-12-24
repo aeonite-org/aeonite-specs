@@ -3,7 +3,7 @@ id:string = "appendix-integrity-envelope-v1"
 title:string = "Appendix — Integrity Envelope"
 description:string = "Integrity envelope structure and representation rules for signed or hashed payload metadata."
 created:date = 2026-03-25
-modified:date = 2026-09-05
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/appendices/appendix-integrity-envelope-v1"
 order:number = 210
 publish:boolean = true
 keywords:list<string> = ["AEON", "integrity envelope", "hashes", "signatures", "encryption", "security conventions"]
-related:list<string> = ["aeon-core-v1", "aeon-v1-contracts", "appendix-transport-v1", "appendix-canonical-form-v1"]
+related:list<string> = ["aeon-core-v1", "aeon-v1-contracts", "appendix-transport-v1", "appendix-canonical-form-v1", "aeon-gp-security-envelope-v1", "aeon-gp-integrity-v1", "aeon-gp-signature-v1", "aes-integrity-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -26,17 +26,7 @@ body:prose = >`
 
   Canonical topic owners are the [$ aeon.gp.security.v1], [$ aeon.gp.integrity.v1], [$ aeon.gp.signature.v1], and [$ aeon.gp.encryption.v1] convention documents.
 
-  This appendix records the historical integrity-envelope model for the consolidated v1 appendix set. The GP security convention documents are the current home for security-envelope structure and processing rules:
-
-  - [$ aeon.gp.security.v1]
-  - [$ aeon.gp.integrity.v1]
-  - [$ aeon.gp.signature.v1]
-  - [$ aeon.gp.encryption.v1]
-
-  The envelope is optional. If present, it is inert with respect to document meaning.
-  It is modeled as a normal top-level object binding whose datatype is [$ :envelope].
-  Consumers are free to use [$ :envelope] the same way they use any other object alias; the GP security conventions simply reserve a conventional role for it.
-
+  This appendix summarises [@ document:aeon-gp-security-envelope-v1 | GP Security Envelope] and [@ document:aeon-gp-integrity-v1 | GP Integrity]. Historical examples using [$ close:envelope] describe a different convention. The Core datatype [$ envelope] remains an ordinary object alias. It never triggers GP exclusion by itself.
 
   ## 1. Purpose [# purpose]
 
@@ -51,43 +41,29 @@ body:prose = >`
 
   ## 2. Declaration and Conventions [# declaration-and-conventions]
 
-  Documents using the standard security envelope should declare the relevant conventions in [$ aeon:header].
-
-  Example:
+  The optional header may list advisory conventions. This transport example shows the header portion.
 
   ~~~$ aeon
-  aeon:header = {
-    encoding:string = "utf-8"
-    mode:string = "strict"
-    conventions:conventionSet = [
+  :aeon = {
+    conventions = [
       "aeon.gp.security.v1"
       "aeon.gp.integrity.v1"
-      "aeon.gp.signature.v1"
     ]
   }
   ~~~$
 
-  Convention declarations remain advisory until trusted or selected by the consumer.
-
+  A declaration alone cannot establish trust or select processor policy.
 
   ## 3. Envelope Declaration [# envelope-declaration]
 
-  The standard envelope is declared as a typed top-level binding.
-  [$ close] is the recommended conventional key, but it is not semantically privileged by Core:
+  The designated GP envelope uses the literal body key [$ "aeon:envelope"] and datatype [$ securityEnvelope]. The following excerpt shows its shape. Digest bytes are abbreviated.
 
   ~~~$ aeon
-  close:envelope = {
+  "aeon:envelope":securityEnvelope = {
     integrity:integrityBlock = {
-      alg:string = "sha-256"
-      hash:string = "7a91e4c8..."
+      alg:string = "sha256"
+      hash:bytes = #7a91e4c8
     }
-    signatures:signatureSet = [
-      {
-        alg:string = "ed25519"
-        kid:string = "alice"
-        sig:string = "BASE64_SIGNATURE"
-      }
-    ]
   }
   ~~~$
 
@@ -102,7 +78,7 @@ body:prose = >`
 
   ## 4. Placement Rules [# placement-rules]
 
-  1. The chosen top-level [$ :envelope] binding MUST be the final binding in the document.
+  1. The designated top-level GP envelope MUST be the final binding in the document.
   2. Only whitespace or comments may follow it.
   3. The envelope is excluded from integrity-hash coverage.
 
@@ -115,15 +91,15 @@ body:prose = >`
 
   ~~~$ aeon
   integrity:integrityBlock = {
-    alg:string = "sha-256"
-    hash:string = "7a91e4c8..."
+    alg:string = "sha256"
+    hash:bytes = #7a91e4c8
   }
   ~~~$
 
-  | Field    | Required | Meaning                                             |
-  | <--      | <--      | <--                                                 |
-  | [$ alg]  | yes      | canonical hash algorithm                            |
-  | [$ hash] | yes      | canonical hash over the envelope-free document body |
+  | Field    | Required | Meaning                                           |
+  | <--      | <--      | <--                                               |
+  | [$ alg]  | yes      | canonical hash algorithm                          |
+  | [$ hash] | yes      | digest of covered canonical header and body bytes |
   |~ Integrity envelope fields
 
   ### 5.2 [$ signatures] [# signatures]
@@ -135,16 +111,16 @@ body:prose = >`
     {
       alg:string = "ed25519"
       kid:string = "alice"
-      sig:string = "BASE64_SIGNATURE"
+      sig:bytes = #91a8f2
     }
   ]
   ~~~$
 
-  | Field   | Required | Meaning                   |
-  | <--     | <--      | <--                       |
-  | [$ alg] | yes      | signature algorithm       |
-  | [$ kid] | yes      | key identifier            |
-  | [$ sig] | yes      | signature bytes/text form |
+  | Field   | Required | Meaning             |
+  | <--     | <--      | <--                 |
+  | [$ alg] | yes      | signature algorithm |
+  | [$ kid] | yes      | key identifier      |
+  | [$ sig] | yes      | signature bytes     |
   |~ Signature envelope fields
 
   ### 5.3 [$ encryption] [# encryption]
@@ -184,27 +160,17 @@ body:prose = >`
 
   ### 7.1 Coverage Rule [# coverage-rule]
 
-  The canonical integrity hash is computed over the document body excluding the top-level [$ :envelope] binding.
+  GP covers the supplied header and every body binding except the designated final envelope and its subtree.
 
   ### 7.2 Input Model [# input-model]
 
-  Canonical hashing derives from an explicitly identified AES contract,
-  profile, projection, and ordering policy:
-
-  1. compile the document body to AES
-  2. exclude the selected top-level [$ :envelope] subtree (for example [$ $.close])
-  3. select either the body plane or the ordered document projection explicitly
-  4. serialize the resulting canonical state deterministically
-  5. hash that serialization using the declared integrity algorithm
+  Validate the original document, any mode claim and the envelope before exclusion. Apply [@ document:aeon-gp-integrity-v1#canonical-hashing-input | GP Integrity §6] to the remaining document. Canonical ordering and layout happen after exclusion. Feed the exact UTF-8 bytes to the declared algorithm. Failure produces no digest.
 
   ### 7.3 Coverage Notes [# coverage-notes]
 
-  - the envelope is never included in its own integrity hash
-  - comments and annotation records are not part of canonical integrity coverage
-  - [$ aeon:header] declarations are not body state; body-only coverage excludes
-    them, while document coverage uses [$ aeon.document.v1] and includes the
-    ordered header plane before the ordered body plane
-
+  - Preserve prose identity, established whitespace and declared or omitted datatypes. Omit comments and annotation records.
+  - Header alone ends in one LF. Empty coverage hashes zero bytes. Neither case needs a separator.
+  - [@ document:aes-integrity-v1 | AES Integrity] has separate scope, ordering and structural bytes. A body-only projection cannot establish header absence.
 
   ## 8. Signature Coverage [# signature-coverage]
 
@@ -213,7 +179,7 @@ body:prose = >`
   This means:
 
   1. compute the canonical integrity hash
-  2. sign that hash representation
+  2. sign that digest
   3. store the result in the envelope binding's [$ signatures]
 
   Public keys are resolved out-of-band by consumer policy. Implementations MUST NOT trust embedded key material by default.
@@ -221,13 +187,12 @@ body:prose = >`
 
   ## 9. Verification Procedure [# verification-procedure]
 
-  1. Parse the document structurally.
-  2. Confirm the top-level [$ :envelope] binding, if present, is the final binding.
-  3. Read [$ aeon:header.conventions] if present, but treat them as advisory.
-  4. Recompute the integrity hash over the envelope-free document body.
+  1. Validate the original under the effective policy and any declared mode.
+  2. Check GP envelope recognition and final placement.
+  3. Treat advisory conventions as metadata. Recover any required plaintext under the selected composition before verifying its digest.
+  4. Recompute the digest following §7.
   5. Compare the result with the envelope binding's [$ integrity.hash].
   6. If signatures are present, verify them against trusted external key material.
-  7. If encryption metadata is present, apply separate consumer policy for decryption.
 
 
   ## 10. Security Notes [# security-notes]
@@ -240,40 +205,14 @@ body:prose = >`
 
   ## 11. Minimal Full Example [# minimal-full-example]
 
+  The envelope covers exactly seven bytes, the binding [$ n = ^1] followed by LF. See [@ document:aeon-gp-integrity-v1#source-document | the header and prose example] for a combined document.
+
   ~~~$ aeon
-  aeon:header = {
-    encoding:string = "utf-8"
-    mode:string = "strict"
-    conventions:conventionSet = [
-      "aeon.gp.security.v1"
-      "aeon.gp.integrity.v1"
-      "aeon.gp.signature.v1"
-      "aeon.gp.encryption.v1"
-    ]
-  }
-
-  message:object = {
-    from:string = "Alice"
-    to:string = "Bob"
-    body:string = "Meet at the lighthouse"
-  }
-
-  close:envelope = {
+  n=^1
+  "aeon:envelope":securityEnvelope = {
     integrity:integrityBlock = {
-      alg:string = "sha-256"
-      hash:string = "7a91e4c8..."
-    }
-    signatures:signatureSet = [
-      {
-        alg:string = "ed25519"
-        kid:string = "alice"
-        sig:string = "BASE64_SIGNATURE"
-      }
-    ]
-    encryption:encryptionBlock = {
-      alg:string = "xchacha20-poly1305"
-      kid:string = "bob"
-      ciphertext:string = "ENCRYPTED_PAYLOAD"
+      alg:string = "sha256"
+      hash:bytes = #18fbe27b749adf876297ca60e4087965df744cb39666d69681606716ef14e9a5
     }
   }
   ~~~$

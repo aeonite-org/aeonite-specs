@@ -3,7 +3,7 @@ id:string = "aeon-gp-security-envelope-v1"
 title:string = "AEON GP Security Envelope v1"
 description:string = "Draft security-envelope convention defining placement, sections, and field structure for secure AEON documents."
 created:date = 2026-05-27
-modified:date = 2026-08-24
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "Security Conventions"
 standing:string = "official"
@@ -42,22 +42,24 @@ body:prose = >`
   The envelope [* must be the final binding in the document].
 
   ~~~$ text
-  aeon:header
+  optional :aeon header
   document body
-  aeon:envelope
+  "aeon:envelope":securityEnvelope
   ~~~$
 
   Rules:
 
   - no bindings may follow [$ aeon:envelope]
   - only whitespace/comments may appear after it
-  - envelope is excluded from integrity hashing
+  - exclude the validated envelope subtree before canonical ordering for GP Integrity
 
   ---
 
   ## 2. Envelope Binding [# envelope-binding]
 
-  The envelope is always:
+  Under this convention recognise the top-level body object with decoded key [$ "aeon:envelope"] and datatype [$ securityEnvelope]. Keep the literal colon in the key. Neither a header field with this name, a nested member nor the Core object alias [$ :envelope] designates a GP envelope. The binding follows ordinary AEON validation, including datatype policy. The transport examples use custom labels and make no strict claim.
+
+  The binding has this form. Digest and signature examples use abbreviated bytes.
 
   ~~~$ aeon
   "aeon:envelope":securityEnvelope = { ... }
@@ -79,7 +81,7 @@ body:prose = >`
 
   ~~~$ aeon
   integrity:integrityBlock = {
-    alg:string = "sha-256"
+    alg:string = "sha256"
     hash:bytes = #7A91E4C8...
   }
   ~~~$
@@ -107,7 +109,7 @@ body:prose = >`
     {
       alg:string = "ed25519"
       kid:string = "alice"
-      sig:string = "BASE64_SIGNATURE"
+      sig:bytes = #91a8f2
     }
   ]
   ~~~$
@@ -171,9 +173,8 @@ body:prose = >`
   ## 4. Full Example [# full-example]
 
   ~~~$ aeon
-  aeon:header = {
-    encoding:string = "utf-8"
-    mode:string = "strict"
+  :aeon = {
+    mode:symbol = |transport|
     conventions:conventionSet = [
       "aeon.gp.security.v1"
       "aeon.gp.integrity.v1"
@@ -190,7 +191,7 @@ body:prose = >`
   "aeon:envelope":securityEnvelope = {
 
     integrity:integrityBlock = {
-      alg:string = "sha-256"
+      alg:string = "sha256"
       hash:bytes = #7A91E4C8...
     }
 
@@ -198,7 +199,7 @@ body:prose = >`
       {
         alg:string = "ed25519"
         kid:string = "alice"
-        sig:string = "BASE64_SIGNATURE"
+        sig:bytes = #91a8f2
       }
     ]
 
@@ -209,16 +210,7 @@ body:prose = >`
 
   ## 5. Verification Flow [# verification-flow]
 
-  A processor verifying integrity should:
-
-  1. Parse AEON document
-  2. Locate [$ aeon:envelope]
-  3. Remove envelope from hash coverage
-  4. Compute canonical hash
-  5. Compare with [$ integrity.hash]
-  6. Verify signatures
-
-  ---
+  Follow [@ document:aeon-gp-integrity-v1#canonical-hashing-input | GP Integrity §6]. Validate the original, including any mode claim and final placement. Exclude the whole recognised envelope before ordering. Hash the canonical UTF-8 bytes of the supplied header and remaining body, compare the digest and then verify signatures. Exclusion never excuses a malformed envelope. Use the selected composition rules to recover any required plaintext first.
 
   ## 6. Design Goals [# design-goals]
 

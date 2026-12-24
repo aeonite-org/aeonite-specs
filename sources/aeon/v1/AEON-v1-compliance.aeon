@@ -14,7 +14,7 @@ path:string = "specification/aeon-v1-documentation/aeon-core-v1-compliance-speci
 order:number = 20
 publish:boolean = true
 keywords:list<string> = ["AEON", "AEON Core v1", "compliance", "conformance", "CTS", "normative requirements"]
-related:list<string> = ["aeon-core-v1", "aeos-v1", "aeon-v1-conformance-matrix", "aes-events-v1", "appendix-error-model-v1", "aeon-core-v1-structure-syntax", "aeon-core-v1-value-types", "aeon-core-v1-comments-annotations"]
+related:list<string> = ["aeon-core-v1", "aeos-v1", "aeon-v1-conformance-matrix", "aes-events-v1", "appendix-error-model-v1", "aeon-core-v1-structure-syntax", "aeon-core-v1-value-types", "aeon-core-v1-comments-annotations", "appendix-canonical-form-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -314,14 +314,17 @@ body:prose = >`
 
   ### 7.3 Canonical Rendering Requirements [# canonical-rendering-requirements]
 
-  Canonical emitters MUST:
+  Canonical emitters MUST implement [@ document:appendix-canonical-form-v1 | Canonical AEON Form] under the selected revision. Apply the [@ document:aeon-core-v1-compliance#claim-verification | independent claim check] before rendering. Emit UTF-8 without a BOM. Expand only a supplied header and preserve datatype declarations and omissions. Separate populated header and body with exactly one empty line. End nonempty output with exactly one LF. A valid document without bindings produces zero bytes.
 
-  1. preserve canonical binding ordering [$ key\\\\id\\\\@{...}:type = value];
-  2. preserve canonical node-head ordering [$ tag\\\\id\\\\@{...}:datatype];
-  3. elide redundant explicit root prefixes in rendered references ([$ ~$.a] [>] [$ ~a], [$ ~>$.a] [>] [$ ~>a]);
-  4. collapse quoted reference selectors to bare identifier form when the decoded segment is already a canonical bare identifier;
-  5. preserve the distinct StringLiteral and ProseLiteral kinds in every canonical layout. Ordinary strings use escaped double quotes and prose retains the [$ >] marker and backtick delimiters, including in inline contexts;
-  6. render nested object values as multiline canonical blocks when the enclosing canonical object or list layout is multiline, while still sorting keys lexicographically at every level.
+  The following requirements apply throughout the document.
+
+  1. Preserve canonical binding ordering [$ key\\\\id\\\\@{...}:type = value].
+  2. Preserve canonical node-head ordering [$ tag\\\\id\\\\@{...}:datatype].
+  3. Elide redundant explicit root prefixes in rendered references ([$ ~$.a] [>] [$ ~a], [$ ~>$.a] [>] [$ ~>a]).
+  4. Collapse quoted reference selectors to bare identifier form when the decoded segment is already a canonical bare identifier.
+  5. Preserve the distinct StringLiteral and ProseLiteral kinds in every canonical layout. Ordinary strings use escaped double quotes and prose retains the [$ >] marker and backtick delimiters, including in inline contexts.
+  6. Expand nested objects in multiline objects or sequences. At each sortable scope select the lexically smallest eligible key under [@ document:appendix-canonical-form-v1#reference-safe-key-ordering | reference-safe ordering].
+  7. Select [@ document:appendix-canonical-form-v1#prose | prose layout and escapes] from the established value. Multiline prose expands a containing list or tuple unless the enclosing context requires inline layout.
 
   ## 8. Radix and Encoding Literal Requirements [# radix-and-encoding-literal-requirements]
 

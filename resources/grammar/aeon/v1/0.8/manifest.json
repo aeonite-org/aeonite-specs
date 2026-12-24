@@ -77,7 +77,7 @@
       "document_id": "aeon-core-v1-compliance",
       "normativity": "normative",
       "lifecycle": "draft",
-      "sha256": "3ac1aaa41b7b952dd900af80dad1a87eaf55a500814ae2c04e23d09cb6216134"
+      "sha256": "e6dc89f26db3bf2b0c9b4cfb703b959990c8bead3a25e04c853051ef41185079"
     },
     "nodes": {
       "path": "sources/aeon/v1/node-model-revision-candidate.aeon",

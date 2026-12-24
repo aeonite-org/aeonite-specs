@@ -3,7 +3,7 @@ id:string = "aeon-gp-document-v1"
 title:string = "AEON GP Document v1"
 description:string = "Draft document metadata convention for identity, authorship, lifecycle, classification, namespaces, representation formats, and handling hints in the AEON header."
 created:date = 2026-05-27
-modified:date = 2026-08-24
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "General-Purpose Conventions"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/conventions/aeon-gp-document-v1"
 order:number = 50
 publish:boolean = true
 keywords:list<string> = ["AEON", "document metadata", "identity", "authorship", "lifecycle", "namespaces"]
-related:list<string> = ["aeon-conventions-overview", "aeon-gp-measurement-v1", "aeon-gp-convention-v1"]
+related:list<string> = ["aeon-conventions-overview", "aeon-gp-measurement-v1", "aeon-gp-convention-v1", "aeon-core-v1-compliance", "aeon-gp-integrity-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -43,33 +43,23 @@ body:prose = >`
 
   ## Location [# location]
 
-  Document metadata lives inside:
+  Use the optional header namespace. Its [$ document] extension has native address [$ $.<"aeon">.document] and portable address [$ header=$.document] under [$ aeon.document.v1]. Metadata belongs to fields inside the header. The wrapper itself accepts no attributes, structural identity or datatype.
+
+  A consumer may recognise the following advisory convention declaration in a transport header.
 
   ~~~$ aeon
-  aeon:header
-  ~~~$
-
-  Example:
-
-  ~~~$ aeon
-  aeon:header = {
-    encoding = "utf-8"
-    mode = "strict"
-    convention = "aeon.gp.document.v1"
+  :aeon = {
+    conventions = ["aeon.gp.document.v1"]
   }
   ~~~$
 
-  ---
-
   ## Metadata Container [# metadata-container]
 
-  All document metadata is stored in a [$ document] object.
+  Place document metadata in a [$ document] object. The field examples below show members of the expanded header. Standalone body bindings with the same names do not declare header metadata.
 
   ~~~$ aeon
-  aeon:header = {
-
-    encoding = "utf-8"
-    mode = "strict"
+  :aeon = {
+    mode:symbol = |transport|
 
     document = {
       title = "Weather Report"
@@ -79,7 +69,7 @@ body:prose = >`
   }
   ~~~$
 
-  This keeps metadata separate from processing fields.
+  A nested [$ mode] cannot select document mode. The direct standard [$ profile] must be a nonblank ordinary string. A descriptive extension may use prose where its own contract permits it. Preserve the established kind and datatype presence in AES and canonical output. [@ document:aeon-gp-integrity-v1#coverage | GP Integrity] covers these fields.
 
   ---
 
@@ -423,16 +413,14 @@ body:prose = >`
   ## Example Complete Header [# example-complete-header]
 
   ~~~$ aeon
-  aeon:header = {
-
-    encoding = "utf-8"
-    mode = "strict"
-    convention = "aeon.gp.document.v1"
+  :aeon = {
+    mode:symbol = |transport|
+    conventions = ["aeon.gp.document.v1"]
 
     document = {
       title = "Weather Report"
       subject = "Storm observation"
-      description = "Field notes from coastal storm"
+      description:prose = >\`Field notes from coastal storm\`
 
       author = "Alice"
       contributors = ["Bob"]

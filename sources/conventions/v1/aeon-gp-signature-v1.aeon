@@ -3,7 +3,7 @@ id:string = "aeon-gp-signature-v1"
 title:string = "AEON GP Signature v1"
 description:string = "Draft signature convention defining signature metadata and structure for AEON security envelopes."
 created:date = 2026-06-06
-modified:date = 2026-08-24
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "Security Conventions"
 standing:string = "official"
@@ -64,7 +64,7 @@ body:prose = >`
 
   [$ aeon.gp.signature.v1] depends on [$ aeon.gp.integrity.v1].
 
-  A signature under this convention signs the declared integrity hash, not raw source text.
+  Sign the digest established by [@ document:aeon-gp-integrity-v1#canonical-hashing-input | GP Integrity §6]. Pin the same canonical, prose and GP revisions for creation and verification. Preserve historical signed artifacts with their original pins. Neither migration nor verification authorises re-signing.
 
   ---
 
@@ -91,17 +91,13 @@ body:prose = >`
 
   ## 5. Signature Coverage [# signature-coverage]
 
-  Each signature covers the document integrity hash declared in:
+  Each signature covers the digest in the [$ integrity] section of the designated [$ "aeon:envelope":securityEnvelope] body binding. Use the following procedure.
 
-  ~~~$ aeon
-  aeon:envelope.integrity
-  ~~~$
-
-  This means:
-
-  - compute canonical document hash using [$ aeon.gp.integrity.v1]
+  - validate the original document and its mode claim, including any existing final GP envelope
+  - exclude that entire envelope before ordering, then hash the exact canonical bytes of the supplied header and remaining body
+  - stop without signing on failure
   - sign that hash
-  - store the signature entry in [$ aeon:envelope.signatures]
+  - store the signature entry in the envelope’s [$ signatures] list and check the assembled document including its final envelope before release
 
   A signature does not directly sign:
 
@@ -268,9 +264,8 @@ body:prose = >`
   ## 9. Minimal Example [# minimal-example]
 
   ~~~$ aeon
-  aeon:header = {
-    encoding = "utf-8"
-    mode = "strict"
+  :aeon = {
+    mode = |transport|
   }
 
   message = {
@@ -346,7 +341,7 @@ body:prose = >`
   3. Resolve the verification key from [$ kid]
   4. Verify [$ sig] against the integrity hash using [$ alg]
 
-  If the integrity hash fails, signature verification must fail.
+  If validation, canonical emission or digest comparison fails, signature verification must fail. Neither an AES digest nor a historical path/value digest can replace the current GP digest.
 
   ---
 

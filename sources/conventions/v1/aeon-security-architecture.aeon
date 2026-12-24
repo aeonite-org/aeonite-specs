@@ -3,7 +3,7 @@ id:string = "aeon-security-architecture"
 title:string = "AEON Security Architecture"
 description:string = "Architecture-level explanation of integrity, signatures, encryption, and the role of conventions in secure AEON documents."
 created:date = 2026-05-27
-modified:date = 2026-08-24
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "Security Conventions"
 standing:string = "official"
@@ -72,14 +72,14 @@ body:prose = >`
   An AEON document participating in the security conventions conceptually contains three parts:
 
   ~~~$ text
-  aeon:header
+  optional :aeon header
   document body
-  aeon:envelope
+  "aeon:envelope":securityEnvelope
   ~~~$
 
-  ### [$ aeon:header] [# aeon-header]
+  ### [$ :aeon] [# aeon-header]
 
-  The header declares core processing metadata such as encoding and mode.
+  The optional header may declare a version, mode and profile. AEON byte input uses UTF-8 independently of any metadata.
 
   ### Document Body [# document-body]
 
@@ -117,14 +117,14 @@ body:prose = >`
 
   [$ aeon.gp.integrity.v1] defines how a deterministic hash of the document is computed.
 
-  The hash covers the [* final canonical document state] excluding the envelope.
+  Validate the original and verify any mode claim. Exclude the recognised final GP envelope before ordering. Hash the exact [@ document:aeon-gp-integrity-v1#canonical-hashing-input | canonical AEON bytes] of the supplied header and remaining body. Hash and signature examples here abbreviate the bytes.
 
   Example:
 
   ~~~$ aeon
   integrity:integrityBlock = {
-    alg:string = "sha-256"
-    hash:string = "7a91e4c8..."
+    alg:string = "sha256"
+    hash:bytes = #7a91e4c8
   }
   ~~~$
 
@@ -145,7 +145,7 @@ body:prose = >`
     {
       alg:string = "ed25519"
       kid:string = "alice"
-      sig:string = "BASE64_SIGNATURE"
+      sig:bytes = #91a8f2
     }
   ]
   ~~~$
@@ -177,11 +177,10 @@ body:prose = >`
   A processor verifying a secured AEON document typically performs the following steps:
 
   1. Parse the AEON document.
-  2. Locate [$ aeon:envelope].
-  3. Compute the canonical integrity hash.
-  4. Compare with [$ integrity.hash].
-  5. Verify each signature using the declared algorithm and key.
-  6. If encrypted, decrypt the payload using the declared key.
+  2. Validate the envelope and check final placement.
+  3. Recover any plaintext required by the selected composition.
+  4. Apply GP Integrity to the covered document and compare the digest.
+  5. Verify signatures over the verified digest.
 
   The exact security policy applied is determined by the processor or profile.
 

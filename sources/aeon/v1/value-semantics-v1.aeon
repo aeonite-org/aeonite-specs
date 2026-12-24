@@ -14,7 +14,7 @@ path:string = "specification/aeon-v1-documentation/proposals/value-semantics"
 order:number = 130
 publish:boolean = true
 keywords:list<string> = ["AEON", "value semantics", "comparison", "equality", "ordering", "proposal"]
-related:list<string> = ["aeonic-semantic-language-v1", "aeon-core-v1-value-types", "aeos-v1", "sansa-v1-query"]
+related:list<string> = ["aeonic-semantic-language-v1", "aeon-core-v1-value-types", "aeos-v1", "sansa-v1-query", "aes-events-v1", "appendix-canonical-form-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -27,6 +27,12 @@ body:prose = >`
   existing identity and publication path are retained for snapshot and inbound
   reference stability. New specifications and implementations should use the
   AES-family successor.
+
+  ## Representation and textual comparison [# textual-comparison]
+
+  For the header and prose revision, distinguish comparison from representation throughout the historical tables below. The textual domain covers [$ StringLiteral] and [$ ProseLiteral] with or without annotations. Compare established Unicode scalar sequences exactly for equality, membership and recursive structural equality. Use the same active string ordering profile across both kinds. Symbols and separators remain outside that domain. Comparison neither converts the operands nor reapplies [@ document:aeon-core-v1-value-types#prose-normalisation | N].
+
+  For example, [$ "Hello"] and [$ >\`  Hello\`] compare equal. Their [@ document:aes-events-v1#prose-values | events] and [@ document:appendix-canonical-form-v1#prose | canonical forms] differ. Preserve kind and descriptor presence for integrity. The field constraint on [$ profile] still requires an ordinary string, even when a prose value would compare equal.
 
   Scope: architectural ownership of deterministic value behavior across the AEON ecosystem.
 
@@ -797,7 +803,7 @@ body:prose = >`
   - positive infinity;
   - negative infinity;
   - NaN;
-  - string;
+  - text (string or prose)
   - symbol;
   - Boolean;
   - toggle;
@@ -823,7 +829,7 @@ body:prose = >`
   - explicit absence values;
   - NaN.
 
-  Finite numbers, infinities, strings, symbols, Booleans, toggles, temporal values, lexical structured scalars, SANSA address literals, container values, and legal reference forms are concrete values for [$ isValue(...)] purposes.
+  Finite numbers, infinities, strings, prose, symbols, Booleans, toggles, temporal values, lexical structured scalars, SANSA address literals, container values, and legal reference forms are concrete values for [$ isValue(...)] purposes.
 
   ### 7.2 Equality [# equality]
 
@@ -834,9 +840,9 @@ body:prose = >`
   | finite number and finite number   | allowed                  | Numeric value equality.                                                                                                    |
   | infinity and finite number        | allowed                  | Positive and negative infinity are not equal to finite numeric values.                                                     |
   | infinity and infinity             | allowed                  | Positive infinity equals positive infinity; negative infinity equals negative infinity; opposite infinities are not equal. |
-  | string and string                 | allowed                  | Exact decoded string equality under the active string equality profile.                                                    |
+  | text and text                     | allowed                  | Exact established scalar equality across string and prose.                                                                 |
   | symbol and symbol                 | allowed                  | Exact decoded symbol-payload identity.                                                                                     |
-  | symbol and string                 | error                    | No implicit conversion between symbolic and textual values.                                                                |
+  | symbol and text                   | error                    | No implicit conversion between symbolic and textual values.                                                                |
   | Boolean and Boolean               | allowed                  | [$ true] equals [$ true]; [$ false] equals [$ false].                                                                      |
   | toggle and toggle                 | allowed                  | Exact toggle-token equality; [$ yes] does not equal [$ on], and [$ no] does not equal [$ off].                             |
   | toggle and Boolean                | error                    | Boolean compatibility requires explicit conversion or a profile-defined comparison domain.                                 |
@@ -867,7 +873,7 @@ body:prose = >`
   | finite number and finite number | allowed  | Numeric order.                                                                                                                                                |
   | infinity and finite number      | allowed  | Negative infinity sorts before finite numbers; positive infinity sorts after finite numbers.                                                                  |
   | infinity and infinity           | allowed  | Equal infinities compare equal; negative infinity sorts before positive infinity.                                                                             |
-  | string and string               | allowed  | Uses the active string ordering profile.                                                                                                                      |
+  | text and text                   | allowed  | Same string ordering profile across string and prose.                                                                                                         |
   | symbol and symbol               | error    | Symbol ordering requires an explicit profile-defined domain.                                                                                                  |
   | Boolean and Boolean             | error    | Boolean ordering is not part of the minimum profile.                                                                                                          |
   | toggle and toggle               | error    | Toggle ordering is not part of the minimum profile.                                                                                                           |

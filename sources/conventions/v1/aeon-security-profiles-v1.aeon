@@ -3,7 +3,7 @@ id:string = "aeon-security-profiles-v1"
 title:string = "AEON Security Profiles v1"
 description:string = "Draft security profiles defining algorithm sets and usage policies for AEON security conventions."
 created:date = 2026-06-06
-modified:date = 2026-08-23
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "Security Conventions"
 standing:string = "official"
@@ -54,27 +54,17 @@ body:prose = >`
 
   ## 3. Profile Declaration [# profile-declaration]
 
-  Profiles should be declared in the document metadata.
-
-  Single profile:
+  A single profile claim is a nonblank ordinary string in the optional header. Prose cannot replace that string. These independent transport examples declare the same profile.
 
   ~~~$ aeon
-  aeon:header = {
-    profile = "aeon.secure-standard.v1"
+  :profile = "aeon.secure-standard.v1"
+
+  :aeon = {
+    profile:string = "aeon.secure-standard.v1"
   }
   ~~~$
 
-  Multiple profiles:
-
-  ~~~$ aeon
-  aeon:header = {
-    profiles = [
-      "aeon.secure-standard.v1"
-    ]
-  }
-  ~~~$
-
-  ---
+  A plural [$ profiles] extension has no Core selection semantics. Use [@ document:aeon-gp-integrity-v1#canonical-hashing-input | GP Integrity] for covered canonical bytes. The examples below abbreviate digest and signature bytes.
 
   ## 4. [$ aeon.secure-basic.v1] [# aeon-secure-basic-v1]
 
@@ -122,15 +112,14 @@ body:prose = >`
   ### Example [# example]
 
   ~~~$ aeon
-  aeon:header = {
-    encoding = "utf-8"
+  :aeon = {
     conventions = [
       "aeon.gp.security.v1"
       "aeon.gp.integrity.v1"
       "aeon.gp.signature.v1"
     ]
     profile = "aeon.secure-basic.v1"
-    mode = "strict"
+    mode = |transport|
   }
 
   data = {
@@ -209,8 +198,8 @@ body:prose = >`
   ### Example [# example-2]
 
   ~~~$ aeon
-  aeon:header = {
-    profile = "aeon.secure-standard.v1"
+  :aeon = {
+    profile:string = "aeon.secure-standard.v1"
   }
 
   "aeon:envelope":securityEnvelope = {
@@ -222,15 +211,15 @@ body:prose = >`
     }
 
     integrity:integrityBlock = {
-      alg:string = "sha-256"
-      hash:string = "7a91e4c8..."
+      alg:string = "sha256"
+      hash:bytes = #7a91e4c8
     }
 
     signatures:signatureSet = [
       {
         alg:string = "ed25519"
         kid:string = "alice"
-        sig:string = "BASE64_SIGNATURE"
+        sig:bytes = #91a8f2
       }
     ]
   }

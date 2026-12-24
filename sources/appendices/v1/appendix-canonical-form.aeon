@@ -14,7 +14,7 @@ path:string = "specification/appendices/appendix-canonical-form-v1"
 order:number = 10
 publish:boolean = true
 keywords:list<string> = ["AEON", "canonical form", "canonicalization", "normalization", "stable interchange"]
-related:list<string> = ["aeon-core-v1", "aeon-core-v1-value-types", "aeon-v1-supersession-table", "aeon-v1-string-newline-convention"]
+related:list<string> = ["aeon-core-v1", "aeon-core-v1-value-types", "aeon-v1-supersession-table", "aeon-v1-string-newline-convention", "aeon-core-v1-compliance", "aes-events-v1", "aeon-gp-integrity-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -29,14 +29,23 @@ body:prose = >`
 
   Canonical AEON defines a deterministic textual representation suitable for hashing, diffing, signing, and reproducible builds.
 
-  Canonical form is [* optional] for parsing but REQUIRED for canonical emitters.
+  Canonical emission is optional. When requested, the following rules define a single UTF-8 byte sequence without a BOM. The header and prose revision of this contract is [$ appendix-canonical-form-v1] dated 2026-12-25. Pin the exact specification revision with reproducible outputs. The AEON language version remains 1.0.
 
+  ### Validation before output [# validation-before-output]
+
+  Apply [@ document:aeon-core-v1-compliance#claim-verification | Core claim verification] to the original document before expansion, exclusion or sorting. Require successful Core validation under the effective policy and, independently, conformance to any declared mode under its default policy. Check both namespaces, including the original declaration order, datatype omissions and reference legality. With an external transport override, [$ :mode = |strict|, x = 1] can be inspected but fails its own claim.
+
+  On any failure report a diagnostic and release no bytes, even a prefix. Empty success has a distinct success status. On success omit the shebang, discovery directive, comments and annotation stream. Preserve binding attributes. Legal layout and equivalent separators between bindings cannot change the bytes. Reprocessing the output under the same contract and context MUST reproduce it byte for byte.
 
   ## Document Structure [# document-structure]
 
   ### Header [# header]
 
-  Apply the [@ document:aeon-core-v1-compliance#claim-verification | validation gate] before output. Preserve absence. Expand a supplied header as one untyped [$ :aeon] wrapper with exactly the declared fields. Make intrinsic standard shorthand types explicit and retain all ordinary omissions. Add no default claims.
+  Emit a supplied header as exactly one untyped [$ :aeon = {] block. The wrapper has no attributes or identity. Preserve all field values, identities, attributes, descendants and declared descriptors. Add no defaults, synthetic members or empty wrapper. A malformed or empty wrapper fails validation.
+
+  Direct standard shorthand declares [$ version:kadot], [$ mode:symbol] and [$ profile:string] intrinsically. Expand those declarations. A standard field constraint in an expanded header supplies no annotation. In transport, [$ :profile = "core"] and [$ :aeon = { profile:string = "core" }] produce the same bytes. [$ :aeon = { profile = "core" }] retains its omission. This distinction applies to every ordinary binding, including prose extensions.
+
+  Apply ordinary key and tag rendering inside the wrapper and in the body. Use bare [$ aeon] where legal. For example, [$ :"aeon":string = "Example"] expands to the member [$ aeon:string = "Example"]. Keep empty or punctuated keys quoted. Preserve literal [$ aeon:] prefixes in decoded names.
 
   Header fields use the reference-safe key ordering defined below. The header remains before every body binding; sorting MUST NOT move a binding across the header/body boundary.
 
@@ -62,7 +71,7 @@ body:prose = >`
 
   Canonical layout is structure-sensitive:
 
-  - inline object forms may remain inline when the enclosing canonical layout is inline;
+  - attribute heads require inline layout throughout their contents, including nested containers and prose
   - when an enclosing object or list is rendered as multiline canonical layout, nested object values also canonically expand to multiline object blocks rather than remaining inline;
   - key sorting still applies at every level regardless of whether the object is rendered inline or multiline.
 
@@ -117,13 +126,35 @@ body:prose = >`
   Reference-safe ordering changes canonical bytes where lexical sorting alone would violate reference legality. The explicit scalar-value comparator can also change ordering in implementations that previously compared UTF-16 code units. Hashes, signatures, caches, and reproducible fixtures must use an explicitly identified canonical contract; historical released CTS snapshots retain their original expectations and are not rewritten to adopt this ordering.
 
 
-  ## Lists [# lists]
+  ## Lists and tuples [# lists]
 
-  - Element order preserved (never reordered)
-  - Single-line for simple scalars, multi-line for complex values
+  Preserve list and tuple order. Render sequences of simple scalars inline. Where block layout is allowed, expand a list or tuple containing a complex element, including a single multiline prose element. Assess each element after construction, through any datatype annotation. A nested expanded container also forces the containing sequence to expand. Expand object elements in multiline sequences. A required inline context takes precedence throughout its subtree.
 
-  When a list is rendered multiline, complex object elements canonically expand to multiline object blocks.
+  In these two examples a single multiline prose element forces expansion.
 
+  ~~~$ aeon
+  items = [>\`Hello\\nWorld\`]
+
+  pair = (>\`Hello\\nWorld\`, 42)
+  ~~~$
+
+  The resulting canonical bindings are shown together below.
+
+  ~~~$ aeon
+  items = [
+    >\`
+      Hello
+      World
+    \`
+  ]
+  pair = (
+    >\`
+      Hello
+      World
+    \`,
+    42
+  )
+  ~~~$
 
   ## Scalars [# scalars]
 
@@ -197,18 +228,40 @@ body:prose = >`
     the CR escape followed by the LF escape, preserving both code points.
   - Preserve non-ASCII characters as UTF-8.
 
-  Preserve literal identity across layouts. The trimtick delimiter denotes [$ ProseLiteral].
+  Ordinary backticks also emit as double-quoted strings. Preserve the distinction between [$ StringLiteral] and [$ ProseLiteral] even when their text compares equal. See [@ document:aeon-v1-string-newline-convention | AEON v1 String Newlines].
 
-  - ordinary strings always emit as escaped double-quoted strings, including when their decoded value contains line breaks
-  - trimticks always retain the [$ >] marker and backtick delimiters
-  - canonical output never uses tabs in a multiline trimtick gutter
-  - compare literal kinds and established text while retaining all declared datatype information
-  - one-line trimticks use the compact trimtick form, including inside inline containers
-  - multiline trimticks rendered inside inline object or attribute forms remain compact trimticks with escaped line breaks rather than collapsing to ordinary strings
-  - preserve CR in ordinary strings. Prose carries the established result of [@ document:aeon-core-v1-value-types#prose-normalisation | N], including retained indentation. Replaying canonical text must reproduce the same value and canonical bytes.
+  ### Prose [# prose]
 
-  See [@ document:aeon-v1-string-newline-convention | AEON v1 String Newlines]
-  for source layout, decoded string values and trimtick behavior.
+  Use the established Unicode value [$ v] from [@ document:aeon-core-v1-value-types#prose-normalisation | prose normalisation]. Check [$ N(v) = v] for supplied established values. Reject an invalid value without repair. Preserve the trimtick family and the datatype declaration or its absence.
+
+  - Empty text emits [$ >\`\`]. A value without LF is a simple scalar and emits on one physical line between [$ >\`] and [$ \`]. For example, the source [$ >\`\\\\n  Hello\\\\n\`] becomes [$ >\`Hello\`].
+  - A value containing LF uses a block wherever allowed. Write the opener in the normal value position and follow it with LF. Prefix every payload line, even an empty interior line, with two spaces beyond the binding or element indentation. End each line with LF. Align the closer with the binding or element. Place any element separator after the closer.
+  - In required inline layout use the compact delimiters and escape every LF. For example, [$ d@{note = >\`Hello\\\\nWorld\`} = 1] stays on one line.
+
+  Emit each established scalar once according to this table. Escape characters introduced by rendering receive no further escaping.
+
+  | Scalar                               | Spelling                                                                          |
+  | ---                                  | ---                                                                               |
+  | U+005C                               | Two backslashes                                                                   |
+  | U+0060                               | Backslash followed by backtick                                                    |
+  | TAB                                  | [$ \\\\t]                                                                         |
+  | LF                                   | Physical LF in a block, [$ \\\\n] inline                                          |
+  | CR                                   | Invalid in an established value                                                   |
+  | Remaining C0 controls through U+001F | [$ \\\\u] and exactly four lowercase hexadecimal digits, including leading zeroes |
+  | All others                           | Unchanged, including quotes, DEL, U+0085, U+2028 and U+2029                       |
+  |~ Canonical prose payload spellings
+
+  Thus form feed renders as [$ \\\\u000c]. Preserve all significant spaces, including trailing spaces before LF or the closer. Never trim output lines. The common layout prefix disappears on replay, leaving the original relative indentation and empty interior lines. The [@ document:aes-events-v1#document-example | complete projection example] shows exact bytes.
+
+  The JSON strings below show complete canonical outputs. The first keeps a trailing space after [$ A] and indents the empty interior line with exactly two spaces. The second keeps the line break escaped in the attribute. The last distinguishes form feed from literal backslash text.
+
+  ~~~$ json
+  [
+    "x = >\`\\n  A \\n  \\n  B\\n\`\\n",
+    "x@{note = >\`A\\\\nB\`} = 1\\n",
+    "x = >\`A\\\\u000cB\\\\\\\\u000cC\`\\n"
+  ]
+  ~~~$
 
   ### Newline Advisories [# newline-advisories]
 
@@ -223,6 +276,8 @@ body:prose = >`
   validation results, exit status, and any integrity input derived from them.
 
   ### Separator Literals [# separator-literals]
+
+  Both [$ n=^1] and [$ n = ^1] emit the binding [$ n = ^1] followed by LF at document end. Reject [$ n = ^ 1] before rendering.
 
   Canonical separator literals:
 
@@ -292,7 +347,7 @@ body:prose = >`
   - One blank line between a supplied header and a populated body, none for a missing part
   - Exactly one final LF for a nonempty document and zero bytes for no bindings
   - Opening brace on same line as binding
-  - Closing brace on own line
+  - Closing brace on its own line in block layout
 
   ~~~$ aeon
   user = {
@@ -301,6 +356,12 @@ body:prose = >`
   }
   ~~~$
 
+
+  The following JSON strings denote complete outputs in order for no bindings, body alone, header alone and both parts. Encode the decoded strings as UTF-8. Layout-only, comment-only and valid host-only inputs also yield zero bytes. The separator consists of exactly two LF bytes after the header brace, with no spaces between them.
+
+  ~~~$ json
+  ["","n = ^1\\n",":aeon = {\\n  profile:string = \\"core\\"\\n}\\n",":aeon = {\\n  profile:string = \\"core\\"\\n}\\n\\nn = ^1\\n"]
+  ~~~$
 
   ## Non-Goals [# non-goals]
 

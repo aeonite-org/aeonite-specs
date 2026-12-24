@@ -14,7 +14,7 @@ path:string = "specification/appendices/appendix-processing-model-v1"
 order:number = 30
 publish:boolean = true
 keywords:list<string> = ["AEON", "processing model", "phases", "processors", "reference evaluation", "orientation"]
-related:list<string> = ["aeon-core-v1", "aeon-core-v1-compliance", "aeos-v1", "aes-events-v1"]
+related:list<string> = ["aeon-core-v1", "aeon-core-v1-compliance", "aeos-v1", "aes-events-v1", "aeon-gp-integrity-v1", "appendix-canonical-form-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -45,6 +45,8 @@ body:prose = >`
   For AEON input, [@ document:aeon-core-v1#input-order | Core §3.1] governs phases 1–3. Validate UTF-8 or host scalars, inspect discovery, collect the whole provisional header and select the effective mode. Validate earlier fields as well as later ones. Establish prose at decoding and keep the source spans. Resolve native paths in the selected namespace and check reference legality in body source order before projection. Phase 7 evaluates references already checked for legality.
 
   Canonical output is optional. Apply [@ document:aeon-core-v1-compliance#claim-verification | independent claim verification] on the original for canonicalisation and by default before AEOS document schema checks. Assignment emission depends on projection. The header root has no record. A body-only stream cannot certify header absence or the document's claim.
+
+  For [@ document:appendix-canonical-form-v1#validation-before-output | canonical output] retain the original document through both checks. On failure release no prefix. For [@ document:aeon-gp-integrity-v1#canonical-hashing-input | GP Integrity] also validate the designated final envelope, then exclude it before ordering or layout. Hash the covered bytes directly. Neither operation requires a Portable AES round trip.
 
   +++graph
   ["lexing", "Phase 1: Lexing\\nInput → Tokens\\nClassify Comment Channels", 50, 4]
@@ -109,9 +111,11 @@ body:prose = >`
   bindings, anonymous structural children, attribute entries, and node heads
   can therefore each produce flat events.
 
+  Native AEON occurrences under [$ $.<"aeon">] and [$ $] retain their own addresses. Establish [$ ProseLiteral] by applying [@ document:aeon-core-v1-value-types#prose-normalisation | N] after decoding. Keep ordinary strings as [$ StringLiteral]. Preserve the kind, established value and any declared descriptor independently, even for equal text. The [@ document:aes-events-v1#document-example | worked projection] maps both planes.
+
   ### 2.2 Portable fields [# required-fields]
 
-  Every portable body event has [$ path] and [$ kind]. Scalar and other valued
+  Each portable event has [$ kind] and one address. Emit [$ header] for the complete header plane of [$ aeon.document.v1] before any body [$ path]. Omit the entire header plane in body-only projection. Scalar and other valued
   kinds also have [$ value]. [$ datatype], [$ identity], [$ origin], and [$ span]
   are optional under their AES rules. [$ key], nested AST values, attached
   annotation maps, and raw source lexemes are not portable AES fields.
@@ -132,6 +136,8 @@ body:prose = >`
   path=$.p
   kind=ObjectNode
   datatype=point
+  generics=[]
+  clarifiers=[]
 
   path=$.p.@.style
   kind=HexLiteral
@@ -155,7 +161,9 @@ body:prose = >`
   ~~~$ text
   path=$.score
   kind=TupleLiteral
-  datatype=tuple<string,int32>
+  datatype=tuple
+  generics=[{datatype="string",generics=[],clarifiers=[]},{datatype="int32",generics=[],clarifiers=[]}]
+  clarifiers=[]
 
   path=$.score[0]
   kind=StringLiteral
@@ -171,7 +179,7 @@ body:prose = >`
 
   AEON documents are immutable by construction:
 
-  - For any canonical path, there MUST be [* at most one] Assignment Event
+  - For any canonical path within its plane, there MUST be [* at most one] Assignment Event
   - Duplicate path bindings MUST raise an error
   - No implicit override, merge, or replacement semantics
 
@@ -185,7 +193,7 @@ body:prose = >`
   [* Key invariants:]
 
   - Annotation stream emission MUST NOT affect AES contents
-  - AES with all comments stripped MUST equal AES with comments present
+  - Removing comments while preserving token boundaries and values must leave semantic events unchanged. Original byte spans and origins may differ.
   - Annotation stream records are source-ordered
 
 

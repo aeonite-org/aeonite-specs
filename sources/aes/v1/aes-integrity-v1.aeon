@@ -3,7 +3,7 @@ id:string = "aes-integrity-v1"
 title:string = "Portable AES Integrity Contract v1"
 description:string = "Encoding-neutral v1 contract for deterministic AES logical bytes, digests, ordering, coverage, provenance and signature inputs."
 created:date = 2026-09-07
-modified:date = 2026-12-20
+modified:date = 2026-12-25
 family:string = "aes"
 group:string = "AES v1"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/aes/v1/integrity"
 order:number = 25
 publish:boolean = true
 keywords:list<string> = ["AES", "integrity", "logical bytes", "SHA-256", "signatures", "ordering"]
-related:list<string> = ["aes-v1-index", "aes-events-v1", "telex-aes-v1", "aes-compatibility-v1", "aes-transactions-v1", "appendix-integrity-envelope-v1"]
+related:list<string> = ["aes-v1-index", "aes-events-v1", "telex-aes-v1", "aes-compatibility-v1", "aes-transactions-v1", "appendix-integrity-envelope-v1", "aeon-gp-integrity-v1", "aeon-gp-security-envelope-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -55,9 +55,7 @@ body:prose = >`
   trusted-key discovery, algorithm approval, authorization, encryption, ledger
   storage, or Assignment Event Transaction envelopes.
 
-  [$ aeon.gp.integrity.v1] remains the AEON final-document-state hash. Its
-  existing path/value serialization and signatures are not portable AES
-  evidence and are not upgraded or reinterpreted by this contract.
+  [@ document:aeon-gp-integrity-v1 | GP Integrity] hashes covered canonical AEON bytes. This contract hashes the structural bytes in §7. Neither digest substitutes for the other. Historical path/value signatures remain bound to their original contracts.
 
   ## 2. Integrity input [# 2-integrity-input]
 
@@ -92,6 +90,8 @@ body:prose = >`
   protected bytes or claim may supply the binding. Historical evidence keeps
   its pinned verification context; migrated claims are issued under the target
   context. This rule does not add a field to [$ aes.integrity.v1].
+
+  Bind the exact event vocabulary to the same authenticated context when verifying across vocabulary revisions, including for body-only streams. No field is added to the map. Preserve historical bytes, pins and evidence. Migration does not authorize reissuing signatures.
 
   The base digest does not bind a consumer's runtime resource limits. Limits do
   not change AES event meaning. An enclosing application or transaction
@@ -190,11 +190,15 @@ body:prose = >`
   kinds remain distinct integrity inputs. Source-only fields such as [$ raw] are
   not part of [$ aes.events.v1] and fail validation instead of entering the digest.
 
+  Validate the selected stream before scope filtering, including every [$ ProseLiteral] fixed point in either plane even under [$ aes.partial.v1]. Invalid established text yields no integrity bytes or digest. Preserve the difference between an absent descriptor and a base name with two empty arrays. Never infer a declaration from the kind or a standard field name.
+
+  For the [@ document:aes-events-v1#document-example | worked document] with exact ordering and excluded provenance, document scope includes all three records. Body scope includes only [$ $.n] but retains the projection identifier. Removing the profile descriptor changes only the document-scope input at fixed context. Replacing the summary with an ordinary string of identical text changes the encoded kind from [$ s12:ProseLiteral] to [$ s13:StringLiteral]. Neither operation changes the body record. Changing the projection to body-only changes the logical map even for body scope.
+
   ## 7. Deterministic structural byte mapping [# 7-deterministic-structural-byte-mapping]
 
   All marker and length characters below are ASCII. String payloads are UTF-8.
   Lengths count bytes, not Unicode scalar values or host string units. Unsigned
-  decimal integers use [$ 1] or a digit from [$ 1] through [$ 9] followed by
+  decimal integers use [$ 0] or a digit from [$ 1] through [$ 9] followed by
   digits; leading zeroes are forbidden.
 
   The recursive encoding [$ E(value)] is:
@@ -238,6 +242,17 @@ body:prose = >`
   Digest comparison is exact over the 32 digest bytes. Text decoders first
   reject non-canonical hexadecimal spelling.
 
+  ### Worked digest inputs [# worked-digest-inputs]
+
+  Start with the [@ document:aes-events-v1#document-example | worked records] under [$ aes.complete.v1], [$ aes.order.exact.v1], [$ aes.provenance.excluded.v1] and [$ sha256]. Use §7 including the leading domain and zero octet. The first two rows select different scopes of the same document projection. The third starts with only the body record and binds a null projection.
+
+  | Projection       | Scope                 | Bytes | SHA-256                                                              |
+  | ---              | ---                   | ---   | ---                                                                  |
+  | aeon.document.v1 | aes.scope.document.v1 | 524   | [$ f968d4c8329cb2dab60e1957181ea8e927cbcaecd32ea5620d16bda5475e6b26] |
+  | aeon.document.v1 | aes.scope.body.v1     | 333   | [$ 394ea83a8525f53a5ab1cde85bd0dc96b08a420d38150fb54eba8f6ff7dbce25] |
+  | null             | aes.scope.body.v1     | 314   | [$ 8f9c3ded52d9fa71b5ef423691dde88e83c7c0c470df66a0ed2bf8a13fa6f2bb] |
+  |~ AES structural digest examples
+
   ## 9. Signature input [# 9-signature-input]
 
   [$ aes.signature.v1] reuses the AEON signature-entry vocabulary where
@@ -273,13 +288,12 @@ body:prose = >`
 
   ## 10. AEON security-envelope composition [# 10-aeon-security-envelope-composition]
 
-  An AEON document may carry AES integrity evidence inside its ordinary
-  [$ aeon:envelope]. The carrier preserves all integrity-input context fields,
+  An AEON document may carry AES integrity evidence inside its [@ document:aeon-gp-security-envelope-v1#envelope-binding | designated final envelope]. The carrier preserves all integrity-input context fields,
   the digest, and signature fields. [$ aeon.gp.signature.v1] field names may be
   reused, but an entry identifies [$ aes.signature.v1]; it does not claim that
   an AES digest is an [$ aeon.gp.integrity.v1] final-state hash.
 
-  The envelope remains outside the covered AES record stream. For document
+  For that composition validate the original document and envelope placement, then omit the designated binding and its whole subtree before projecting the covered AES stream. A generic AES processor never removes records by name. For document
   scope, the [$ aeon.document.v1] header plane and body plane are covered, while
   the security envelope containing the evidence is excluded to avoid recursion.
 
