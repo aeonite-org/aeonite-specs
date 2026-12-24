@@ -3,7 +3,7 @@ id:string = "aeon-v1-header-address-space"
 title:string = "AEON Header Address Space Candidate"
 description:string = "Core address identity, reference isolation, migration, and the AES v1 header projection."
 created:date = 2026-12-10
-modified:date = 2026-12-10
+modified:date = 2026-12-25
 family:string = "aeon"
 group:string = "Core References"
 standing:string = "official"
@@ -22,9 +22,7 @@ body:prose = >`
 
   # AEON Header Address Space Candidate [# header-address-space]
 
-  This candidate defines the header address and reference contract for the
-  next Core v1 conformance target. Released Core and CTS snapshots remain
-  immutable.
+  The [@ document:aeon-core-v1-addressing-references#canonical-path-model | Core path model] adopts the namespace and reference isolation below. Its rules supersede the earlier candidate's prefixed projection. Historical releases and CTS snapshots retain their own contracts.
 
   ## Header identity [# header-identity]
 
@@ -42,8 +40,8 @@ body:prose = >`
   | Member [$ poem] of body object [$ aeon] | [$ $.aeon.poem]         |
   |~ Canonical addresses of header and body bindings
 
-  For example, [$ aeon:poem = {parts = {title = "Page"}}] and
-  [$ aeon:header = {poem = {parts = {title = "Page"}}}] both place
+  For example, [$ :poem = {parts = {title = "Page"}}] and
+  [$ :aeon = {poem = {parts = {title = "Page"}}}] both place
   [$ title] at [$ $.<"aeon">.poem.parts.title]. Neither declaration
   creates a body binding.
 
@@ -80,11 +78,7 @@ body:prose = >`
 
   ## Compatibility and migration [# compatibility-and-migration]
 
-  Adopt this candidate in the next breaking pre-1.0 implementation release
-  and its corresponding Core conformance target. Existing runtime releases
-  retain their behavior. The isolated contract applies to every document
-  processed under the new target and does not use a header field to opt into
-  implicit lookup.
+  The current grammar applies to the entire document. A field cannot opt into implicit lookup.
 
   When migrating a legacy body clone that obtained a header value, replace
   it with that value or author a prior body binding for the intended value
@@ -101,20 +95,7 @@ body:prose = >`
 
   ## AES v1 and Telex v1 [# aes-and-telex]
 
-  The [@ document:aes-events-v1 | AES v1] body projection excludes the header.
-  The [$ aeon.document.v1] projection translates native header addresses
-  into the existing [$ header] field and its legacy leading member spelling.
-  For example, [$ $.<"aeon">.poem.parts.title] projects to
-  [$ header=$.\\["aeon:poem"\\].parts.title]. The body occurrence still
-  uses [$ path=$.\\["aeon:poem"\\]]. A projected header record is mapped
-  back to its Core address by using the header discriminator and removing
-  exactly one leading [$ aeon:] from the first decoded member.
+  A body-only view provides no evidence of header absence. In a document projection use the plane discriminator with a relative path. [$ $.<"aeon">.poem.parts.title] maps to [$ header=$.poem.parts.title]. The body occurrence uses [$ path=$.\\["aeon:poem"\\]]. Restore the native namespace from the discriminator alone. Never add or strip [$ aeon:]. A literal header name [$ "aeon:poem"] retains that entire decoded member. Emit no assignment for the implicit root.
 
-  This translation preserves the existing [@ document:telex-aes-v1 | Telex v1]
-  encoding and does not require a wire-version transition. Complete-stream
-  symbolic references still target only body records. Partial streams retain
-  their allowance for external body targets. Body integrity covers only
-  body records and document integrity includes the header plane under the
-  existing scope rules. Legacy AEON integrity envelope and receipt payloads
-  continue to use their historical serialized assignment-path spelling.
+  This mapping describes the revised Core target. Earlier AES and Telex evidence is specific to the pinned contract and cannot establish support for the revised target.
 `

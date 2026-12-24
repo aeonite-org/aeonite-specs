@@ -3,7 +3,7 @@ id:string = "appendix-canonical-form-v1"
 title:string = "Appendix — Canonical AEON Form"
 description:string = "Canonicalization conventions and normalization outputs for stable interchange."
 created:date = 2026-03-25
-modified:date = 2026-12-01
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -36,22 +36,13 @@ body:prose = >`
 
   ### Header [# header]
 
-  If no header exists, emit the default:
-
-  ~~~$ aeon
-  aeon:header = {
-    encoding = "utf-8"
-    mode = "transport"
-    profile = "core"
-    version = "1.0"
-  }
-  ~~~$
+  Apply the [@ document:aeon-core-v1-compliance#claim-verification | validation gate] before output. Preserve absence. Expand a supplied header as one untyped [$ :aeon] wrapper with exactly the declared fields. Make intrinsic standard shorthand types explicit and retain all ordinary omissions. Add no default claims.
 
   Header fields use the reference-safe key ordering defined below. The header remains before every body binding; sorting MUST NOT move a binding across the header/body boundary.
 
   ### Top-Level Order [# top-level-order]
 
-  1. [$ aeon:header] first
+  1. Expanded header first, if present
   2. All body bindings in reference-safe key order
 
   This ordering is not formatter-only advice:
@@ -111,7 +102,7 @@ body:prose = >`
 
   After emitting [$ c], [$ b] becomes eligible and precedes the still-eligible [$ d]. The same rule applies within attribute heads: [$ a@{z = 1, b = ~a.@.z} = 0] retains [$ z] before [$ b], rather than introducing a forward reference by sorting [$ b] first.
 
-  Canonicalization MUST validate references in the original authored order before adding a default header or sorting any scope. Missing, forward, and self references remain errors even if reordering or default-header insertion could make them valid. This is Core reference validation, not reference evaluation, profile approval, or schema validation.
+  Canonicalization MUST validate references in the original authored order before sorting any scope. Missing, forward, and self references remain errors even if reordering could make them valid. This is Core reference validation, not reference evaluation, profile approval, or schema validation.
 
   Emitters MUST preserve reference kind, exact decoded target, datatype, structural identity, source plane, and indexed positions. The result MUST remain legal under the same Core reference rules. If validation fails or ordering cannot satisfy the constraints, return a diagnostic and no successful or partial canonical text. Resource-limit failure must not fall back to alphabetical or authored-order output presented as canonical success.
 
@@ -206,15 +197,15 @@ body:prose = >`
     the CR escape followed by the LF escape, preserving both code points.
   - Preserve non-ASCII characters as UTF-8.
 
-  Canonical strings preserve their literal family:
+  Preserve literal identity across layouts. The trimtick delimiter denotes [$ ProseLiteral].
 
   - ordinary strings always emit as escaped double-quoted strings, including when their decoded value contains line breaks
   - trimticks always retain the [$ >] marker and backtick delimiters
   - canonical output never uses tabs in a multiline trimtick gutter
-  - canonical equality is determined by the literal family and the resulting decoded or trimmed string value
+  - compare literal kinds and established text while retaining all declared datatype information
   - one-line trimticks use the compact trimtick form, including inside inline containers
   - multiline trimticks rendered inside inline object or attribute forms remain compact trimticks with escaped line breaks rather than collapsing to ordinary strings
-  - preserve decoded carriage returns and the value after trimtick processing, including any retained indentation. Replaying canonical text must reproduce the same value and canonical bytes.
+  - preserve CR in ordinary strings. Prose carries the established result of [@ document:aeon-core-v1-value-types#prose-normalisation | N], including retained indentation. Replaying canonical text must reproduce the same value and canonical bytes.
 
   See [@ document:aeon-v1-string-newline-convention | AEON v1 String Newlines]
   for source layout, decoded string values and trimtick behavior.
@@ -235,7 +226,7 @@ body:prose = >`
 
   Canonical separator literals:
 
-  - No whitespace between [$ =] and [$ ^]
+  - One space between [$ =] and [$ ^], none between [$ ^] and its payload
   - No raw whitespace outside quoted segments
   - Raw segments are emitted verbatim
   - Quoted segments use canonical quoted-string escaping
@@ -295,9 +286,11 @@ body:prose = >`
 
   ## Whitespace [# whitespace]
 
-  - 2-space indentation (no tabs)
+  - 2-space layout indentation. Preserve significant payload tabs
   - One space around [$ =]
   - LF line endings ([$ \\\\n])
+  - One blank line between a supplied header and a populated body, none for a missing part
+  - Exactly one final LF for a nonempty document and zero bytes for no bindings
   - Opening brace on same line as binding
   - Closing brace on own line
 
@@ -316,5 +309,5 @@ body:prose = >`
   - Alter the logical value graph
   - Inline references
   - Change types
-  - Add or remove bindings (except default header)
+  - Add or remove bindings
 `

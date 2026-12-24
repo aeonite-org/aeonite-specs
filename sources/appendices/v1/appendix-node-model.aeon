@@ -3,7 +3,7 @@ id:string = "appendix-node-model-v1"
 title:string = "Appendix — Node Model"
 description:string = "Node literal model and representation boundaries relative to canonical pathing."
 created:date = 2026-03-25
-modified:date = 2026-09-05
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -13,7 +13,7 @@ license:string = "CC-BY-4.0"
 path:string = "specification/appendices/appendix-node-model-v1"
 order:number = 70
 publish:boolean = true
-keywords:list<string> = ["AEON", "node model", "profile-gated", "mixed content", "indexed paths", "structural containers"]
+keywords:list<string> = ["AEON", "node model", "named nodes", "mixed content", "indexed paths", "structural containers"]
 related:list<string> = ["aeon-core-v1", "appendix-bindings-v1", "aes-events-v1"]
 bodyFormat:string = "and-v2"
 
@@ -22,10 +22,11 @@ body:prose = >`
 
   # Appendix — Node Model [# appendix-node-model]
 
-  The Node Model is not enabled in AEON Core v1 by default.
+  ## Applicability [# applicability]
 
-  Canonical topic owner: profile or processor specifications that explicitly enable node syntax.
+  For the revised header and body grammar, use [@ document:aeon-core-v1-structure-syntax#document-grammar | named node declarations]. A tag supplies the binding key in named scopes. An indexed node uses its position. For example, [$ :<extra>] declares the field [$ $.<"aeon">.extra]. No profile claim is required.
 
+  Sections 1–7 and 9–12 describe the earlier optional node model and its historical event mapping. Its binding restrictions, profile gating and implicit head paths do not apply to named header or body declarations in the revised grammar.
 
   ## 1. Purpose [# purpose]
 
@@ -205,24 +206,7 @@ body:prose = >`
 
   ## 8. Profiles and Enablement [# profiles-and-enablement]
 
-  Node syntax is [* not enabled by default].
-
-  A processor/profile must explicitly enable node syntax.
-
-  Example:
-
-  ~~~$ aeon
-  aeon:profile = "node"
-  ~~~$
-
-  Document profile declaration is advisory under zero-trust processing.
-  Processors MUST select from an explicit whitelist/registry and verify profile compatibility before enabling node syntax.
-
-  Without processor/profile enablement:
-
-  - node syntax MUST produce a ProfileError
-  - parsing MUST fail-closed
-
+  A profile claim such as [$ :profile = "node"] is advisory. Core recognises named node syntax in both namespaces under the [@ document:aeon-core-v1-structure-syntax#document-grammar | root grammar]. A consumer may restrict node use in its own profile after parsing. No declaration enables a parser extension.
 
   ## 9. Mode Interaction [# mode-interaction]
 

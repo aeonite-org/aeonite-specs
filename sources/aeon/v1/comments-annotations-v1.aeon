@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-comments-annotations"
 title:string = "AEON v1 Comments and Annotations Reference"
 description:string = "Comment syntax, intended channel uses, deterministic attachment and the boundary between Core and consumer-defined meaning."
 created:date = 2026-03-25
-modified:date = 2026-12-21
+modified:date = 2026-12-25
 family:string = "aeon"
 group:string = "Core References"
 standing:string = "official"
@@ -128,36 +128,19 @@ body:prose = >`
   //! host-runtime-note
   ~~~$
 
-  Placement rule:
+  #### Format discovery [# format-discovery]
 
-  - [$ //!] is a file-header host directive only;
-  - it must appear on line 1, column 1;
-  - if a leading shebang line is present, it may instead appear on line 2, column 1;
-  - outside that slot, [$ //!] is treated as a plain line comment and has no host-directive meaning.
+  Ignore the one optional initial BOM under [@ document:aeon-core-v1#input-order | the input rules] exactly once. A shebang beginning [$ #!] is a plain comment only at line 1, column 1 after that step. Elsewhere [$ #!] is tokenised normally. The host slot is line 1, column 1, or line 2, column 1 immediately after that shebang. Indentation, a blank line or another comment consumes the slot. Elsewhere [$ //!] is an ordinary line comment.
 
-  Shebang rule:
+  Optional pre-parser discovery matches the entire physical line before LF, CRLF or end of input. Use this case-sensitive ASCII expression, with exactly one space after the marker and only trailing SPACE or TAB permitted after the identifier.
 
-  - [$ #!...] is accepted as a plain file-header comment only on line 1, column 1;
-  - one leading UTF BOM may appear before that file-header slot and is ignored for this purpose;
-  - outside that exact position, [$ #!] is not a comment introducer and is tokenized normally.
+  ~~~$ text
+  //! format:([A-Za-z0-9][A-Za-z0-9._-]*)[ \\t]*
+  ~~~$
 
-  Annotation kind in lexer metadata:
+  Match the identifier in full, without folding, trimming or Unicode normalisation. [$ //! format:aeon] identifies general AEON. [$ //! format:aeon.test.v1] identifies the separate conformance format. [$ aeon.v1] MUST NOT select general AEON by alias, prefix or fallback. Unknown identifiers are a host policy matter. [$ //!format:aeon], [$ //! format: aeon] and [$ //! format:aeon extra] remain comments with no signal.
 
-  - [$ host]
-
-  Current v1 emission note:
-
-  - host-channel comments are recognized by the lexer;
-  - they are not emitted into the structured annotation stream by the current reference implementation.
-
-  Fast-path format note:
-
-  - before Phase 1 parsing, implementations may expose a lightweight preflight/file-preamble inspection API that reads only the allowed shebang/host-directive slot;
-  - that preflight inspection must ignore at most one leading UTF BOM before any further detection;
-  - after BOM removal, a shebang is recognized only on the first physical line;
-  - [$ //! format:<id>] may appear only in the file-header slot: on the first physical line after BOM removal, or on the second physical line when the first is a shebang;
-  - [$ //! format:<id>] is a tooling side-channel for processor discovery and pre-parser routing only;
-  - it does not create bindings, does not modify header fields, and must not appear in AES, annotation-stream output, or canonical output.
+  A lexer may retain [$ host] metadata. Neither the shebang nor the host line produces a binding, annotation record, AES event or canonical text. Routing cannot establish validity, version, mode, profile or encoding. Preserve exact source evidence.
 
   The [@ document:appendix-directive-block-capabilities-v1 | directive block proposal] describes possible future uses of [$ //! key:value] lines. AEON Core v1 MUST NOT activate [$ require], [$ feature], [$ profile] or [$ comment.*] semantics from [$ //!] comments. The discovery signal establishes no default comment vocabulary.
 
@@ -255,6 +238,28 @@ body:prose = >`
   6. If nothing is available, mark the annotation unbound.
 
   This produces deterministic results for prefix, postfix, infix, and standalone structured comments.
+
+  ### Header attachment [# header-attachment]
+
+  The following examples are independent. When present, the implicit namespace [$ $.<"aeon">] is an addressable annotation target. There is no root assignment. An expanded wrapper spans its opening colon through the closing brace, including its head. Use the containing-span rule first.
+
+  ~~~$ aeon
+  //# Document requirements
+  :aeon /# First field #/ = {
+    mode:symbol = |strict|
+    //# Language version
+    version:kadot = ^1.0
+  } //? Reviewed
+
+  // Same fields in a separate shorthand document
+  //# Processing discipline
+  :mode = |strict|
+  :version = ^1.0
+  ~~~$
+
+  The prefix and trailing hint target [$ $.<"aeon">]. The block within the wrapper head targets [$ $.<"aeon">.mode], the first eligible descendant. Reversing the fields puts [$ version] first and changes the head block target accordingly. The version documentation targets [$ $.<"aeon">.version].
+
+  In the second document, the processing discipline comment targets [$ $.<"aeon">.mode]. A shorthand field starts at its own colon. Its attached comments stay on the field. Never manufacture a containing wrapper span or reattach comments during expansion. An absent header supplies no target.
 
   ## 6. Neighbor Attachment Cases [# neighbor-attachment-cases]
 

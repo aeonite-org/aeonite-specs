@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-value-types"
 title:string = "AEON v1 Value Types Reference"
 description:string = "Reference for AEON value kinds, reserved datatype names, literal families, container forms, and reference-bearing values."
 created:date = 2026-03-25
-modified:date = 2026-12-17
+modified:date = 2026-12-25
 family:string = "aeon"
 group:string = "Core References"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/aeon-v1-documentation/aeon-v1-value-types-reference
 order:number = 70
 publish:boolean = true
 keywords:list<string> = ["AEON", "value types", "literals", "datatypes", "containers", "references", "canonicalization"]
-related:list<string> = ["aeon-core-v1", "aeon-core-v1-structure-syntax", "aeon-core-v1-addressing-references", "aeos-v1", "aeon-v1-parameterized-object-node-claims"]
+related:list<string> = ["aeon-core-v1", "aeon-core-v1-structure-syntax", "aeon-core-v1-addressing-references", "aeos-v1", "aeon-v1-parameterized-object-node-claims", "aeon-core-v1-compliance", "aeon-v1-string-newline-convention"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -22,14 +22,14 @@ body:prose = >`
 
   # AEON v1 Value Types Reference [# aeon-v1-value-types-reference]
 
-  Scope: complete value-kind reference for AEON Core v1, aligned to current TypeScript parser/AES implementation.
+  This reference defines AEON Core v1 literal kinds independently of implementation and carrier versions.
 
   ## 1. Binding Forms [# binding-forms]
 
-  All values are bound as:
+  For keyed assignments in either namespace, use the [@ document:aeon-core-v1-structure-syntax#document-grammar | document grammar] and the following head.
 
   ~~~$ ebnf
-  Binding ::= Key AttributeList? TypeAnnotation? "=" Value
+  KeyedBinding ::= Key StructuralIdentity? Attribute? TypeAnnotation? "=" Value
   ~~~$
 
   Transport vs typed-mode example:
@@ -41,13 +41,15 @@ body:prose = >`
 
   Mode requirements:
 
-  - [$ transport] allows untyped non-header bindings and allows custom datatype labels;
-  - [$ strict] requires a datatype annotation on non-header bindings and rejects custom datatype labels by default;
-  - [$ custom] requires a datatype annotation on non-header bindings and allows custom datatype labels;
+  - [$ transport] allows untyped keyed assignments in either namespace and allows custom datatype labels;
+  - [$ strict] requires a datatype on keyed assignments in both namespaces and rejects custom datatype labels by default;
+  - [$ custom] requires a datatype on keyed assignments in both namespaces and allows custom datatype labels;
   - typed modes require datatype annotations on attribute entries that carry values;
   - typed modes do not require generic args ([$ arr:list = \\[...\\]] is valid);
   - typed modes do not require datatype clarifiers. Clarifiers are preserved datatype claims whose interpretation belongs to profiles, schemas, or consumers.
   - typed modes do not require datatype annotations on anonymous list elements, tuple elements, or node children.
+
+  The three [@ document:aeon-core-v1-compliance#standard-fields | standard shorthand fields] supply intrinsic declarations. The expanded wrapper itself is untyped. Ordinary expanded fields receive no implicit declarations.
 
   Implementations MAY still expose an explicit datatype-policy override, but the default semantic behavior is mode-driven.
 
@@ -63,10 +65,10 @@ body:prose = >`
   page:node = <page(:string = "hello", <tag>, :int32 = 3)>
   ~~~$
 
-  This form is an annotation on an immediate anonymous value, not a binding. It is therefore invalid at document root, invalid inside objects where keyed bindings are required, and invalid when nested as another anonymous typed value:
+  This form is an annotation on an immediate anonymous value, not a binding. An initial root [$ :n = 3] declares a header field. These independent examples fail after a body binding, inside an object and inside another typed element respectively.
 
   ~~~$ aeon
-  :n = 3                  // invalid: no container element context
+  m = 3, :n = 3           // invalid late header
   a:object = { :n = 3 }   // invalid: objects require keyed bindings
   a:list = [:n = :n = 3]  // invalid: typed value cannot wrap another typed value
   ~~~$
@@ -75,7 +77,7 @@ body:prose = >`
 
   In particular:
 
-  - Core recognizes reserved names such as [$ int], [$ uint], [$ int32], [$ float64], [$ obj], [$ envelope], [$ trimtick], [$ prose], [$ sep], [$ kadot], [$ symbol], and [$ sansa];
+  - Core recognizes reserved names such as [$ int], [$ uint], [$ int32], [$ float64], [$ obj], [$ envelope], [$ prose], [$ sep], [$ kadot], [$ symbol], and [$ sansa];
   - Core checks literal-family compatibility only;
   - stronger semantic enforcement such as integer-only, unsigned-only, width, or range belongs to profile/schema validation layers;
   - [$ aeon.gp.profile.v1] and [$ aeon.gp.schema.v1] are the intended general-purpose baseline for making those stronger meanings operational.
@@ -101,16 +103,16 @@ body:prose = >`
   | Reserved          | none       |
   |~ String value-type names
 
-  ### [$ trimtick] [# trimtick]
+  ### [$ prose] [# trimtick]
 
-  | Field             | Names        |
-  | <--               | <--          |
-  | Type              | [$ trimtick] |
-  | Alternative names | none         |
-  | Reserved          | [$ prose]    |
-  |~ Trimtick value-type names
+  | Field             | Names     |
+  | ---               | ---       |
+  | Type              | [$ prose] |
+  | Alternative names | none      |
+  | Reserved          | none      |
+  |~ Prose value-type names
 
-  [$ prose] is a reserved compatibility label for formatted trimtick text, such as Markdown or other application-level prose formats. Core treats [$ prose] as the same literal family as [$ trimtick]; richer format semantics belong to profiles or application contracts.
+  [$ prose] is the only reserved datatype for [$ ProseLiteral]. [$ trimtick] describes the delimiter form and has no reserved datatype meaning. Where custom labels are allowed, preserve a written [$ trimtick] like any other custom descriptor. Do not convert it to [$ prose]. Default strict policy rejects it.
 
   ### [$ number] [# number]
 
@@ -291,7 +293,7 @@ body:prose = >`
   | Family            | Surface                                                                                                                                                                                          | Transport Example                             | Strict Example                                                                   | AES [$ value.type]      |
   | <--               | <--                                                                                                                                                                                              | <--                                           | <--                                                                              | <--                     |
   | String            | [$ "..."], [$ '...'], [$ \`...\`]                                                                                                                                                                | [$ name = "John"]                             | [$ name:string = "John"]                                                         | [$ StringLiteral]       |
-  | Trimtick          | [$ >\`...\`]                                                                                                                                                                                     | [$ note = >\`...\`]                           | [$ note:trimtick = >\`...\`]                                                     | [$ StringLiteral]       |
+  | Prose             | [$ >\`...\`]                                                                                                                                                                                     | [$ note = >\`...\`]                           | [$ note:prose = >\`...\`]                                                        | [$ ProseLiteral]        |
   | Number            | [$ 42],[.] [$ 3.14],[.] [$ .5],[.] [$ 1e3],[.] [$ 1_000]                                                                                                                                         | [$ count = 42]                                | [$ count:number = 42]                                                            | [$ NumberLiteral]       |
   | Infinity          | [$ Infinity], [$ -Infinity]                                                                                                                                                                      | [$ top = Infinity]                            | [$ top:infinity = Infinity]                                                      | [$ InfinityLiteral]     |
   | NaN               | [$ NaN], [$ -NaN]                                                                                                                                                                                | [$ bad = NaN]                                 | [$ bad:nan = NaN]                                                                | [$ NaNLiteral]          |
@@ -329,7 +331,7 @@ body:prose = >`
   World\`
   ~~~$
 
-  Escape sequences for quoted strings ([$ "] and [$ ']):
+  Escape sequences for ordinary strings and prose payloads include the following forms. Escape the enclosing delimiter with a backslash.
 
   - [$ \\\\\\\\], [$ \\\\"], [$ \\\\'], \`[$ \\\\] \`\`
   - [$ \\\\n], [$ \\\\r], [$ \\\\t], [$ \\\\b], [$ \\\\f]
@@ -338,7 +340,7 @@ body:prose = >`
 
   Nuances:
 
-  - backtick strings are raw strings and may span multiple lines;
+  - ordinary backtick strings may span multiple lines and retain all decoded whitespace, including CR, LF and CRLF;
   - non-backtick strings cannot contain raw newline;
   - quoted Unicode escapes must decode to valid Unicode scalar values;
   - [$ \\\\uXXXX] high-surrogate forms are legal only when immediately followed by a
@@ -370,35 +372,23 @@ body:prose = >`
   Canonical notes:
 
   - ordinary strings canonically emit as double-quoted strings with minimal escaping;
-  - decoded line breaks in ordinary strings emit as escapes such as [$ \\\\n] rather than changing the value to the trimtick literal family;
-  - canonicalization preserves the ordinary-string versus trimtick literal-family boundary.
+  - decoded line breaks in ordinary strings emit as escapes such as [$ \\\\n] rather than changing the value to the prose literal family;
+  - canonicalization preserves the ordinary-string versus prose literal-family boundary.
 
   AES:
 
   - [$ StringLiteral] with [$ value], [$ raw], and [$ delimiter].
 
-  ## 3.2 Trimtick [# trimtick-2]
+  ## 3.2 Prose literals [# trimtick-2]
 
-  Trimticks are a distinct multiline string form.
-
-  They still produce [$ StringLiteral] values in AES, but unlike ordinary strings they
-  apply an explicit trimming step to the raw backtick payload. Because of that,
-  they are documented separately here instead of being treated as just another
-  spelling of [$ string].
-
-  Examples:
+  In value position exactly one [$ >] immediately followed by a backtick opens prose. The next unescaped backtick closes it. Spaces, tabs, comments and line breaks within the opener are errors in every mode. Reject repeated markers. Ordinary layout around the assignment remains legal.
 
   ~~~$ aeon
-  note:trimtick = >\`
-    one
-    two
-  \`
-
-  note:trimtick = >\`
+  note=>\`  Hello\`
+  note:prose = >\`
       one
-    two
+        two
   \`
-
   body:prose = >\`
     # Title
 
@@ -406,48 +396,36 @@ body:prose = >`
   \`
   ~~~$
 
-  Syntax:
+  The first value is the text [$ Hello] with no datatype declaration. The second has two spaces before [$ two] after normalisation. All three are [$ ProseLiteral]. No formatting language is implied.
 
-  - trimticks start with a single [$ >] marker;
-  - the marker must be followed by a backtick string opener;
-  - spaces between the marker and the backtick opener are accepted;
-  - repeated markers such as [$ >>], [$ >>>], and [$ >>>>] are invalid.
+  Ordinary single quotes, double quotes and backticks produce [$ StringLiteral]. Reserved [$ string] accepts ordinary strings and rejects prose. Reserved [$ prose] accepts prose and rejects ordinary strings. Report [$ DATATYPE_LITERAL_MISMATCH] even when the decoded text is identical. Apply this distinction in all value positions, including attributes and typed elements. Generic arguments keep their existing interpretation under Compliance §7.1.1. Omission and custom descriptors preserve the literal kind. Neither kind can be inferred from the other. Prose cannot replace a quoted key, ordinary string clarifier or separator segment.
 
-  Trimming rules:
+  ### Intrinsic normalisation N [# prose-normalisation]
 
-  - trim the first empty line after the opener, if present;
-  - trim trailing empty lines before the closer;
-  - normalize whitespace-only interior lines to empty lines and exclude them from gutter analysis;
-  - determine the gutter character from the first nonblank line: [$ TAB] when that line begins with U+0009 TAB, otherwise [$ SPACE];
-  - measure each nonblank line's gutter depth as its initial run of the gutter character;
-  - an unindented line or a line beginning with the other whitespace character has depth [$ 0];
-  - the other whitespace character after a non-empty gutter run terminates the run and remains payload;
-  - remove the minimum gutter depth from every nonblank line;
-  - preserve trailing whitespace on nonblank lines;
-  - preserve interior blank lines as blank lines;
-  - if all remaining lines are empty, the resulting value is the empty string.
+  Decode the entire backtick payload exactly once under §3.1, including escapes for backtick and backslash. Reject invalid escapes before normalisation. Do not remove a framing newline or source indentation first. Apply [$ N] to the resulting finite sequence of Unicode scalars on every construction, including a single line.
 
-  Gutter policy:
+  1. Scan left to right, consuming CRLF as one unit even across chunks. Emit one LF for each CRLF, lone CR or lone LF. Copy other scalars unchanged.
+  2. Split on LF, retaining empty lines. A blank line contains only U+0020 SPACE and U+0009 TAB, possibly neither. Remove all leading and trailing blank lines. If none remain, return empty text.
+  3. Replace every interior blank line with an empty line. Preserve the number and positions of these lines and exclude them from the indentation calculation.
+  4. Take the maximal initial sequence of SPACE and TAB on every nonblank line. Remove their longest identical scalar prefix from each nonblank line. Stop at the first mismatch or the end of the shortest sequence. A single line loses all initial indentation. An unindented line forces an empty prefix.
+  5. Join consecutive lines with one LF. Add no terminal LF. Preserve every remaining scalar, including trailing spaces and tabs on nonblank lines.
 
-  - U+0020 SPACE and U+0009 TAB are compared as exact code points;
-  - tabs are never assigned a visual width or converted to spaces during parsing;
-  - mixed source indentation is valid and may reduce the common gutter depth to zero;
-  - source-aware linters may warn about suspicious alignment, but indentation style is not a Core validity rule.
+  SPACE and TAB can occur together in the prefix. They have no visual width in this calculation. All other scalars are content, including U+000B, U+000C, U+0085, U+00A0, U+2003, U+2028, U+2029, U+3000 and U+FEFF. Do not use generic trimming, Unicode normalisation, locale rules or tab expansion.
 
-  Single-line trimticks are valid and behave like ordinary raw backtick content,
-  because there is no multiline gutter to remove.
+  The following pairs are JSON strings representing decoded input and established text.
 
-  Canonical notes:
+  ~~~$ text
+  " \\t\\r\\n  "                -> ""
+  "  Hello  "                -> "Hello  "
+  "\\n\\n  a\\r\\n  b\\r\\r"       -> "a\\nb"
+  "  a\\t\\n \\t\\n\\n    b  "    -> "a\\t\\n\\n\\n  b  "
+  "\\t first\\n\\t  second"     -> "first\\n second"
+  "\\t first\\n\\t\\tsecond"     -> " first\\n\\tsecond"
+  "\\tfirst\\n    second"      -> "\\tfirst\\n    second"
+  "  \\u3000Hello\\n  \\u00a0"  -> "\\u3000Hello\\n\\u00a0"
+  ~~~$
 
-  - canonical output always preserves the trimtick literal family;
-  - one-line trimticks canonically use the compact [$ >] plus backtick form, including inside inline containers;
-  - multiline trimticks use spaces-only canonical gutters when the enclosing layout permits a multiline block;
-  - canonical output normalizes a multiline block's indentation gutter to spaces only;
-  - multiline trimticks rendered inside inline object or attribute forms remain trimticks and escape their line breaks within the compact form.
-
-  AES:
-
-  - [$ StringLiteral]; source-aware parser metadata may preserve the raw trimtick payload, but no marker-width field exists.
+  Construction establishes [$ N(text)]. Validation of an already established value [$ v] MUST require [$ N(v) = v] and reject failure without repair or a second escape decoding. Equivalently, the text is empty or has no CR, nonblank first and last lines, empty interior blank lines and no common nonempty horizontal prefix among nonblank lines. Removing the maximal prefix leaves no further common prefix and preserves each first content scalar. Consequently [$ N(N(text)) = N(text)]. Keep the original source span independent of the established text.
 
   ## 3.3 Number [# number-2]
 
@@ -865,7 +843,7 @@ body:prose = >`
   - outside quoted segments, whitespace, [$ \\\\\\\\], [$ /], [$ ,], and closing container boundaries are not payload characters;
   - comment syntax resumes normally once a separator payload ends outside quoted segments.
   - [$ :sep] may bind separator literals with or without explicit clarifiers.
-  - [$ :kadot] may bind unparameterized separator literals. The intended kadot shape is dot-separated numeric segments, for example [$ ip:kadot = ^198.0.126.255] or [$ semver:kadot = ^3.14.15], but Core only enforces the separator-literal family; stricter shape validation belongs to schema/profile layers.
+  - [$ :kadot] may bind unparameterized separator literals. The intended kadot shape is dot-separated numeric segments, for example [$ ip:kadot = ^198.0.126.255] or [$ semver:kadot = ^3.14.15], but ordinary Core checking enforces only the separator family. The direct [@ document:aeon-core-v1-compliance#standard-fields | version field] has an additional Core identifier rule. General shape constraints belong to schema or profile layers.
   - Core does not assign IP, semantic-version, dimension, table, product-code, or other domain meaning to separator literals.
   - Aeonic Semantic Language may define naïve separator order over the canonical separator payload. Naïve order does not split payloads, even when datatype clarifiers such as [$ \\["."\\]] are present.
   - Domain ordering such as version order, numeric IP address order, or aspect-ratio order belongs to profiles, schemas, or consumers.
@@ -1127,13 +1105,14 @@ body:prose = >`
 
   ~~~$ ebnf
   Value ::= Literal | Reference | Object | List | Tuple | Node
-  Literal ::= String | SymbolicLiteral | Number | Boolean | Toggle
+  ProseLiteral ::= ">\`" BacktickPayload "\`"
+  Literal ::= StringLiteral | ProseLiteral | SymbolicLiteral | Number | Boolean | Toggle
           | Hex | Radix | Encoding | Date | DateTime | SeparatorLiteral
   Reference ::= "~" RefPath | "~>" RefPath
-  Object ::= "{" (Binding)* "}"
+  Object ::= "{" (Binding (Separator Binding)* Separator?)? "}"
   List ::= "[" (Value ("," Value)*)? "]"
   Tuple ::= "(" (Value ("," Value)*)? ")"
-  Node ::= "<" Identifier AttributeList? TypeAnnotation? "(" (Value ("," Value)*)? ")"
+  Node ::= "<" Key StructuralIdentity? Attribute? TypeAnnotation? ("(" Children? ")")? ">"
   ~~~$
 
   ## 7. Canonicalization and Drift Controls [# canonicalization-and-drift-controls]
@@ -1144,5 +1123,5 @@ body:prose = >`
   - [@ document:aes-events-v1 | Portable AES Event Contract]
   - [@ document:aeon-core-v1-compliance | [$ AEON-v1-compliance]]
 
-  This page is intentionally implementation-cross-checked to reduce inter-implementation drift.
+  Earlier implementation results do not establish support for the revised prose kind or header grammar.
 `

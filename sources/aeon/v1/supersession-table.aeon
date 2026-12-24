@@ -3,7 +3,7 @@ id:string = "aeon-v1-supersession-table"
 title:string = "v1 Supersession Table"
 description:string = "Shows which v1 documents are canonical for each topic and how appendices relate to the main specification set."
 created:date = 2026-08-21
-modified:date = 2026-12-17
+modified:date = 2026-12-25
 family:string = "aeon"
 group:string = "Publication"
 standing:string = "official"
@@ -41,6 +41,12 @@ body:prose = >`
 
   5. [$ contracts/] baseline contract documents
   6. [$ appendices/] (informative unless explicitly referenced by a canonical document)
+
+  ## Header and prose revision [# header-prose]
+
+  For the current Core v1.0 target, [@ document:aeon-core-v1-structure-syntax#document-grammar | document grammar] and [@ document:aeon-core-v1-compliance#standard-fields | standard fields] supersede prefixed header conventions and the header typing exemption. Use the node revision's named declaration in named scopes. [@ document:aeon-core-v1-addressing-references#canonical-path-model | Native addresses] supersede the address candidate's legacy prefix mapping.
+
+  [@ document:aeon-core-v1-value-types#prose-normalisation | Prose construction] supersedes the LF-only, first-line gutter algorithm and the reserved trimtick label. Earlier carrier, profile and canonical examples cannot redefine Core input, typing or value kinds. Frozen evidence retains its original interpretation. Changes to downstream contracts and their conformance targets are versioned separately.
 
   ## Superseded Top-Level Docs [# superseded-top-level-docs]
 

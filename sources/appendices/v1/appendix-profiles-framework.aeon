@@ -3,7 +3,7 @@ id:string = "appendix-profiles-framework-v1"
 title:string = "Appendix — Profiles Framework"
 description:string = "Profile system architecture, authority model, and integration boundaries."
 created:date = 2026-03-25
-modified:date = 2026-08-23
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "AEOS and Profiles"
 standing:string = "official"
@@ -41,25 +41,21 @@ body:prose = >`
 
   ## 2. Declaring a Profile [# declaring-a-profile]
 
-  ~~~$ aeon
-  aeon:header = {
-    profile = "aeonite.spreadsheet.v1"
-  }
-  ~~~$
-
-  Or using shorthand:
+  A document may omit its profile or declare one nonblank ordinary string. These independent transport declarations carry the same explicit or intrinsic datatype.
 
   ~~~$ aeon
-  aeon:profile = "aeonite.spreadsheet.v1"
+  :aeon = { profile:string = "aeonite.spreadsheet.v1" }
+
+  :profile = "aeonite.spreadsheet.v1"
   ~~~$
 
-  A document may declare [* exactly one] profile.
+  An expanded [$ profile] without [$ :string] is legal in transport and preserves the omitted declaration. See [@ document:aeon-core-v1-compliance#standard-fields | standard fields].
 
   ### 2.1 Zero-Trust Selection Model [# zero-trust-selection-model]
 
   Profile declaration inside the document is [* advisory only].
 
-  - Processors MUST treat [$ aeon:profile] / [$ aeon:header.profile] as an untrusted claim.
+  - Processors MUST treat the direct header field [$ $.<"aeon">.profile] as an untrusted claim.
   - Processor/runtime configuration remains authoritative for profile selection.
   - If a processor accepts document-declared routing, it MUST:
     - resolve only against an explicit whitelist/registry of accepted profiles;
@@ -176,12 +172,9 @@ body:prose = >`
 
   ### 9.1 File Format Profile [# file-format-profile]
 
-  ~~~$ aeon
-  aeon:header = {
-    profile:string = "startup.sonograph.format.v1"
-    mode:string = "strict"
-  }
+  Use the strict header [$ :aeon = { profile:string = "startup.sonograph.format.v1", mode:symbol = |strict| }] before the following body.
 
+  ~~~$ aeon
   sonograph:object = {
     id:string = "sg-2025-12-12-001"
     source:object = { encoding:string = "wav", sampleRate:int32 = 48000 }
@@ -192,7 +185,7 @@ body:prose = >`
   ### 9.2 API Transport Profile [# api-transport-profile]
 
   ~~~$ aeon
-  aeon:profile = "startup.sonograph.api.v1"
+  :profile = "startup.sonograph.api.v1"
 
   convertRequest = {
     requestId = "req-123"
@@ -203,18 +196,18 @@ body:prose = >`
 
   ### 9.3 Config Overlay Profile [# config-overlay-profile]
 
-  ~~~$ aeon
-  aeon:header = { profile:string = "service.config.v1", mode:string = "strict" }
+  Use [$ :aeon = { profile:string = "service.config.v1", mode:symbol = |strict| }] before the following body.
 
+  ~~~$ aeon
   base:object = { db:object = { url:string = "postgres://prod", pool:number = 20 } }
   overrides:object = { db:object = { url:string = "postgres://dev" } }
   effective:object = ~>base
   ~~~$
 
 
-  ## 10. Exactly One Profile [# exactly-one-profile]
+  ## 10. Profile cardinality [# exactly-one-profile]
 
-  AEON accepts exactly one active profile per document.
+  Core accepts at most one direct profile field. Selecting an active profile is a consumer decision.
 
   - Profile composition must be resolved internally
   - AEON itself MUST NOT evaluate multiple profiles simultaneously

@@ -14,11 +14,55 @@ check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check)
 
 
+PINNED_BUNDLE = check.DEFAULT_BUNDLE.with_name("0.7")
+
+
 class EvidenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.manifest, grammar = check.check_metadata(check.DEFAULT_BUNDLE)
         cls.matches = staticmethod(check.recognizer(grammar))
+
+    def test_header_forms(self):
+        for source in [
+            ':n=3', ':n=[:n=3]\no=3', ':a=1,:b=2,:c=3,:d=4',
+            ': /* header */ aeon = { mode:symbol = |strict| }',
+            ':\nmode=|transport|, :<extra>, :<"aeon:extra">, <body>',
+            ':<aeon>', ':"aeon"="Example"', ':aeon={<extra>},a=1',
+            ':n\\id\\@{a=1}:number=3', 'aeon:mode="strict"',
+            '\ufeff#!host\r\n//! format:aeon\r\n:version=^1.0',
+            ':n=1/*\n*/:m=2,', ':aeon={x=1,},',
+        ]:
+            with self.subTest(source=source):
+                self.assertTrue(self.matches(source))
+        for source in [
+            ':aeon={}', ':aeon={/* empty */}', ':aeon=1', ':aeon:object={x=1}',
+            ':aeon@{x=1}={x=1}', ':aeon\\id\\={x=1}', ':aeon={x=1},:aeon={y=1}',
+            ':a=1,:aeon={x=1}', ':aeon={x=1},:a=1', 'x=1,:\ny=2',
+            'x={:n=3}', '<body>,:<late>', ':x=1 y=2', ':x=1,,y=2',
+            '\ufeff\ufeff:x=1', 'x=~>$.<"aeon">.profile', ':version=^ 1',
+        ]:
+            with self.subTest(source=source):
+                self.assertFalse(self.matches(source))
+        for key in ['a', 'ae', 'aeo', 'Aeon', 'aEon', 'aeOn', 'aeoN', 'aeon1', 'aeon_x']:
+            with self.subTest(key=key):
+                self.assertTrue(self.matches(f':{key}=1'))
+
+    def test_format_line_matching_has_no_implicit_trimming(self):
+        for line in ['//! format:aeon', '//! format:aeon.test.v1 \t', '//! format:aeon.v1']:
+            self.assertTrue(self.matches(line, 'format-line'))
+        for line in [' //! format:aeon', '//!  format:aeon', '//! format: aeon',
+                     '//! format:aeon extra', '//! format:.a', '//! format:a\r', '//! format:Ä']:
+            self.assertFalse(self.matches(line, 'format-line'))
+            self.assertTrue(self.matches(line))  # Still a comment.
+
+    def test_prose_opener_and_payload(self):
+        for source in ['x=` a `', 'x=>``', 'x = >`a\r\nb`', 'x=[>`a`]', r'x=>`a\`b\\c`']:
+            self.assertTrue(self.matches(source))
+        for gap in [' ', '\t', '\n', '/* gap */', '>', '>>']:
+            self.assertFalse(self.matches('x = >' + gap + '`hello`'))
+        for source in [r'x=>`\q`', r'x=`\q`', 'x=>`open']:
+            self.assertFalse(self.matches(source))
 
     def test_full_consumption_and_scalar_input(self):
         self.assertTrue(self.matches('a="😀"'))
@@ -70,17 +114,17 @@ class EvidenceTests(unittest.TestCase):
             self.assertFalse(self.matches(opener + closer + '\n' + closer, name + '-newline-block'))
 
     def test_cts_archive_replays_exact_bytes_and_rejects_drift(self):
-        archive_path = check.DEFAULT_BUNDLE / 'cts-inputs.json'
+        archive_path = PINNED_BUNDLE / 'cts-inputs.json'
         archive = check.read_json(archive_path)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
-            check.unpack_cts_archive(check.DEFAULT_BUNDLE, archive_path, root)
+            check.unpack_cts_archive(PINNED_BUNDLE, archive_path, root)
             for relative, content in archive['files'].items():
                 self.assertEqual((root / relative).read_bytes(), content.encode('utf-8'))
             changed = root / 'changed-archive.json'
             changed.write_text('{}')
             with self.assertRaisesRegex(ValueError, 'CTS archive digest changed'):
-                check.unpack_cts_archive(check.DEFAULT_BUNDLE, changed, root)
+                check.unpack_cts_archive(PINNED_BUNDLE, changed, root)
 
     def test_quoted_control_characters_follow_aeon_not_toml(self):
         for quote in ['"', "'"]:
@@ -106,7 +150,7 @@ class EvidenceTests(unittest.TestCase):
                 check.classify(test, matched, None, self.manifest)
 
     def test_reviewed_constraints_are_not_stale_or_reusable(self):
-        expectations = check.read_json(check.DEFAULT_BUNDLE / "cts-expectations.json")
+        expectations = check.read_json(PINNED_BUNDLE / "cts-expectations.json")
         target = next(iter(expectations["targets"].values()))
         exception = next(iter(target["disagreements"].values()))
         test = {"id": "changed", "input": {"source": "a=1"}, "expected": {"ok": False}}

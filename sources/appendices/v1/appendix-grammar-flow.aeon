@@ -3,7 +3,7 @@ id:string = "appendix-grammar-flow-v1"
 title:string = "Appendix — Grammar Flow Cards"
 description:string = "Informative parser-context flow cards for AEON Core v1 keys, attributes, types, values, containers, references, and comments."
 created:date = 2026-05-04
-modified:date = 2026-11-18
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Appendices"
 standing:string = "official"
@@ -35,16 +35,16 @@ body:prose = >`
   ## 1. Document Flow [# document-flow]
 
   ~~~$ ebnf
-  Document ::= [HeaderBindings] BodyBinding {Separator BodyBinding} EOF
+  Document ::= [ Contents [ Separator ] ] EOF
+  Contents ::= Header [ Separator Body ] | Body
+  Header ::= Expanded | Shorthand { Separator Shorthand }
+  Body ::= Binding { Separator Binding }
   Separator ::= "," | Newline
   ~~~$ (AEON document grammar)
 
-  Rules:
+  Follow [@ document:aeon-core-v1-structure-syntax#document-grammar | Structure Syntax §1.1]. After layout an initial colon commits to a header. Bare [$ aeon] requires one untyped nonempty wrapper without attributes or identity. Otherwise read shorthand fields, including named nodes. A complete body binding closes the header position. An empty input needs no synthetic bindings.
 
-  - shorthand header bindings and structured header bindings are recognized only in the initial header block;
-  - after the first body binding, [$ aeon:mode = "strict"] is parsed as an ordinary typed binding unless another rule rejects it;
-  - top-level binding keys in one document must be unique after key decoding;
-  - duplicate top-level keys fail closed with [$ DUPLICATE_KEY].
+  Use one decoded name set per namespace for keys and named tags. Reject collisions with [$ DUPLICATE_KEY]. [$ aeon:mode = "strict"] is an ordinary keyed assignment even in first position. Check mode only after collecting the actual header. Anonymous typed elements are local to their containers.
 
   ## 2. Binding Head Flow [# binding-head-flow]
 
@@ -128,25 +128,25 @@ body:prose = >`
   ## 5. Value Dispatch [# value-dispatch]
 
   ~~~$ ebnf
-  Value ::= Object | List | Tuple | Node | Reference | Literal | TrimtickString
+  Value ::= Object | List | Tuple | Node | Reference | Literal | ProseLiteral
   ~~~$ (AEON value grammar)
 
   Value starts include:
 
-  | Start                                    | Value family                                            |
-  | <--                                      | <--                                                     |
-  | [$ {]                                    | object                                                  |
-  | [$ \\[]                                  | list                                                    |
-  | [$ (]                                    | tuple                                                   |
-  | [$ <]                                    | node                                                    |
-  | [$ ~], [$ ~>]                            | clone or pointer reference                              |
-  | string token                             | string                                                  |
-  | number-like token                        | number, infinity, NaN                                   |
-  | [$ !] form                               | null literal                                            |
-  | boolean/toggle keyword                   | boolean or toggle                                       |
-  | [$ #], [$ %], [$ $], [$ ^] literal token | hex, radix, encoding, separator literal                 |
-  | [$ \\|]                                  | symbolic literal through the matching unescaped [$ \\|] |
-  | trimtick opener                          | trimtick string                                         |
+  | Start                                    | Value family                                                        |
+  | <--                                      | <--                                                                 |
+  | [$ {]                                    | object                                                              |
+  | [$ \\[]                                  | list                                                                |
+  | [$ (]                                    | tuple                                                               |
+  | [$ <]                                    | node                                                                |
+  | [$ ~], [$ ~>]                            | clone or pointer reference                                          |
+  | string token                             | string                                                              |
+  | number-like token                        | number, infinity, NaN                                               |
+  | [$ !] form                               | null literal                                                        |
+  | boolean/toggle keyword                   | boolean or toggle                                                   |
+  | [$ #], [$ %], [$ $], [$ ^] literal token | hex, radix, encoding, separator literal                             |
+  | [$ \\|]                                  | symbolic literal through the matching unescaped [$ \\|]             |
+  | Adjacent [$ >] and backtick              | [$ ProseLiteral] after escape decoding and [$ N] (Value Types §3.2) |
   |~ AEON value-start dispatch
 
   An identifier by itself is not a value. Use a reference marker for reference values.
@@ -179,7 +179,7 @@ body:prose = >`
   ## 7. Node Head Flow [# node-head-flow]
 
   ~~~$ ebnf
-  Node ::= "<" Tag [Attributes] [NodeType] (">" | "(" [Value {Separator Value}] ")" ">")
+  Node ::= "<" Tag [StructuralIdentity] [Attributes] [NodeType] (">" | "(" [Value {Separator Value}] ")" ">")
   ~~~$ (AEON node grammar)
 
   Rules:
@@ -197,7 +197,7 @@ body:prose = >`
 
   Rules:
 
-  - [$ $] is the explicit root;
+  - [$ $] selects the body. Local-space selectors are unavailable to source references. Reject references inside header fields and metadata;
   - dot traversal and bracket traversal address data namespace segments;
   - [$ .@.key] and [$ .@.\\["key"\\]] address attribute namespace segments;
   - empty quoted member and attribute segments are valid ordinary property selectors;

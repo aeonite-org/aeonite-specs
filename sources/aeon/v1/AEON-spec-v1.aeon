@@ -3,7 +3,7 @@ id:string = "aeon-core-v1"
 title:string = "AEON Specification v1"
 description:string = "Start here for the overall AEON Core v1 model, scope, behavior modes, and the companion documents that define the rest of the specification surface."
 created:date = 2026-03-25
-modified:date = 2026-12-21
+modified:date = 2026-12-25
 family:string = "aeon"
 group:string = "Core Specifications"
 standing:string = "official"
@@ -52,6 +52,20 @@ body:prose = >`
 
   ## 3. Document Model [# document-model]
 
+  ### 3.1 Input and processing order [# input-order]
+
+  This revision changes the v1.0 language in place. A processor MUST use one grammar throughout a document. There is no legacy header or string fallback.
+
+  1. Accept only well-formed UTF-8 bytes in every mode. Reject overlong encodings, surrogate encodings, truncated sequences, invalid continuation bytes and scalars above U+10FFFF, including across input chunks. Never retry another encoding or insert replacement characters. A text API MUST accept only Unicode scalar sequences, rejecting isolated surrogates. An authored U+FFFD is valid. A text API cannot certify unavailable bytes.
+  2. Ignore exactly one initial U+FEFF if present before inspecting the optional shebang and [@ document:aeon-core-v1-comments-annotations#format-discovery | discovery slot]. A second BOM is invalid layout. Retain original byte offsets, line endings, authored order and declaration presence. A routing probe MAY read a prefix. Successful document validation requires checking the complete input.
+  3. Parse the [@ document:aeon-core-v1-structure-syntax#document-grammar | initial root] and collect the entire provisional header, including fields preceding a mode claim. Check syntax, decoded uniqueness and the mode declaration. A missing header is distinct from failed or incomplete inspection.
+  4. Resolve the effective mode once under §8. Validate both namespaces under that mode, including all earlier fields, nested bindings, attributes and explicit descriptors. Construct prose under [@ document:aeon-core-v1-value-types#trimtick-2 | Value Types §3.2]. Apply standard field constraints and distinguish version validity from processor support.
+  5. Perform any required [@ document:aeon-core-v1-compliance#claim-verification | claim checks] on the original declarations. Only then may the operation report success. Keep source evidence separate from expanded or normalised values.
+
+  An empty or comment-only document has neither header nor body bindings. Either part can occur alone. The optional header occupies [$ $.<"aeon">] and the body occupies [$ $]. Only the body participates in clone and pointer resolution.
+
+  ### 3.2 Structure [# document-structure]
+
   AEON Core v1 is built from a small set of structural ideas:
 
   - bindings
@@ -71,7 +85,7 @@ body:prose = >`
 
   Core value families include:
 
-  - strings
+  - ordinary strings and prose, distinct even with identical decoded text
   - numbers
   - infinity literals
   - booleans
@@ -109,8 +123,8 @@ body:prose = >`
   "" = ""
   ~~~$
 
-  Empty property keys do not make empty node tags, structural identities, datatype
-  names or other identifier roles valid. Older specification and CTS snapshots
+  Named nodes use decoded key rules for tags. Structural identities, datatype
+  names and other identifier roles remain nonempty. Older specification and CTS snapshots
   that required rejection remain historical compatibility targets.
 
   Normative detailed reference:
@@ -121,7 +135,7 @@ body:prose = >`
 
   AEON Core v1 provides:
 
-  - canonical path identity using root/member/index segments
+  - separate body and header roots with member and index segments
   - quoted-segment disambiguation
   - index-based element addressing
   - attribute selectors for attribute-namespace traversal
@@ -159,26 +173,17 @@ body:prose = >`
   - [$ strict]
   - [$ custom]
 
-  [$ aeon:mode] / [$ aeon:header.mode] is a [* declared document mode]. It records the author's intended processing discipline, but it is not authoritative over the processor.
+  The direct header field [$ mode] declares a processing discipline. An explicit external mode wins. In its absence a processor MUST use the valid declared mode, defaulting to [$ transport] only when both are absent. External selection cannot excuse a malformed declaration or grant trust to a document.
 
-  Processors apply an [* effective mode] when enforcing mode-dependent rules:
-
-  - the effective mode MAY be selected by processor/runtime configuration;
-  - the effective mode MAY be inferred from the declared document mode when no external policy is supplied;
-  - processor/runtime configuration MUST remain authoritative when it supplies an effective mode;
-  - a document-declared mode MUST NOT force a processor to become stricter, looser, or custom-enabled against processor policy.
-
-  Effective mode resolution:
-
-  | Declared [$ aeon:mode] | External effective mode | Resulting effective mode |
-  | ---                    | ---                     | ---                      |
-  | absent                 | absent                  | [$ transport]            |
-  | [$ transport]          | absent                  | [$ transport]            |
-  | [$ strict]             | absent                  | [$ strict]               |
-  | [$ custom]             | absent                  | [$ custom]               |
-  | any value              | [$ transport]           | [$ transport]            |
-  | any value              | [$ strict]              | [$ strict]               |
-  | any value              | [$ custom]              | [$ custom]               |
+  | Declared mode                | External effective mode | Resulting effective mode |
+  | ---                          | ---                     | ---                      |
+  | absent                       | absent                  | [$ transport]            |
+  | [$ transport]                | absent                  | [$ transport]            |
+  | [$ strict]                   | absent                  | [$ strict]               |
+  | [$ custom]                   | absent                  | [$ custom]               |
+  | valid declaration or absence | [$ transport]           | [$ transport]            |
+  | valid declaration or absence | [$ strict]              | [$ strict]               |
+  | valid declaration or absence | [$ custom]              | [$ custom]               |
   |~ AEON effective mode resolution
 
   Core v1 behavior under the effective mode is:
@@ -241,11 +246,7 @@ body:prose = >`
   - [$ aeon.gp.signature.v1] defines signature representation
   - [$ aeon.gp.encryption.v1] defines encryption metadata representation
 
-  Header placement is part of Core syntax:
-
-  - shorthand header bindings ([$ aeon:mode], [$ aeon:profile], [$ aeon:schema], [$ aeon:version], etc.) form the document header only when they appear in the initial header block at the start of the document;
-  - a structured header ([$ aeon:header = { ... }]) MUST appear before any body binding;
-  - a structured header that appears after any body binding is invalid.
+  Core owns the header grammar, standard field checks and mode resolution. A binding such as [$ aeon:mode = "strict"] always has the body key [$ aeon] and datatype [$ mode] at document level. Its acceptance depends on ordinary datatype policy. It cannot select a mode. The same rule applies to [$ aeon:header]. Preserve literal prefixes in decoded names.
 
   ## 11. Conformance Surface [# conformance-surface]
 

@@ -3,7 +3,7 @@ id:string = "appendix-transport-v1"
 title:string = "Appendix — Transport & Framing"
 description:string = "Transport envelopes, framing assumptions, and interchange-safe packaging concerns."
 created:date = 2026-03-25
-modified:date = 2026-06-06
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -37,40 +37,33 @@ body:prose = >`
 
   ## 2. Document Unit [# document-unit]
 
-  An [* AEON Document Unit] consists of:
+  Framing delimits exactly one AEON document at a time. Framing metadata is external. Inside the frame the preamble, header and body are each optional. An envelope, when present, is a body binding. Empty and comment-only documents are legal.
 
-  1. Optional framing metadata (transport-level)
-  2. AEON headers
-  3. AEON payload (body)
-  4. Optional envelope
+  ## 3. Header inspection [# headers-as-control-surface]
 
-  Transport framing MUST delimit exactly one document unit.
+  The [@ document:aeon-core-v1-comments-annotations#format-discovery | optional host signal] supports routing. Inspect the complete provisional header before interpreting body values. No field must come first. Inspection cannot execute processors, activate a profile or certify an unread suffix.
 
-
-  ## 3. Headers as Control Surface [# headers-as-control-surface]
-
-  Headers are the [* only] part inspectable before full parsing:
+  Compare these independent frames.
 
   ~~~$ aeon
-  aeon:version = "1.0"
-  aeon:schema = "com.example.contact"
-  aeon:profile = "com.example.api"
+  //! format:aeon
+  :version = ^1.0
+  :profile = "com.example.api"
+  :encoding = "utf-16"
+
+  // A separate frame without a discovery signal
+  :encoding = "utf-8"
   ~~~$
 
-  Rules:
-
-  - Headers parseable without evaluating payload
-  - Headers MUST NOT trigger processors
-  - Headers immutable once read
-
+  Both frames use UTF-8. Each [$ encoding] field is ordinary extension data. It neither selects another decoder nor causes an encoding mismatch. A premature end during inspection leaves a claim undiscovered. Only complete inspection establishes absence.
 
   ## 4. File Transport [# file-transport]
 
   ### 4.1 Single Document [# single-document]
 
   - An AEON file contains exactly one Document Unit
-  - Encoding MUST match [$ aeon:encoding] if present
-  - Reject files with conflicting encoding declarations
+  - Validate each frame under the [@ document:aeon-core-v1#input-order | UTF-8 input contract] regardless of mode or metadata.
+  - Reset BOM handling, discovery position, header collection and mode resolution per frame. Preserve split UTF-8 sequences and prose CRLF pairs across chunks of the same document.
 
   ### 4.2 Extensions [# extensions]
 
@@ -131,9 +124,9 @@ body:prose = >`
   Consumers SHOULD:
 
   1. Read framing
-  2. Read headers
-  3. Verify schema/profile against policy
-  4. Only then parse payload
+  2. Inspect the allowed discovery slot and collect any header.
+  3. Apply local admission policy and resolve mode.
+  4. Validate both namespaces and required claims before schema checks or execution.
 
   ### 8.2 Resource Limits [# resource-limits]
 

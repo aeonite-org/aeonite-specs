@@ -3,7 +3,7 @@ id:string = "aeon-v1-conformance-matrix"
 title:string = "AEON v1 Conformance Matrix"
 description:string = "Pointer to the CTS-owned conformance mapping document for AEON v1."
 created:date = 2026-03-25
-modified:date = 2026-08-23
+modified:date = 2026-12-25
 family:string = "aeon"
 group:string = "Core Specifications"
 standing:string = "official"
@@ -30,6 +30,8 @@ body:prose = >`
   - requirement-to-suite mapping
   - lane and manifest anchoring
   - public conformance coverage review
+
+  For the revised v1.0 target, start with the [@ document:aeon-core-v1-compliance#validation-decisions | parsing and validation decisions]. Coverage must distinguish input and discovery, namespace placement and depth, typed presence and claim verification, version capability, reference isolation, annotation spans, prose construction and established-value rejection. Include the [@ document:aeon-core-v1-value-types#prose-normalisation | scalar examples]. Coverage for this revision is pending a matching CTS target. Earlier snapshots retain their own expectations.
 
   Relevant public entry points:
 

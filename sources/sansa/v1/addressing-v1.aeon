@@ -3,7 +3,7 @@ id:string = "sansa-v1-addressing"
 title:string = "SANSA v1 Addressing"
 description:string = "Draft-stage address model and selector vocabulary for SANSA."
 created:date = 2026-07-14
-modified:date = 2026-11-15
+modified:date = 2026-12-25
 family:string = "sansa"
 group:string = "SANSA"
 standing:string = "official"
@@ -536,6 +536,10 @@ body:prose = >`
   Qualified address literals have a canonical address component and a qualifier component. Canonical rendering preserves repeated qualifier parameter and argument group boundaries.
 
   ## 9. Local Address-Space Boundaries [# local-address-space-boundaries]
+
+  An AEON document resolver exposes a present header as the explicit local space [$ $.<"aeon">] immediately after the root. It is an implicit namespace and annotation target with no assignment. Select [$ $.<"aeon">.profile] for a field and [$ $.aeon.profile] for a body member. A quoted selector such as [$ $.\\["aeon:profile"\\]] addresses one literal body key. Keep names intact. Missing header data cannot trigger body fallback. A body-only view cannot establish absence.
+
+  AEON permits such addresses as SANSA data. AEON [@ document:aeon-core-v1-addressing-references#reference-legality | clone and pointer references] have a narrower body-only grammar.
 
   Local address spaces are isolated scopes.
 

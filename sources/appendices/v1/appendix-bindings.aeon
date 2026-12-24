@@ -3,7 +3,7 @@ id:string = "appendix-bindings-v1"
 title:string = "Appendix — Bindings and Identity"
 description:string = "Binding identity model, uniqueness constraints, and canonical identity behavior."
 created:date = 2026-03-25
-modified:date = 2026-08-23
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -35,6 +35,8 @@ body:prose = >`
   ~~~$
 
   Bindings are the identity unit in AEON. Identity-backed behaviors attach to bindings, not to arbitrary value fragments.
+
+  Apply ordinary keyed binding rules in both namespaces. A standard shorthand field carries its intrinsic declaration. An expanded wrapper groups bindings without a value or datatype of its own. Its native address [$ $.<"aeon">] can receive annotations.
 
   ## 2. Why Bindings Matter [# why-bindings-matter]
 
