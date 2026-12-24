@@ -3,7 +3,7 @@ id:string = "aeon-gp-integrity-v1"
 title:string = "AEON GP Integrity v1"
 description:string = "Draft integrity convention defining deterministic canonical hashing for AEON documents."
 created:date = 2026-06-06
-modified:date = 2026-08-23
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "Security Conventions"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/conventions/aeon-gp-integrity-v1"
 order:number = 220
 publish:boolean = true
 keywords:list<string> = ["AEON", "integrity", "canonical hashing", "digests", "verification"]
-related:list<string> = ["aeon-gp-security-envelope-v1", "aeon-gp-signature-v1", "aeon-gp-encryption-v1"]
+related:list<string> = ["aeon-gp-security-envelope-v1", "aeon-gp-signature-v1", "aeon-gp-encryption-v1", "appendix-canonical-form-v1", "aeon-core-v1-compliance", "aes-events-v1", "aes-integrity-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -30,7 +30,7 @@ body:prose = >`
 
   [$ aeon.gp.integrity.v1] defines a deterministic hashing model for AEON documents.
 
-  It exists to ensure that independent implementations produce the [* same hash] for the [* same covered canonical assignment state].
+  It exists to ensure that independent implementations produce the [* same hash] for the [* same covered canonical bytes and algorithm].
 
   This convention is intended as the foundation for:
 
@@ -62,165 +62,64 @@ body:prose = >`
 
   ## 3. Integrity Model [# integrity-model]
 
-  [$ aeon.gp.integrity.v1] hashes the document’s [* final canonical state], not the original source text and not the original write order.
+  Use [@ document:appendix-canonical-form-v1#overview | Canonical AEON Form] (header and prose revision dated 2026-12-25). Canonical emission is optional elsewhere and required for this convention. Pin the exact GP, Core, prose and canonical contracts and processing context with the evidence. The v1 names alone cannot identify historical inputs.
 
-  This means two source documents that produce the same covered canonical assignment state must produce the same integrity hash.
-
-  Example:
-
-  ~~~$ aeon
-  b = 2
-  a = 1
-  ~~~$
-
-  and
-
-  ~~~$ aeon
-  a = 1
-  b = 2
-  ~~~$
-
-  must produce the same canonical hash when their covered canonical assignment state is identical.
-
-  ---
+  Historical path/value evidence remains verifiable only under its original contracts and retained bytes. Never retry an alternative interpretation on failure. Migration grants no authority to rewrite or reissue evidence. [@ document:aes-integrity-v1 | AES Integrity] independently covers portable records. Neither a projected stream nor its digest substitutes for GP input.
 
   ## 4. Coverage [# coverage]
 
-  The integrity hash covers:
-
-  - [$ aeon:header]
-  - all document body content
-  - all final effective bindings in the document state
-
-  The integrity hash excludes:
-
-  - [$ aeon:envelope]
-  - comments
-  - annotations
-  - source whitespace
-  - transport-level formatting artifacts
-  - fields excluded by canonical AEON form
-
-  ---
+  Cover the entire supplied header, if present, and every remaining body binding with its attributes, identities, descriptors and descendants. Include significant whitespace and literal family. A prose extension and an ordinary string of equal text differ in canonical bytes. Comments, annotations, the host directive, shebang, BOM and source-only layout have no canonical representation.
 
   ## 5. Envelope Exclusion Rule [# envelope-exclusion-rule]
 
-  If present, [$ aeon:envelope] is excluded from hash coverage.
-
-  [$ aeon:envelope] must be the final binding in the document.
-
-  No bindings may follow it.
-
-  Only trailing whitespace or comments may appear after it.
-
-  ---
+  Apply [@ document:aeon-gp-security-envelope-v1#envelope-binding | GP envelope recognition] to the original document. The designated [$ "aeon:envelope":securityEnvelope] binding must be last at body root. Only whitespace and comments may follow. Reject malformed or misplaced envelopes before exclusion. Exclude exactly that binding and its entire subtree including its attributes. Keep similarly named members, ordinary [$ :envelope] objects and all header fields. Without a GP envelope cover the entire document.
 
   ## 6. Canonical Hashing Input [# canonical-hashing-input]
 
-  The input to hashing is the UTF-8 serialization of the document’s [* final canonical assignment state].
+  Producers and verifiers MUST perform the same steps.
 
-  This state is produced after AEON Core parsing and canonical rendering rules have been applied.
+  1. Validate the entire original document under the effective policy. Independently [@ document:aeon-core-v1-compliance#claim-verification | verify its declared mode] under the default policy of that mode. Check reference legality in original order, envelope validity and final placement before removing anything.
+  2. Exclude the recognised envelope under §5 before computing dependencies, ordering or layout. Preserve the processing context. The remaining document must itself be valid and representable.
+  3. Emit the covered document under the pinned canonical contract. Use the exact UTF-8 bytes without a BOM. Keep the final LF for nonempty output. If both parts remain, include the one empty line between them. If only the header remains, end its closing brace with a single LF. With neither part, hash zero bytes.
+  4. Pass these bytes directly to the selected hash algorithm. Never trim, append a terminator, re-encode, sort paths or insert a separate framing layer.
 
-  The canonical hash input consists of one line per final canonical path.
-
-  Each line must be serialized as:
-
-  ~~~$ text
-  <canonical_path>\\t<canonical_value>\\n
-  ~~~$
-
-  Where:
-
-  - [$ <canonical_path>] is the final canonical AEON path
-  - [$ <canonical_value>] is the canonical AEON value serialization
-  - [$ \\\\t] is a single U+0009 tab character
-  - [$ \\\\n] is a single U+000A line feed character
-
-  ---
+  On failure report a diagnostic and produce no canonical bytes, partial output or digest. Successful zero-byte input still produces a digest. A failed check cannot authorize signing or successful verification.
 
   ## 7. Canonical Path Ordering [# canonical-path-ordering]
 
-  All emitted lines must be ordered lexicographically by [$ <canonical_path>].
-
-  This ordering is applied [* after] final document state resolution.
-
-  This means integrity hashing is state-based, not chronology-based.
-
-  ---
+  Use [@ document:appendix-canonical-form-v1#reference-safe-key-ordering | reference-safe key ordering] within each scope. There is no second ordering pass. For example, [$ b = 2, a = 1] and [$ a = 1, b = 2] agree. In [$ z = 1, a = ~z] the target must remain first. Sorting cannot repair a forward reference.
 
   ## 8. Canonical Value Serialization [# canonical-value-serialization]
 
-  Canonical value serialization must follow AEON Core canonical rendering rules.
-
-  At minimum, the following normalizations apply.
+  Only the canonical AEON renderer determines value spellings. The following consequences illustrate the rule.
 
   ### 8.1 Null [# null]
 
-  ~~~$ text
-  null
-  ~~~$
+  Retain the null sentinel or reason. Never replace a missing header with null.
 
   ### 8.2 Boolean [# boolean]
 
-  ~~~$ text
-  true
-  false
-  ~~~$
+  Preserve the distinction between Boolean and toggle literals.
 
   ### 8.3 Numbers [# numbers]
 
-  Numbers must be serialized in canonical decimal form:
+  Preserve the [@ document:appendix-canonical-form-v1#numbers | canonical numeric family] and signed zero.
 
-  - no exponent notation
-  - no superfluous leading [$ +]
-  - no unnecessary trailing zeros
-  - [$ -0] must serialize as [$ 0]
+  ### 8.4 Strings and prose [# strings]
 
-  Examples:
-
-  ~~~$ text
-  1
-  3.14
-  0
-  -12.5
-  ~~~$
-
-  ### 8.4 Strings [# strings]
-
-  Strings must be serialized in canonical quoted form with required escaping.
-
-  Example:
-
-  ~~~$ text
-  "hello"
-  "line\\nbreak"
-  ~~~$
+  Retain the [@ document:appendix-canonical-form-v1#prose | established prose value and delimiters]. Ordinary backticks emit as quoted strings.
 
   ### 8.5 Arrays [# arrays]
 
-  Arrays must be serialized in canonical compact form using AEON core rules.
-
-  Example:
-
-  ~~~$ text
-  [1,2,"x"]
-  ~~~$
+  Preserve positional order and canonical list and tuple layout, including expansion for multiline prose.
 
   ### 8.6 Objects [# objects]
 
-  Objects must be serialized in canonical compact form using AEON core rules, including canonical key ordering where applicable.
-
-  Example:
-
-  ~~~$ text
-  {"a":1,"b":2}
-  ~~~$
-
-  ---
+  Preserve ordinary datatype omissions. Expand intrinsic shorthand types. A header field constraint alone never adds a descriptor.
 
   ## 9. Hash Algorithm Declaration [# hash-algorithm-declaration]
 
-  The hash algorithm must be declared in the envelope.
+  For embedded evidence declare the algorithm in the integrity section. For digest computation without an envelope supply it through the selected contract or caller context. Verification requires an identified algorithm and expected digest.
 
   Example:
 
@@ -245,7 +144,7 @@ body:prose = >`
 
   ## 10. Hash Output [# hash-output]
 
-  The hash value is the digest of the canonical hash input byte stream encoded as UTF-8.
+  The hash value is the digest of the bytes in §6.
 
   The resulting digest must be represented as an AEON bytes literal unless a selected profile explicitly requires another representation.
 
@@ -261,56 +160,49 @@ body:prose = >`
 
   ## 11. Verification Procedure [# verification-procedure]
 
-  To verify an integrity hash, a processor must:
-
-  1. Parse the AEON document using AEON core rules
-  2. Confirm that [$ aeon:envelope], if present, is final
-  3. Exclude [$ aeon:envelope] from coverage
-  4. Resolve the document to its final canonical state
-  5. Serialize one line per final canonical path using:
-     [$ <canonical_path>\\\\t<canonical_value>\\\\n]
-
-  6. Sort lines lexicographically by canonical path
-  7. Encode the full stream as UTF-8
-  8. Compute the declared hash
-  9. Compare with [$ aeon:envelope.integrity.hash]
-
-  ---
+  Establish the expected contract and algorithm. Recompute the digest under §6. Compare it with the declared digest using the selected representation. Absence of required evidence, invalid input or a mismatch fails verification. Only after a match may a verifier accept signatures over that digest.
 
   ## 12. Example [# example]
 
   ### Source document [# source-document]
 
+  These independent transport inputs use the [@ document:aes-events-v1#document-example | worked projection]. The second adds a final GP envelope. Both supply identical covered content.
+
   ~~~$ aeon
-  aeon:header = {
-    encoding = "utf-8"
-    mode = "strict"
-  }
+  :profile = "core"
+  :summary = >\`  First\\n    Second\`
+  n=^1
 
-  b = 2
-  a = 1
-
+  :profile = "core"
+  :summary = >\`  First\\n    Second\`
+  n=^1
   "aeon:envelope":securityEnvelope = {
     integrity:integrityBlock = {
       alg:string = "sha256"
-      hash:bytes = #...
+      hash:bytes = #093c2746330fcb606779617867c046a86775419c7f97abffd9873d2d0c911b53
     }
   }
   ~~~$
 
   ### Final canonical state [# final-canonical-state]
 
-  Conceptually:
+  Hash the 88 UTF-8 bytes of the decoded JSON string below. The final LF is byte 88.
 
-  ~~~$ text
-  ~.a\\t1\\n
-  ~.aeon:header\\t{"encoding":"utf-8","mode":"strict"}\\n
-  ~.b\\t2\\n
+  ~~~$ json
+  ":aeon = {\\n  profile:string = \\"core\\"\\n  summary = >\`\\n    First\\n      Second\\n  \`\\n}\\n\\nn = ^1\\n"
   ~~~$
 
-  These UTF-8 bytes are hashed.
+  Removing the explicit descriptor from the equivalent expanded [$ profile] changes these bytes. Moving the envelope ahead of [$ n] fails placement. Replacing the profile string with prose fails Core validation. Neither invalid document yields a digest.
 
-  ---
+  ### Boundaries after exclusion [# coverage-boundaries]
+
+  With the designated envelope as the only body binding, [$ :profile = "core"] leaves 38 bytes. Without that header the same exclusion leaves zero bytes. For [$ sha256] the following rows give the digests of the [@ document:appendix-canonical-form-v1#whitespace | corresponding complete outputs] before attaching evidence.
+
+  | Covered bindings | Bytes | SHA-256                                                              |
+  | ---              | ---   | ---                                                                  |
+  | Header only      | 38    | [$ 604084c038230d421ce48349707e741e0d021713242b13b256a0f86f1032fd25] |
+  | None             | 0     | [$ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855] |
+  |~ Header and empty coverage
 
   ## 13. Non-Goals [# non-goals]
 
@@ -339,7 +231,7 @@ body:prose = >`
 
   ## 15. One-Line Definition [# one-line-definition]
 
-  [$ aeon.gp.integrity.v1] defines deterministic state-based hashing of AEON documents by hashing the UTF-8 serialization of the final canonical assignment state, excluding [$ aeon:envelope].
+  [$ aeon.gp.integrity.v1] hashes the exact canonical AEON bytes of the validated document after excluding its designated final envelope.
 
   ---
 `

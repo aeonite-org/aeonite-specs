@@ -14,7 +14,7 @@ path:string = "specification/aeon-v1-documentation/aeon-v1-value-types-reference
 order:number = 70
 publish:boolean = true
 keywords:list<string> = ["AEON", "value types", "literals", "datatypes", "containers", "references", "canonicalization"]
-related:list<string> = ["aeon-core-v1", "aeon-core-v1-structure-syntax", "aeon-core-v1-addressing-references", "aeos-v1", "aeon-v1-parameterized-object-node-claims", "aeon-core-v1-compliance", "aeon-v1-string-newline-convention"]
+related:list<string> = ["aeon-core-v1", "aeon-core-v1-structure-syntax", "aeon-core-v1-addressing-references", "aeos-v1", "aeon-v1-parameterized-object-node-claims", "aeon-core-v1-compliance", "aeon-v1-string-newline-convention", "aeon-gp-security-envelope-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -992,10 +992,7 @@ body:prose = >`
   }
   ~~~$
 
-  Convention note:
-
-  - GP security conventions recommend [$ close:envelope] as the standard security-envelope spelling.
-  - That recommendation is convention-level only; Core does not privilege the key [$ close].
+  This example demonstrates the object alias only. [$ close:envelope] remains covered data under GP Integrity. Only the final [$ "aeon:envelope":securityEnvelope] binding recognised under [@ document:aeon-gp-security-envelope-v1#envelope-binding | GP Security Envelope] receives the convention’s exclusion.
 
   ## 4.2 List [# list-2]
 

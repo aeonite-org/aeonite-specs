@@ -3,7 +3,7 @@ id:string = "aeon-secure-document-lifecycle"
 title:string = "AEON Secure Document Lifecycle"
 description:string = "Walkthrough of authoring, hashing, signing, encryption, transport, verification, and decryption for secured AEON documents."
 created:date = 2026-05-27
-modified:date = 2026-05-27
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "Security Conventions"
 standing:string = "official"
@@ -31,8 +31,8 @@ body:prose = >`
   3. Signing
   4. Optional encryption
   5. Transmission
-  6. Verification
-  7. Optional decryption
+  6. Decryption when needed to recover the signed body
+  7. Verification
 
   ---
 
@@ -40,19 +40,20 @@ body:prose = >`
 
   An AEON document is first created without the envelope.
 
-  Example:
+  The header and body excerpts below form one transport document in the order shown.
 
   ~~~$ aeon
-  aeon:header = {
-    encoding:string = "utf-8"
-    mode:string = "strict"
+  :aeon = {
+    mode:symbol = |transport|
     conventions:conventionSet = [
       "aeon.gp.security.v1"
       "aeon.gp.integrity.v1"
       "aeon.gp.signature.v1"
     ]
   }
+  ~~~$
 
+  ~~~$ aeon
   message:object = {
     from:string = "Alice"
     to:string = "Bob"
@@ -69,24 +70,7 @@ body:prose = >`
 
   ## 2. Canonical Hashing [# canonical-hashing]
 
-  The document is processed using [$ aeon.gp.integrity.v1].
-
-  Steps:
-
-  1. parse the document
-  2. compute the canonical assignment state
-  3. serialize canonical state lines
-  4. hash the resulting UTF-8 byte stream
-
-  Example result:
-
-  ~~~$
-  sha256 → #7A91E4C8...
-  ~~~$
-
-  This becomes the [* document integrity hash].
-
-  ---
+  Apply [@ document:aeon-gp-integrity-v1#canonical-hashing-input | GP Integrity §6] to the original document. Verify Core conformance and any mode claim. At this point no envelope is present, so hash all canonical bytes of the supplied header and body, including the final LF. Sign only after success. The following examples abbreviate digest and signature bytes.
 
   ## 3. Signature Creation [# signature-creation]
 
@@ -106,15 +90,15 @@ body:prose = >`
   "aeon:envelope":securityEnvelope = {
 
     integrity:integrityBlock = {
-      alg:string = "sha-256"
-      hash:string = "7a91e4c8..."
+      alg:string = "sha256"
+      hash:bytes = #7a91e4c8
     }
 
     signatures:signatureSet = [
       {
         alg:string = "ed25519"
         kid:string = "alice"
-        sig:string = "BASE64_SIGNATURE"
+        sig:bytes = #91a8f2
       }
     ]
 
@@ -147,15 +131,15 @@ body:prose = >`
     }
 
     integrity:integrityBlock = {
-      alg:string = "sha-256"
-      hash:string = "7a91e4c8..."
+      alg:string = "sha256"
+      hash:bytes = #7a91e4c8
     }
 
     signatures:signatureSet = [
       {
         alg:string = "ed25519"
         kid:string = "alice"
-        sig:string = "BASE64_SIGNATURE"
+        sig:bytes = #91a8f2
       }
     ]
 
@@ -199,12 +183,12 @@ body:prose = >`
   The processor locates:
 
   ~~~$
-  aeon:envelope
+  "aeon:envelope":securityEnvelope
   ~~~$
 
   ### Step 3 — Compute canonical integrity hash [# step-3-compute-canonical-integrity-hash]
 
-  The processor recomputes the hash using [$ aeon.gp.integrity.v1].
+  Validate the original and the final envelope. For encrypted content, first recover the signed body under §7. Verify any mode claim against the complete document. Exclude the designated envelope before ordering. Hash the canonical bytes of the header and remaining body under the same pinned contracts as the signer.
 
   ### Step 4 — Compare hashes [# step-4-compare-hashes]
 
@@ -214,7 +198,7 @@ body:prose = >`
   aeon:envelope.integrity.hash
   ~~~$
 
-  If the hash differs, the document is considered [* tampered].
+  A mismatch fails verification.
 
   ### Step 5 — Verify signatures [# step-5-verify-signatures]
 
@@ -262,11 +246,11 @@ body:prose = >`
           ↓
   transmit / store
           ↓
+  (optional) decrypt
+          ↓
   verify hash
           ↓
   verify signatures
-          ↓
-  (optional) decrypt
   ~~~$
 
   ---
@@ -313,6 +297,5 @@ body:prose = >`
 
   ---
 
-  If you want, the next thing worth doing is something surprisingly important:
-  designing the [* canonical test vectors for the integrity algorithm]. That’s what ensures two independent implementations always produce the same hash.
+  See [@ document:aeon-gp-integrity-v1#source-document | GP Integrity §12] for a complete digest example.
 `

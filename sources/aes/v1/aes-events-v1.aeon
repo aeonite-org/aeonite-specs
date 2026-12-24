@@ -3,7 +3,7 @@ id:string = "aes-events-v1"
 title:string = "Portable AES Event Contract v1"
 description:string = "Transport-neutral v1 contract for portable AES records, paths, kinds, profiles, projections, ordering, provenance, fidelity, and diagnostics."
 created:date = 2026-09-05
-modified:date = 2026-12-20
+modified:date = 2026-12-25
 family:string = "aes"
 group:string = "AES v1"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/aes/v1/events"
 order:number = 10
 publish:boolean = true
 keywords:list<string> = ["AES", "Assignment Event Stream", "portable events", "event contract", "profiles", "projections"]
-related:list<string> = ["aes-v1-index", "telex-aes-v1", "film-aes-v1", "aes-integrity-v1", "aes-compatibility-v1", "aeonic-semantic-language-v1", "aeon-core-v1"]
+related:list<string> = ["aes-v1-index", "telex-aes-v1", "film-aes-v1", "aes-integrity-v1", "aes-compatibility-v1", "aeonic-semantic-language-v1", "aeon-core-v1", "aeon-core-v1-compliance", "aeon-core-v1-value-types", "appendix-canonical-form-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -27,6 +27,8 @@ body:prose = >`
   
   Contract identifier: [$ aes.events.v1]
   
+  Section 4.2 defines the event vocabulary for the header and prose revision of [$ aes-events-v1] dated 2026-12-25. It includes [$ ProseLiteral]. Pin the vocabulary separately from the plane-relative mapping in §10, node model and carrier support. A historical v1 identifier alone cannot establish these capabilities.
+
   Profiles: [$ aes.complete.v1], [$ aes.partial.v1]
   
   This document is transport-neutral. It defines the portable Assignment Event
@@ -216,32 +218,33 @@ body:prose = >`
   
   ### 4.2 Value kinds [# 4-2-value-kinds]
   
-  | [$ kind]                | [$ value] payload                                                              |
-  | <--                     | <--                                                                            |
-  | [$ StringLiteral]       | decoded Unicode string; empty is valid                                         |
-  | [$ NumberLiteral]       | canonical finite numeric text                                                  |
-  | [$ InfinityLiteral]     | [$ Infinity] or [$ -Infinity]                                                  |
-  | [$ NaNLiteral]          | [$ NaN] or [$ -NaN]                                                            |
-  | [$ NullLiteral]         | recognized sentinel or decoded custom reason                                   |
-  | [$ BooleanLiteral]      | [$ true] or [$ false]                                                          |
-  | [$ ToggleLiteral]       | [$ yes], [$ no], [$ on], or [$ off]                                            |
-  | [$ HexLiteral]          | lowercase hexadecimal digits without [$ #] or visual underscores               |
-  | [$ RadixLiteral]        | canonical radix payload without [$ %] or visual underscores                    |
-  | [$ EncodingLiteral]     | encoding payload without [$ &]; padding is preserved                           |
-  | [$ SeparatorLiteral]    | canonical separator payload without [$ ^]                                      |
-  | [$ SymbolicLiteral]     | decoded nonempty Unicode symbol payload without surrounding [$ \\|] delimiters |
-  | [$ SansaAddressLiteral] | canonical SANSA address                                                        |
-  | [$ DateLiteral]         | canonical date text                                                            |
-  | [$ TimeLiteral]         | canonical time text                                                            |
-  | [$ DateTimeLiteral]     | canonical date-time text without a world-time-context reference                |
-  | [$ WTCDateTimeLiteral]  | canonical world-time-context text                                              |
-  | [$ ObjectNode]          | absent                                                                         |
-  | [$ ListNode]            | absent                                                                         |
-  | [$ TupleLiteral]        | absent                                                                         |
-  | [$ NodeLiteral]         | absent                                                                         |
-  | [$ NodeHead]            | node tag                                                                       |
-  | [$ CloneReference]      | canonical target event path                                                    |
-  | [$ PointerReference]    | canonical target event path                                                    |
+  | [$ kind]                | [$ value] payload                                                               |
+  | <--                     | <--                                                                             |
+  | [$ StringLiteral]       | decoded Unicode string; empty is valid                                          |
+  | [$ ProseLiteral]        | established Unicode prose satisfying [$ N(value) = value], including empty text |
+  | [$ NumberLiteral]       | canonical finite numeric text                                                   |
+  | [$ InfinityLiteral]     | [$ Infinity] or [$ -Infinity]                                                   |
+  | [$ NaNLiteral]          | [$ NaN] or [$ -NaN]                                                             |
+  | [$ NullLiteral]         | recognized sentinel or decoded custom reason                                    |
+  | [$ BooleanLiteral]      | [$ true] or [$ false]                                                           |
+  | [$ ToggleLiteral]       | [$ yes], [$ no], [$ on], or [$ off]                                             |
+  | [$ HexLiteral]          | lowercase hexadecimal digits without [$ #] or visual underscores                |
+  | [$ RadixLiteral]        | canonical radix payload without [$ %] or visual underscores                     |
+  | [$ EncodingLiteral]     | encoding payload without [$ &]; padding is preserved                            |
+  | [$ SeparatorLiteral]    | canonical separator payload without [$ ^]                                       |
+  | [$ SymbolicLiteral]     | decoded nonempty Unicode symbol payload without surrounding [$ \\|] delimiters  |
+  | [$ SansaAddressLiteral] | canonical SANSA address                                                         |
+  | [$ DateLiteral]         | canonical date text                                                             |
+  | [$ TimeLiteral]         | canonical time text                                                             |
+  | [$ DateTimeLiteral]     | canonical date-time text without a world-time-context reference                 |
+  | [$ WTCDateTimeLiteral]  | canonical world-time-context text                                               |
+  | [$ ObjectNode]          | absent                                                                          |
+  | [$ ListNode]            | absent                                                                          |
+  | [$ TupleLiteral]        | absent                                                                          |
+  | [$ NodeLiteral]         | absent                                                                          |
+  | [$ NodeHead]            | node tag                                                                        |
+  | [$ CloneReference]      | canonical target event path                                                     |
+  | [$ PointerReference]    | canonical target event path                                                     |
   |~ AES v1 table 2
   
   [$ value] is required for every kind except [$ ObjectNode], [$ ListNode],
@@ -255,13 +258,16 @@ body:prose = >`
   recognized sentinel or decoded custom reason. No kind introduces a
   kind-specific field name.
   
-  Source spelling is normalized before the event enters AES. Quoted, backtick,
-  and trimtick strings all become [$ kind=StringLiteral]; the trimtick marker
-  and source gutter are source mechanics. Numeric separators and the leading AEON
-  sigils for hex, radix, encoding, and separator values are not transported.
-  Symbol delimiters and source escape spelling are likewise not transported;
-  [$ SymbolicLiteral] carries the decoded payload.
-  
+  Quoted strings and ordinary backticks project to [$ StringLiteral]. Trimticks project to [$ ProseLiteral]. Preserve the established text of each, including significant whitespace. Numeric separators, leading sigils for hex, radix, encoding and separator values, symbol delimiters, prose framing and escape spellings are absent.
+
+  #### Prose construction and validation [# prose-values]
+
+  Native and Portable AES use the same literal kind and value. To construct prose from text, apply [@ document:aeon-core-v1-value-types#prose-normalisation | N] to the entire supplied Unicode scalar sequence. For AEON source, decode the literal escapes before construction. Direct construction needs no AEON source and does no AEON escape decoding. An already established value passes through unchanged after validation.
+
+  In both complete and partial streams, in either plane, require a present Unicode string for [$ ProseLiteral]. Empty text succeeds. A missing field fails with [$ AES_MISSING_VALUE], a non-string with [$ AES_INVALID_PAYLOAD] and text failing [$ N(value) = value] with [$ AES_INVALID_VALUE]. Reject without repair, including before storage or integrity processing. For instance, constructing from [$ "  Hello"] yields [$ "Hello"]. Receiving the former as established prose fails.
+
+  The kind selects the check with any descriptor, including a custom one, or none. Never infer [$ datatype=prose] or apply [$ N] to [$ StringLiteral] on account of a datatype. Explicit conversion from string to prose constructs a new value with [$ N]. The reverse conversion keeps the established text and changes the kind. Neither is part of projection, validation or reconstruction. Prose is not a descriptor clarifier.
+
   ### 4.3 References [# 4-3-references]
   
   Clone and pointer references are distinct kinds even when they have the same
@@ -571,8 +577,7 @@ body:prose = >`
   not impose one universal sort: source projections, snapshots, transactions,
   and ledgers may each have different authoritative sequences.
   
-  Canonical AEON document projection uses depth-first preorder. For each binding
-  it emits:
+  Project AEON directly in source order using depth-first preorder. Canonical text emission is optional and can change that order. For each binding emit
   
   1. the binding event;
   2. the binding's attribute subtrees in declaration order;
@@ -615,7 +620,7 @@ body:prose = >`
   a [$ NodeLiteral] is a [$ NodeHead], and a [$ NodeHead] cannot be an ordinary list or
   tuple item.
   
-  An AEON canonical document projection satisfies this profile.
+  A complete AEON document projection satisfies this profile.
   [$ aeon.gp.profile.v1] declares [$ aes.complete.v1] explicitly even though omission
   selects the same default.
   
@@ -637,9 +642,8 @@ body:prose = >`
   
   ## 10. Optional AEON document projection [# 10-optional-aeon-document-projection]
   
-  Default AEON-to-AES projection is body-only. Parsed [$ aeon:header] and shorthand
-  [$ aeon:*] declarations are not injected into the body stream.
-  
+  Body-only projection is the default. It conveys no evidence of header presence, absence, contents or claims, even for [$ aes.complete.v1]. A complete original document cannot be reconstructed solely from that stream.
+
   [$ aeon.document.v1] explicitly adds a flat header control plane. Under this
   revised v1 mapping, header records use [$ header] instead of [$ path]. Their
   address begins at [$ $] with a decoded first member of the implicit root.
@@ -648,26 +652,20 @@ body:prose = >`
   ordinary canonical SANSA rules. Reverse projection adds the selector. The
   implicit root itself has no record. A first member with an empty decoded name
   uses an explicit quoted segment when the selected Core contract permits it.
-  No synthetic [$ aeon:] prefix is added or stripped:
-  
-  ~~~$ text
-  header=$.mode
-  kind=StringLiteral
-  value=strict
-  
-  header=$.conventions
-  kind=ListNode
-  
-  header=$.conventions[0]
-  kind=StringLiteral
-  value=aeon.gp.security.v1
+  Never add or strip a prefix. The following records can come from direct standard shorthand with provenance excluded. The supplied version text survives intact.
+
+  ~~~$ json
+  [
+    {"header":"$.mode","kind":"SymbolicLiteral","datatype":"symbol","generics":[],"clarifiers":[],"value":"transport"},
+    {"header":"$.version","kind":"SeparatorLiteral","datatype":"kadot","generics":[],"clarifiers":[],"value":"01.0"}
+  ]
   ~~~$
 
   A literal header member whose decoded name is [$ aeon:poem] stays literal:
   native [$ $.<"aeon">.\\["aeon:poem"\\]] projects to
   [$ header=$.\\["aeon:poem"\\]]. The quoted body key [$ "aeon:poem"] projects to
-  [$ path=$.\\["aeon:poem"\\]]. An unquoted [$ aeon:poem] shorthand and
-  [$ aeon:header = { poem = ... }] both project to [$ header=$.poem].
+  [$ path=$.\\["aeon:poem"\\]]. The shorthand [$ :poem = {}] and
+  [$ :aeon = { poem = {} }] both project to [$ header=$.poem].
   A quoted body key [$ "aeon:header" = { poem = ... }] remains in the body at
   [$ path=$.\\["aeon:header"\\]] and [$ path=$.\\["aeon:header"\\].poem].
   The same address text in [$ header] and [$ path] denotes distinct occurrences.
@@ -688,39 +686,37 @@ body:prose = >`
 
   Conformance controls for this revision include the following distinct cases:
 
-  | AEON source                           | Native address                   | AES address                         |
-  | ---                                   | ---                              | ---                                 |
-  | [$ aeon:header = { "aeon:poem" = 1 }] | [$ $.<"aeon">.\\["aeon:poem"\\]] | [$ header=$.\\["aeon:poem"\\]]      |
-  | [$ "aeon:poem" = {}]                  | [$ $.\\["aeon:poem"\\]]          | [$ path=$.\\["aeon:poem"\\]]        |
-  | [$ aeon:poem = {}]                    | [$ $.<"aeon">.poem]              | [$ header=$.poem]                   |
-  | [$ aeon:header = { poem = {} }]       | [$ $.<"aeon">.poem]              | [$ header=$.poem]                   |
-  | [$ "aeon:header" = { poem = 2 }]      | [$ $.\\["aeon:header"\\].poem]   | [$ path=$.\\["aeon:header"\\].poem] |
-  | [$ aeon:header = { "" = 1 }]          | [$ $.<"aeon">.\\[""\\]]          | [$ header=$.\\[""\\]]               |
+  | AEON source                      | Native address                   | AES address                         |
+  | ---                              | ---                              | ---                                 |
+  | [$ :aeon = { "aeon:poem" = 1 }]  | [$ $.<"aeon">.\\["aeon:poem"\\]] | [$ header=$.\\["aeon:poem"\\]]      |
+  | [$ "aeon:poem" = {}]             | [$ $.\\["aeon:poem"\\]]          | [$ path=$.\\["aeon:poem"\\]]        |
+  | [$ :poem = {}]                   | [$ $.<"aeon">.poem]              | [$ header=$.poem]                   |
+  | [$ :aeon = { poem = {} }]        | [$ $.<"aeon">.poem]              | [$ header=$.poem]                   |
+  | [$ "aeon:header" = { poem = 2 }] | [$ $.\\["aeon:header"\\].poem]   | [$ path=$.\\["aeon:header"\\].poem] |
+  | [$ :aeon = { "" = 1 }]           | [$ $.<"aeon">.\\[""\\]]          | [$ header=$.\\[""\\]]               |
   |~ Revised v1 document-projection controls
 
-  The two [$ header=$.poem] rows MUST produce the same canonical portable
-  records. The first two rows may coexist in one document. A nested header
+  The two [$ header=$.poem] rows MUST produce the same portable records with provenance excluded. The first two source forms may coexist in one document. A nested header
   needs its header-plane parent even under [$ aes.partial.v1]; a body parent
   cannot satisfy it. Header records still precede body records.
   The empty first-member case cannot reproject to the historical prefixed
   mapping and fails with [$ AES_COMPAT_UNREPRESENTABLE].
   
-  Structured and shorthand AEON headers normalize to the same records. Header
-  records use the ordinary kind, datatype components, identity, value, and
-  provenance fields. They precede body records, preserve source declaration
-  order, and use depth-first preorder for descendants.
-  
+  For each direct header field emit its ordinary record followed by its descendants in §8 order. Use the same metadata, provenance and value rules as in the body. Preserve literal keys and node tags, including [$ aeon:] in a name. [$ :<extra>] introduces a named header node under [$ header=$.extra]. A nested anonymous typed item in [$ :n = \\[ :n = 3 \\]] stays at [$ header=$.n\\[0\\]].
+
+  Direct standard shorthand declares [$ version:kadot], [$ mode:symbol] and [$ profile:string]. Emit the base name and both arrays, empty for these three declarations. Preserve every explicit descriptor. For omitted annotations on expanded fields or ordinary extension shorthand, omit all three components. A literal kind or field constraint supplies no declaration. Shorthand and expanded records agree semantically only when descriptors, including presence, and all other significant details agree. AES discards the spelling distinction.
+
   Header and body addresses are disjoint. When this projection is selected, the
   header plane is complete independently: addresses are unique, all ancestors
   exist, and parent kinds are compatible. This remains true when the body profile
-  is partial. An AEON document with no header may produce an empty header plane.
+  is partial. In this complete header plane zero header records mean absence. A present header contributes at least one direct member. Reject [$ header=$] with [$ AES_INVALID_HEADER_PATH]. There is no wrapper, sentinel or boundary record.
   
   No record or delimiter represents the plane boundary. Each record selects its
   plane through [$ header] or [$ path]; once a body record occurs, a later header
   record is invalid. If the header plane is empty, the first record may be a body
   record.
   
-  An AEON source [$ aeon:profile] claim does not select or replace the AES stream
+  An AEON source [$ profile] claim does not select or replace the AES stream
   profile. Unknown projections fail semantic validation.
   
   Body semantic hashes and body signatures exclude header records. A document
@@ -728,6 +724,62 @@ body:prose = >`
   and declares that broader scope. This projection preserves header semantics,
   not structured-versus-shorthand spelling or exact source lexemes.
   
+  ### 10.1 AEON validation and reconstruction [# aeon-reconstruction]
+
+  Generic AES validates sections 3–9 and the selected projection, including descriptor structure and intrinsic payload validity. It MUST NOT apply AEON datatype compatibility or interpret standard fields by address. Report the AES and AEON results separately. These examples assume otherwise valid records, both arrays present and empty for a declared type, and AEON transport.
+
+  | Address              | Kind          | Datatype | Value  | Generic AES | AEON                           |
+  | ---                  | ---           | ---      | ---    | ---         | ---                            |
+  | [$ header=$.profile] | StringLiteral | omitted  | core   | pass        | pass, expanded only            |
+  | [$ header=$.profile] | ProseLiteral  | omitted  | core   | pass        | reject field kind              |
+  | [$ header=$.mode]    | StringLiteral | omitted  | strict | pass        | reject field kind              |
+  | [$ path=$.x]         | ProseLiteral  | string   | Hello  | pass        | reject datatype                |
+  | [$ path=$.x]         | StringLiteral | prose    | Hello  | pass        | reject datatype                |
+  | [$ path=$.x]         | ProseLiteral  | prose    | Hello  | pass        | pass                           |
+  | [$ path=$.x]         | ProseLiteral  | memo     | Hello  | pass        | pass under custom-label policy |
+  |~ Independent validation results
+
+  Validate AEON before source projection. For reconstruction of a complete original require the complete document projection with all relevant distinctions retained. Complete a partial body from authoritative context and revalidate before claiming completeness. Apply [@ document:aeon-core-v1-compliance | Core] to the represented document in its original order. Check placement, identity uniqueness across both planes, descriptor and literal compatibility, standard fields, effective mode and body reference legality. Reject header references even in metadata. Generic acceptance of a forward reference cannot make it legal in AEON.
+
+  Reconstruct a present header in expanded form whenever shorthand would add a declaration. Preserve every literal kind and value. Reject unrepresentable input without changing descriptors, silently converting kinds or manufacturing source evidence. Canonical emission additionally requires [@ document:appendix-canonical-form-v1#validation-before-output | claim verification] and always expands a supplied header. A consumer may work entirely in AES without emitting AEON.
+
+  ### 10.2 Worked document projection [# document-example]
+
+  The following independent transport documents have equivalent records, excluding provenance. The first escapes the line break and the second uses physical lines.
+
+  ~~~$ aeon
+  :profile = "core"
+  :summary = >\`  First\\n    Second\`
+  n=^1
+
+  :aeon = {
+    profile:string = "core"
+    summary = >\`
+      First
+        Second
+    \`
+  }
+  n = ^1
+  ~~~$
+
+  The native addresses in order are [$ $.<"aeon">.profile], [$ $.<"aeon">.summary] and [$ $.n]. Native events carry the same kinds, descriptors and established values as these complete [$ aeon.document.v1] records. Body-only projection contains just the final record.
+
+  ~~~$ json
+  [
+    {"header":"$.profile","kind":"StringLiteral","datatype":"string","generics":[],"clarifiers":[],"value":"core"},
+    {"header":"$.summary","kind":"ProseLiteral","value":"First\\n  Second"},
+    {"path":"$.n","kind":"SeparatorLiteral","value":"1"}
+  ]
+  ~~~$
+
+  Direct canonical emission and reconstruction from those complete records under the same context yield the UTF-8 bytes of this decoded JSON string.
+
+  ~~~$ json
+  ":aeon = {\\n  profile:string = \\"core\\"\\n  summary = >\`\\n    First\\n      Second\\n  \`\\n}\\n\\nn = ^1\\n"
+  ~~~$
+
+  Omitting [$ :string] from the expanded profile removes the descriptor triple from its record and exactly [$ :string] from the output. Replacing its value with untyped prose [$ profile = >\`core\`] satisfies AES locally but fails AEON. No canonical bytes are available in that case.
+
   ## 11. Fidelity boundaries [# 11-fidelity-boundaries]
   
   ### 11.1 Portable record fidelity [# 11-1-portable-record-fidelity]
@@ -761,15 +813,13 @@ body:prose = >`
   to preserve the complete AEON document. Header semantics require
   [$ aeon.document.v1] in the equivalence boundary.
   
-  For an AEON-representable stream, reconstructed canonical AEON is a valid
-  semantic round trip when projecting it again yields an equivalent AES stream
-  under the same context. Original source-byte equality is not required.
+  Reprojecting canonical AEON is a semantic round trip only if the resulting stream is equivalent under the same context. Canonical key ordering can change event order. For order-sensitive consumers project directly from the authored document. Byte replay requires all distinctions used by the canonical renderer. Retain source evidence separately when the projection lacks them.
   
   ### 11.3 Exact source fidelity [# 11-3-exact-source-fidelity]
   
   Portable AES does not carry raw lexemes. It intentionally discards or
   normalizes whitespace, comments, quote and escape choices, trimtick delimiters
-  and indentation, numeric separator spelling, header shorthand, raw AST shape,
+  and layout indentation, numeric separator spelling, header shorthand, raw AST shape,
   BOM, and line endings.
   
   Origin and span identify evidence but do not embed it. Exact source bytes are
@@ -792,11 +842,11 @@ body:prose = >`
   Canonical payload grammars owned by SANSA, AEON Core, the Aeonic type contract,
   or the Aeonic Semantic Language remain separate validation points. AES v1
   reference validators locally enforce only the payload rules defined here,
-  including exact lowercase WTC [$ local].
+  including exact lowercase WTC [$ local] and the [$ ProseLiteral] fixed point.
 
   Portable resource counters are evaluated wherever the admitted records carry
   enough evidence. Event-local validation counts event addresses, reference
-  addresses, decoded string values, node-head tags, decoded member and attribute
+  addresses, decoded string and established prose values, node-head tags, decoded member and attribute
   keys, and datatype structure. Stream validation counts admitted events, direct
   children of list and tuple records, attribute transitions, and represented
   container ancestry.
@@ -820,7 +870,7 @@ body:prose = >`
   
   ### 12.1 Local diagnostics [# 12-1-local-diagnostics]
   
-  Portable local diagnostics use these stable codes; prose is not normative:
+  Portable local diagnostic codes are stable. The descriptions explain their use.
   
   | Code                               | Condition                                                                                |
   | <--                                | <--                                                                                      |

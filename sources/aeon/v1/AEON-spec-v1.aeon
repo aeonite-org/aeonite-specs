@@ -14,7 +14,7 @@ path:string = "specification/aeon-v1-documentation/aeon-specification-v1"
 order:number = 10
 publish:boolean = true
 keywords:list<string> = ["AEON", "AEON Core v1", "typed notation", "behavior modes", "canonical paths", "conformance"]
-related:list<string> = ["aeon-core-v1-compliance", "aeos-v1", "aeon-v1-conformance-matrix", "aeon-core-v1-structure-syntax", "aeon-core-v1-addressing-references", "aeon-core-v1-comments-annotations", "aeon-core-v1-value-types", "aeon-v1-release-governance", "aeon-v1-official-index", "aeon-v1-contracts", "appendix-canonical-form-v1", "aes-events-v1", "appendix-processing-model-v1"]
+related:list<string> = ["aeon-core-v1-compliance", "aeos-v1", "aeon-v1-conformance-matrix", "aeon-core-v1-structure-syntax", "aeon-core-v1-addressing-references", "aeon-core-v1-comments-annotations", "aeon-core-v1-value-types", "aeon-v1-release-governance", "aeon-v1-official-index", "aeon-v1-contracts", "appendix-canonical-form-v1", "aes-events-v1", "appendix-processing-model-v1", "aeon-gp-security-envelope-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -238,8 +238,7 @@ body:prose = >`
 
   Document-declared conventions, profiles, and schemas are advisory until selected or trusted by the consumer/processor. They do not self-activate.
 
-  The standard GP security envelope, when used, is convention-driven.
-  It is represented as a normal top-level object binding typed as [$ :envelope] rather than a Core-special key:
+  The [@ document:aeon-gp-security-envelope-v1#envelope-binding | GP security envelope] is an ordinary body binding with literal key [$ "aeon:envelope"] and datatype [$ securityEnvelope]. The convention requires final placement. Core gives no special role to that key or to the ordinary object alias [$ :envelope].
 
   - [$ aeon.gp.security.v1] defines the envelope structure
   - [$ aeon.gp.integrity.v1] defines canonical integrity hashing

@@ -3,7 +3,7 @@ id:string = "aes-v1-index"
 title:string = "AES v1"
 description:string = "Index and architecture for the portable Assignment Event Stream, its encodings, compatibility contract, and shared semantic language."
 created:date = 2026-09-05
-modified:date = 2026-09-12
+modified:date = 2026-12-25
 family:string = "aes"
 group:string = "Overview"
 standing:string = "official"
@@ -113,6 +113,8 @@ body:prose = >`
   in v1.
 
   ## Conformance [# conformance]
+
+  The current [@ document:aes-events-v1 | logical vocabulary] distinguishes [$ ProseLiteral] from [$ StringLiteral] in both projections. Record the exact vocabulary and header mapping with conformance results. The following historical snapshots cover their pinned revisions only. They do not certify prose or imply carrier support for it.
 
   Repository-local Telex vectors remain a mutable v1 candidate. Stable shared
   conformance is published as [$ aes-events-cts-v1-snapshot-0.1] for 38

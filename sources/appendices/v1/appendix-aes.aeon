@@ -3,7 +3,7 @@ id:string = "appendix-aes-v1"
 title:string = "Appendix — Assignment Event Stream (AES)"
 description:string = "Assignment event stream structure and event-level consistency expectations."
 created:date = 2026-03-25
-modified:date = 2026-09-30
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/appendices/appendix-aes-v1"
 order:number = 20
 publish:boolean = true
 keywords:list<string> = ["AEON", "AES", "assignment event stream", "canonical paths", "events", "annotations"]
-related:list<string> = ["aes-events-v1", "aes-compatibility-v1", "aeon-core-v1", "aeon-core-v1-compliance", "aeon-v1-supersession-table"]
+related:list<string> = ["aes-events-v1", "aes-compatibility-v1", "aeon-core-v1", "aeon-core-v1-compliance", "aeon-v1-supersession-table", "aeon-core-v1-value-types"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -27,6 +27,14 @@ body:prose = >`
   publication path are retained for historical and inbound-reference stability.
   The definitions below describe the former implementation-shaped model and
   are not the current portable AES contract.
+
+  ## Current native and portable projections [# current-projections]
+
+  Native AEON addresses identify header fields under [$ $.<"aeon">] and body occurrences under [$ $]. The implicit header root can receive annotations but has no assignment. The [@ document:aes-events-v1#document-example | portable document projection] emits header fields and their descendants before body records in source preorder. A complete empty header plane establishes absence. Body-only projection supplies no header evidence.
+
+  Both projections preserve [$ ProseLiteral] with established text satisfying [@ document:aeon-core-v1-value-types#prose-normalisation | N(value) = value]. Ordinary strings, including backticks, retain [$ StringLiteral]. Neither kind supplies a datatype. Preserve explicit and intrinsic declarations and all other omissions. See [@ document:aes-events-v1#aeon-reconstruction | independent AES and AEON checks].
+
+  ## Historical model [# historical-model]
 
   [* Appendix to:] AEON Specification v1
 
@@ -191,7 +199,7 @@ body:prose = >`
 
   - They are emitted in Phase 4, in parallel with Assignment Events
   - They do NOT appear in the AES
-  - AES content is identical whether or not comments are present
+  - Comments outside values do not change semantic events. Source provenance can change.
 
   See [/ Appendix: Annotation Stream] for annotation record format and binding rules.
 
@@ -207,7 +215,7 @@ body:prose = >`
   5. Reference Validation
   6. Mode Enforcement
 
-  Mode enforcement uses the processor-selected [* effective mode]. A document-declared [$ aeon:mode] may be used as the effective mode only when processor policy chooses to honor document-declared mode. AES generation MUST NOT allow document metadata to override an externally supplied effective mode.
+  The [@ document:aeon-core-v1 | current Core rules] select an external mode first, then a valid declaration, then transport. A malformed claim fails even under an override.
 
   If any phase fails and recovery is disabled, AES MUST be empty (fail-closed).
 

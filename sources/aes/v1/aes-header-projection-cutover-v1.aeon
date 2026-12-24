@@ -3,7 +3,7 @@ id:string = "aes-header-projection-cutover-v1"
 title:string = "AES Header Projection v1 Cutover"
 description:string = "Unpublished coordinated AES, Telex, and Film v1 revision for plane-relative header addresses."
 created:date = 2026-12-18
-modified:date = 2026-12-18
+modified:date = 2026-12-25
 family:string = "aes"
 group:string = "AES v1"
 standing:string = "official"
@@ -23,6 +23,8 @@ body:prose = >`
   # AES Header Projection v1 Cutover [# header-projection-cutover]
 
   ## Status and scope [# scope]
+
+  [@ document:aes-events-v1 | Portable AES §10] owns the adopted logical mapping. The source examples below use the current AEON grammar. Legacy columns illustrate historical address projection of the same decoded occurrences. They make no legacy source parsing claim. Pin support for [$ ProseLiteral] separately. These carrier examples establish no new vocabulary support.
 
   This coordinated draft specifies the revised mapping of [$ aeon.document.v1]
   under [$ aes.events.v1], [$ telex.aes=1], and Film format version [$ 1].
@@ -77,7 +79,7 @@ body:prose = >`
 
   ## AES event mapping [# aes-event-mapping]
 
-  This section replaces the header address transformation in section 10 of
+  This section illustrates the header address transformation in section 10 of
   the [@ document:aes-events-v1 | Portable AES Event Contract v1] for the
   revised pin. Keep the existing rules for exclusive header/body fields,
   header-before-body order, record identities, canonical record fields, and
@@ -208,7 +210,7 @@ body:prose = >`
   [
     {
       "id": "structured-literal-prefix",
-      "source": "aeon:header = { \\"aeon:poem\\" = 1 }",
+      "source": ":aeon = { \\"aeon:poem\\" = 1 }",
       "native": ["$.<\\"aeon\\">.[\\"aeon:poem\\"]"],
       "legacy": [{"header":"$.[\\"aeon:aeon:poem\\"]","kind":"NumberLiteral","value":"1"}],
       "revised": [{"header":"$.[\\"aeon:poem\\"]","kind":"NumberLiteral","value":"1"}]
@@ -222,14 +224,14 @@ body:prose = >`
     },
     {
       "id": "unquoted-shorthand",
-      "source": "aeon:poem = {}",
+      "source": ":poem = {}",
       "native": ["$.<\\"aeon\\">.poem"],
       "legacy": [{"header":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}],
       "revised": [{"header":"$.poem","kind":"ObjectNode"}]
     },
     {
       "id": "structured-shorthand-equivalent",
-      "source": "aeon:header = { poem = {} }",
+      "source": ":aeon = { poem = {} }",
       "native": ["$.<\\"aeon\\">.poem"],
       "legacy": [{"header":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}],
       "revised": [{"header":"$.poem","kind":"ObjectNode"}]
@@ -243,14 +245,14 @@ body:prose = >`
     },
     {
       "id": "literal-header-and-body",
-      "source": "aeon:header = { \\"aeon:poem\\" = 1 }\\n\\"aeon:poem\\" = {}",
+      "source": ":aeon = { \\"aeon:poem\\" = 1 }\\n\\"aeon:poem\\" = {}",
       "native": ["$.<\\"aeon\\">.[\\"aeon:poem\\"]","$.[\\"aeon:poem\\"]"],
       "legacy": [{"header":"$.[\\"aeon:aeon:poem\\"]","kind":"NumberLiteral","value":"1"},{"path":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}],
       "revised": [{"header":"$.[\\"aeon:poem\\"]","kind":"NumberLiteral","value":"1"},{"path":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}]
     },
     {
       "id": "shorthand-and-body",
-      "source": "aeon:poem = {}\\n\\"aeon:poem\\" = {}",
+      "source": ":poem = {}\\n\\"aeon:poem\\" = {}",
       "native": ["$.<\\"aeon\\">.poem","$.[\\"aeon:poem\\"]"],
       "legacy": [{"header":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"},{"path":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}],
       "revised": [{"header":"$.poem","kind":"ObjectNode"},{"path":"$.[\\"aeon:poem\\"]","kind":"ObjectNode"}]
@@ -306,7 +308,7 @@ body:prose = >`
   to the legacy mapping MUST fail with [$ AES_COMPAT_UNREPRESENTABLE].
 
   ~~~$ text
-  Source: aeon:header = { "" = 1 }
+  Source: :aeon = { "" = 1 }
   Native: $.<"aeon">.[""]
   Revised: header=$.[""]
   ~~~$

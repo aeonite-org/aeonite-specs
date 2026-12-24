@@ -17,6 +17,15 @@ This changelog follows the release-governance sections used by the AEON v1 draft
 
 ## Unreleased
 
+- **Breaking canonical, AES and integrity revision for AEON v1.0.**
+  Validate the original document and its mode claim before canonical output.
+  Expand only supplied headers, preserve datatype omissions and render
+  established prose deterministically. Native and Portable AES retain
+  `ProseLiteral` independently of datatype. GP Integrity now hashes covered
+  canonical AEON bytes after excluding the recognised final envelope.
+  AES Integrity retains its separate structural encoding. The worked examples
+  require new CTS expectations. Historical artifacts and their pins stay intact.
+
 - Give structure, profile and instructions comments the same standing as
   other structured channels. Each consuming format defines local meanings.
   Adoption by other tools creates no AEON conformance obligation. Informative

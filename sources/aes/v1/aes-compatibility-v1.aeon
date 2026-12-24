@@ -3,7 +3,7 @@ id:string = "aes-compatibility-v1"
 title:string = "Portable AES Compatibility Contract v1"
 description:string = "v1 compatibility, adapter, durable-history, and reader-first rollout contract for portable AES."
 created:date = 2026-09-05
-modified:date = 2026-12-20
+modified:date = 2026-12-25
 family:string = "aes"
 group:string = "AES v1"
 standing:string = "official"
@@ -45,6 +45,10 @@ body:prose = >`
   protocol envelopes, database schemas, and API versions MUST bind their records
   to [$ aes.events.v1] explicitly.
   
+  Establish the exact [@ document:aes-events-v1 | event vocabulary] for both endpoints independently of the document mapping, node model and carrier version. Missing required context fails with [$ AES_COMPAT_CONTEXT_REQUIRED]. Unsupported contracts fail with [$ AES_COMPAT_UNSUPPORTED_CONTRACT]. A semantic reader rejects an unrecognised kind under its selected vocabulary. A relay cannot claim semantic validation by merely retaining bytes.
+
+  Historical [$ StringLiteral] records may have collapsed prose into strings. Neither their text, a fixed point of [$ N], a datatype label nor a span proves the source family. Keep their original interpretation. Reproject retained source only under explicit migration authority and identified contracts. Directly interpreting old syntax as the new grammar can turn a declaration into a payload binding.
+
   An untagged JSON object or array is not identified as portable AES merely
   because it contains fields such as [$ path], [$ kind], or [$ value]. In particular,
   omitting [$ profile] from an untagged legacy surface does not select
@@ -148,6 +152,8 @@ body:prose = >`
   An adapter fails rather than infer header status from an [$ aeon:]-shaped key
   when the legacy contract permits the same spelling as ordinary body data.
 
+  A body-only stream cannot establish absence of a header. Do not promote it to complete document evidence. Reprojection must preserve declared descriptors, including intrinsic standard shorthand declarations, separately from omissions. Never supply a type merely to satisfy a field constraint. A historical string-valued mode cannot become symbolic by address translation.
+
   The coordinated v1 document-header cutover introduces a second AES mapping
   under the same [$ aes.events.v1] and [$ aeon.document.v1] identifiers. A
   participant MUST bind the exact trusted document-mapping revision used by
@@ -211,6 +217,8 @@ body:prose = >`
   
   At minimum, a down-conversion adapter MUST reject:
   
+  - [$ ProseLiteral] when the target can carry only [$ StringLiteral], even for empty text ([$ AES_COMPAT_UNREPRESENTABLE])
+  - any declaration or omission the target cannot distinguish ([$ AES_COMPAT_UNREPRESENTABLE])
   - a node with zero or multiple heads when the target requires one
     ([$ AES_COMPAT_UNREPRESENTABLE]);
   - a direct reference to a synthetic [$ NodeHead] occurrence;
