@@ -1,9 +1,9 @@
 schemaVersion:string = "1"
 id:string = "aeon-poem-header-name-v1"
 title:string = "AEON Header Name Assignment for POEM"
-description:string = "Assignment of the AEON document header name aeon:poem, its next Core address, and its canonical AES document projection."
+description:string = "Assignment of the AEON document header name poem, its Core address, and its canonical AES document projection."
 created:date = 2026-12-10
-modified:date = 2026-12-22
+modified:date = 2026-12-25
 family:string = "contracts"
 group:string = "Contracts Overview"
 standing:string = "official"
@@ -13,7 +13,7 @@ license:string = "CC-BY-4.0"
 path:string = "specification/contracts/poem-header-name-v1"
 order:number = 30
 publish:boolean = false
-keywords:list<string> = ["AEON", "AES", "POEM", "aeon:poem", "header"]
+keywords:list<string> = ["AEON", "AES", "POEM", "poem", "header"]
 related:list<string> = ["aeon-core-v1", "aeon-v1-contracts", "aeon-v1-header-address-space", "aes-events-v1"]
 bodyFormat:string = "and-v2"
 
@@ -24,19 +24,15 @@ body:prose = >`
 
   ## Assigned name [# assigned-name]
 
-  The exact lowercase AEON document header name [$ aeon:poem] is assigned to POEM.
-  Its shorthand spelling is [$ aeon:poem] in the initial header block. Its
-  structured spelling is the top-level member [$ poem] inside the initial
-  [$ aeon:header]. Both spellings name the same normalized header member.
+  POEM uses the exact decoded top-level header name [$ poem]. Write [$ :poem = { … }] or [$ :aeon = { poem = { … } }]. Quoting the same decoded name leaves the assignment unchanged. Never strip a literal prefix from a name.
+
   [@ document:aeon-core-v1#phase-boundaries | AEON Core header placement]
   applies to both. A quoted body key whose decoded spelling is [$ aeon:poem]
   remains application data in the body plane.
 
   ## Core header address [# core-header-address]
 
-  Under the next Core v1 target described by the AEON Header Address Space
-  Candidate, both spellings address the normalized header member at
-  [$ $.<"aeon">.poem].
+  Both spellings address [$ $.<"aeon">.poem]. The namespace itself adds no assignment.
 
   ## AES document projection [# aes-document-projection]
 

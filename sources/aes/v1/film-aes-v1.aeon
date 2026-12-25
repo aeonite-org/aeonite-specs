@@ -1,9 +1,9 @@
 schemaVersion:string = "1"
 id:string = "film-aes-v1"
 title:string = "film.aes v1"
-description:string = "Canonical binary v1 encoding for portable AES event streams."
+description:string = "Includes the format 2 draft for established prose. Canonical binary v1 encoding for portable AES event streams."
 created:date = 2026-09-12
-modified:date = 2026-12-20
+modified:date = 2026-12-25
 family:string = "aes"
 group:string = "Encodings"
 standing:string = "official"
@@ -27,14 +27,31 @@ body:prose = >`
   Scope: binary framing, canonical encoding, and decoding of portable AES event
   streams.
   
-  Format version: [$ 1]
+  Base format version [$ 1] and [@ #format-two | format 2] are normative drafts.
   
   File suffix: [$ .film.aes]
   
-  Preamble: [$ 4F 5F 5F FF 01] ([$ O__], binary sentinel, version [$ 1])
+  Base preamble: [$ 4F 5F 5F FF 01] ([$ O__], binary sentinel, version [$ 1])
   
   Portable event contract: [@ document:aes-events-v1 | [$ aes.events.v1]]
   
+  ## Format 2 binding (draft) [# format-two]
+
+  The numbered sections below specify format 1. Format 2 inherits their framing, order, limits, canonicality and diagnostics except for the changes here. Version 1 retains its pre-prose vocabulary and existing conformance claims. Reject an unsupported preamble without fallback. Version 2 requires separate reader and writer qualification.
+
+  The five preamble bytes are [$ 4F 5F 5F FF 02]. Add code [$ 1A] (hexadecimal) to §6 as [$ ProseLiteral] with a required length-prefixed UTF-8 value at the ordinary scalar position. Zero length encodes empty prose. Code [$ 01] remains [$ StringLiteral]. With indexed heads, retain [$ 14] and [$ 15] and reserve [$ 19]. With the separately selected §6.1 mapping, retain [$ 19] for tagged nodes and reject [$ 14] and [$ 15]. In either model reject every unassigned, retired or reserved code with [$ FILM_INVALID_KIND] at the kind byte. Readers using either version 1 mapping reject [$ 1A] with the same diagnostic. A version 1 writer cannot encode prose.
+
+  The following complete default stream represents untyped prose [$ hello] at [$ $.message]. The version and kind bytes differ from the ordinary string in §20.
+
+  ~~~$ text
+  4F 5F 5F FF 02 00
+  12 00 1A 09 24 2E 6D 65 73 73 61 67 65 05 68 65 6C 6C 6F
+  ~~~$
+
+  The preamble statically binds the [@ document:aes-events-v1#prose-values | 2026-12-25 AES vocabulary] including prose at the exact revision pinned in [@ document:aes-compatibility-v1#carrier-vocabulary | AES compatibility]. Establish the node model and, for [$ aeon.document.v1], the exact header mapping independently. The revised mapping carries ordered plane-relative header records before body records, with no root or empty marker. Neither a projection declaration nor support for prose establishes that mapping.
+
+  Preserve descriptor presence independently of kind, including absent and custom declarations. After physical decoding validate established prose in both planes, including partial streams. Reject prose that fails [$ N(value) = value] with [$ AES_INVALID_VALUE] without trimming, decoding AEON escapes, retagging or emitting a converted stream. Apply the same checks before encoding. An opaque relay can retain bounded bytes without claiming semantic support.
+
   ## 1. Purpose and authority [# 1-purpose-and-authority]
   
   [$ film.aes] is the canonical binary interchange encoding for an ordered

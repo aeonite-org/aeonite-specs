@@ -3,7 +3,7 @@ id:string = "appendix-pattern-profile-v1"
 title:string = "Appendix — AEOS Pattern Profile v1"
 description:string = "Pattern-oriented profile semantics and deterministic pattern evaluation guidance."
 created:date = 2026-03-25
-modified:date = 2026-08-23
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "AEOS and Profiles"
 standing:string = "official"
@@ -29,7 +29,7 @@ body:prose = >`
 
   ## 1. Scope and purpose [# scope-and-purpose]
 
-  AEOS Pattern Profile v1 defines a [* form-only] constraint language for validating [$ StringLiteral] values emitted by AEON Core.
+  AEOS Pattern Profile v1 defines a [* form-only] constraint language for validating [$ StringLiteral] and [$ ProseLiteral] values emitted by AEON Core.
 
   Goals:
 
@@ -41,9 +41,9 @@ body:prose = >`
 
   ## 2. Applicability [# applicability]
 
-  Patterns in this profile MAY be applied only to the decoded string value of a [$ StringLiteral] emitted by AEON Core.
+  Patterns in this profile MAY be applied only to the established text of a [$ StringLiteral] or [$ ProseLiteral] emitted by AEON Core. Preserve the text exactly, including trailing spaces on nonblank prose lines.
 
-  If a pattern is applied to any non-[$ StringLiteral] value, the validator MUST emit:
+  If a pattern is applied to a value outside these two kinds, the validator MUST emit:
 
   - [$ code = "constraint_inapplicable"]
   - [$ phase = "schema_validation"]
@@ -490,7 +490,7 @@ body:prose = >`
   When a pattern fails on data, emit an error with:
 
   - [$ path] = rule path being validated
-  - [$ span] = span of the data [$ StringLiteral]
+  - [$ span] = span of the data string or prose literal
   - [$ phase] = [$ "schema_validation"]
   - [$ code] = appropriate runtime code
 

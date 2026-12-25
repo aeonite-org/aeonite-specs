@@ -3,7 +3,7 @@ id:string = "aeos-v1-compliance"
 title:string = "AEOS v1 Compliance Specification"
 description:string = "Conformance requirements for AEOS-specific validator and profile behavior layered on top of AEON core."
 created:date = 2026-03-25
-modified:date = 2026-08-23
+modified:date = 2026-12-25
 family:string = "aeos"
 group:string = "AEOS Specifications"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/aeos-v1-documentation/aeos-v1-compliance-specificat
 order:number = 20
 publish:boolean = true
 keywords:list<string> = ["AEOS", "compliance", "conformance", "validator", "authority boundary", "CTS"]
-related:list<string> = ["aeos-v1", "aeon-core-v1-compliance", "aeon-v1-conformance-matrix", "aeon-v1-release-governance"]
+related:list<string> = ["aeos-v1", "aeon-core-v1-compliance", "aeon-v1-conformance-matrix", "aeon-v1-release-governance", "aes-events-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -45,6 +45,14 @@ body:prose = >`
     - [$ cts/aeos/v1/aeos-validator-cts.v1.json]
 
   AEOS conformance is validator-surface conformance. It does not replace or weaken AEON Core conformance requirements.
+
+  ### Header and prose coverage [# header-prose-coverage]
+
+  Identify the revised Core and AES vocabulary alongside the validator and CTS revisions. Historical results alone do not cover these cases.
+
+  - Exercise [@ document:aeos-v1#document-validation | document validation] under a permissive override with an invalid strict claim. Require the Core failure before schema evaluation. Distinguish missing verification evidence from a schema-only AES pass. Check that identical paths on different planes cannot satisfy one another.
+  - Exercise both directions of exact string and prose kind mismatch, absent and custom labels, and invalid established prose even in a permissive schema. Check shared full-string patterns and UTF-16 lengths (one supplementary scalar occupies two units).
+  - Exercise [@ document:aeos-v1#text-alternatives | alternatives] with a common length bound and one branch-specific declaration. Require either branch to succeed independently and reject a symbol matching neither. Check generated rules for residual outer restrictions.
 
   ## 3. AEOS Behavior Families [# aeos-behavior-families]
 

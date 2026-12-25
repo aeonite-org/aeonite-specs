@@ -1,5 +1,5 @@
 schema_id = "aeon.gp.schema.v1"
-schema_version = "1.0.0"
+schema_version = "1.1.0"
 world = "open"
 rules = [
   { selector = "$.**%DateLiteral", constraints = { temporal_min_year = 1, temporal_max_year = 9999 } }
@@ -8,6 +8,20 @@ rules = [
   { selector = "$.**%WTCDateTimeLiteral", constraints = { temporal_max_second = 59, temporal_max_fraction_digits = 9, temporal_min_year = 1, temporal_max_year = 9999, temporal_context_policy = "aeon.gp.temporal.v1" } }
 ]
 datatype_rules = {
+  string = {
+    any_of = [
+      { type = "StringLiteral" }
+      { type = "CloneReference" }
+      { type = "PointerReference" }
+    ]
+  }
+  prose = {
+    any_of = [
+      { type = "ProseLiteral" }
+      { type = "CloneReference" }
+      { type = "PointerReference" }
+    ]
+  }
   int = { type = "IntegerLiteral" }
   uint = { type = "IntegerLiteral", sign = "unsigned" }
   int8 = { type = "IntegerLiteral", min_value = -128, max_value = 127 }

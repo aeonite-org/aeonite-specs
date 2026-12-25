@@ -3,7 +3,7 @@ id:string = "appendix-schema-profile-v1"
 title:string = "Appendix — AEOS Schema Profile v1"
 description:string = "Schema profile constraints, rule application semantics, and compatibility expectations."
 created:date = 2026-03-25
-modified:date = 2026-09-05
+modified:date = 2026-12-25
 family:string = "appendices"
 group:string = "AEOS and Profiles"
 standing:string = "official"
@@ -88,7 +88,7 @@ body:prose = >`
   Document header declarations are separate from schema authoring. An AEON document MAY declare:
 
   ~~~$ aeon
-  aeon:header = {
+  :aeon = {
     schema = "altopelago.main_schema.v1"
     schemas = {
       authoring = "altopelago.authoring_schema.v1"
@@ -224,6 +224,7 @@ body:prose = >`
   | Key                          | Required | Meaning                                        |
   | <--                          | <--      | <--                                            |
   | [$ required]                 | NO       | Presence requirement                           |
+  | [$ any_of]                   | NO       | List of alternative constraint objects         |
   | [$ type]                     | NO       | Required literal kind                          |
   | [$ reference]                | NO       | Reference allowance policy                     |
   | [$ reference_kind]           | NO       | Required reference kind                        |
@@ -264,6 +265,10 @@ body:prose = >`
   - A data document that contains SANSA literals as ordinary values does not gain authority to choose its schema, enable query extensions, select validation policy, or instruct AEOS how to interpret itself.
 
 
+  ### Alternatives [# alternatives]
+
+  Project [$ any_of:list<object>] to [@ document:aeos-v1#text-alternatives | AEOS alternatives]. Keep common constraints outside and require a matching branch. To accept either textual family, place [$ type = "StringLiteral"] and [$ type = "ProseLiteral"] in separate branches, without a shared type filter. A declared label requirement applies only where specified.
+
   ### 4.4 [$ type] constraint [# type-constraint]
 
   ~~~$ aeon
@@ -276,6 +281,7 @@ body:prose = >`
   - v1 supported kinds:
 
     - [$ StringLiteral]
+    - [$ ProseLiteral]
     - [$ IntegerLiteral]
     - [$ FloatLiteral]
     - [$ BooleanLiteral]
@@ -310,7 +316,7 @@ body:prose = >`
 
   - The referenced pattern is applied [* after] type checking.
   - The pattern MUST conform to [* Pattern Profile v1].
-  - The pattern is applied to the decoded string value.
+  - The pattern is applied to established string or prose text.
 
 
   ## 5. Patterns section [# patterns-section]

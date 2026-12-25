@@ -75,7 +75,7 @@ body:prose = >`
   - [@ document:telex-aes-v1 | telex.aes v1] defines the first textual
     encoding of that event contract.
   - [@ document:film-aes-v1 | film.aes v1] defines the canonical binary
-    encoding of the same event contract.
+    encoding of the same event contract. The [@ document:telex-aes-v1#format-two | Telex 2] and [@ document:film-aes-v1#format-two | Film 2] drafts bind the prose vocabulary separately from header and node mapping pins.
   - [@ document:aes-integrity-v1 | Portable AES Integrity Contract] defines
     encoding-neutral logical bytes, ordering and coverage policies, digests,
     and domain-separated signature inputs over portable records.

@@ -3,7 +3,7 @@ id:string = "aeon-gp-assertion-v1"
 title:string = "AEON GP Assertion v1"
 description:string = "General-purpose convention for interpreting typed AEON triples as semantic assertions."
 created:date = 2026-08-06
-modified:date = 2026-09-05
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "General-Purpose Conventions"
 standing:string = "official"
@@ -300,13 +300,19 @@ body:prose = >`
 
   ## 20. Complete Example [# complete-example]
 
-  ~~~$ aeon
-  aeon:header = {
-    encoding = "utf-8"
-    mode = "strict"
-    convention = "aeon.gp.assertion.v1"
-  }
+  The header comes first.
 
+  ~~~$ aeon
+  :aeon = {
+    encoding:string = "utf-8"
+    mode:symbol = |strict|
+    convention:string = "aeon.gp.assertion.v1"
+  }
+  ~~~$
+
+  The body follows in the same document.
+
+  ~~~$ aeon
   relationships:list<triple<sansa, string, sansa>> = [
     (
       $.person.alice,

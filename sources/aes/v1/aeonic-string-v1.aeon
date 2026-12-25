@@ -3,7 +3,7 @@ id:string = "aeonic-string-v1"
 title:string = "Aeonic String Operations v1 Working Contract"
 description:string = "Portable literal operations on decoded Unicode scalar values."
 created:date = 2026-12-22
-modified:date = 2026-12-22
+modified:date = 2026-12-25
 family:string = "aes"
 group:string = "Semantic Language"
 standing:string = "official"
@@ -14,7 +14,7 @@ path:string = "specification/aes/v1/proposals/aeonic-string"
 order:number = 56
 publish:boolean = false
 keywords:list<string> = ["AEON", "strings", "Unicode", "proposal"]
-related:list<string> = ["aeonic-arithmetic-v1", "aeonic-rational-arithmetic-v1"]
+related:list<string> = ["aeonic-arithmetic-v1", "aeonic-rational-arithmetic-v1", "aeon-core-v1-value-types", "aeonic-semantic-language-v1"]
 bodyFormat:string = "and-v2"
 
 body:prose = >`
@@ -22,7 +22,7 @@ body:prose = >`
 
   # Aeonic String Operations v1 Working Contract [# string-operations]
 
-  Unpublished working target 0.2. One StringOperations claim requires all six
+  Unpublished working target 0.3. One StringOperations claim requires all six
   operations under aeon.string.scalar.v1. No per-case exclusions. Use the
   [@ /artifacts/assets/aeonic-operations/v1/string-contract.schema.json | request and result schema]
   and [@ /artifacts/assets/aeonic-operations/v1/string-resource-defaults.json | default limits].
@@ -52,6 +52,18 @@ body:prose = >`
   Count and compare Unicode scalar values, including controls, noncharacters,
   combining marks and unassigned scalars. Decode surrogate pairs in JSON
   escapes as one scalar. Reject isolated surrogates. Do not split a scalar.
+
+  ### Text operands and results [# text-operands]
+
+  Every string position below accepts a closed descriptor with category [$ string] or [$ prose] and a Unicode scalar string [$ value]. Require [@ document:aeon-core-v1-value-types#prose-normalisation | N(value) = value] for prose. Mixed families are allowed, including a prose needle. Never normalise either established value. A computed text result is always an ordinary string with no inherited declaration, even for [$ charAt] or an unchanged [$ trim] result.
+
+  ~~~$ json
+  {"binding":"aeonic.operations.string.v1","operation":"concat","input":{"operands":[{"category":"prose","value":"Hello"},{"category":"string","value":"\\n"}]}}
+  ~~~$
+
+  ~~~$ json
+  {"outcome":"value","operation":"concat","value":{"category":"string","value":"Hello\\n"},"work":"7"}
+  ~~~$
 
   ## Operations [# string-functions]
 
@@ -120,7 +132,7 @@ body:prose = >`
   bound work even for shared native subtrees. Count each occurrence and
   never invoke application conversion hooks.
 
-  inputScalars sums the lengths of string operands, including the needle.
+  inputScalars sums Unicode scalar counts for each occurrence of a matching string or prose operand, including the entire needle. Validation incurs no extra work.
   numericBytes sums UTF-8 bytes of numerical payload fields value or
   coefficient, exponent and denominator, including signs and punctuation.
   concatOperands limits concat arity alone. For every operation charge
@@ -151,14 +163,14 @@ body:prose = >`
      as invalid_policy, then unknown effective profile as unsupported_profile,
      then bad trim mode as invalid_policy.
   4. operand. Guard concatOperands first. Visit operands in order. Accept
-     structurally valid string, boolean, finiteNumber or numeric bundle as
+     structurally valid string, prose, boolean, finiteNumber or numeric bundle as
      described above. Other object operands tagged with
      a nonempty string category outside
      these and the two derived numeric tags are deferred, with opaque
      payload, and give incompatible_operand. Malformed supported descriptors,
      unbundled derived descriptors, malformed bundles and all remaining
      inputs (including null) give invalid_operand.
-     Check schema shape and syntax first, then cumulative numericBytes,
+     Check descriptor shape, payload type and syntax first, including the prose fixed point even in a numeric position. Invalid prose gives invalid_operand. Valid prose in a numeric position gives incompatible_operand. Both report work [$ "0"]. Check cumulative numericBytes for numerical inputs,
      then relative primality. Wrong family gives incompatible_operand.
      For a matching family guard cumulative inputScalars or require
      integrality (invalid_index) before proceeding to the next operand.

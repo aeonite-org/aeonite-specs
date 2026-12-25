@@ -3,7 +3,7 @@ id:string = "contracts-artifacts-overview"
 title:string = "v1 Contract Artifacts"
 description:string = "Overview of the published contract artifacts, including the general-purpose profile, general-purpose schema, and registry files."
 created:date = 2026-05-27
-modified:date = 2026-08-23
+modified:date = 2026-12-25
 family:string = "contracts"
 group:string = "Contracts Overview"
 standing:string = "official"
@@ -24,8 +24,8 @@ body:prose = >`
 
   This page lists the published baseline contract artifacts for:
 
-  - [$ aeon.gp.profile.v1]
-  - [$ aeon.gp.schema.v1]
+  - [$ aeon.gp.profile.v1] version 1.2.0
+  - [$ aeon.gp.schema.v1] version 1.1.0
 
   ## Published artifacts [# published-artifacts]
 

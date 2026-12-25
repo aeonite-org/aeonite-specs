@@ -491,10 +491,11 @@ body:prose = >`
 
   ~~~$ text
   $.content.*%StringLiteral
+  $.content.*%ProseLiteral
   $.content.*%NodeHead
   ~~~$
 
-  Semantic datatype and representation kind are distinct.
+  Semantic datatype and representation kind are distinct. In an AEON view [$ %ProseLiteral] matches all prose even with no declaration or a custom label. [$ #prose] requires the declared label. [$ %StringLiteral] excludes prose.
 
   ~~~$ aeon
   content = {

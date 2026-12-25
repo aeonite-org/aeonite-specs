@@ -40,11 +40,10 @@ body:prose = >`
   [$ aes.complete.v1] and [$ aes.partial.v1] are profiles within that contract; they
   are not substitutes for the contract identity.
   
-  A carrier establishes the contract before profile defaults apply. Telex does
-  so through [$ telex.aes=1], which maps to [$ aes.events.v1]. Other encodings,
-  protocol envelopes, database schemas, and API versions MUST bind their records
-  to [$ aes.events.v1] explicitly.
-  
+  ### Carrier vocabulary pins [# carrier-vocabulary]
+
+  A carrier establishes the contract before profile defaults apply. [$ telex.aes=1] binds the earlier [$ aes.events.v1] vocabulary. [@ document:telex-aes-v1#format-two | Telex 2] and [@ document:film-aes-v1#format-two | Film 2] bind the vocabulary in [$ sources/aes/v1/aes-events-v1.aeon] at aeonite-specs revision [$ cb24ff6c8985b2b9a4d81411fb0cbb191bbbaaa3]. Other encodings, protocol envelopes, database schemas and API versions MUST bind their records explicitly.
+
   Establish the exact [@ document:aes-events-v1 | event vocabulary] for both endpoints independently of the document mapping, node model and carrier version. Missing required context fails with [$ AES_COMPAT_CONTEXT_REQUIRED]. Unsupported contracts fail with [$ AES_COMPAT_UNSUPPORTED_CONTRACT]. A semantic reader rejects an unrecognised kind under its selected vocabulary. A relay cannot claim semantic validation by merely retaining bytes.
 
   Historical [$ StringLiteral] records may have collapsed prose into strings. Neither their text, a fixed point of [$ N], a datatype label nor a span proves the source family. Keep their original interpretation. Reproject retained source only under explicit migration authority and identified contracts. Directly interpreting old syntax as the new grammar can turn a declaration into a payload binding.
@@ -300,8 +299,7 @@ body:prose = >`
 
   ## 7. Capability and evidence [# 7-capability-and-evidence]
   
-  A reader acknowledgement names [$ aes.events.v1], each supported profile, and
-  each supported projection. Support for [$ aes.complete.v1] does not imply support
+  A reader acknowledgement names [$ aes.events.v1], the exact vocabulary revision, carrier version, node model, supported profiles and projections. Support for [$ aes.complete.v1] does not imply support
   for [$ aes.partial.v1], and body-only support does not imply
   [$ aeon.document.v1] support. For that projection, an acknowledgement also
   names each exact header-mapping revision supported; Film support separately

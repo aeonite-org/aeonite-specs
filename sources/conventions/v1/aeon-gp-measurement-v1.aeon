@@ -3,7 +3,7 @@ id:string = "aeon-gp-measurement-v1"
 title:string = "AEON GP Measurement v1"
 description:string = "Draft general-purpose measurement convention for units, measurement systems, precision, and currency."
 created:date = 2026-06-06
-modified:date = 2026-08-24
+modified:date = 2026-12-25
 family:string = "conventions"
 group:string = "General-Purpose Conventions"
 standing:string = "official"
@@ -223,11 +223,17 @@ body:prose = >`
 
   ## 8. Example Document [# example-document]
 
+  The header comes first.
+
   ~~~$ aeon
-  aeon:header = {
+  :aeon = {
     convention = "aeon.gp.measurement.v1"
   }
+  ~~~$
 
+  The body follows in the same document.
+
+  ~~~$ aeon
   distance@{unit="m", system="metric", precision=0.01} = 3
   price@{currency="AUD", precision=0.01} = 19.95
 

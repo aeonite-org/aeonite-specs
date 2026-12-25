@@ -22,6 +22,12 @@ This repository is authoritative for:
 It does not own implementation code, official CTS ownership, website presentation, generated
 projections, or deployment configuration.
 
+## Note 2.0 draft
+
+The [2.0 draft](sources/note/v2/note-standard-v2.aeon) specifies both
+storage profiles and optional interchange for absent or nonempty headers
+and established prose. Its examples use the new version pair.
+
 ## Note 1.0
 
 The [frozen edition](sources/note/v1/note-standard-v1.aeon) covers the
@@ -49,6 +55,7 @@ sources/
   sansa/v1/
   neon/v1/
   note/v1/
+  note/v2/
   poem/v1/
   and/v1/
   and/v2/
@@ -406,7 +413,9 @@ UTC-anchored WTC. Existing elapsed arithmetic and Sun-dial snapshots stay frozen
 
 ### String operations (unpublished)
 
-[Snapshot 0.1](docs/aeonic-string-snapshot-0.1.md) is immutable. Working 0.2 follows below.
+[Snapshot 0.1](docs/aeonic-string-snapshot-0.1.md) is immutable.
+Working 0.3 accepts established prose in every text operand position and
+returns ordinary strings for computed text.
 
 [Six scalar operations](sources/aes/v1/aeonic-string-v1.aeon) ·
 [Request and result schemas](resources/aeonic-operations/v1/string-contract.schema.json) ·
@@ -414,7 +423,9 @@ UTC-anchored WTC. Existing elapsed arithmetic and Sun-dial snapshots stay frozen
 
 ### Aeonic List Operations (unpublished)
 
-[Snapshot 0.1](docs/aeonic-list-snapshot-0.1.md) is immutable. Working 0.2 follows below.
+[Snapshot 0.1](docs/aeonic-list-snapshot-0.1.md) is immutable.
+Working 0.3 uses the `prose` category and preserves selected descriptors,
+including omitted datatype annotations.
 
 [Five list operations](sources/aes/v1/aeonic-list-v1.aeon) ·
 [Closed binding](resources/aeonic-operations/v1/list-contract.schema.json) ·
