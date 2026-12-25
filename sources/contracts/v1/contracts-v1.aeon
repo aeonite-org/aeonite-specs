@@ -340,6 +340,8 @@ body:prose = >`
   [$ path:sansa = $.contact.name] or [$ selector:sansa = $.items.*.sku], before
   projection into the in-memory AEOS schema object.
 
+  The GP text rules distinguish direct values from references. A direct [$ string] value requires [$ StringLiteral] and a direct [$ prose] value requires [$ ProseLiteral]. Both labels also admit [$ CloneReference] and [$ PointerReference] via [@ document:aeos-v1#text-alternatives | separate alternatives]. For example, after [$ a:string = "ok"], both [$ b:string = ~a] and [$ c:string = ~>a] retain their reference kinds. Core owns reference legality and datatype compatibility. These schema rules do not follow references or relax the prohibition on references in headers.
+
   Current baseline schema artifact:
 
   ~~~$ aeon
@@ -353,8 +355,20 @@ body:prose = >`
     { selector = "$.**%WTCDateTimeLiteral", constraints = { temporal_max_second = 59, temporal_max_fraction_digits = 9, temporal_min_year = 1, temporal_max_year = 9999, temporal_context_policy = "aeon.gp.temporal.v1" } }
   ]
   datatype_rules = {
-    string = { type = "StringLiteral" }
-    prose = { type = "ProseLiteral" }
+    string = {
+      any_of = [
+        { type = "StringLiteral" }
+        { type = "CloneReference" }
+        { type = "PointerReference" }
+      ]
+    }
+    prose = {
+      any_of = [
+        { type = "ProseLiteral" }
+        { type = "CloneReference" }
+        { type = "PointerReference" }
+      ]
+    }
     int = { type = "IntegerLiteral" }
     uint = { type = "IntegerLiteral", sign = "unsigned" }
     int8 = { type = "IntegerLiteral", min_value = -128, max_value = 127 }

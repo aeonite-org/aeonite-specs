@@ -413,7 +413,9 @@ UTC-anchored WTC. Existing elapsed arithmetic and Sun-dial snapshots stay frozen
 
 ### String operations (unpublished)
 
-[Snapshot 0.1](docs/aeonic-string-snapshot-0.1.md) is immutable. Working 0.2 follows below.
+[Snapshot 0.1](docs/aeonic-string-snapshot-0.1.md) is immutable.
+Working 0.3 accepts established prose in every text operand position and
+returns ordinary strings for computed text.
 
 [Six scalar operations](sources/aes/v1/aeonic-string-v1.aeon) ·
 [Request and result schemas](resources/aeonic-operations/v1/string-contract.schema.json) ·
@@ -421,7 +423,9 @@ UTC-anchored WTC. Existing elapsed arithmetic and Sun-dial snapshots stay frozen
 
 ### Aeonic List Operations (unpublished)
 
-[Snapshot 0.1](docs/aeonic-list-snapshot-0.1.md) is immutable. Working 0.2 follows below.
+[Snapshot 0.1](docs/aeonic-list-snapshot-0.1.md) is immutable.
+Working 0.3 uses the `prose` category and preserves selected descriptors,
+including omitted datatype annotations.
 
 [Five list operations](sources/aes/v1/aeonic-list-v1.aeon) ·
 [Closed binding](resources/aeonic-operations/v1/list-contract.schema.json) ·

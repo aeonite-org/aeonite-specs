@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { readAeonChecked } from '@altopelago/aeon-sdk';
+import { readAeon, readAeonChecked } from '@altopelago/aeon-sdk';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const defs = name => JSON.parse(read('resources/aeonic-operations/v1/' + name + '-contract.schema.json')).$defs;
@@ -62,6 +62,7 @@ test('working descriptor schemas agree on the Core prose fixed point', () => {
   const { establishedProse, scalarString } = defs('comparison');
   for (const name of ['comparison', 'string', 'list']) {
     const d = defs(name);
+    assert.equal(d.prose.properties.category.const, 'prose');
     assert.deepEqual(d.establishedProse, establishedProse);
     assert.deepEqual(d.scalarString, scalarString);
     assert.equal(d.prose.properties.value.$ref, '#/$defs/establishedProse');
@@ -133,4 +134,38 @@ test('AEOS alternatives place kind filters only inside their branches', () => {
     required: true, min_length: 1,
     any_of: [{ type: 'StringLiteral' }, { type: 'ProseLiteral' }],
   });
+});
+
+test('live String and List links advertise the working revision in the contract and schema', () => {
+  const readme = read('README.md');
+  for (const name of ['string', 'list']) {
+    const contract = 'sources/aes/v1/aeonic-' + name + '-v1.aeon';
+    const schema = 'resources/aeonic-operations/v1/' + name + '-contract.schema.json';
+    const id = JSON.parse(read(schema)).$id;
+    const revision = id.match(/:working-next-(\d+\.\d+)$/)[1];
+    const entry = readme.split('(docs/aeonic-' + name + '-snapshot-0.1.md)')[1].split('\n### ')[0];
+    assert.ok(entry.includes('Working ' + revision + ' '), name + ' README working version ' + revision);
+    assert.ok(entry.includes('](' + contract + ')') && entry.includes('](' + schema + ')'));
+    const working = read(contract).match(/Unpublished working [^\n]*?(\d+\.\d+)\./);
+    assert.equal(working?.[1], revision, name + ' contract revision');
+  }
+});
+
+test('GP text rules preserve references alongside exactly one literal family', () => {
+  // Read events directly to keep the schema's large numeric bounds out of host JSON.
+  const { compile } = readAeon(read('resources/contracts/v1/schemas/aeon.gp.schema.v1.aeon'));
+  assert.deepEqual(compile.errors, []);
+  for (const [label, kind] of [['string', 'StringLiteral'], ['prose', 'ProseLiteral']]) {
+    const prefix = '$.datatype_rules.' + label + '.';
+    const fields = compile.events
+      .filter(event => event.normalizedPath.startsWith(prefix))
+      .map(({ normalizedPath, value }) => [normalizedPath.slice(prefix.length), value.type, value.value]);
+    assert.deepEqual(fields, [
+      ['any_of', 'ListNode', undefined],
+      ...[kind, 'CloneReference', 'PointerReference'].flatMap(type => [
+        ['any_of.*', 'ObjectNode', undefined],
+        ['any_of.*.type', 'StringLiteral', type],
+      ]),
+    ]);
+  }
 });
