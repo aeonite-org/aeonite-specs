@@ -132,7 +132,7 @@ test('AEOS alternatives place kind filters only inside their branches', () => {
   const { constraints } = JSON.parse(example.split('~~~$ json\n')[1].split('\n~~~$')[0]);
   assert.deepEqual(constraints, {
     required: true, min_length: 1,
-    any_of: [{ type: 'StringLiteral' }, { type: 'ProseLiteral' }],
+    any_of: [{ kind: 'StringLiteral' }, { kind: 'ProseLiteral' }],
   });
 });
 
@@ -162,10 +162,25 @@ test('GP text rules preserve references alongside exactly one literal family', (
       .map(({ normalizedPath, value }) => [normalizedPath.slice(prefix.length), value.type, value.value]);
     assert.deepEqual(fields, [
       ['any_of', 'ListNode', undefined],
-      ...[kind, 'CloneReference', 'PointerReference'].flatMap(type => [
+      ...[kind, 'CloneReference', 'PointerReference'].flatMap(valueKind => [
         ['any_of.*', 'ObjectNode', undefined],
-        ['any_of.*.type', 'StringLiteral', type],
+        ['any_of.*.kind', 'StringLiteral', valueKind],
       ]),
     ]);
+  }
+});
+
+test('GP integer labels require exact integrality independently of number form', () => {
+  const { compile } = readAeon(read('resources/contracts/v1/schemas/aeon.gp.schema.v1.aeon'));
+  assert.deepEqual(compile.errors, []);
+  for (const label of ['int', 'uint', 'int8', 'int16', 'int32', 'int64', 'uint8', 'uint16',
+                       'uint32', 'uint64', 'float', 'float32', 'float64']) {
+    const prefix = '$.datatype_rules.' + label + '.';
+    const fields = Object.fromEntries(compile.events
+      .filter(event => event.normalizedPath.startsWith(prefix))
+      .map(({ normalizedPath, value }) => [normalizedPath.slice(prefix.length), value.value]));
+    assert.equal(fields.kind, 'NumberLiteral');
+    assert.equal(fields.number_form, undefined);
+    assert.equal(String(fields.integral), label.startsWith('float') ? 'undefined' : 'true');
   }
 });

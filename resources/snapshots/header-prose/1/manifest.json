@@ -180,12 +180,13 @@
     },
     "aeos": {
       "path": "sources/aeos/v1/AEOS-spec-v1.aeon",
-      "sha256": "50070c3d4b2cce8c1161b2a73d783925fb2fe8c6a10cb7c775314cba6b734620",
+      "sha256": "e31af9116f985f639dfdac4f25bdb767949ae6af31ac15a5605ddaab1b7c0177",
       "id": "aeos-v1",
       "lifecycle": "published",
       "normativity": "normative",
       "publish": true,
-      "bytes": 45909
+      "bytes": 48960,
+      "base_sha256": "50070c3d4b2cce8c1161b2a73d783925fb2fe8c6a10cb7c775314cba6b734620"
     },
     "list": {
       "path": "sources/aes/v1/aeonic-list-v1.aeon",
@@ -367,13 +368,15 @@
     },
     "registry": {
       "path": "resources/contracts/v1/registry.json",
-      "sha256": "76876fe7dbb02750d31f41b866168d657b7ba8da5ac274baf8241fe80ae7fd76",
-      "bytes": 2303
+      "sha256": "78d093def1f9afda5608d6d62b9a17b9f0326242511e3ee3df76850b0ef8dc5a",
+      "bytes": 2303,
+      "base_sha256": "76876fe7dbb02750d31f41b866168d657b7ba8da5ac274baf8241fe80ae7fd76"
     },
     "gp-schema": {
       "path": "resources/contracts/v1/schemas/aeon.gp.schema.v1.aeon",
-      "sha256": "06205efed304179306f52b709968619b537d96eaa0cfd7765a30ce58099247f0",
-      "bytes": 2444
+      "sha256": "05dd3c026a1149d2320a4d480edb7f7a4e4435dbb6813e931913267193080076",
+      "bytes": 2607,
+      "base_sha256": "06205efed304179306f52b709968619b537d96eaa0cfd7765a30ce58099247f0"
     },
     "abnf": {
       "path": "resources/grammar/aeon/v1/0.8/aeon.abnf",
@@ -389,12 +392,13 @@
     },
     "aeos-compliance": {
       "path": "sources/aeos/v1/aeos-compliance-v1.aeon",
-      "sha256": "aa54213afa6208bf9bb44ff4140b206a58ecbad6bdcc6820f63859b74c1c324c",
+      "sha256": "a13a2cac471e8352acd590a9ecb456d8aac291b4d0459f730252f141f7fd46aa",
       "id": "aeos-v1-compliance",
       "lifecycle": "draft",
       "normativity": "normative",
       "publish": true,
-      "bytes": 6071
+      "bytes": 6071,
+      "base_sha256": "aa54213afa6208bf9bb44ff4140b206a58ecbad6bdcc6820f63859b74c1c324c"
     },
     "json-profile": {
       "path": "sources/appendices/v1/appendix-json-profile.aeon",
@@ -493,12 +497,12 @@
   "snapshot_inputs": {
     "selection": {
       "path": "resources/snapshots/header-prose/1/contracts.aeon",
-      "sha256": "94623361ae6e96cc638a47b464390a303e803d0dda5e3519180a00080c055ae6",
+      "sha256": "4a45aa44e064f5d6946c83c4a667a5af9c333d510405fccf531921a88fa9ca1d",
       "id": "aeon-header-prose-snapshot-contracts-1",
       "lifecycle": "proposal",
       "normativity": "normative",
       "publish": false,
-      "bytes": 22425
+      "bytes": 22853
     },
     "asl-03": {
       "path": "resources/aeonic-operations/v1/snapshots/0.3/aeonic-semantic-language-v1.aeon",
@@ -890,7 +894,12 @@
           "constraint-semantics",
           "validation-phases",
           "result-envelope",
-          "diagnostics"
+          "diagnostics",
+          "kind",
+          "container-kind",
+          "numeric-form-constraints",
+          "datatype",
+          "guarantees"
         ],
         "aeos-compliance": [
           "authority-boundary",

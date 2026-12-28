@@ -103,6 +103,11 @@ Within a phase, apply constraint families in the
 Each family follows schema declaration order, then SANSA order within a selector.
 Deduplicate paths within a selection and keep failures from independent rules.
 
+The AEOS capture separates value kind, container kind and declared datatype.
+Its numeric predicates preserve the distinction between spelling and exact
+integrality. GP schema 1.2.0 uses the same constraints. The manifest retains
+the original digest for each revised input.
+
 ## Reproducing the inputs
 
 The [base revision](https://github.com/aeonite-org/aeonite-specs/tree/6ff3df3916ccb33beb8ad2a57982e69283674c77)

@@ -340,13 +340,19 @@ body:prose = >`
   [$ path:sansa = $.contact.name] or [$ selector:sansa = $.items.*.sku], before
   projection into the in-memory AEOS schema object.
 
+  Schema 1.2.0 uses [$ kind] for the established value kind. Integer labels
+  require an integral finite number, with sign and bounds as specified below.
+  Floating labels accept any finite number, including integer form. They
+  imply no binary precision check. To restrict spelling independently use
+  [@ document:aeos-v1#numeric-form-constraints | AEOS numeric constraints].
+
   The GP text rules distinguish direct values from references. A direct [$ string] value requires [$ StringLiteral] and a direct [$ prose] value requires [$ ProseLiteral]. Both labels also admit [$ CloneReference] and [$ PointerReference] via [@ document:aeos-v1#text-alternatives | separate alternatives]. For example, after [$ a:string = "ok"], both [$ b:string = ~a] and [$ c:string = ~>a] retain their reference kinds. Core owns reference legality and datatype compatibility. These schema rules do not follow references or relax the prohibition on references in headers.
 
   Current baseline schema artifact:
 
   ~~~$ aeon
   schema_id = "aeon.gp.schema.v1"
-  schema_version = "1.1.0"
+  schema_version = "1.2.0"
   world = "open"
   rules = [
     { selector = "$.**%DateLiteral", constraints = { temporal_min_year = 1, temporal_max_year = 9999 } }
@@ -357,35 +363,35 @@ body:prose = >`
   datatype_rules = {
     string = {
       any_of = [
-        { type = "StringLiteral" }
-        { type = "CloneReference" }
-        { type = "PointerReference" }
+        { kind = "StringLiteral" }
+        { kind = "CloneReference" }
+        { kind = "PointerReference" }
       ]
     }
     prose = {
       any_of = [
-        { type = "ProseLiteral" }
-        { type = "CloneReference" }
-        { type = "PointerReference" }
+        { kind = "ProseLiteral" }
+        { kind = "CloneReference" }
+        { kind = "PointerReference" }
       ]
     }
-    int = { type = "IntegerLiteral" }
-    uint = { type = "IntegerLiteral", sign = "unsigned" }
-    int8 = { type = "IntegerLiteral", min_value = -128, max_value = 127 }
-    int16 = { type = "IntegerLiteral", min_value = -32768, max_value = 32767 }
-    int32 = { type = "IntegerLiteral", min_value = -2147483648, max_value = 2147483647 }
-    int64 = { type = "IntegerLiteral", min_value = -9223372036854775808, max_value = 9223372036854775807 }
-    uint8 = { type = "IntegerLiteral", sign = "unsigned", min_value = 0, max_value = 255 }
-    uint16 = { type = "IntegerLiteral", sign = "unsigned", min_value = 0, max_value = 65535 }
-    uint32 = { type = "IntegerLiteral", sign = "unsigned", min_value = 0, max_value = 4294967295 }
-    uint64 = { type = "IntegerLiteral", sign = "unsigned", min_value = 0, max_value = 18446744073709551615 }
-    float = { type = "FloatLiteral" }
-    float32 = { type = "FloatLiteral" }
-    float64 = { type = "FloatLiteral" }
-    date = { type = "DateLiteral", temporal_min_year = 1, temporal_max_year = 9999 }
-    time = { type = "TimeLiteral", temporal_max_second = 59, temporal_max_fraction_digits = 9 }
-    datetime = { type = "DateTimeLiteral", temporal_max_second = 59, temporal_max_fraction_digits = 9, temporal_min_year = 1, temporal_max_year = 9999 }
-    wtc = { type = "WTCDateTimeLiteral", temporal_max_second = 59, temporal_max_fraction_digits = 9, temporal_min_year = 1, temporal_max_year = 9999, temporal_context_policy = "aeon.gp.temporal.v1" }
+    int = { kind = "NumberLiteral", integral = true }
+    uint = { kind = "NumberLiteral", integral = true, sign = "unsigned" }
+    int8 = { kind = "NumberLiteral", integral = true, min_value = -128, max_value = 127 }
+    int16 = { kind = "NumberLiteral", integral = true, min_value = -32768, max_value = 32767 }
+    int32 = { kind = "NumberLiteral", integral = true, min_value = -2147483648, max_value = 2147483647 }
+    int64 = { kind = "NumberLiteral", integral = true, min_value = -9223372036854775808, max_value = 9223372036854775807 }
+    uint8 = { kind = "NumberLiteral", integral = true, sign = "unsigned", min_value = 0, max_value = 255 }
+    uint16 = { kind = "NumberLiteral", integral = true, sign = "unsigned", min_value = 0, max_value = 65535 }
+    uint32 = { kind = "NumberLiteral", integral = true, sign = "unsigned", min_value = 0, max_value = 4294967295 }
+    uint64 = { kind = "NumberLiteral", integral = true, sign = "unsigned", min_value = 0, max_value = 18446744073709551615 }
+    float = { kind = "NumberLiteral" }
+    float32 = { kind = "NumberLiteral" }
+    float64 = { kind = "NumberLiteral" }
+    date = { kind = "DateLiteral", temporal_min_year = 1, temporal_max_year = 9999 }
+    time = { kind = "TimeLiteral", temporal_max_second = 59, temporal_max_fraction_digits = 9 }
+    datetime = { kind = "DateTimeLiteral", temporal_max_second = 59, temporal_max_fraction_digits = 9, temporal_min_year = 1, temporal_max_year = 9999 }
+    wtc = { kind = "WTCDateTimeLiteral", temporal_max_second = 59, temporal_max_fraction_digits = 9, temporal_min_year = 1, temporal_max_year = 9999, temporal_context_policy = "aeon.gp.temporal.v1" }
   }
   ~~~$
 

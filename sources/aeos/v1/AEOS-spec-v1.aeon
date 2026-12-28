@@ -62,7 +62,7 @@ body:prose = >`
 
   - rule-index validation
   - presence checks
-  - representational type checks
+  - representational kind checks
   - reference-form constraints on Core-emitted reference kinds
   - reference-target constraints on Core-emitted target paths
   - container-kind and arity checks
@@ -137,7 +137,7 @@ body:prose = >`
     - used by CLI/runtime contract loading
     - canonical authoring form is an AEON [$ .aeos] document with top-level binding [$ aeos:schema]
     - canonical path for the contract object is [$ $.aeos]
-    - the binding at [$ $.aeos] MUST carry datatype/type annotation [$ schema]
+    - the binding at [$ $.aeos] MUST carry datatype annotation [$ schema]
     - canonical document fields:
       - [$ id]
       - [$ version]
@@ -286,7 +286,7 @@ body:prose = >`
   interface ConstraintsV1 {
     readonly required?: boolean;
     readonly any_of?: readonly ConstraintsV1[];
-    readonly type?: string;
+    readonly kind?: string;
     readonly nullable?: boolean;
     readonly allow_infinity?: boolean;
     readonly allow_nan?: boolean;
@@ -297,10 +297,12 @@ body:prose = >`
     readonly reference_kind?: 'clone' | 'pointer' | 'either';
     readonly reference_target_pattern?: string;
     readonly resolve_reference_form?: boolean;
-    readonly type_is?: 'list' | 'tuple';
+    readonly container_kind?: 'list' | 'tuple';
     readonly length_exact?: number;
     readonly min_children?: number;
     readonly max_children?: number;
+    readonly number_form?: 'integer' | 'decimal' | 'exponent';
+    readonly integral?: boolean;
     readonly sign?: 'signed' | 'unsigned';
     readonly min_digits?: number;
     readonly max_digits?: number;
@@ -352,7 +354,7 @@ body:prose = >`
   - [$ reference_target_pattern] constrains the canonical target path declared by a reference.
   - [$ resolve_reference_form] is boolean and opt-in.
   - [$ reference_target_pattern] and [$ resolve_reference_form] are invalid when paired with [$ reference: 'forbid'].
-  - [$ resolve_reference_form] is invalid when the rule still expects a reference type such as [$ CloneReference]
+  - [$ resolve_reference_form] is invalid when the rule still expects a reference kind such as [$ CloneReference]
     or [$ PointerReference].
 
   - [$ attributes] defines recursive constraints over attribute-entry payloads carried on AES events.
@@ -374,9 +376,18 @@ body:prose = >`
   Missing-path and missing-selector diagnostics use [$ span: null].
   For a missing selector, the diagnostic [$ path] field is the selector string.
 
-  ### 5.2 [$ type] [# type]
+  ### 5.2 [$ kind] [# kind]
 
-  [$ type] checks Core-emitted value kind.
+  [$ kind] checks the value kind established by Core. In native AES this is
+  [$ value.type]. In portable AES it is [$ kind]. Neither field declares a
+  datatype. Use [$ datatype] to require an explicit label and [$ container_kind]
+  to constrain a list or tuple. These checks are independent.
+
+  Reject the former constraint keys [$ type] and [$ type_is] with
+  [$ unknown_constraint_key]. A non-string or empty [$ kind], the obsolete
+  names [$ IntegerLiteral] and [$ FloatLiteral], and a [$ container_kind]
+  other than [$ list] or [$ tuple] give [$ invalid_schema_policy].
+  Validate nested constraints even in unselected alternatives.
 
   Representative accepted names include:
 
@@ -385,28 +396,23 @@ body:prose = >`
   - [$ BooleanLiteral]
   - [$ NullLiteral]
   - [$ NumberLiteral]
-  - [$ IntegerLiteral]
-  - [$ FloatLiteral]
+  - [$ InfinityLiteral]
+  - [$ NaNLiteral]
   - [$ ObjectNode]
   - [$ ListNode]
   - [$ TupleLiteral]
   - [$ CloneReference]
   - [$ PointerReference]
 
-  Current aliasing behavior:
-
-  - [$ NumberLiteral] satisfies [$ NumberLiteral]
-  - [$ IntegerLiteral] and [$ FloatLiteral] are distinguished from the raw numeric lexical form
-
   Failure diagnostics:
 
-  - [$ type_mismatch]
-  - [$ tuple_element_type_mismatch] for indexed tuple/list element paths
+  - [$ kind_mismatch]
+  - [$ tuple_element_kind_mismatch] for indexed tuple/list element paths
 
   Reference-form notes:
 
-  - [$ type: CloneReference] requires a clone reference at the constrained path.
-  - [$ type: PointerReference] requires a pointer reference at the constrained path.
+  - [$ kind: CloneReference] requires a clone reference at the constrained path.
+  - [$ kind: PointerReference] requires a pointer reference at the constrained path.
 
   ### 5.3 [$ attributes] [# attributes]
 
@@ -426,11 +432,11 @@ body:prose = >`
       {
         "path": "$.values[0]",
         "constraints": {
-          "type": "NumberLiteral",
+          "kind": "NumberLiteral",
           "attributes": {
             "unit": {
               "required": true,
-              "type": "StringLiteral",
+              "kind": "StringLiteral",
               "datatype": "string"
             }
           }
@@ -504,7 +510,7 @@ body:prose = >`
   Behavior:
 
   - when [$ true], AEOS may follow a bounded reference chain from the constrained path to its terminal literal endpoint;
-  - literal-form constraints such as [$ type], [$ min_value], [$ max_value], [$ min_length], [$ max_length], [$ pattern],
+  - literal-form constraints such as [$ kind], [$ min_value], [$ max_value], [$ min_length], [$ max_length], [$ pattern],
     and datatype-rule checks apply to the resolved terminal literal form;
 
   - reference-form constraints such as [$ reference], [$ reference_kind], and [$ reference_target_pattern] continue to
@@ -524,12 +530,12 @@ body:prose = >`
 
   - [$ invalid_reference_constraint] for non-boolean values or contradictory combinations.
 
-  ### 5.9 [$ type_is] [# typeis]
+  ### 5.9 [$ container_kind] [# container-kind]
 
   Container kind constraint:
 
   ~~~$ ts
-  type_is?: 'list' | 'tuple'
+  container_kind?: 'list' | 'tuple'
   ~~~$
 
   Behavior:
@@ -539,7 +545,7 @@ body:prose = >`
 
   Failure diagnostic:
 
-  - [$ wrong_container_kind]
+  - [$ WRONG_CONTAINER_KIND]
 
   ### 5.10 [$ length_exact] [# lengthexact]
 
@@ -569,7 +575,7 @@ body:prose = >`
   - [$ tuple_arity_mismatch] for [$ length_exact]
   - [$ container_cardinality_mismatch] for [$ min_children] and [$ max_children]
 
-  ### 5.12 Type Widening and Literal Lexical Constraints [# type-widening-and-literal-lexical-constraints]
+  ### 5.12 Kind Widening and Literal Lexical Constraints [# kind-widening-and-literal-lexical-constraints]
 
   Nullable and special numeric widening constraints:
 
@@ -579,9 +585,9 @@ body:prose = >`
 
   Behavior:
 
-  - when [$ nullable: true], [$ NullLiteral] satisfies the declared [$ type] constraint;
-  - when [$ allow_infinity: true], [$ InfinityLiteral] satisfies numeric [$ type] constraints ([$ NumberLiteral], [$ IntegerLiteral], [$ FloatLiteral]);
-  - when [$ allow_nan: true], [$ NaNLiteral] satisfies numeric [$ type] constraints ([$ NumberLiteral], [$ IntegerLiteral], [$ FloatLiteral]);
+  - when [$ nullable: true], [$ NullLiteral] satisfies the declared [$ kind] constraint;
+  - when [$ allow_infinity: true], [$ InfinityLiteral] satisfies [$ kind = "NumberLiteral"];
+  - when [$ allow_nan: true], [$ NaNLiteral] satisfies [$ kind = "NumberLiteral"];
   - additional literal-form constraints apply only when they are meaningful for the actual literal form.
 
   Null value constraint:
@@ -613,13 +619,53 @@ body:prose = >`
 
   Failure diagnostics:
 
-  - [$ type_mismatch] for missing widening flags;
+  - [$ kind_mismatch] for missing widening flags;
   - [$ null_value_mismatch];
   - [$ toggle_pair_mismatch].
 
   ### 5.13 Numeric Form Constraints [# numeric-form-constraints]
 
-  Numeric lexical-form constraints:
+  Two optional, independent predicates apply to the established finite
+  [$ NumberLiteral]. Each may appear alone, together, or with [$ kind] and
+  [$ datatype]. Use the same semantics in nested attributes, alternatives,
+  resolved values and datatype rules.
+
+  - [$ number_form] requires exactly one string. The accepted values are
+    [$ integer], [$ decimal] and [$ exponent]. An exponent marker ([$ e] or
+    [$ E]) takes precedence over a decimal point. Otherwise a decimal point
+    gives decimal form and its absence gives integer form. Signs and digit
+    separators do not affect this classification.
+  - [$ integral] requires a boolean. True requires an exact mathematical
+    integer. False requires a non-integral value. Omission permits both.
+
+  Use established numeric text. Native raw text and canonical AES text MUST
+  agree on both predicates. Do not convert through a host floating-point
+  number or expand a power of ten. Ignoring sign and separators, let F be
+  the number of fractional mantissa digits, Z the number of trailing zeros
+  in the concatenated mantissa digits, and E the signed decimal exponent
+  (zero if absent). Zero is always integral. A nonzero value is integral
+  exactly when [$ E >= F - Z]. Exponent comparison may saturate beyond
+  the length of the token in either direction.
+
+  | Number       | [$ number_form] | [$ integral] |
+  | ------------ | --------------- | ------------ |
+  | [$ 42]       | integer         | true         |
+  | [$ 42.0]     | decimal         | true         |
+  | [$ .5]       | decimal         | false        |
+  | [$ 4.2e1]    | exponent        | true         |
+  | [$ 4.2e0]    | exponent        | false        |
+  | [$ -0e-99]   | exponent        | true         |
+
+  Invalid predicate values give [$ invalid_schema_policy]. On a finite
+  number, report [$ numeric_form_violation] for each failed predicate,
+  checking [$ number_form] before [$ integral] and then the remaining
+  numeric constraints for that target. On any other kind, report one
+  [$ constraint_inapplicable] for the pair, even if widening admitted the
+  kind. Skip these dependent checks if the kind check itself failed.
+  To admit a special value alongside a constrained number, place it in
+  a separate [$ any_of] branch.
+
+  Other numeric constraints:
 
   - [$ sign]
   - [$ min_digits]
@@ -760,9 +806,9 @@ body:prose = >`
 
   ### Alternatives and text kinds [# text-alternatives]
 
-  [$ type] matches [$ StringLiteral] and [$ ProseLiteral] separately. A prose value with no declaration, a custom declaration or the reserved [$ prose] declaration has the same kind. [$ datatype] tests the declared label independently. Never infer a label from a kind, or admit prose through a string-only constraint.
+  [$ kind] matches [$ StringLiteral] and [$ ProseLiteral] separately. A prose value with no declaration, a custom declaration or the reserved [$ prose] declaration has the same kind. [$ datatype] tests the declared label independently. Never infer a label from a kind, or admit prose through a string-only constraint.
 
-  For a present value, require the common constraints and at least one matching constraint object in [$ any_of]. Check the same event in each alternative. Respect [$ max_any_of_cases] and schema resource limits. No matching branch gives [$ type_mismatch]. Keep presence and other shared requirements outside the list. A branch cannot cancel an outer restriction.
+  For a present value, require the common constraints and at least one matching constraint object in [$ any_of]. Check the same event in each alternative. Respect [$ max_any_of_cases] and schema resource limits. No matching branch gives [$ kind_mismatch]. Keep presence and other shared requirements outside the list. A branch cannot cancel an outer restriction.
 
   The following rule accepts nonempty established text of either family regardless of declaration.
 
@@ -773,20 +819,20 @@ body:prose = >`
       "required": true,
       "min_length": 1,
       "any_of": [
-        {"type": "StringLiteral"},
-        {"type": "ProseLiteral"}
+        {"kind": "StringLiteral"},
+        {"kind": "ProseLiteral"}
       ]
     }
   }
   ~~~$
 
-  To require a declared [$ string] only for ordinary strings, add [$ datatype] to the first branch alone. Schema generators introducing alternatives MUST move branch-specific type and datatype filters into the corresponding branch. Leaving either filter outside can exclude a valid alternative.
+  To require a declared [$ string] only for ordinary strings, add [$ datatype] to the first branch alone. Schema generators introducing alternatives MUST move branch-specific kind and datatype filters into the corresponding branch. Leaving either filter outside can exclude a valid alternative.
 
   ### 5.16 [$ datatype] [# datatype]
 
   Datatype constraint is an exact label-equality check. When a rule requests a
   datatype, the AES event MUST carry the same declared datatype string. A missing
-  or different label fails with [$ type_mismatch].
+  or different label fails with [$ datatype_mismatch].
 
   An AES datatype annotation remains declarative when no [$ constraints.datatype]
   rule applies. Exact label enforcement does not perform semantic subtype or value
@@ -845,9 +891,9 @@ body:prose = >`
 
   Typical uses:
 
-  - [$ uint] [>] [$ type = "IntegerLiteral"], [$ sign = "unsigned"]
-  - [$ int32] [>] [$ type = "IntegerLiteral"], [$ min_value = -2147483648], [$ max_value = 2147483647]
-  - [$ float32] [>] [$ type = "FloatLiteral"]
+  - [$ uint] [>] [$ kind = "NumberLiteral"], [$ integral = true], [$ sign = "unsigned"]
+  - [$ int32] [>] [$ kind = "NumberLiteral"], [$ integral = true], [$ min_value = -2147483648], [$ max_value = 2147483647]
+  - [$ float32] [>] [$ kind = "NumberLiteral"]
 
   ### 5.20 [$ resource_policy] [# resourcepolicy]
 
@@ -903,7 +949,7 @@ body:prose = >`
   4. Resource-policy budget checks
   5. Selector rule expansion
   6. Presence checks
-  7. Type and reference checks
+  7. Kind, datatype and reference checks
   8. Container-kind checks
   9. Numeric form checks
   10. String form and pattern checks
@@ -1012,7 +1058,11 @@ body:prose = >`
   - [$ boolean-representable]
   - [$ non-empty-string]
 
-  Guarantees are emitted only on passing envelopes.
+  Guarantees are emitted only on passing envelopes. For a finite
+  [$ NumberLiteral], include [$ integer-representable] exactly when the
+  value is integral as defined in §5.13. Include [$ float-representable]
+  for every finite number. This advisory tag promises no particular
+  binary width, finite machine range or lossless host conversion.
 
   ## 9. Validator Options [# validator-options]
 
@@ -1055,13 +1105,13 @@ body:prose = >`
   - [$ unknown_constraint_key]
   - [$ invalid_reference_constraint]
 
-  ### 10.2 Presence / Type / Container [# presence-type-container]
+  ### 10.2 Presence / Kind / Container [# presence-kind-container]
 
   - [$ missing_required_field]
-  - [$ type_mismatch]
-  - [$ wrong_container_kind]
+  - [$ kind_mismatch]
+  - [$ WRONG_CONTAINER_KIND]
   - [$ tuple_arity_mismatch]
-  - [$ tuple_element_type_mismatch]
+  - [$ tuple_element_kind_mismatch]
   - [$ invalid_index_format]
   - [$ reference_forbidden]
   - [$ reference_required]
@@ -1073,6 +1123,7 @@ body:prose = >`
   - [$ numeric_form_violation]
   - [$ string_length_violation]
   - [$ pattern_mismatch]
+  - [$ datatype_mismatch]
   - [$ datatype_allowlist_reject]
   - [$ trailing_separator_delimiter]
   - [$ constraint_inapplicable]
@@ -1117,7 +1168,7 @@ body:prose = >`
   - presence and forbid semantics
     - [$ cts/aeos/v1/suites/03-presence.json]
 
-  - representational type and datatype-label constraints
+  - representational kind and datatype-label constraints
     - [$ cts/aeos/v1/suites/04-type.json]
     - [$ cts/aeos/v1/suites/08-datatype-labels.json]
 
@@ -1184,7 +1235,7 @@ body:prose = >`
   - schema rule validation
   - SANSA path and selector rule targeting
   - presence checks
-  - type and datatype-label enforcement
+  - kind and datatype-label enforcement
   - reference-form, reference-target, and resolved-reference enforcement
   - numeric and string-form constraints
   - container and indexed-path validation

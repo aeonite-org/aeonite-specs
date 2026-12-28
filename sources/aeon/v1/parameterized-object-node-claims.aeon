@@ -106,8 +106,8 @@ body:prose = >`
 
   ~~~$ json
   [
-    { "path": "$.scores", "constraints": { "type": "ObjectNode", "datatype": "object<number>" } },
-    { "selector": "$.scores.*", "constraints": { "type": "NumberLiteral" } }
+    { "path": "$.scores", "constraints": { "kind": "ObjectNode", "datatype": "object<number>" } },
+    { "selector": "$.scores.*", "constraints": { "kind": "NumberLiteral" } }
   ]
   ~~~$
 
@@ -115,7 +115,7 @@ body:prose = >`
 
   ~~~$ json
   [
-    { "selector": "$.title.*", "constraints": { "type": "StringLiteral" } }
+    { "selector": "$.title.*", "constraints": { "kind": "StringLiteral" } }
   ]
   ~~~$
 `

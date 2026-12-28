@@ -208,6 +208,12 @@ body:prose = >`
   and datatype predicates independent. Use the selected header namespace
   and direct tagged paths. Apply schema selection under consumer authority.
 
+  Use [$ kind] for value kind, [$ container_kind] for list or tuple, and
+  [$ datatype] for the declared label. Preserve native AES [$ value.type].
+  For finite [$ NumberLiteral] use [$ number_form] for representation and
+  [$ integral] for exact mathematical integrality. Canonicalisation preserves
+  both properties. Follow AEOS §5.13 for applicability and failures.
+
   For selector presence and match bounds, apply the eligible-parent rules
   of [$ aeos-v1-selector-presence] in place of the inherited selector
   interpretation of [$ required] and its missing-match diagnostics.
@@ -242,14 +248,14 @@ body:prose = >`
   Preserve envelope, baseline and schema admission checks. Check datatype
   allowlists during indexing. Enforce budgets where work is charged.
   Complete selector expansion, including per-parent obligations and match
-  bounds, before exact-path presence checks. Then check types and references,
+  bounds, before exact-path presence checks. Then check kinds, datatypes and references,
   container kinds and cardinalities, literal and numeric forms, and
   string forms and patterns, in that order. Apply world policy after
   these value checks. Emit guarantees only on success.
 
   An overlapping selector and exact rule participate in the same phase
   sequence even if evaluated in separate batches. A string-length failure
-  on an exact path therefore follows a type failure on that path under a
+  on an exact path therefore follows a kind failure on that path under a
   selector. Fatal errors and exhausted budgets retain their existing
   stopping rules. Skip dependent checks when their prerequisites fail.
 
@@ -259,11 +265,11 @@ body:prose = >`
   rules before advancing to the next family. For checks on rule targets
   use the following precedence within their respective phases.
 
-  - Type and reference checks process reference policy and form, reference
+  - Kind, datatype and reference checks process reference policy and form, reference
     resolution, alternative selection, datatype and then literal kind.
   - Container checks process kind before arity and child cardinality.
-  - Lexical checks precede numeric form. Numeric form checks include
-    sign, digit count, radix and bounds for the current target.
+  - Lexical checks precede numeric form. Numeric form checks process
+    [$ number_form], [$ integral], then sign, digit count, radix and bounds for the current target.
   - String checks process length before pattern matching.
 
   Within a family visit rules in schema list order. Visit the targets of
