@@ -38,6 +38,21 @@ test('each documented marker selects one contract and one proposed CTS name', ()
   assert.ok(targets.integrity.clauses['aes-integrity'].includes('7-deterministic-structural-byte-mapping'));
 });
 
+test('Core distinguishes profile admission and Query specifies expression rendering', () => {
+  const rules = contents('selection');
+  assert.ok(targets.core.clauses.generic.includes('core-descriptors'));
+  assert.ok(targets.core.clauses.compliance.includes('generic-parameter-semantics'));
+  assert.ok(targets.profile.clauses.generic.includes('gp-admission'));
+  const admission = rules.split('[# generic-admission]')[1].split('[# nodes]')[0];
+  assert.ok(admission.includes('r:rational<number> = |1/3|'));
+  assert.ok(admission.includes('doc:node<string> = ~tag'));
+  assert.ok(admission.includes('doc:node<node> = ~tag'));
+  const query = rules.split('[# query]')[1].split('[# instruction]')[0];
+  assert.ok(query.includes('canonical expression rendering'));
+  assert.ok(query.includes('.color == #Ff_00_Aa'));
+  assert.ok(query.includes('.color == #ff00aa'));
+});
+
 test('node selection, inherited authority and historical exceptions stay explicit', () => {
   for (const lane of ['aes', 'events', 'telex', 'film', 'inspect']) {
     assert.equal(targets[lane].portable_node_mapping, 'tagged');

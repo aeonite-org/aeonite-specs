@@ -51,6 +51,32 @@ body:prose = >`
   prose requires an explicit construction step. A consumer need not emit
   AEON source or request canonicalisation.
 
+  ### Generic descriptors and admission [# generic-admission]
+
+  For every operation invoking revised Core, select Core descriptor
+  preservation from Profile-Owned Generic Admission. This replaces
+  conflicting generic admission restrictions in Core Compliance §§7.1.1
+  and 11, Structure Syntax §§5 and 6.4 and Value Types §§4.2 and 4.4.
+  Keep descriptor syntax, legal attachment positions, depth limits,
+  effective datatype policy, outer literal compatibility and strict
+  node typing. A generic argument must itself be a type descriptor.
+  Preserve accepted arguments without conversion.
+
+  In particular, Core has no closed list of outer names that may take
+  arguments. It does not reject a reserved argument solely because
+  the descriptor is on a binding. Apply the GP
+  restrictions only under trusted GP selection. This includes the
+  reserved list, custom value kinds, node head and direct binding rules
+  in the GP profile. Apply no binding-side rule to a nested argument.
+
+  In custom mode [$ r:rational<number> = |1/3|] preserves a symbolic
+  value without GP. GP rejects that custom generic on a scalar. Given
+  an earlier [$ <tag>] in the payload, [$ doc:node<string> = ~tag]
+  is a valid transport reference binding without GP. GP rejects that
+  direct descriptor but admits [$ doc:node<node> = ~tag]. By contrast,
+  [$ <tag:node<string>>] carries a child-content claim and is valid
+  with or without GP. An explicitly keyed node literal remains invalid.
+
   ### Node selection [# nodes]
 
   For revised AEON source and tagged records select the pinned Node Model
@@ -228,7 +254,11 @@ body:prose = >`
      duplicates, missing clauses and malformed bounds. Preserve clause
      structure and canonical rendering, including the default ascending
      direction and removal of source comments.
-  2. Parse expression trees independently of evaluation. Check resolution,
+  2. For standalone expressions and expressions in clauses, require
+     both a syntax tree and canonical expression rendering independently
+     of evaluation. For example, [$ .color == #Ff_00_Aa] renders as
+     [$ .color == #ff00aa] with an equality expression, a resolution
+     on the left and a hex literal on the right. Check resolution,
      predicates, grouping, precedence, functions and projection forms.
      Apply Core lexical validity to the specified AEON value literals.
      Preserve the distinction between recognition and executable support.

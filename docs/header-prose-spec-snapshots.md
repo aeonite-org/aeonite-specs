@@ -49,6 +49,10 @@ an informative appendix, revive superseded text or imply another conformance cla
   [earlier nonempty-tag amendment](aeon-tagged-node-snapshot-0.1.md) unchanged.
   Note interchange and POEM specify indexed heads. Their selection takes precedence
   for those exchanges. Format 2 by itself cannot select a node model.
+- **Generic descriptors.** The shared selection resolves the earlier Core
+  restrictions in favor of descriptor preservation. For example, a reference
+  binding with `node<string>` may pass Core and fail GP. Applying GP requires
+  trusted selection. The outer datatype must still match the value family.
 - **Authority.** Portable Events owns the record vocabulary. ASL owns current value
   semantics. The superseded AES and value-semantics documents retain their historical roles.
   Core compliance requires the pinned canonical rendering rules when emission is requested.
@@ -56,7 +60,7 @@ an informative appendix, revive superseded text or imply another conformance cla
   in the selection text define what to observe without prescribing native APIs.
 - **Integrity.** Name the operation in addition to the marker. GP and AES have different
   inputs and byte mappings. Successful verification under one conveys no result for the other.
-- **Query.** A complete `SANSA.Query` claim includes parsing and execution.
+- **Query.** A complete `SANSA.Query` claim includes parsing, canonical rendering of both clauses and standalone expressions, and bounded evaluation.
   Report partial suites individually. Transform helpers and the optional validation policy
   remain separate. A historical parser-family ID continues to select its original contract.
 - **Operations.** The [0.3 resources](../resources/aeonic-operations/v1/snapshots/0.3/)
@@ -86,7 +90,10 @@ python3 scripts/check-header-prose-snapshots.py --verify-export ./snapshot-input
 The [checker](../scripts/check-header-prose-snapshots.py) pins the manifest digest,
 reads inherited bytes directly from Git and verifies clause anchors, envelope status,
 schema shapes, defaults, grammar and the two selected GP registry entries.
-The last command verifies the captured files offline without resolving any Git objects.
+The last command verifies the listed files offline without resolving any Git objects.
+Keep those files and their containing directories inside the capture, without links.
+The checker rejects non-regular files and incorrect sizes before loading their contents.
+It makes no claim about unrelated files in the directory.
 The export contains only specification inputs. Publisher and CTS tools remain separate.
 Preserve original licenses when redistributing resources.
 

@@ -4,12 +4,14 @@ import argparse
 import hashlib
 import json
 import re
+import stat
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("resources/snapshots/header-prose/1/manifest.json")
-MANIFEST_SHA256 = "91a56aad117fc17643679586aa0bed442fbe02a3bde557c95110327f26fd7cb1"
+MANIFEST_SHA256 = "1dcae416008be4b94540e1008517128fb4d5de37a74724299a8cb0fbb7b1e553"
+MANIFEST_BYTES = 36924
 
 
 def require(condition, message):
@@ -30,10 +32,28 @@ def blob(revision, path):
     )
 
 
+def read_input(root, relative, expected_size):
+    # A portable capture must carry the bytes itself. Check every component
+    # below the selected root, including directories shared by many inputs.
+    path = root
+    for part in Path(relative).parts:
+        path /= part
+        info = path.lstat()
+        require(not stat.S_ISLNK(info.st_mode) and not path.is_junction(),
+                f"{relative}: linked input")
+    require(stat.S_ISREG(info.st_mode), f"{relative}: expected a regular file")
+    require(info.st_size == expected_size, f"{relative}: expected {expected_size} bytes")
+    with path.open("rb") as stream:
+        # Bound the read even if the file grows after the metadata check.
+        data = stream.read(expected_size + 1)
+    require(len(data) == expected_size, f"{relative}: input changed during read")
+    return data
+
+
 def verify(archive):
     # Authenticate the complete index before using any of its paths or Git names.
     root = archive or ROOT
-    raw = checked((root / MANIFEST).read_bytes(), MANIFEST_SHA256, MANIFEST)
+    raw = checked(read_input(root, MANIFEST, MANIFEST_BYTES), MANIFEST_SHA256, MANIFEST)
     manifest = json.loads(raw)
     base = manifest["base_inputs"]
     captures = manifest["snapshot_inputs"]
@@ -43,9 +63,10 @@ def verify(archive):
     for key, item in inputs.items():
         path = item["path"]
         if archive or key in captures:
-            data = (root / path).read_bytes()
+            data = read_input(root, path, item["bytes"])
         else:
             data = blob(manifest["base_specification_revision"], path)
+            require(len(data) == item["bytes"], f"{path}: inconsistent input size")
         files[path] = checked(data, item["sha256"], path)
         if "id" in item:
             text = data.decode("utf-8")
