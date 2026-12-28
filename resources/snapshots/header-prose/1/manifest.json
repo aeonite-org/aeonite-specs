@@ -14,12 +14,13 @@
     },
     "compliance": {
       "path": "sources/aeon/v1/AEON-v1-compliance.aeon",
-      "sha256": "e6dc89f26db3bf2b0c9b4cfb703b959990c8bead3a25e04c853051ef41185079",
+      "sha256": "9a8b153d40ed89617373eba895e1ff252aa3bd6ffc83692b288d123741c48f51",
       "id": "aeon-core-v1-compliance",
       "lifecycle": "draft",
       "normativity": "normative",
       "publish": true,
-      "bytes": 46984
+      "bytes": 48621,
+      "base_sha256": "e6dc89f26db3bf2b0c9b4cfb703b959990c8bead3a25e04c853051ef41185079"
     },
     "comments": {
       "path": "sources/aeon/v1/comments-annotations-v1.aeon",
@@ -32,12 +33,13 @@
     },
     "types": {
       "path": "sources/aeon/v1/value-types-v1.aeon",
-      "sha256": "d5422dc3613835ebf6b335c921d548122060c2c90e81e466bac21949eb85e44c",
+      "sha256": "4ef8af46b35760af2e43ea167123f1955dc6aeff0e5e1eab1f911ed4c6aeba5d",
       "id": "aeon-core-v1-value-types",
       "lifecycle": "draft",
       "normativity": "normative",
       "publish": true,
-      "bytes": 64911
+      "bytes": 65026,
+      "base_sha256": "d5422dc3613835ebf6b335c921d548122060c2c90e81e466bac21949eb85e44c"
     },
     "structure": {
       "path": "sources/aeon/v1/structure-syntax-v1.aeon",
@@ -68,12 +70,12 @@
     },
     "errors": {
       "path": "sources/appendices/v1/appendix-error-model.aeon",
-      "sha256": "7bed68d268997bd790e38d33f0ecad13af8c3634b9fa8229bdaa971791daf86b",
+      "sha256": "68ddad05b1fce149eeefa1e59a5141af741a3083d50a6acd27735f0beb91f4f6",
       "id": "appendix-error-model-v1",
       "lifecycle": "published",
       "normativity": "informative",
       "publish": true,
-      "bytes": 12506,
+      "bytes": 12697,
       "base_sha256": "5d99b9ed4c8878b8f61d7280a134be563cc05e5e13f34daf94f17a1f1756e0aa"
     },
     "transport": {
@@ -376,7 +378,7 @@
     },
     "grammar": {
       "path": "resources/grammar/aeon/v1/0.8/manifest.json",
-      "sha256": "b3f40f4b1c3a4a61419849242a7bce89dcf90451149b2402479eba70c8bf0081",
+      "sha256": "38cf6048144e336b075a4691007c78b68ae6b7cf3a429a55bbd39e74e1f1e7a8",
       "bytes": 38159,
       "base_sha256": "55c1be7d9c05053bae948500ebfa9f131bc25bc90ae16629197728edf342cca7"
     },

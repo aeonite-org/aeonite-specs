@@ -3,7 +3,7 @@ id:string = "appendix-error-model-v1"
 title:string = "Appendix — Error Model"
 description:string = "Error code shape, failure classes, and deterministic diagnostic reporting conventions."
 created:date = 2026-03-25
-modified:date = 2026-12-28
+modified:date = 2026-12-29
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -46,7 +46,8 @@ body:prose = >`
   | [$ INVALID_SYMBOLIC_LITERAL]      | SyntaxError               | lex/parse                | symbolic literal has an empty decoded payload                                                 |
   | [$ UNTERMINATED_SYMBOLIC_LITERAL] | SyntaxError               | lex                      | symbolic literal crosses a raw newline or EOF before closing [$ \\|]                          |
   | [$ FINALIZE_JSON_PROFILE_SYMBOL]  | FinalizationError/Warning | JSON materialization     | symbolic literal would lose its value-kind distinction in JSON                                |
-  | [$ UNTYPED_TOGGLE_LITERAL]        | ModeError                 | mode enforcement         | strict toggle literal not typed as [$ toggle]                                                 |
+  | [$ UNTYPED_TOGGLE_LITERAL]        | ModeError                 | mode enforcement         | strict toggle literal without a declaration                                                   |
+  | [$ CUSTOM_DATATYPE_NOT_ALLOWED]   | PolicyError               | policy                   | explicit custom label under [$ reserved_only] in any effective mode                           |
   | [$ UNTYPED_VALUE_IN_STRICT_MODE]  | ModeError                 | mode enforcement         | typed-mode assignment lacks required typing                                                   |
   |~ AEON Core policy and behavior diagnostics
 

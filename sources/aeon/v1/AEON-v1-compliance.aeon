@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-compliance"
 title:string = "AEON Core v1 Compliance Specification"
 description:string = "Conformance requirements for implementations, including required syntax support, reference legality, policy controls, and canonical rendering rules."
 created:date = 2026-03-25
-modified:date = 2026-12-25
+modified:date = 2026-12-29
 family:string = "aeon"
 group:string = "Core Specifications"
 standing:string = "official"
@@ -169,11 +169,22 @@ body:prose = >`
   | any valid claim or absence | [$ custom]              | [$ custom]    |
   |~ AEON compliance effective mode resolution
 
+  Datatype policy controls the admission of custom labels independently of required declaration presence. The default is [$ reserved_only] for [$ strict] and [$ allow_custom] for [$ transport] and [$ custom]. If the implementation offers an external datatype-policy override, the selected policy MUST apply in every effective mode, including transport. An override neither changes the effective mode nor overrides the independent declared-mode check.
+
+  | Effective mode | Keyed value declarations | Default policy    | [$ s:myToggle = on] with [$ reserved_only] | With [$ allow_custom] |
+  | ---            | ---                      | ---               | ---                                        | ---                   |
+  | [$ transport]  | optional                 | [$ allow_custom]  | reject                                     | accept                |
+  | [$ strict]     | required                 | [$ reserved_only] | reject                                     | accept                |
+  | [$ custom]     | required                 | [$ allow_custom]  | reject                                     | accept                |
+  |~ AEON declaration presence and datatype policy
+
+  Apply the presence and node rules below. In every mode, [$ reserved_only] rejects an otherwise admissible custom label with [$ CUSTOM_DATATYPE_NOT_ALLOWED] at the datatype. With [$ allow_custom], an explicit custom label may accompany a toggle literal under the ordinary custom datatype rules. This also applies in header fields, attributes and explicitly typed anonymous positions, subject to their own constraints. Neither policy permits [$ s:string = on]. Reserved datatype compatibility remains mandatory.
+
   In typed modes ([$ strict] and [$ custom]) implementations MUST:
 
-  1. enforce [$ toggle] datatype lock for toggle literals;
-  2. in [$ strict], reject custom datatype aliases for toggle literals even when general custom datatypes are otherwise enabled;
-  3. in [$ custom], allow custom datatype aliases for toggle literals under the ordinary custom-datatype policy;
+  1. require a declaration on keyed value bindings as specified in §7.1;
+  2. retain the strict requirement for an explicit declaration on anonymous toggle literals;
+  3. apply the selected datatype policy to declared toggle literals;
   4. enforce canonical structural-identity+attribute+datatype ordering: [$ key\\\\id\\\\@{...}:type = value];
   5. reject reversed ordering ([$ key:type@{...}]).
 

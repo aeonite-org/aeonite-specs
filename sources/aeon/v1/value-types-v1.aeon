@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-value-types"
 title:string = "AEON v1 Value Types Reference"
 description:string = "Reference for AEON value kinds, reserved datatype names, literal families, container forms, and reference-bearing values."
 created:date = 2026-03-25
-modified:date = 2026-12-25
+modified:date = 2026-12-29
 family:string = "aeon"
 group:string = "Core References"
 standing:string = "official"
@@ -609,7 +609,7 @@ body:prose = >`
 
   - lexical forms: [$ yes], [$ no], [$ on], [$ off];
   - untyped toggle literals are allowed in transport mode;
-  - in strict mode, untyped toggle literals must be annotated with [$ :toggle];
+  - in strict mode, toggle literals require an explicit declaration. Use [$ :toggle] under the default policy. A custom label is also permitted when the effective policy allows custom datatypes;
   - machine-readable surfaced [$ ToggleLiteral.value] remains lexical ([$ yes], [$ no], [$ on], [$ off]);
   - finalized JSON materializes toggle literals as booleans.
 
