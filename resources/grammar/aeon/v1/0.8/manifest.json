@@ -25,14 +25,14 @@
     },
     "structure": {
       "path": "sources/aeon/v1/structure-syntax-v1.aeon",
-      "sha256": "5d1ba04014e551c7f6a2e233e08320ca04177bdffcd3ce790d7d2bd4fe17d2ee",
+      "sha256": "efeba70cb6b0669a878b8aa70b634b14403545d762abc0be61068c6875900f93",
       "document_id": "aeon-core-v1-structure-syntax",
       "normativity": "normative",
       "lifecycle": "published"
     },
     "values": {
       "path": "sources/aeon/v1/value-types-v1.aeon",
-      "sha256": "78f1f0332bc16c08e4f0715972cc8b83b701df0300b7a140350be12df17d3aea",
+      "sha256": "35113d6f31c45c22863f4291bbf16b3317493b06678b63bca3430191e15d3194",
       "document_id": "aeon-core-v1-value-types",
       "normativity": "normative",
       "lifecycle": "draft"
@@ -77,14 +77,14 @@
       "document_id": "aeon-core-v1-compliance",
       "normativity": "normative",
       "lifecycle": "draft",
-      "sha256": "77990902d444df6c2d86bb336c4e2f90e9601d3be3bf1d7c124fd2f8e38d28e6"
+      "sha256": "d60185b458bd329deb94d1b2bc9274565ef845f85d9b13947b4571ddd22083ce"
     },
     "nodes": {
       "path": "sources/aeon/v1/node-model-revision-candidate.aeon",
       "document_id": "aeon-v1-node-model-revision",
       "normativity": "normative",
       "lifecycle": "proposal",
-      "sha256": "e297a7a44b91579d9217c02c623c1ea73eb3a303e24786095178875dcdcd8f9a"
+      "sha256": "e22bba4c1e7dc018eedbecc9f8c17b77f838d20244509f6ba6113500af3f4dfc"
     },
     "newlines": {
       "path": "sources/aeon/v1/string-newline-convention.aeon",

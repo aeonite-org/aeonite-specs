@@ -430,9 +430,9 @@ body:prose = >`
 
   1. accept node forms [$ <tag(...)>] and empty-node shorthand [$ <tag>]. Require a bare or quoted tag in named and indexed positions, including support for an empty quoted tag. A missing tag remains invalid. In named scopes use the decoded tag as the key.
   2. require the closing [$ >] for child-bearing node forms and reject [$ <tag(...)] deterministically;
-  3. in strict mode, reject inline node-head datatypes outside the reserved [$ node] family; [$ :node] and [$ :node<T>] are accepted;
-  4. in transport/custom modes, continue to accept non-[$ node] inline node-head datatypes as syntax, for example [$ <tag:pair("x", "y")>];
-  5. reject generic inline node-head datatypes other than [$ :node<T>] deterministically;
+  3. infer the node kind from its delimiters. A node needs no explicit datatype, including in strict mode;
+  4. apply the effective datatype policy to every inline declaration. With [$ allow_custom], [$ <chapter:page>] is valid even in strict mode. With [$ reserved_only], reject [$ page] with [$ CUSTOM_DATATYPE_NOT_ALLOWED] in any mode;
+  5. apply the same policy recursively to generic arguments. Reserved outer labels must be compatible with a node. A trusted profile may impose additional restrictions;
   6. reject ordinary binding-side [$ node<T>] claims when [$ T] is a reserved non-[$ node] value datatype such as [$ string];
   7. reject other node-like forms deterministically.
 

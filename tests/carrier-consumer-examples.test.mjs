@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { readAeon, readAeonChecked } from '@altopelago/aeon-sdk';
@@ -178,9 +179,38 @@ test('GP integer labels require exact integrality independently of number form',
     const prefix = '$.datatype_rules.' + label + '.';
     const fields = Object.fromEntries(compile.events
       .filter(event => event.normalizedPath.startsWith(prefix))
-      .map(({ normalizedPath, value }) => [normalizedPath.slice(prefix.length), value.value]));
-    assert.equal(fields.kind, 'NumberLiteral');
-    assert.equal(fields.number_form, undefined);
-    assert.equal(String(fields.integral), label.startsWith('float') ? 'undefined' : 'true');
+      .map(({ normalizedPath, value }) => [normalizedPath.slice(prefix.length), value]));
+    assert.equal(fields.kind.type, 'StringLiteral');
+    assert.equal(fields.kind.value, 'NumberLiteral');
+    assert.equal(Object.hasOwn(fields, 'number_form'), false);
+    if (label.startsWith('float')) {
+      assert.equal(Object.hasOwn(fields, 'integral'), false);
+    } else {
+      assert.equal(fields.integral.type, 'BooleanLiteral');
+      assert.equal(fields.integral.value, true);
+    }
+  }
+});
+
+test('active temporal schema artifacts declare kind for each datatype rule', () => {
+  const root = 'resources/contracts/v1/';
+  const { contracts } = JSON.parse(read(root + 'registry.json'));
+  for (const name of ['calendar-precision', 'leap-aware', 'tz-transition']) {
+    const id = 'aeon.test.temporal.' + name + '.schema.v1';
+    const entry = contracts.find(item => item.id === id && item.status === 'active');
+    const source = read(root + entry.path);
+    assert.equal(createHash('sha256').update(source).digest('hex'), entry.sha256);
+    const { compile } = readAeonChecked(source);
+    const fields = Object.fromEntries(compile.events.map(e => [e.normalizedPath, e.value.value]));
+    assert.equal(fields['$.schema_id'], id);
+    assert.equal(fields['$.schema_version'], entry.version);
+    const expected = name === 'calendar-precision'
+      ? { calendarDate: 'ObjectNode', calendarDateTime: 'ObjectNode' }
+      : { datetime: 'DateTimeLiteral', wtc: 'WTCDateTimeLiteral' };
+    for (const [label, kind] of Object.entries(expected)) {
+      const prefix = '$.datatype_rules.' + label;
+      assert.equal(fields[prefix + '.kind'], kind, id + ' ' + label);
+      assert.equal(Object.hasOwn(fields, prefix + '.type'), false);
+    }
   }
 });

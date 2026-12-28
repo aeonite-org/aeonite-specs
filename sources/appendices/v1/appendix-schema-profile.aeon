@@ -397,32 +397,18 @@ body:prose = >`
 
   ## 7. Validation order (critical) [# validation-order-critical]
 
-  AEOS MUST apply constraints in the following strict order [* per rule]:
+  Follow [@ document:aeos-v1#validation-phases | AEOS phase ordering].
+  Check presence before value constraints. A missing required path gives
+  [$ missing_required_field]. Never evaluate a pattern or value constraint
+  on an absent value.
 
-  1. [* Presence check]
-
-    - If a rule exists for a path and the path is missing in data:
-
-      - runtime [$ code = "missing_required_field"]
-      - (v1: all rules are implicitly required)
-
-  2. [* Type check]
-
-    - Validate literal kind against [$ kind]
-    - On failure: STOP rule evaluation
-
-  3. [* Pattern check] (if present)
-
-    - Apply referenced pattern
-    - On failure: STOP rule evaluation
-
-  ~~~!
-  [* Normative clarification:]
-  Patterns are [* never evaluated] if the path is missing in data. A missing path fails at step 1 (presence check) before pattern evaluation is considered.
-  ~~~!
-
-  There is NO fallback, coercion, or continuation.
-
+  On a present value, skip checks whose prerequisites failed. Continue
+  independent checks in phase order. For example, [$ 1.5] subject to
+  [$ kind = "StringLiteral"] and [$ integral = true] gives both
+  [$ kind_mismatch] and [$ numeric_form_violation]. Its finite numeric
+  value remains available for the second check. A string failing a
+  [$ NumberLiteral] kind check gives no additional inapplicability error
+  for [$ integral]. Do not coerce values to satisfy a constraint.
 
   ## 8. Reference handling (hard boundary) [# reference-handling-hard-boundary]
 
@@ -499,7 +485,7 @@ body:prose = >`
   - [ ] Reject non-exact selectors in [$ path]
   - [ ] Project [$ .aeos] documents into valid [$ SchemaV1] objects before validation
   - [ ] Enforce literal-kind-only [$ kind] checks
-  - [ ] Apply patterns only after successful kind check
+  - [ ] Apply patterns only to applicable, present values
   - [ ] Resolve patterns only within schema scope
   - [ ] Reject recursive pattern references
   - [ ] Never mutate data AES or schema AES

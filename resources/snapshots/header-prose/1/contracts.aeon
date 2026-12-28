@@ -58,8 +58,11 @@ body:prose = >`
   conflicting generic admission restrictions in Core Compliance §§7.1.1
   and 11, Structure Syntax §§5 and 6.4 and Value Types §§4.2 and 4.4.
   Keep descriptor syntax, legal attachment positions, depth limits,
-  effective datatype policy, outer literal compatibility and strict
-  node typing. A generic argument must itself be a type descriptor.
+  effective datatype policy and outer literal compatibility. The node
+  delimiter establishes the kind. In every mode, apply the effective
+  policy to optional node labels and their generic arguments. Strict
+  defaults to [$ reserved_only]. An explicit [$ allow_custom] admits
+  [$ <chapter:page>] and [$ <chapter:page<string>>] without GP. A generic argument must itself be a type descriptor.
   Preserve accepted arguments without conversion.
 
   In particular, Core has no closed list of outer names that may take

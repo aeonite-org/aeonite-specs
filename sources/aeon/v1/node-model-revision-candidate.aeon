@@ -62,12 +62,13 @@ body:prose = >`
   assignment to a reference remains an ordinary reference binding. Structural
   identities use the current alphabet and document-wide uniqueness rules.
 
-  The node delimiter establishes its kind in strict mode. An optional inline
-  datatype in strict mode shall use [$ node] with any admitted generic arguments.
-  Other inline datatypes follow transport/custom admission. An inline
-  [$ node<T>] declares a domain for the direct children. Retain Core descriptor
-  preservation and profile-owned admission. An inline datatype denied by the
-  strict node rule reports [$ INVALID_NODE_DATATYPE].
+  The node delimiter establishes its kind in every mode. Apply the effective
+  datatype policy independently to an optional inline label and its generic
+  arguments. The strict default admits [$ node] and rejects custom labels.
+  Strict with [$ allow_custom] also admits [$ <chapter:page>] and
+  [$ <chapter:page<string>>], subject to any selected profile. A reserved
+  label must still match the node kind. An inline [$ node<T>] declares a
+  domain for the direct children.
 
   ## Structural paths and reference availability [# structural-paths]
 
