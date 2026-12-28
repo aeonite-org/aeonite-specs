@@ -220,7 +220,7 @@ body:prose = >`
   - ASCII inter-token whitespace may appear between [$ ~] or [$ ~>] and the following reference path, but canonical formatting removes it;
   - both forms use the same path grammar after the introducer;
   - once the address starts, its source MUST be contiguous. No whitespace, line break or comment may separate the root, member separators, attribute transition, keys, brackets or indices. This includes both sides of each character in [$ .@.];
-  - quoted keys retain their ordinary literal rules. For example, [$ ~a.\["two words"\]] and [$ ~> a.@.lang] are valid spellings. Reject [$ ~a. @.lang], [$ ~a.@ .lang], [$ ~a. /*gap*/ b], [$ ~a\[ 0\]] and [$ ~$. \["a.b"\]] as syntax errors. Never remove layout to repair an address;
+  - quoted keys retain their ordinary literal rules. For example, [$ ~a.\\["two words"\\]] and [$ ~> a.@.lang] are valid spellings. Reject [$ ~a. @.lang], [$ ~a.@ .lang], [$ ~a. /*gap*/ b], [$ ~a\\[ 0\\]] and [$ ~$. \\["a.b"\\]] as syntax errors. Never remove layout to repair an address;
   - layout after a complete address belongs to the surrounding grammar. A newline can separate a reference from a following list element. It cannot continue an incomplete attribute transition;
   - reference paths use exact AEON target paths; SANSA selector expansion is not part of [$ ~] or [$ ~>] reference resolution.
 

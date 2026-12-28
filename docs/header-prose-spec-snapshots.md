@@ -82,6 +82,10 @@ source, draft ABNF and grammar manifest retain the earlier digests in
 identified by `sha256` in this selection. Only the gap after `~` or `~>` is
 outside the address. Quoted key content is preserved.
 
+The Error Model appendix also retains its base digest. Its revised capture
+classifies excessive attribute nesting and address traversal as structural
+errors and distinguishes their diagnostic paths and spans.
+
 The manifest separately identifies nine new files by digest. All 23 records share one
 input set. Preserve the entire set together, including the manifest.
 

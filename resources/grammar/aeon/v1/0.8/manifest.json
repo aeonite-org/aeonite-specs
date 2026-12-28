@@ -39,7 +39,7 @@
     },
     "references": {
       "path": "sources/aeon/v1/addressing-references-v1.aeon",
-      "sha256": "9543928edb74a768ed3c076b1b314818a16fc91661f3aa149f3292b5484f4329",
+      "sha256": "f2fc4d367d5592d11ecac4ddd700540091d196703e29c358e2fe55b3224f9627",
       "document_id": "aeon-core-v1-addressing-references",
       "normativity": "normative",
       "lifecycle": "published"
