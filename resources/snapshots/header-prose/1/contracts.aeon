@@ -225,6 +225,12 @@ body:prose = >`
   the same address accepts [$ required: true]. Both checks may constrain
   the matched value's kind and datatype.
 
+  Apply the selector expansion order from [$ aeos-v1-selector-presence].
+  Process rules in declaration order and charge each rule's distinct
+  targets in SANSA.Resolve order, retaining the first occurrence. Preserve
+  AES sibling order and descendant preorder, including on budget failure.
+  Emit missing-field diagnostics as each obligation is checked.
+
   ## POEM [# poem]
 
   Select the v1 envelope with binding 2, Telex 2 and the explicitly required

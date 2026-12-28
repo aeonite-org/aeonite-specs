@@ -481,23 +481,24 @@
     },
     "aeos-presence": {
       "path": "sources/aeos/v1/selector-presence-v1.aeon",
-      "sha256": "6be9e75a472e53b744666632fbec1495e14cbcabb7d48a533d286f40afbd023d",
+      "sha256": "fb75e8ac66d2d4d59e84393429baccf6d021893db260ad0537265707b1f23707",
       "id": "aeos-v1-selector-presence",
       "lifecycle": "proposal",
       "normativity": "normative",
       "publish": false,
-      "bytes": 5188
+      "bytes": 7001,
+      "base_sha256": "6be9e75a472e53b744666632fbec1495e14cbcabb7d48a533d286f40afbd023d"
     }
   },
   "snapshot_inputs": {
     "selection": {
       "path": "resources/snapshots/header-prose/1/contracts.aeon",
-      "sha256": "f96d763295d986c0e97dbf6631403348725284c5e034f36f14824900243f3295",
+      "sha256": "38401d147f95aa2d1499323594da393c61cf247282b5da65e3909b1f6584f9b9",
       "id": "aeon-header-prose-snapshot-contracts-1",
       "lifecycle": "proposal",
       "normativity": "normative",
       "publish": false,
-      "bytes": 19126
+      "bytes": 19482
     },
     "asl-03": {
       "path": "resources/aeonic-operations/v1/snapshots/0.3/aeonic-semantic-language-v1.aeon",
@@ -901,7 +902,11 @@
           "consumers"
         ],
         "aeos-presence": [
-          "eligible-parents"
+          "eligible-parents",
+          "selector-expansion-order"
+        ],
+        "resolve": [
+          "ordering"
         ]
       },
       "supporting_inputs": [

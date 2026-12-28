@@ -40,7 +40,9 @@ class SnapshotReplay(unittest.TestCase):
                 {p.relative_to(output) for p in output.rglob("*") if p.is_file()},
                 {MANIFEST} | {Path(item["path"]) for item in (base | new).values()},
             )
-            self.assertEqual(data["targets"]["aeos"]["clauses"]["aeos-presence"], ["eligible-parents"])
+            clauses = data["targets"]["aeos"]["clauses"]
+            self.assertEqual(clauses["aeos-presence"], ["eligible-parents", "selector-expansion-order"])
+            self.assertEqual(clauses["resolve"], ["ordering"])
             for name in (MANIFEST, base["events"]["path"], base["aeos-presence"]["path"],
                          new["selection"]["path"],
                          new["list-schema-03"]["path"], new["string-defaults-03"]["path"]):

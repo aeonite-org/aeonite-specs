@@ -3,7 +3,7 @@ id:string = "aeos-v1-selector-presence"
 title:string = "AEOS Selector Presence and Match Bounds"
 description:string = "Unpublished AEOS contract for required fields on selected objects and explicit match bounds."
 created:date = 2026-12-01
-modified:date = 2026-12-01
+modified:date = 2026-12-29
 family:string = "aeos"
 group:string = "AEOS"
 standing:string = "official"
@@ -81,6 +81,37 @@ body:prose = >`
   former one-match check independently of per-parent presence.
 
   Reject incomplete selection under the existing selector or resource failure rules.
+
+  ## Selector expansion order [# selector-expansion-order]
+
+  Process selector rules in schema declaration order. Within a rule use
+  the ordered Binding Set from SANSA.Resolve. For a required suffix,
+  resolve its prefix in that order and append the suffix to each parent.
+  Keep the first occurrence of each distinct target path within a rule.
+  Reuse of a cached selection MUST preserve that sequence and each
+  rule's independent obligations.
+
+  In the AES namespace, preserve the order in which sibling bindings are
+  first encountered. A descendant may establish an ancestor's position
+  before the ancestor event arrives. Filling in its metadata preserves that
+  position. An inferred parent still creates no presence obligation.
+  Traverse descendants in structural preorder, even when the input events
+  from different branches are interleaved. Path spelling, length and
+  dictionary iteration order MUST NOT reorder a selection.
+
+  Charge [$ max_selector_expansions] in this sequence using the eligibility
+  and distinct-target rules above. Emit [$ missing_required_field] when
+  the charged target is missing. If the next expansion exceeds the budget,
+  retain earlier diagnostics, report the resource failure at the selector
+  and stop expansion before checking that target. Do not evaluate match
+  bounds on an incomplete selection. On completion, check the rule's
+  bounds. Preserve this emission order in the result. For a given value
+  check on multiple matches of a selector, retain resolution order.
+
+  For example, with [$ profile] followed by [$ a], both empty objects,
+  [$ $.*.contact] with [$ required: true] reports [$ $.profile.contact]
+  before [$ $.a.contact]. With an expansion budget of one, report the
+  first missing field followed by [$ invalid_schema_policy] at [$ $.*.contact].
 
   ## Qualification and release [# qualification]
 

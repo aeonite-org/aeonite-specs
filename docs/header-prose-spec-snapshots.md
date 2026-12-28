@@ -87,6 +87,12 @@ including a selector that names an exact attribute. Earlier snapshots retain
 their original selector semantics. This selection leaves package releases and
 the separate qualification target outside its scope.
 
+The updated presence capture retains its original digest in `base_sha256`.
+Selector expansion follows schema declaration order and the ordered binding sets
+defined by [SANSA.Resolve §10](../sources/sansa/v1/resolve-v1.aeon#L281).
+Keep the first visit to each distinct path per rule. Charge the expansion budget
+in that sequence and retain diagnostics already emitted when the budget runs out.
+
 ## Reproducing the inputs
 
 The [base revision](https://github.com/aeonite-org/aeonite-specs/tree/6ff3df3916ccb33beb8ad2a57982e69283674c77)
