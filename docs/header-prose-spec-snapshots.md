@@ -76,6 +76,12 @@ the [development locks](https://github.com/aeonite-org/aeonite-cts/tree/5f76945c
 seven additional planning inputs and ten dependencies covering annotation emission,
 SANSA, generic admission and operation resources. The carrier vocabulary and List rules
 also retain their [earlier pin](https://github.com/aeonite-org/aeonite-specs/tree/cb24ff6c8985b2b9a4d81411fb0cbb191bbbaaa3).
+Three inputs have an updated capture for contiguous addresses. The reference
+source, draft ABNF and grammar manifest retain the earlier digests in
+`base_sha256`. Verify those against the base tree and use the revised bytes
+identified by `sha256` in this selection. Only the gap after `~` or `~>` is
+outside the address. Quoted key content is preserved.
+
 The manifest separately identifies nine new files by digest. All 23 records share one
 input set. Preserve the entire set together, including the manifest.
 

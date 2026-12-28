@@ -14,7 +14,7 @@
   "entry_rule": "aeon",
   "spec_repository": "https://github.com/aeonite-org/aeonite-specs",
   "spec_revision": "c1431b2bdfbe3fcadaa291ac4f9c8c6ee1c8220b",
-  "grammar_sha256": "8deef63a937429eb67793670d8f17556cc3767485a4dd2920b4b681f1743306a",
+  "grammar_sha256": "bb8eb924567ce387fbb651a97e744c334e7f511663aeb3822982d6c6f13a3aa3",
   "sources": {
     "core": {
       "path": "sources/aeon/v1/AEON-spec-v1.aeon",
@@ -39,7 +39,7 @@
     },
     "references": {
       "path": "sources/aeon/v1/addressing-references-v1.aeon",
-      "sha256": "eaa5ccd8c5e974b63d91a258622f65fe17af03d0cac4e25a8c31cd0e8637b230",
+      "sha256": "9543928edb74a768ed3c076b1b314818a16fc91661f3aa149f3292b5484f4329",
       "document_id": "aeon-core-v1-addressing-references",
       "normativity": "normative",
       "lifecycle": "published"
@@ -631,7 +631,7 @@
         "references#key-segment-forms",
         "references#attribute-address-space"
       ],
-      "note": "Exact member/index/attribute subset; reference legality is C-reference. Legacy bracketed member traversal is unresolved G-reference-brackets.",
+      "note": "Contiguous member/index/attribute path after optional layout following the operator; reference legality is C-reference. Legacy bracketed member traversal is unresolved G-reference-brackets.",
       "constraints": [
         "C-keys",
         "C-limits",

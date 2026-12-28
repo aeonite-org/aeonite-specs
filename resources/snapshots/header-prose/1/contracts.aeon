@@ -115,6 +115,10 @@ body:prose = >`
   descriptor preservation separately from trusted profile admission.
   Keep effective validation and independent declared-mode verification
   distinct. Use direct tagged paths for references, including empty keys.
+  Allow layout after a clone or pointer operator. Require the entire address
+  to be contiguous from its first token, including members, indices and
+  [$ .@.]. Preserve whitespace inside quoted keys. A comment cannot join
+  two parts of a path. Reject a split address before resolving it.
   Informative ABNF does not supersede the language clauses.
 
   ## Annotation stream [# annotations]

@@ -81,6 +81,16 @@ class EvidenceTests(unittest.TestCase):
             self.assertFalse(self.matches(line, 'format-line'))
             self.assertTrue(self.matches(line))  # Still a comment.
 
+    def test_contiguous_reference_addresses(self):
+        for operator in ['~', '~>']:
+            for path in ['a.@.lang', '$.a[0]', '$.["two words"]', 'a.@.["a/b"]']:
+                for gap in ['', ' ', '\n', '/*gap*/']:
+                    self.assertTrue(self.matches(operator + gap + path, 'reference'))
+            for gap in [' ', '\t', '\n', '\r\n', '/*gap*/']:
+                for path in ['a .b', 'a. b', 'a. @.k', 'a.@ .k', 'a.@. k', '$ .a',
+                             '$. ["a.b"]', 'a [0]', 'a[ 0]', 'a[0 ]', 'a.[ "k"]']:
+                    self.assertFalse(self.matches(operator + path.replace(' ', gap), 'reference'), path)
+
     def test_prose_opener_and_payload(self):
         for source in ['x=` a `', 'x=>``', 'x = >`a\r\nb`', 'x=[>`a`]', r'x=>`a\`b\\c`']:
             self.assertTrue(self.matches(source))

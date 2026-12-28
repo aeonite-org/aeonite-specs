@@ -122,12 +122,13 @@
     },
     "references": {
       "path": "sources/aeon/v1/addressing-references-v1.aeon",
-      "sha256": "eaa5ccd8c5e974b63d91a258622f65fe17af03d0cac4e25a8c31cd0e8637b230",
+      "sha256": "9543928edb74a768ed3c076b1b314818a16fc91661f3aa149f3292b5484f4329",
       "id": "aeon-core-v1-addressing-references",
       "lifecycle": "published",
       "normativity": "normative",
       "publish": true,
-      "bytes": 17082
+      "bytes": 17801,
+      "base_sha256": "eaa5ccd8c5e974b63d91a258622f65fe17af03d0cac4e25a8c31cd0e8637b230"
     },
     "nodes": {
       "path": "sources/aeon/v1/node-model-revision-candidate.aeon",
@@ -368,13 +369,15 @@
     },
     "abnf": {
       "path": "resources/grammar/aeon/v1/0.8/aeon.abnf",
-      "sha256": "8deef63a937429eb67793670d8f17556cc3767485a4dd2920b4b681f1743306a",
-      "bytes": 11751
+      "sha256": "bb8eb924567ce387fbb651a97e744c334e7f511663aeb3822982d6c6f13a3aa3",
+      "bytes": 11686,
+      "base_sha256": "8deef63a937429eb67793670d8f17556cc3767485a4dd2920b4b681f1743306a"
     },
     "grammar": {
       "path": "resources/grammar/aeon/v1/0.8/manifest.json",
-      "sha256": "55c1be7d9c05053bae948500ebfa9f131bc25bc90ae16629197728edf342cca7",
-      "bytes": 38111
+      "sha256": "ccced4db1fb5a5582c716c13208be2fa2a9ffb58aaf145b4de727e65efd5d170",
+      "bytes": 38159,
+      "base_sha256": "55c1be7d9c05053bae948500ebfa9f131bc25bc90ae16629197728edf342cca7"
     },
     "aeos-compliance": {
       "path": "sources/aeos/v1/aeos-compliance-v1.aeon",
@@ -472,12 +475,12 @@
   "snapshot_inputs": {
     "selection": {
       "path": "resources/snapshots/header-prose/1/contracts.aeon",
-      "sha256": "6fe2965f848f7558f997bd9c051a0f64cda93753dc644837919ec751a3048d68",
+      "sha256": "fc6dadaff269cb732f3b24fa62549871394158a93b6999bb85105472b7a37397",
       "id": "aeon-header-prose-snapshot-contracts-1",
       "lifecycle": "proposal",
       "normativity": "normative",
       "publish": false,
-      "bytes": 17790
+      "bytes": 18079
     },
     "asl-03": {
       "path": "resources/aeonic-operations/v1/snapshots/0.3/aeonic-semantic-language-v1.aeon",
@@ -573,6 +576,8 @@
           "format-discovery"
         ],
         "references": [
+          "attribute-address-space",
+          "reference-forms",
           "reference-legality"
         ],
         "nodes": [

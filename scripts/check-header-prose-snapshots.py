@@ -10,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("resources/snapshots/header-prose/1/manifest.json")
-MANIFEST_SHA256 = "1dcae416008be4b94540e1008517128fb4d5de37a74724299a8cb0fbb7b1e553"
-MANIFEST_BYTES = 36924
+MANIFEST_SHA256 = "dcbe38df9e1eb685d51666bacf6aa3f0d840551952ff859bdfa89a9e13fa6a6d"
+MANIFEST_BYTES = 37257
 
 
 def require(condition, message):
@@ -62,7 +62,9 @@ def verify(archive):
     anchors = {}
     for key, item in inputs.items():
         path = item["path"]
-        if archive or key in captures:
+        if not archive and "base_sha256" in item:
+            checked(blob(manifest["base_specification_revision"], path), item["base_sha256"], path)
+        if archive or key in captures or "base_sha256" in item:
             data = read_input(root, path, item["bytes"])
         else:
             data = blob(manifest["base_specification_revision"], path)
@@ -118,7 +120,7 @@ def verify(archive):
         for key in ("events", "structure", "types", "references", "nodes",
                     "address-literals", "string-01"):
             item = base[key]
-            checked(blob(inherited, item["path"]), item["sha256"], item["path"])
+            checked(blob(inherited, item["path"]), item.get("base_sha256", item["sha256"]), item["path"])
     for key, item in captures.items():
         if "derived_from" not in item:
             continue
