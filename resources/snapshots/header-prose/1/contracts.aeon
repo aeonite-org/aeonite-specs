@@ -3,7 +3,7 @@ id:string = "aeon-header-prose-snapshot-contracts-1"
 title:string = "AEON v1.0 header and prose snapshot contracts"
 description:string = "Selection rules and observations for the coordinated specification markers."
 created:date = 2026-12-28
-modified:date = 2026-12-28
+modified:date = 2026-12-29
 family:string = "aeon"
 group:string = "Conformance"
 standing:string = "official"
@@ -207,6 +207,23 @@ body:prose = >`
   events. Validate established prose before constraints and keep kind
   and datatype predicates independent. Use the selected header namespace
   and direct tagged paths. Apply schema selection under consumer authority.
+
+  For selector presence and match bounds, apply the eligible-parent rules
+  of [$ aeos-v1-selector-presence] in place of the inherited selector
+  interpretation of [$ required] and its missing-match diagnostics.
+  Keep exact [$ path] presence unchanged. On a selector, [$ required: true]
+  requires a non-exact step followed by a nonempty exact suffix ending at
+  a binding. Report [$ invalid_schema_policy] for an invalid suffix or
+  entirely exact required selector. Check that suffix for each eligible
+  parent and report [$ missing_required_field] at each missing concrete path.
+
+  Extend the outer selector constraints with [$ find_at_least] and
+  [$ find_at_most]. Apply their bounds to distinct existing matches.
+  Report [$ selector_cardinality_mismatch] at the selector for a count
+  outside the bounds. For example, [$ $.contact.status.@.role] with
+  [$ find_at_least: 1] requires an actual attribute match. With [$ path]
+  the same address accepts [$ required: true]. Both checks may constrain
+  the matched value's kind and datatype.
 
   ## POEM [# poem]
 

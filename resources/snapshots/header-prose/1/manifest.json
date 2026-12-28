@@ -478,17 +478,26 @@
       "path": "resources/aeonic-operations/v1/snapshots/0.2/rational-arithmetic-contract.schema.json",
       "sha256": "02f08ef6e58752b9d0799515c9b42190c795827f72c3f29ef4d15c54bad4fc07",
       "bytes": 17589
+    },
+    "aeos-presence": {
+      "path": "sources/aeos/v1/selector-presence-v1.aeon",
+      "sha256": "6be9e75a472e53b744666632fbec1495e14cbcabb7d48a533d286f40afbd023d",
+      "id": "aeos-v1-selector-presence",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": false,
+      "bytes": 5188
     }
   },
   "snapshot_inputs": {
     "selection": {
       "path": "resources/snapshots/header-prose/1/contracts.aeon",
-      "sha256": "fc6dadaff269cb732f3b24fa62549871394158a93b6999bb85105472b7a37397",
+      "sha256": "f96d763295d986c0e97dbf6631403348725284c5e034f36f14824900243f3295",
       "id": "aeon-header-prose-snapshot-contracts-1",
       "lifecycle": "proposal",
       "normativity": "normative",
       "publish": false,
-      "bytes": 18079
+      "bytes": 19126
     },
     "asl-03": {
       "path": "resources/aeonic-operations/v1/snapshots/0.3/aeonic-semantic-language-v1.aeon",
@@ -875,6 +884,8 @@
       "clauses": {
         "aeos": [
           "document-validation",
+          "schemarule",
+          "constraintsv1",
           "constraint-semantics",
           "validation-phases",
           "diagnostics"
@@ -888,6 +899,9 @@
         ],
         "nodes": [
           "consumers"
+        ],
+        "aeos-presence": [
+          "eligible-parents"
         ]
       },
       "supporting_inputs": [

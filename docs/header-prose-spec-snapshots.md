@@ -26,7 +26,7 @@ an informative appendix, revive superseded text or imply another conformance cla
 | film | `film-specs-v1-snapshot-0.5` | Format 2, tagged §6.1, kind bytes, lengths and canonical framing | `film-cts-v1-snapshot-0.5` |
 | note | `note-specs-v2-snapshot-0.1` | Edition 2.0, both storage profiles, equality and optional indexed-head interchange | `note-cts-v2-snapshot-0.1` |
 | integrity | `integrity-specs-v1-snapshot-0.1` | GP envelope exclusion and canonical AEON, separately scoped AES structural integrity | `integrity-cts-v1-snapshot-0.1` |
-| aeos | `aeos-validator-specs-v1-snapshot-0.3` | Document and schema-only validation, type constraints and claim checks | `aeos-validator-cts-v1-snapshot-0.3` |
+| aeos | `aeos-validator-specs-v1-snapshot-0.3` | Document and schema-only validation, type constraints, selector presence, match bounds and claim checks | `aeos-validator-cts-v1-snapshot-0.3` |
 | poem | `poem-specs-v1-snapshot-0.3` | Binding 2, Telex 2 with indexed heads, ordered envelope and delivery | `poem-cts-v1-snapshot-0.3` |
 | value-semantics | `value-semantics-specs-v1-snapshot-0.3` | ASL text domains, representation, construction and comparison | `value-semantics-cts-v1-snapshot-0.3` |
 | aeonic-comparison | `aeonic-operations-specs-v1-snapshot-0.3` | ASL §14, typed comparison, policy, diagnostics and capacity | `aeonic-operations-cts-v1-snapshot-0.3` |
@@ -77,13 +77,23 @@ a numeric limit, increase it by one to preserve the previous allowance.
 The minimum supported capability remains 8. The revised captures retain
 the original source digests in `base_sha256`.
 
+## AEOS selector presence
+
+The AEOS candidate selects the [0.19 presence and match bounds rules](../sources/aeos/v1/selector-presence-v1.aeon)
+for schema admission, matching and diagnostics. An exact path can require a field.
+A required selector checks an exact suffix for each eligible parent. Use
+`find_at_least: 1` to require at least one match across an entire selection,
+including a selector that names an exact attribute. Earlier snapshots retain
+their original selector semantics. This selection leaves package releases and
+the separate qualification target outside its scope.
+
 ## Reproducing the inputs
 
 The [base revision](https://github.com/aeonite-org/aeonite-specs/tree/6ff3df3916ccb33beb8ad2a57982e69283674c77)
-identifies the 57 inherited files by Git path and SHA-256. They include the 40 inputs from
+identifies the 58 inherited files by Git path and SHA-256. They include the 40 inputs from
 the [development locks](https://github.com/aeonite-org/aeonite-cts/tree/5f76945c5929a312e8d2ee7d4a071c674c9d9132/docs/protocol/v2),
-seven additional planning inputs and ten dependencies covering annotation emission,
-SANSA, generic admission and operation resources. The carrier vocabulary and List rules
+seven additional planning inputs and eleven dependencies covering annotation emission,
+SANSA, AEOS selector presence, generic admission and operation resources. The carrier vocabulary and List rules
 also retain their [earlier pin](https://github.com/aeonite-org/aeonite-specs/tree/cb24ff6c8985b2b9a4d81411fb0cbb191bbbaaa3).
 Three inputs have an updated capture for contiguous addresses. The reference
 source, draft ABNF and grammar manifest retain the earlier digests in
