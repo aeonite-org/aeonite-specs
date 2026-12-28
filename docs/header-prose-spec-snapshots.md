@@ -98,6 +98,11 @@ applies across all rules and matches. Overlapping selectors cannot restart
 the phase sequence. Keep the public diagnostic phase `schema_validation`
 and preserve the existing stopping rules for admission and resource errors.
 
+Within a phase, apply constraint families in the
+[specified order](../resources/snapshots/header-prose/1/contracts.aeon#aeos-independent-failures).
+Each family follows schema declaration order, then SANSA order within a selector.
+Deduplicate paths within a selection and keep failures from independent rules.
+
 ## Reproducing the inputs
 
 The [base revision](https://github.com/aeonite-org/aeonite-specs/tree/6ff3df3916ccb33beb8ad2a57982e69283674c77)

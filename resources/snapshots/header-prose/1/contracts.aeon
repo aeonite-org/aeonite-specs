@@ -253,6 +253,36 @@ body:prose = >`
   selector. Fatal errors and exhausted budgets retain their existing
   stopping rules. Skip dependent checks when their prerequisites fail.
 
+  ### Independent failures within a phase [# aeos-independent-failures]
+
+  Within each phase, complete a constraint family across all applicable
+  rules before advancing to the next family. For checks on rule targets
+  use the following precedence within their respective phases.
+
+  - Type and reference checks process reference policy and form, reference
+    resolution, alternative selection, datatype and then literal kind.
+  - Container checks process kind before arity and child cardinality.
+  - Lexical checks precede numeric form. Numeric form checks include
+    sign, digit count, radix and bounds for the current target.
+  - String checks process length before pattern matching.
+
+  Within a family visit rules in schema list order. Visit the targets of
+  each selector in SANSA.Resolve order. An exact path contributes its
+  own target at the rule's declaration position. Within a selector keep
+  the first occurrence of each distinct path. Preserve the existing rule
+  admission and override rules. Distinct applicable rules may each
+  contribute a diagnostic for the same path, including identical errors.
+  Preserve their relative positions when exact and selector rules overlap.
+  For implicit datatype defaults without a rule position, use AES event
+  order after explicit rules.
+
+  The order of keys in a constraints object has no effect. For example,
+  if the rule for [$ $.zone] precedes the rule for [$ $.area] and both
+  fail length and pattern checks, emit both length diagnostics in that
+  rule order and then both pattern diagnostics in the same order.
+  A separate exact rule on [$ $.area] cannot move that binding behind
+  [$ $.zone] in a selector whose resolution visits [$ $.area] first.
+
   ## POEM [# poem]
 
   Select the v1 envelope with binding 2, Telex 2 and the explicitly required
