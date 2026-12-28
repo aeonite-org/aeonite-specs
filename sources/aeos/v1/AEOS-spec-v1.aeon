@@ -387,7 +387,9 @@ body:prose = >`
   [$ unknown_constraint_key]. A non-string or empty [$ kind], the obsolete
   names [$ IntegerLiteral] and [$ FloatLiteral], and a [$ container_kind]
   other than [$ list] or [$ tuple] give [$ invalid_schema_policy].
-  Validate nested constraints even in unselected alternatives.
+  Validate nested constraints even in unselected alternatives. Include the
+  zero-based branch index in schema error paths, for example
+  [$ $.n.any_of\\[1\\]]. Value failures retain the target event path.
 
   Representative accepted names include:
 
@@ -635,7 +637,7 @@ body:prose = >`
     [$ E]) takes precedence over a decimal point. Otherwise a decimal point
     gives decimal form and its absence gives integer form. Signs and digit
     separators do not affect this classification.
-  - [$ integral] requires a boolean. True requires an exact mathematical
+  - [$ integral] requires a boolean ([$ true] or [$ false] in AEON). A toggle such as [$ on] is invalid. True requires an exact mathematical
     integer. False requires a non-integral value. Omission permits both.
 
   Use established numeric text. Native raw text and canonical AES text MUST
@@ -888,7 +890,13 @@ body:prose = >`
   Behavior:
 
   - keys are datatype base labels such as [$ uint], [$ int32], or [$ float64];
-  - when an AES event carries a matching declared datatype, the mapped constraints are applied in addition to any path rule;
+  - when an AES event carries a matching declared datatype, the mapped
+    constraints supply defaults. An explicit constraint overrides the
+    corresponding default. Unspecified keys still inherit their defaults;
+  - apply each inherited constraint once per effective rule. In particular,
+    a nested attribute rule that consumes a default MUST NOT trigger a
+    second implicit check of that attribute. Distinct explicit rules retain
+    their independent checks;
   - this is how [$ aeon.gp.schema.v1] makes reserved numeric labels operational without moving those semantics into Core.
 
   Typical uses:

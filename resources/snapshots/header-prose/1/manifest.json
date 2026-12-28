@@ -180,12 +180,12 @@
     },
     "aeos": {
       "path": "sources/aeos/v1/AEOS-spec-v1.aeon",
-      "sha256": "5b0f387a91080ca044673bde38c25b594ef38964190c4c74dbdbf2e39a4e42f1",
+      "sha256": "7741bad663448b50a353724f622f3f3e80313e8afc7bbcd376ef132749661707",
       "id": "aeos-v1",
       "lifecycle": "published",
       "normativity": "normative",
       "publish": true,
-      "bytes": 49418,
+      "bytes": 49972,
       "base_sha256": "50070c3d4b2cce8c1161b2a73d783925fb2fe8c6a10cb7c775314cba6b734620"
     },
     "list": {
