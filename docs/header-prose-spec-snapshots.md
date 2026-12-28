@@ -93,6 +93,11 @@ defined by [SANSA.Resolve §10](../sources/sansa/v1/resolve-v1.aeon#L281).
 Keep the first visit to each distinct path per rule. Charge the expansion budget
 in that sequence and retain diagnostics already emitted when the budget runs out.
 
+The AEOS [phase precedence clause](../resources/snapshots/header-prose/1/contracts.aeon#aeos-phase-precedence)
+applies across all rules and matches. Overlapping selectors cannot restart
+the phase sequence. Keep the public diagnostic phase `schema_validation`
+and preserve the existing stopping rules for admission and resource errors.
+
 ## Reproducing the inputs
 
 The [base revision](https://github.com/aeonite-org/aeonite-specs/tree/6ff3df3916ccb33beb8ad2a57982e69283674c77)

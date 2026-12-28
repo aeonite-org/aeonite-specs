@@ -493,12 +493,12 @@
   "snapshot_inputs": {
     "selection": {
       "path": "resources/snapshots/header-prose/1/contracts.aeon",
-      "sha256": "38401d147f95aa2d1499323594da393c61cf247282b5da65e3909b1f6584f9b9",
+      "sha256": "6d92423f6926262196b2c9761948a9bbee2fb6d2adcc3374c9d17c497f5c13f8",
       "id": "aeon-header-prose-snapshot-contracts-1",
       "lifecycle": "proposal",
       "normativity": "normative",
       "publish": false,
-      "bytes": 19482
+      "bytes": 20710
     },
     "asl-03": {
       "path": "resources/aeonic-operations/v1/snapshots/0.3/aeonic-semantic-language-v1.aeon",
@@ -889,6 +889,7 @@
           "constraintsv1",
           "constraint-semantics",
           "validation-phases",
+          "result-envelope",
           "diagnostics"
         ],
         "aeos-compliance": [

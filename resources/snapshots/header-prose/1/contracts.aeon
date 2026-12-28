@@ -231,6 +231,28 @@ body:prose = >`
   AES sibling order and descendant preorder, including on budget failure.
   Emit missing-field diagnostics as each obligation is checked.
 
+  ### AEOS validation phase precedence [# aeos-phase-precedence]
+
+  Apply the validation phases of AEOS section 6 across the entire
+  validation. Complete each applicable phase for all rules and matches
+  before advancing to the next phase. Preserve the resulting order
+  separately in [$ errors] and [$ warnings]. The public diagnostic
+  [$ phase] remains [$ schema_validation].
+
+  Preserve envelope, baseline and schema admission checks. Check datatype
+  allowlists during indexing. Enforce budgets where work is charged.
+  Complete selector expansion, including per-parent obligations and match
+  bounds, before exact-path presence checks. Then check types and references,
+  container kinds and cardinalities, literal and numeric forms, and
+  string forms and patterns, in that order. Apply world policy after
+  these value checks. Emit guarantees only on success.
+
+  An overlapping selector and exact rule participate in the same phase
+  sequence even if evaluated in separate batches. A string-length failure
+  on an exact path therefore follows a type failure on that path under a
+  selector. Fatal errors and exhausted budgets retain their existing
+  stopping rules. Skip dependent checks when their prerequisites fail.
+
   ## POEM [# poem]
 
   Select the v1 envelope with binding 2, Telex 2 and the explicitly required
