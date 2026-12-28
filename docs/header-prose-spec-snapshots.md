@@ -68,6 +68,15 @@ an informative appendix, revive superseded text or imply another conformance cla
   under distinct frozen schema URNs. Use their snapshot links and defaults. Retain
   String 0.1 numerical positions for List and the rational 0.2 history rules where cited.
 
+## Generic depth
+
+Core, AES, Telex and Film count the first generic application at depth 1.
+Reference defaults increase from 1 to 2 to preserve the same default
+acceptance boundary. An explicit zero prohibits generics. When migrating
+a numeric limit, increase it by one to preserve the previous allowance.
+The minimum supported capability remains 8. The revised captures retain
+the original source digests in `base_sha256`.
+
 ## Reproducing the inputs
 
 The [base revision](https://github.com/aeonite-org/aeonite-specs/tree/6ff3df3916ccb33beb8ad2a57982e69283674c77)

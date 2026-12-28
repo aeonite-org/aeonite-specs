@@ -1009,7 +1009,7 @@ body:prose = >`
   - strict requires datatype presence, not generic args;
   - generic args are optional syntax and not enforced by core semantic typing rules.
   - Core v1 reserves generic arguments for [$ list<T>], [$ tuple<T...>], [$ object<T>], [$ node<T>], [$ null<T>], [$ nan<T>], and [$ infinity<T>].
-  - nested generic type annotations are valid surface syntax and count against [$ max_generic_depth].
+  - each generic application counts against [$ max_generic_depth], including the outermost application. The deepest branch determines the depth.
   - list elements may carry local anonymous datatype annotations with [$ :type = value].
 
   AES:

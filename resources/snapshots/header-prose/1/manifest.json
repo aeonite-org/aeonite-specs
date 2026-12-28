@@ -5,21 +5,22 @@
   "base_inputs": {
     "core": {
       "path": "sources/aeon/v1/AEON-spec-v1.aeon",
-      "sha256": "82141f83d29a53099d03bca160916d87ef49d0fa9c1e08aef843009f96af481e",
+      "sha256": "78de54425cedc294f83e925f44a519faabe5d098868016e6ac04b1f311b0f65d",
       "id": "aeon-core-v1",
       "lifecycle": "draft",
       "normativity": "normative",
       "publish": true,
-      "bytes": 15956
+      "bytes": 16037,
+      "base_sha256": "82141f83d29a53099d03bca160916d87ef49d0fa9c1e08aef843009f96af481e"
     },
     "compliance": {
       "path": "sources/aeon/v1/AEON-v1-compliance.aeon",
-      "sha256": "9a8b153d40ed89617373eba895e1ff252aa3bd6ffc83692b288d123741c48f51",
+      "sha256": "77990902d444df6c2d86bb336c4e2f90e9601d3be3bf1d7c124fd2f8e38d28e6",
       "id": "aeon-core-v1-compliance",
       "lifecycle": "draft",
       "normativity": "normative",
       "publish": true,
-      "bytes": 48621,
+      "bytes": 48922,
       "base_sha256": "e6dc89f26db3bf2b0c9b4cfb703b959990c8bead3a25e04c853051ef41185079"
     },
     "comments": {
@@ -33,22 +34,23 @@
     },
     "types": {
       "path": "sources/aeon/v1/value-types-v1.aeon",
-      "sha256": "4ef8af46b35760af2e43ea167123f1955dc6aeff0e5e1eab1f911ed4c6aeba5d",
+      "sha256": "78f1f0332bc16c08e4f0715972cc8b83b701df0300b7a140350be12df17d3aea",
       "id": "aeon-core-v1-value-types",
       "lifecycle": "draft",
       "normativity": "normative",
       "publish": true,
-      "bytes": 65026,
+      "bytes": 65069,
       "base_sha256": "d5422dc3613835ebf6b335c921d548122060c2c90e81e466bac21949eb85e44c"
     },
     "structure": {
       "path": "sources/aeon/v1/structure-syntax-v1.aeon",
-      "sha256": "a8ee4225d4f7df992c8f496b8b5f7f03ce9e7d2ead7eaa1d21e98b395fea48f4",
+      "sha256": "5d1ba04014e551c7f6a2e233e08320ca04177bdffcd3ce790d7d2bd4fe17d2ee",
       "id": "aeon-core-v1-structure-syntax",
       "lifecycle": "published",
       "normativity": "normative",
       "publish": true,
-      "bytes": 26231
+      "bytes": 26445,
+      "base_sha256": "a8ee4225d4f7df992c8f496b8b5f7f03ce9e7d2ead7eaa1d21e98b395fea48f4"
     },
     "newlines": {
       "path": "sources/aeon/v1/string-newline-convention.aeon",
@@ -116,12 +118,13 @@
     },
     "events": {
       "path": "sources/aes/v1/aes-events-v1.aeon",
-      "sha256": "562a47dfaa1aeb38b431e9fa3e19b6799fbea08605e657538db85a5f3fe3cede",
+      "sha256": "25851b5bc283bb50f0fd20094f3eaddfa9d29bd6bfb849e658c2e531e1658a89",
       "id": "aes-events-v1",
       "lifecycle": "published",
       "normativity": "normative",
       "publish": true,
-      "bytes": 58104
+      "bytes": 57256,
+      "base_sha256": "562a47dfaa1aeb38b431e9fa3e19b6799fbea08605e657538db85a5f3fe3cede"
     },
     "references": {
       "path": "sources/aeon/v1/addressing-references-v1.aeon",
@@ -240,21 +243,23 @@
     },
     "film": {
       "path": "sources/aes/v1/film-aes-v1.aeon",
-      "sha256": "004e1ead21c60503bcc6d589f084c8e484fc454b994d8a20237c539a78ba36a4",
+      "sha256": "d5301dde9c90d226fc38812aea12a4506c13bce9decf80307ca1e2487e5aa769",
       "id": "film-aes-v1",
       "lifecycle": "draft",
       "normativity": "normative",
       "publish": true,
-      "bytes": 46078
+      "bytes": 45913,
+      "base_sha256": "004e1ead21c60503bcc6d589f084c8e484fc454b994d8a20237c539a78ba36a4"
     },
     "telex": {
       "path": "sources/aes/v1/telex-aes-v1.aeon",
-      "sha256": "9bd5df4cc4262196ce7a33e8bfeefd34d4fcb3b61e17d4274e113727e4219df1",
+      "sha256": "8caa1de7405ad63a28583cd8c27f076a416e27b19b731128d970b67788a6847f",
       "id": "telex-aes-v1",
       "lifecycle": "published",
       "normativity": "normative",
       "publish": true,
-      "bytes": 25015
+      "bytes": 25167,
+      "base_sha256": "9bd5df4cc4262196ce7a33e8bfeefd34d4fcb3b61e17d4274e113727e4219df1"
     },
     "gp-integrity": {
       "path": "sources/conventions/v1/aeon-gp-integrity-v1.aeon",
@@ -378,7 +383,7 @@
     },
     "grammar": {
       "path": "resources/grammar/aeon/v1/0.8/manifest.json",
-      "sha256": "38cf6048144e336b075a4691007c78b68ae6b7cf3a429a55bbd39e74e1f1e7a8",
+      "sha256": "0829a1808a2aab8c1693a869ca6e11c54a086a3e12ac1c6aee13ae120d31da45",
       "bytes": 38159,
       "base_sha256": "55c1be7d9c05053bae948500ebfa9f131bc25bc90ae16629197728edf342cca7"
     },

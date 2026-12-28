@@ -343,7 +343,10 @@ body:prose = >`
   [$ datatype] always has both arrays, even when empty. Descriptor array order and
   duplicates are preserved. The Telex decoder applies the generic-depth and
   datatype-component limits selected by its consumer before accepting a record.
-  Telex does not derive either value from the stream's semantic profile.
+  Count the first generic argument list at depth [$ 1] as defined by
+  [$ aes.events.v1]. At a maximum of [$ 0] reject the first generic
+  application. Telex does not derive either limit from the stream's
+  semantic profile.
   
   Field presence, payload meaning, value kinds, canonical paths, identity,
   provenance, completeness, ordering, and the [$ aeon.document.v1] control plane

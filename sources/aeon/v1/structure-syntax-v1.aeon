@@ -339,12 +339,13 @@ body:prose = >`
   - Core v1 reserves generic arguments for [$ list<T>], [$ tuple<T...>], [$ object<T>], [$ node<T>], [$ null<T>], [$ nan<T>], and [$ infinity<T>];
   - binding-side [$ node<T>] accepts [$ T = node] or custom profile/domain/materialization arguments, but rejects reserved non-[$ node] value datatype arguments such as [$ string];
   - other reserved Core datatypes do not accept generic arguments;
-  - generic depth counts nested type annotations that appear inside generic arguments;
-  - [$ tuple<n, n>] has generic depth [$ 0];
-  - [$ tuple<tuple<n, n>, tuple<n, n>>] has generic depth [$ 1];
-  - [$ tuple<tuple<tuple<n, n>, n>, n>] has generic depth [$ 2];
+  - generic depth is the maximum number of simultaneously open generic argument lists in a descriptor. Only an opening [$ <] in the datatype grammar adds a level. Node delimiters and quoted clarifier content are excluded;
+  - [$ int] has depth [$ 0]. A configured maximum of [$ 0] prohibits generics;
+  - [$ tuple<n, n>] has generic depth [$ 1];
+  - [$ tuple<tuple<n, n>, tuple<n, n>>] has generic depth [$ 2];
+  - [$ tuple<tuple<tuple<n, n>, n>, n>] has generic depth [$ 3];
   - implementations expose [$ max_generic_depth];
-  - default runtime lock is [$ 1];
+  - default runtime lock is [$ 2];
   - capability floor is at least [$ 8].
 
   Current official v1 rules:

@@ -18,21 +18,21 @@
   "sources": {
     "core": {
       "path": "sources/aeon/v1/AEON-spec-v1.aeon",
-      "sha256": "82141f83d29a53099d03bca160916d87ef49d0fa9c1e08aef843009f96af481e",
+      "sha256": "78de54425cedc294f83e925f44a519faabe5d098868016e6ac04b1f311b0f65d",
       "document_id": "aeon-core-v1",
       "normativity": "normative",
       "lifecycle": "draft"
     },
     "structure": {
       "path": "sources/aeon/v1/structure-syntax-v1.aeon",
-      "sha256": "a8ee4225d4f7df992c8f496b8b5f7f03ce9e7d2ead7eaa1d21e98b395fea48f4",
+      "sha256": "5d1ba04014e551c7f6a2e233e08320ca04177bdffcd3ce790d7d2bd4fe17d2ee",
       "document_id": "aeon-core-v1-structure-syntax",
       "normativity": "normative",
       "lifecycle": "published"
     },
     "values": {
       "path": "sources/aeon/v1/value-types-v1.aeon",
-      "sha256": "4ef8af46b35760af2e43ea167123f1955dc6aeff0e5e1eab1f911ed4c6aeba5d",
+      "sha256": "78f1f0332bc16c08e4f0715972cc8b83b701df0300b7a140350be12df17d3aea",
       "document_id": "aeon-core-v1-value-types",
       "normativity": "normative",
       "lifecycle": "draft"
@@ -77,7 +77,7 @@
       "document_id": "aeon-core-v1-compliance",
       "normativity": "normative",
       "lifecycle": "draft",
-      "sha256": "9a8b153d40ed89617373eba895e1ff252aa3bd6ffc83692b288d123741c48f51"
+      "sha256": "77990902d444df6c2d86bb336c4e2f90e9601d3be3bf1d7c124fd2f8e38d28e6"
     },
     "nodes": {
       "path": "sources/aeon/v1/node-model-revision-candidate.aeon",

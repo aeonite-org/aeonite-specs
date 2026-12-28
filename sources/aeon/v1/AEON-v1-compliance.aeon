@@ -122,9 +122,14 @@ body:prose = >`
 
   1. count corresponding header and body field values at equal depth, excluding the wrapper, and expose [$ max_attribute_depth], [$ max_separator_depth], and [$ max_generic_depth] controls;
   2. provide capability floor of at least [$ 8] for all three controls;
-  3. default all three controls to lock value [$ 1];
+  3. default [$ max_generic_depth] to [$ 2] and both other controls to [$ 1];
   4. fail closed when configured limits are exceeded;
   5. emit deterministic diagnostics for depth-policy violations.
+
+  Count one level for every open generic argument list, starting at [$ 1].
+  At a limit of [$ 0], only descriptors without generic arguments are
+  admissible. Report [$ GENERIC_DEPTH_EXCEEDED] at the first excess
+  opening angle bracket before descending into its arguments.
 
   Implementations MAY expose [$ max_events] as a Core resource-budget control.
   When exposed and configured, implementations MUST fail closed before returning
