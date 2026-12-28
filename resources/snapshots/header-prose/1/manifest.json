@@ -180,12 +180,12 @@
     },
     "aeos": {
       "path": "sources/aeos/v1/AEOS-spec-v1.aeon",
-      "sha256": "e31af9116f985f639dfdac4f25bdb767949ae6af31ac15a5605ddaab1b7c0177",
+      "sha256": "5b0f387a91080ca044673bde38c25b594ef38964190c4c74dbdbf2e39a4e42f1",
       "id": "aeos-v1",
       "lifecycle": "published",
       "normativity": "normative",
       "publish": true,
-      "bytes": 48960,
+      "bytes": 49418,
       "base_sha256": "50070c3d4b2cce8c1161b2a73d783925fb2fe8c6a10cb7c775314cba6b734620"
     },
     "list": {
@@ -392,12 +392,12 @@
     },
     "aeos-compliance": {
       "path": "sources/aeos/v1/aeos-compliance-v1.aeon",
-      "sha256": "a13a2cac471e8352acd590a9ecb456d8aac291b4d0459f730252f141f7fd46aa",
+      "sha256": "2f36779eff8aed2f91efc76ecde04ac595e72a8933588cc08daaf98832003646",
       "id": "aeos-v1-compliance",
       "lifecycle": "draft",
       "normativity": "normative",
       "publish": true,
-      "bytes": 6071,
+      "bytes": 6169,
       "base_sha256": "aa54213afa6208bf9bb44ff4140b206a58ecbad6bdcc6820f63859b74c1c324c"
     },
     "json-profile": {

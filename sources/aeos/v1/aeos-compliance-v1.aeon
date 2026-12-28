@@ -64,7 +64,8 @@ body:prose = >`
   - schema rule-index integrity
   - SANSA path and selector rule targeting, plus closed-world coverage
   - presence and forbid semantics
-  - representational kind and datatype-label constraints
+  - independent value-kind, container-kind and declared datatype constraints
+  - finite number form and exact integrality, including canonical round trips
   - attribute-payload and attribute-closure constraints
   - reference-form, reference-target, and resolved-reference constraints
   - numeric lexical-form constraints
