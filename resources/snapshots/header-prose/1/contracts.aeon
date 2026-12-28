@@ -1,0 +1,316 @@
+schemaVersion:string = "1"
+id:string = "aeon-header-prose-snapshot-contracts-1"
+title:string = "AEON v1.0 header and prose snapshot contracts"
+description:string = "Selection rules and observations for the coordinated specification markers."
+created:date = 2026-12-28
+modified:date = 2026-12-28
+family:string = "aeon"
+group:string = "Conformance"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aeon-v1-documentation/snapshots/header-prose-1"
+order:number = 1
+publish:boolean = false
+keywords:list<string> = ["AEON", "headers", "prose", "snapshots"]
+related:list<string> = ["aeon-core-v1", "aes-events-v1", "sansa-v1-query"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Snapshot contracts [# snapshot-contracts]
+
+  ## Selection [# selection]
+
+  Select one exact specification identifier in the accompanying manifest.
+  Apply this section and that identifier's section below. The named clauses
+  locate the governing rules in the pinned documents. Read those rules with
+  their definitions, dependencies and applicable conformance requirements.
+  The selections here resolve alternatives and inherited language within
+  these snapshots only. They leave document status and earlier editions intact.
+  A dependency supplies rules for the operation in question. It confers no
+  separate capability or permission to run another operation.
+
+  ### Address planes and values [# planes]
+
+  In AEON the optional header is a namespace. Its root [$ $.<"aeon">] has
+  no assignment. Keep header and body separate, even when the keys agree.
+  In portable document projection put header records first and use exactly
+  one plane-relative address field per record, [$ header] or [$ path].
+  An empty complete header plane establishes absence. A body projection
+  cannot establish source absence.
+
+  Use the Value Types rules to extract source prose and apply intrinsic
+  normalisation N. A supplied established prose value must already be a
+  Unicode scalar string fixed by N. Reject invalid established values
+  without repair. Preserve literal family separately from datatype.
+  An intrinsically declared shorthand descriptor survives expansion.
+  A field constraint alone never inserts a declaration. Conversion into
+  prose requires an explicit construction step. A consumer need not emit
+  AEON source or request canonicalisation.
+
+  ### Node selection [# nodes]
+
+  For revised AEON source and tagged records select the pinned Node Model
+  Revision clauses, including the empty quoted tag revision. They replace
+  conflicting keyed assignment, implicit head and indexed NodeHead rules.
+  This selection is part of each applicable ordinary contract. It requires
+  no additional node snapshot.
+
+  Require an intrinsic tag. In a named scope its decoded text is the key.
+  Reject collisions with either a node or another entry in the same scope.
+  This includes the initial header, payload, objects and attribute blocks.
+  In indexed collections the position identifies the occurrence and tags
+  may repeat. Children are direct positional descendants. Preserve ordinary
+  identity, datatype and namespace restrictions. Empty tag permission
+  changes none of them.
+
+  For example, [$ :<"">] declares one header node. The expanded form is
+  [$ :aeon = { <""> }]. Reject [$ :<>] for a missing tag and
+  [$ :aeon = {}] for an empty wrapper. A same-named payload field is
+  independent. References stay within the source address spaces admitted
+  by Core. For selectors that expose these facets, distinguish intrinsic
+  tag from incoming key, including at a scoped root.
+
+  The indexed-head mapping survives only where separately selected.
+  Keep its vocabulary and layout distinct from tagged records. Neither
+  the carrier version nor seeing one field authorises a mapping change.
+  Never retry a failed read under another model.
+
+  ## Core [# core]
+
+  Use UTF-8, the preamble and discovery rules and the initial header
+  grammar. Once a body binding starts, reject another root colon.
+  Collect the full header before determining the effective mode.
+  Validate standard fields in every mode, including the version's lexical
+  form. Leave support for a well-formed version to the consumer. Apply
+  descriptor preservation separately from trusted profile admission.
+  Keep effective validation and independent declared-mode verification
+  distinct. Use direct tagged paths for references, including empty keys.
+  Informative ABNF does not supersede the language clauses.
+
+  ## Annotation stream [# annotations]
+
+  Apply source attachment before expanding shorthand. An expanded wrapper
+  may receive an annotation at its root. Shorthand fields keep their own
+  addresses. Retain source order, kind, form, target and requested spans.
+  Exclude host directives. An annotation never creates an assignment.
+
+  ## Projection and AES validation [# aes]
+
+  Distinguish document and body projections, complete and partial validation,
+  and construction from explicit conversion. Preserve established text,
+  attributes, descriptors and their absence. Generic AES validation checks
+  the selected record contract. It cannot validate an AEON document's
+  standard header fields or its mode claim. Use Portable Events for the
+  record rules. The superseded AES appendix supplies historical context.
+
+  ## Canonical AEON [# canonical]
+
+  Apply Core's canonical rendering requirement to the pinned canonical
+  appendix. Check the original effective mode and any declared mode before
+  transformation. On failure emit no bytes. On success expand a supplied
+  header, retain omissions and render prose with reconstruction fidelity.
+  Absent headers have no representation. Empty success is zero bytes.
+  Use one blank line between present sections, ordinary assignment spacing
+  and exactly one final LF for nonempty output. Include the decoded node tag
+  and use the direct child model. Preserve bytes on canonical replay.
+
+  ## Portable Events [# events]
+
+  Select the revised document mapping with the pinned event vocabulary.
+  Enforce ordering, context, completeness, descriptor and provenance rules.
+  In the tagged mapping require one [$ NodeLiteral] with a present [$ tag]
+  and no [$ NodeHead]. An empty tag is valid at a named empty key or an
+  indexed position. Reject absence and terminal-key mismatch with
+  [$ AES_INVALID_TAG]. Reject an unexpected tag on another recognised
+  kind with [$ AES_UNEXPECTED_TAG]. Apply these checks to partial streams too.
+  An explicitly required indexed-head exchange uses the inherited record
+  mapping instead. No generic event reader may infer lost source spelling.
+
+  ## Telex [# telex]
+
+  Select format 2 and inherit framing, escapes, limits and diagnostics
+  subject to its replacements. Keep a present empty prose value distinct
+  from a missing value. In tagged operation write [$ tag] after [$ kind]
+  in canonical order. A present empty tag encodes as [$ tag=].
+  Validate decoded payload limits and the selected record mapping.
+  Account separately for reading, writing and round trips.
+
+  ## Film [# film]
+
+  Select format 2, its preamble, framing, length limits and validation
+  layers. Kind bytes here are hexadecimal. Use [$ 1A] for prose. In the
+  tagged mapping use [$ 19] with a required string payload, including
+  length zero, and reject [$ 14] and [$ 15]. In the indexed mapping
+  retain [$ 14] and [$ 15] and reject [$ 19]. Never mix mappings.
+  Check decoding, encoding and round trips independently.
+
+  ## Note [# note]
+
+  Select Note 2.0. Inherit only the referenced Note 1.0 sections with
+  the 2.0 replacements. Enforce both storage profiles' version, presence,
+  field order, wrapper, value and equality rules. Distinguish ordinary
+  text tag 12 from established prose tag 30. Optional interchange uses
+  the specified complete indexed-head mapping with Telex 2 or Film 2.
+  Reject unrepresentable inputs and lossy conversion. An AEON source
+  node uses the revised source rules. Support for the storage profiles
+  does not imply a tagged portable interchange binding.
+
+  ## Integrity [# integrity]
+
+  Identify the operation in every result. GP validates the whole original
+  document and any mode claim, recognises the designated final envelope,
+  excludes exactly that subtree and canonicalises the covered document.
+  Use those canonical UTF-8 bytes directly. AES Integrity instead covers
+  portable record structure under its own scope, provenance and ordering
+  policies. Include present intrinsic tags, even empty ones, in covered
+  maps. Neither operation substitutes for the other. Digest-input evidence
+  alone does not qualify signing, keys or deployed verification.
+
+  ## AEOS [# aeos]
+
+  Document validation requires successful Core processing and checks the
+  declared mode by default. Distinguish schema-only evaluation of supplied
+  events. Validate established prose before constraints and keep kind
+  and datatype predicates independent. Use the selected header namespace
+  and direct tagged paths. Apply schema selection under consumer authority.
+
+  ## POEM [# poem]
+
+  Select the v1 envelope with binding 2, Telex 2 and the explicitly required
+  indexed heads. Require the ordered poem header in the header plane.
+  Protocol, policy and role remain ordinary strings. Admit application
+  prose only where allowed. Check framing and envelope before delivery.
+  Observe encoding and reception independently of connection, settlement
+  and timeout behavior. No source reconstruction step is required.
+
+  ## Value semantics [# value-semantics]
+
+  Use Aeonic Semantic Language for current value semantics. The older
+  value-semantics document supplies a crosswalk only. In the text domain,
+  compare established scalar sequences across ordinary strings and prose
+  without changing the operands. Preserve representation for emission,
+  assignment and equality contracts that compare representation explicitly.
+  Symbols and separators remain separate. A destination requiring prose
+  does not silently normalise a computed string.
+
+  ## Aeonic comparison [# aeonic-comparison]
+
+  Select the comparison contract in section 14 and its closed schema,
+  including text domain, ordering policy, typed results, failure order
+  and capacity requirements. Apply scalar limits to both text kinds.
+  Keep declared symbol ordering a separate capability. No other operation
+  family is implied.
+
+  ## String Operations [# aeonic-string]
+
+  Select the complete six-operation scalar profile with the frozen schema
+  and defaults. Check input representations and numerical positions,
+  work and result limits in contract order. Text computations return
+  ordinary strings, preserving the computed sequence without a descriptor.
+
+  ## List Operations [# aeonic-list]
+
+  Select all five operations with the frozen schema and defaults. Keep
+  the contract's explicit Core pin and String 0.1 position rules.
+  Preserve element metadata, tags, reference paths and established prose
+  recursively, including unselected operands. Check work and result limits
+  in contract order. Reference materialisation requires destination checks.
+
+  ## SANSA Query [# query]
+
+  One complete SANSA.Query contract covers all the following obligations.
+
+  1. Parse clauses in order. Require from and terminal select. Reject
+     duplicates, missing clauses and malformed bounds. Preserve clause
+     structure and canonical rendering, including the default ascending
+     direction and removal of source comments.
+  2. Parse expression trees independently of evaluation. Check resolution,
+     predicates, grouping, precedence, functions and projection forms.
+     Apply Core lexical validity to the specified AEON value literals.
+     Preserve the distinction between recognition and executable support.
+  3. Execute the bounded evaluator in Query section 5 over ordered Binding
+     Sets. Apply filtering, stable ordering, slicing and projection with
+     the specified scalar cardinality, absence, short-circuit and error
+     rules. Require deterministic first failure without partial results.
+  4. For AEON, distinguish [$ $.<"aeon">.title] from [$ $.title]. Keep
+     direct node paths and independent tag and key semantics. Apply
+     representation filters to the actual kind. Compare ordinary strings
+     and established prose in the shared text domain. Computed text is
+     an ordinary string. Selecting an existing binding preserves its kind.
+  5. Apply the specified parser and evaluator limits and any configured
+     budgets to the operations they govern. Report exhaustion as a
+     diagnostic. Never truncate silently or return partial success.
+
+  For example, [$ from $.users.*] lacks select and requires
+  [$ SANSA_QUERY_EXPECTED_SELECT]. With a header title H and a payload
+  title B, [$ from $.<"aeon">.title select .] selects H and
+  [$ from $.title select .] selects B. A parser-only result covers
+  only that stage. Transform helpers including objectFrom and fieldsFrom,
+  consumer validation policy and separately selected property extensions
+  remain outside the mandatory claim.
+
+  ## SANSA Instruction [# instruction]
+
+  Apply instruction syntax, value families and lossless lowering. Keep
+  the prose kind independent of a declared datatype and retain target
+  addresses. Reject invalid lowering without acquiring host permissions.
+
+  ## SANSA Mutate [# mutate]
+
+  Apply the admitted plan operations, exact targets, preconditions,
+  validation, reference and result rules. Validate established prose
+  before applying a change. Preserve omitted descriptors. Successful
+  replacement alone cannot establish conformance for other verbs.
+  Host effects require separate authority.
+
+  ## JSON finalization [# finalize]
+
+  For a projected payload selection validate the entire source before
+  filtering. Select only requested payload paths. A same-named header
+  field cannot replace a body field. Return the materialised document.
+  Map ordinary strings and prose to their respective logical text,
+  without applying N again. Preserve significant spaces. For invalid
+  source return its diagnostic and no document. The JSON appendix
+  remains informative. This observation does not require a JSON profile
+  for ordinary AEON processing.
+
+  ## Path map finalization [# finalize-map]
+
+  Apply the same full-source validation before payload selection.
+  Return the selected payload entries with canonical paths. Do not
+  emit a wrapper or header path for a projected body selection.
+  Invalid source yields a diagnostic and no map.
+
+  ## Inspection [# inspect]
+
+  For successful document inspection report the authored mode separately
+  from the effective mode. Use null for an absent declaration in this
+  observation only. Emit ordered header then body events. Retain their
+  separate address fields, literal kinds, logical values and descriptor
+  presence. A failed source produces a diagnostic and no successful
+  inspection result. This observation does not prescribe native recovery
+  APIs or the representation of absent headers in source.
+
+  ## Compile limits [# limits]
+
+  For the configured [$ max_string_codepoints] ceiling count Unicode
+  scalars in the decoded ordinary string or the established prose value.
+  Equality with the ceiling succeeds. Exceeding it fails closed with
+  [$ max_string_codepoints]. For example, A followed by U+1F600 fits
+  two code points but exceeds one. No byte, code-unit, carrier, finalizer
+  or transport allowance is inferred from this observation.
+
+  ## GP profile [# profile]
+
+  Select the registered GP profile and schema explicitly. Check Core
+  compatibility, descriptor preservation, generic and clarifier admission
+  in their governing layers. Keep strict mode and profile selection
+  independent. A prose descriptor requires prose. The standard header
+  profile field requires an ordinary string. The proposal record for
+  generic admission supplies context only. Never select a policy from
+  an untrusted profile claim alone.
+`

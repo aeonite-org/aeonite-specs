@@ -1,0 +1,1156 @@
+{
+  "schema_version": 1,
+  "language": "AEON 1.0",
+  "base_specification_revision": "6ff3df3916ccb33beb8ad2a57982e69283674c77",
+  "base_inputs": {
+    "core": {
+      "path": "sources/aeon/v1/AEON-spec-v1.aeon",
+      "sha256": "82141f83d29a53099d03bca160916d87ef49d0fa9c1e08aef843009f96af481e",
+      "id": "aeon-core-v1",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "compliance": {
+      "path": "sources/aeon/v1/AEON-v1-compliance.aeon",
+      "sha256": "e6dc89f26db3bf2b0c9b4cfb703b959990c8bead3a25e04c853051ef41185079",
+      "id": "aeon-core-v1-compliance",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "comments": {
+      "path": "sources/aeon/v1/comments-annotations-v1.aeon",
+      "sha256": "505928032ba93dbb86c81fb6191af7a61133a116377baae003bab59d5879d433",
+      "id": "aeon-core-v1-comments-annotations",
+      "lifecycle": "published",
+      "normativity": "normative",
+      "publish": true
+    },
+    "types": {
+      "path": "sources/aeon/v1/value-types-v1.aeon",
+      "sha256": "d5422dc3613835ebf6b335c921d548122060c2c90e81e466bac21949eb85e44c",
+      "id": "aeon-core-v1-value-types",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "structure": {
+      "path": "sources/aeon/v1/structure-syntax-v1.aeon",
+      "sha256": "a8ee4225d4f7df992c8f496b8b5f7f03ce9e7d2ead7eaa1d21e98b395fea48f4",
+      "id": "aeon-core-v1-structure-syntax",
+      "lifecycle": "published",
+      "normativity": "normative",
+      "publish": true
+    },
+    "newlines": {
+      "path": "sources/aeon/v1/string-newline-convention.aeon",
+      "sha256": "5e4046a272f0caeec2b60cd30aeb7147ffaeb12e83b0cf9651fdc94b62800084",
+      "id": "aeon-v1-string-newline-convention",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "spans": {
+      "path": "sources/appendices/v1/appendix-spans.aeon",
+      "sha256": "f4147527dba07d5a2f87c1095703649f445e9aa467b9fa579465075fac35e22e",
+      "id": "appendix-spans-v1",
+      "lifecycle": "published",
+      "normativity": "informative",
+      "publish": true
+    },
+    "errors": {
+      "path": "sources/appendices/v1/appendix-error-model.aeon",
+      "sha256": "5d99b9ed4c8878b8f61d7280a134be563cc05e5e13f34daf94f17a1f1756e0aa",
+      "id": "appendix-error-model-v1",
+      "lifecycle": "published",
+      "normativity": "informative",
+      "publish": true
+    },
+    "transport": {
+      "path": "sources/appendices/v1/appendix-transport.aeon",
+      "sha256": "748c213451371eab6115fbd1227ae7982bd533491b851cee69e8d71806f585c4",
+      "id": "appendix-transport-v1",
+      "lifecycle": "published",
+      "normativity": "informative",
+      "publish": true
+    },
+    "canonical": {
+      "path": "sources/appendices/v1/appendix-canonical-form.aeon",
+      "sha256": "3abc05c67c8b31208a6fffe30089639015904562a36850d59fd690253d3ddfe5",
+      "id": "appendix-canonical-form-v1",
+      "lifecycle": "published",
+      "normativity": "informative",
+      "publish": true
+    },
+    "processing": {
+      "path": "sources/appendices/v1/appendix-processing-model.aeon",
+      "sha256": "3b9f1b605fddfb3bc4a1a11df8d8a39d719694e1ef41487b9400c9a0db8789e7",
+      "id": "appendix-processing-model-v1",
+      "lifecycle": "draft",
+      "normativity": "informative",
+      "publish": true
+    },
+    "aes-appendix": {
+      "path": "sources/appendices/v1/appendix-aes.aeon",
+      "sha256": "fbd2ba80e1624814798d90a008a33359f9c2c488f5ca9e408b5dba71ef6ea946",
+      "id": "appendix-aes-v1",
+      "lifecycle": "superseded",
+      "normativity": "informative",
+      "publish": true
+    },
+    "events": {
+      "path": "sources/aes/v1/aes-events-v1.aeon",
+      "sha256": "562a47dfaa1aeb38b431e9fa3e19b6799fbea08605e657538db85a5f3fe3cede",
+      "id": "aes-events-v1",
+      "lifecycle": "published",
+      "normativity": "normative",
+      "publish": true
+    },
+    "references": {
+      "path": "sources/aeon/v1/addressing-references-v1.aeon",
+      "sha256": "eaa5ccd8c5e974b63d91a258622f65fe17af03d0cac4e25a8c31cd0e8637b230",
+      "id": "aeon-core-v1-addressing-references",
+      "lifecycle": "published",
+      "normativity": "normative",
+      "publish": true
+    },
+    "nodes": {
+      "path": "sources/aeon/v1/node-model-revision-candidate.aeon",
+      "sha256": "e297a7a44b91579d9217c02c623c1ea73eb3a303e24786095178875dcdcd8f9a",
+      "id": "aeon-v1-node-model-revision",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": false
+    },
+    "generic": {
+      "path": "sources/aeon/v1/profile-owned-generic-admission.aeon",
+      "sha256": "17e0224f66837063b08ddfc013214ae61783f8e2a4d1095086c76b22992e4587",
+      "id": "aeon-v1-profile-owned-generic-admission",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": false
+    },
+    "comparison-schema": {
+      "path": "resources/aeonic-operations/v1/comparison-contract.schema.json",
+      "sha256": "e2a3ebbedf012401892f72ff36e370a848f3bf6d74aa24b0a76f04d9c70034e2"
+    },
+    "list-schema": {
+      "path": "resources/aeonic-operations/v1/list-contract.schema.json",
+      "sha256": "8d279e86844da083a42ded93c1f04d6cf95087dbb4d5b1863801cd2fb958f0e0"
+    },
+    "string-schema": {
+      "path": "resources/aeonic-operations/v1/string-contract.schema.json",
+      "sha256": "3f153839432b22df5d1a9d650c966e3d93e1cf49a0c6a1feba232134996623c8"
+    },
+    "former-values": {
+      "path": "sources/aeon/v1/value-semantics-v1.aeon",
+      "sha256": "9955b76ac50cc57dbb156d10665485ea4ea32b3a90659b65ddca88a091fc81ab",
+      "id": "aeon-v1-value-semantics",
+      "lifecycle": "superseded",
+      "normativity": "informative",
+      "publish": true
+    },
+    "aeos": {
+      "path": "sources/aeos/v1/AEOS-spec-v1.aeon",
+      "sha256": "50070c3d4b2cce8c1161b2a73d783925fb2fe8c6a10cb7c775314cba6b734620",
+      "id": "aeos-v1",
+      "lifecycle": "published",
+      "normativity": "normative",
+      "publish": true
+    },
+    "list": {
+      "path": "sources/aes/v1/aeonic-list-v1.aeon",
+      "sha256": "99b979f64ed76a42d6d1d5b623826906f8b6f2099872ace5275b3831743fd35e",
+      "id": "aeonic-list-v1",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": false
+    },
+    "asl": {
+      "path": "sources/aes/v1/aeonic-semantic-language-v1.aeon",
+      "sha256": "6d7debd7e234a18e5744aca898b29b688833f6ab7da87393e8029e8e694c6427",
+      "id": "aeonic-semantic-language-v1",
+      "lifecycle": "proposal",
+      "normativity": "mixed",
+      "publish": true
+    },
+    "string": {
+      "path": "sources/aes/v1/aeonic-string-v1.aeon",
+      "sha256": "e4b5bb178c79ec52e703ee2bcfedf52db6d73b21368fcc5357e59d0b4363a697",
+      "id": "aeonic-string-v1",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": false
+    },
+    "compatibility": {
+      "path": "sources/aes/v1/aes-compatibility-v1.aeon",
+      "sha256": "347bfc3e37f96d1947d7ca74e741347183cb5a47fe844951c6942d42dfd4e3e5",
+      "id": "aes-compatibility-v1",
+      "lifecycle": "published",
+      "normativity": "normative",
+      "publish": true
+    },
+    "cutover": {
+      "path": "sources/aes/v1/aes-header-projection-cutover-v1.aeon",
+      "sha256": "de1d6fdbf863c1155ab8c2d2c1ec69d7197b71d48512c4753d5904912b9561bf",
+      "id": "aes-header-projection-cutover-v1",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": false
+    },
+    "aes-integrity": {
+      "path": "sources/aes/v1/aes-integrity-v1.aeon",
+      "sha256": "e7c0a55b5df1093cb6002369b125db5f16cdce1097daa0eed810f355360a319d",
+      "id": "aes-integrity-v1",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "film": {
+      "path": "sources/aes/v1/film-aes-v1.aeon",
+      "sha256": "004e1ead21c60503bcc6d589f084c8e484fc454b994d8a20237c539a78ba36a4",
+      "id": "film-aes-v1",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "telex": {
+      "path": "sources/aes/v1/telex-aes-v1.aeon",
+      "sha256": "9bd5df4cc4262196ce7a33e8bfeefd34d4fcb3b61e17d4274e113727e4219df1",
+      "id": "telex-aes-v1",
+      "lifecycle": "published",
+      "normativity": "normative",
+      "publish": true
+    },
+    "gp-integrity": {
+      "path": "sources/conventions/v1/aeon-gp-integrity-v1.aeon",
+      "sha256": "18e03b87c110976dd98db5eec38d5814c14c827444940927536057e846403126",
+      "id": "aeon-gp-integrity-v1",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "envelope": {
+      "path": "sources/conventions/v1/aeon-gp-security-envelope-v1.aeon",
+      "sha256": "78deefd1b287fa704fd8bf17aafc073e804e12e68acb077c2477386740f40b34",
+      "id": "aeon-gp-security-envelope-v1",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "note-tree": {
+      "path": "sources/note/v1/note-document-v1.aeon",
+      "sha256": "5fa257813d8e1f62c2c37475174b160a65ca92dbeca06cbc453225cbd29f98c2",
+      "id": "note-document-v1",
+      "lifecycle": "published",
+      "normativity": "normative",
+      "publish": true
+    },
+    "note-conversion": {
+      "path": "sources/note/v1/note-interchange-v1.aeon",
+      "sha256": "b844be7f7b642287e6db43540ad9bed11c93afcfe4d8697bfaae1c3aeb8d6efa",
+      "id": "note-interchange-v1",
+      "lifecycle": "published",
+      "normativity": "normative",
+      "publish": true
+    },
+    "note-wire": {
+      "path": "sources/note/v1/note-wire-v1.aeon",
+      "sha256": "1d9626a729f97884feec0b0732a2983e0d4a90090f7f91bd8c4c2d38ed6b1ba9",
+      "id": "note-wire-v1",
+      "lifecycle": "published",
+      "normativity": "normative",
+      "publish": true
+    },
+    "note": {
+      "path": "sources/note/v2/note-standard-v2.aeon",
+      "sha256": "36c098fb5095848ead7f1a274b6328d0ab0c95ce04a4cb1fb20cf9c5825a6668",
+      "id": "note-standard-v2",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "poem": {
+      "path": "sources/poem/v1/poem-wire-v1.aeon",
+      "sha256": "b20ed13d1db8bdf2706afb598bab7a5a78f9b9de765073bdd65e603633d5297c",
+      "id": "poem-wire-v1",
+      "lifecycle": "published",
+      "normativity": "normative",
+      "publish": true
+    },
+    "addressing": {
+      "path": "sources/sansa/v1/addressing-v1.aeon",
+      "sha256": "15806764934f57598ada6d7f8e0bf40ae5ea4cade34af3778991014c99ac472b",
+      "id": "sansa-v1-addressing",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "instruction": {
+      "path": "sources/sansa/v1/instruction-v1.aeon",
+      "sha256": "4eadd4a26d39c59de2a2cfbcedd859905c2aae994aee55ec5999c0c87a3e81a7",
+      "id": "sansa-v1-instruction",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": true
+    },
+    "mutate": {
+      "path": "sources/sansa/v1/mutate-v1.aeon",
+      "sha256": "6e83c152e6b9d0b70991d7fef973e04f8c559a8edb157a3e7dc8420949b9fc54",
+      "id": "sansa-v1-mutate",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": true
+    },
+    "query": {
+      "path": "sources/sansa/v1/query-v1.aeon",
+      "sha256": "55bdf18dc41f790cc8875bc8a914068ca0db779ae5e116515b4e4479d436e350",
+      "id": "sansa-v1-query",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": true
+    },
+    "gp": {
+      "path": "resources/contracts/v1/profiles/aeon.gp.profile.v1.aeon",
+      "sha256": "ebe5cc7e30434895fe3ee06627bd3a0e3f98b8c11cd6f9970e546a7ee1eb5717"
+    },
+    "registry": {
+      "path": "resources/contracts/v1/registry.json",
+      "sha256": "76876fe7dbb02750d31f41b866168d657b7ba8da5ac274baf8241fe80ae7fd76"
+    },
+    "gp-schema": {
+      "path": "resources/contracts/v1/schemas/aeon.gp.schema.v1.aeon",
+      "sha256": "06205efed304179306f52b709968619b537d96eaa0cfd7765a30ce58099247f0"
+    },
+    "abnf": {
+      "path": "resources/grammar/aeon/v1/0.8/aeon.abnf",
+      "sha256": "8deef63a937429eb67793670d8f17556cc3767485a4dd2920b4b681f1743306a"
+    },
+    "grammar": {
+      "path": "resources/grammar/aeon/v1/0.8/manifest.json",
+      "sha256": "55c1be7d9c05053bae948500ebfa9f131bc25bc90ae16629197728edf342cca7"
+    },
+    "aeos-compliance": {
+      "path": "sources/aeos/v1/aeos-compliance-v1.aeon",
+      "sha256": "aa54213afa6208bf9bb44ff4140b206a58ecbad6bdcc6820f63859b74c1c324c",
+      "id": "aeos-v1-compliance",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "json-profile": {
+      "path": "sources/appendices/v1/appendix-json-profile.aeon",
+      "sha256": "7f44555aa6d12cc67f91e337ae0720e27903b2434068729975adf2f4fef37bb4",
+      "id": "appendix-json-profile-v1",
+      "lifecycle": "published",
+      "normativity": "informative",
+      "publish": true
+    },
+    "annotations": {
+      "path": "sources/appendices/v1/appendix-annotation-stream.aeon",
+      "sha256": "b2e785c0fb9e860cbfd0746f27bb4ec9ed786ef93c2a0dd367d9bca6b93cf961",
+      "id": "appendix-annotation-stream-v1",
+      "lifecycle": "published",
+      "normativity": "informative",
+      "publish": true
+    },
+    "resolve": {
+      "path": "sources/sansa/v1/resolve-v1.aeon",
+      "sha256": "a49bb61394f62eb298de84c8b4a1fb914ca0284215d5d513399f40c43107070f",
+      "id": "sansa-v1-resolve",
+      "lifecycle": "draft",
+      "normativity": "normative",
+      "publish": true
+    },
+    "capabilities": {
+      "path": "sources/sansa/v1/conformance-v1.aeon",
+      "sha256": "81448dbc48c938db9a1f748f27f4116c5429ee796ebf60db4a2995f019961868",
+      "id": "sansa-v1-conformance",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": true
+    },
+    "address-literals": {
+      "path": "sources/aeon/v1/sansa-address-literals.aeon",
+      "sha256": "69ad43978ac6f7c0aaf240d18e9b09da837b313c2df3fa14842d4101c2002437",
+      "id": "aeon-v1-sansa-address-literals",
+      "lifecycle": "proposal",
+      "normativity": "mixed",
+      "publish": true
+    },
+    "generic-record": {
+      "path": "resources/contracts/candidates/gp-generic-admission.aeon",
+      "sha256": "5736765ec458fc02f6d39f6e2e19f820a48fac6764dd796456f1c0eead8779ee"
+    },
+    "list-defaults": {
+      "path": "resources/aeonic-operations/v1/list-resource-defaults.json",
+      "sha256": "7572cc35f61e55dae18cf62793fbada224d35514c047ae49431537c57c32bb62"
+    },
+    "string-defaults": {
+      "path": "resources/aeonic-operations/v1/string-resource-defaults.json",
+      "sha256": "b5970ce07a77f17947766048d29ff80b61a483641c8d41d905cccc80c633aa0b"
+    },
+    "string-01": {
+      "path": "resources/aeonic-operations/v1/snapshots/0.1/aeonic-string-v1.aeon",
+      "sha256": "09fe161c4093b238d033e8af709bbe547751766e179337b7e02b5c596693f1ab",
+      "id": "aeonic-string-v1-snapshot-0-1",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": false
+    },
+    "rational-02": {
+      "path": "resources/aeonic-operations/v1/snapshots/0.2/aeonic-rational-arithmetic-v1.aeon",
+      "sha256": "4ade60b0c75ae6e21356ba92d338b36b66c5993065abfc977e2a4cf4a004d268",
+      "id": "aeonic-rational-arithmetic-v1-snapshot-0-2",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": false
+    },
+    "rational-schema": {
+      "path": "resources/aeonic-operations/v1/snapshots/0.2/rational-arithmetic-contract.schema.json",
+      "sha256": "02f08ef6e58752b9d0799515c9b42190c795827f72c3f29ef4d15c54bad4fc07"
+    }
+  },
+  "snapshot_inputs": {
+    "selection": {
+      "path": "resources/snapshots/header-prose/1/contracts.aeon",
+      "sha256": "270408d0467bcb721deea3e699ff77b06f37685210c99d77a6a44de9e5ee7086",
+      "id": "aeon-header-prose-snapshot-contracts-1",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": false
+    },
+    "asl-03": {
+      "path": "resources/aeonic-operations/v1/snapshots/0.3/aeonic-semantic-language-v1.aeon",
+      "sha256": "60da656ceb4cf0e9926874e81e5ec9c72129d9c2b4796326cf87025f02dcf99b",
+      "id": "aeonic-semantic-language-v1-snapshot-0-3",
+      "lifecycle": "proposal",
+      "normativity": "mixed",
+      "publish": false,
+      "derived_from": "asl"
+    },
+    "list-03": {
+      "path": "resources/aeonic-operations/v1/snapshots/0.3/aeonic-list-v1.aeon",
+      "sha256": "4a1d711a2f6541fb8b021e59feb9a16999beb833b2c7807c48c7b0dd1e261db3",
+      "id": "aeonic-list-v1-snapshot-0-3",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": false,
+      "derived_from": "list"
+    },
+    "string-03": {
+      "path": "resources/aeonic-operations/v1/snapshots/0.3/aeonic-string-v1.aeon",
+      "sha256": "486f22f0e377d69a798e2cd5bf8339d91378c9708a3468c1997672e04a3e8f4b",
+      "id": "aeonic-string-v1-snapshot-0-3",
+      "lifecycle": "proposal",
+      "normativity": "normative",
+      "publish": false,
+      "derived_from": "string"
+    },
+    "comparison-schema-03": {
+      "path": "resources/aeonic-operations/v1/snapshots/0.3/comparison-contract.schema.json",
+      "sha256": "ee6073b5e1e0d33ccd82ea12a50f89ab5ee4b8bc3f43fc293d83476c8d4e6d67",
+      "derived_from": "comparison-schema"
+    },
+    "list-schema-03": {
+      "path": "resources/aeonic-operations/v1/snapshots/0.3/list-contract.schema.json",
+      "sha256": "e418c22aea9140fddb76cfffb791a219faee28f166ca6787308f1332200d352e",
+      "derived_from": "list-schema"
+    },
+    "string-schema-03": {
+      "path": "resources/aeonic-operations/v1/snapshots/0.3/string-contract.schema.json",
+      "sha256": "3323ff54716b07d7416f997e866f116735bd0091db5ee44f78cdec8cdd5382e0",
+      "derived_from": "string-schema"
+    },
+    "list-defaults-03": {
+      "path": "resources/aeonic-operations/v1/snapshots/0.3/list-resource-defaults.json",
+      "sha256": "7572cc35f61e55dae18cf62793fbada224d35514c047ae49431537c57c32bb62",
+      "derived_from": "list-defaults"
+    },
+    "string-defaults-03": {
+      "path": "resources/aeonic-operations/v1/snapshots/0.3/string-resource-defaults.json",
+      "sha256": "b5970ce07a77f17947766048d29ff80b61a483641c8d41d905cccc80c633aa0b",
+      "derived_from": "string-defaults"
+    }
+  },
+  "shared_clause": "selection",
+  "targets": {
+    "core": {
+      "spec_snapshot_id": "core-specs-v1-snapshot-0.8",
+      "proposed_cts_snapshot_id": "core-cts-v1-snapshot-0.8",
+      "selection_clause": "core",
+      "clauses": {
+        "core": [
+          "document-model",
+          "behavior-modes-and-datatype-policy"
+        ],
+        "compliance": [
+          "syntax-and-key-requirements",
+          "typed-mode-requirements",
+          "standard-fields",
+          "claim-verification",
+          "node-requirements"
+        ],
+        "structure": [
+          "document-grammar",
+          "node-children"
+        ],
+        "types": [
+          "prose-normalisation",
+          "node-2"
+        ],
+        "comments": [
+          "format-discovery"
+        ],
+        "references": [
+          "reference-legality"
+        ],
+        "nodes": [
+          "declarations",
+          "structural-paths"
+        ],
+        "generic": [
+          "core-descriptors"
+        ]
+      },
+      "supporting_inputs": [
+        "newlines",
+        "errors",
+        "transport",
+        "spans",
+        "abnf",
+        "grammar",
+        "addressing",
+        "address-literals"
+      ]
+    },
+    "annotations": {
+      "spec_snapshot_id": "annotation-stream-specs-v1-snapshot-0.2",
+      "proposed_cts_snapshot_id": "annotation-stream-cts-v1-snapshot-0.2",
+      "selection_clause": "annotations",
+      "clauses": {
+        "comments": [
+          "header-attachment",
+          "source-order-and-emission",
+          "form-preservation"
+        ],
+        "compliance": [
+          "comment-and-annotation-requirements"
+        ],
+        "spans": [
+          "exact-source-contract"
+        ],
+        "annotations": [
+          "deterministic-binding-continuity"
+        ]
+      },
+      "supporting_inputs": [
+        "structure",
+        "nodes",
+        "references"
+      ]
+    },
+    "aes": {
+      "spec_snapshot_id": "aes-specs-v1-snapshot-0.8",
+      "proposed_cts_snapshot_id": "aes-cts-v1-snapshot-0.8",
+      "selection_clause": "aes",
+      "clauses": {
+        "events": [
+          "prose-values",
+          "6-paths-and-aeon-projection",
+          "9-completeness-profiles",
+          "10-optional-aeon-document-projection",
+          "12-validation-and-diagnostics"
+        ],
+        "nodes": [
+          "portable-records"
+        ],
+        "types": [
+          "prose-normalisation"
+        ]
+      },
+      "supporting_inputs": [
+        "aes-appendix",
+        "compatibility",
+        "references",
+        "spans",
+        "compliance",
+        "structure"
+      ],
+      "portable_node_mapping": "tagged"
+    },
+    "canonical": {
+      "spec_snapshot_id": "canonical-specs-v1-snapshot-0.6",
+      "proposed_cts_snapshot_id": "canonical-cts-v1-snapshot-0.6",
+      "selection_clause": "canonical",
+      "clauses": {
+        "compliance": [
+          "claim-verification",
+          "canonical-rendering-requirements"
+        ],
+        "canonical": [
+          "validation-before-output",
+          "header",
+          "prose",
+          "whitespace"
+        ],
+        "newlines": [
+          "canonical-output"
+        ],
+        "nodes": [
+          "canonical-source"
+        ]
+      },
+      "supporting_inputs": [
+        "structure",
+        "references",
+        "types",
+        "comments",
+        "events"
+      ]
+    },
+    "events": {
+      "spec_snapshot_id": "aes-events-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "aes-events-cts-v1-snapshot-0.3",
+      "selection_clause": "events",
+      "clauses": {
+        "events": [
+          "2-stream-model-and-context",
+          "3-record-shape",
+          "prose-values",
+          "5-flat-structure-and-identity",
+          "10-optional-aeon-document-projection",
+          "12-validation-and-diagnostics"
+        ],
+        "compatibility": [
+          "carrier-vocabulary",
+          "3-4-headers"
+        ],
+        "nodes": [
+          "portable-records"
+        ]
+      },
+      "supporting_inputs": [
+        "cutover",
+        "types",
+        "references",
+        "spans"
+      ],
+      "portable_node_mapping": "tagged"
+    },
+    "telex": {
+      "spec_snapshot_id": "telex-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "telex-cts-v1-snapshot-0.3",
+      "selection_clause": "telex",
+      "clauses": {
+        "telex": [
+          "format-two",
+          "4-physical-format",
+          "6-canonical-telex",
+          "7-validation-layers"
+        ],
+        "events": [
+          "prose-values",
+          "10-optional-aeon-document-projection"
+        ],
+        "compatibility": [
+          "carrier-vocabulary"
+        ],
+        "nodes": [
+          "portable-records"
+        ]
+      },
+      "supporting_inputs": [
+        "types",
+        "references",
+        "cutover"
+      ],
+      "portable_node_mapping": "tagged"
+    },
+    "film": {
+      "spec_snapshot_id": "film-specs-v1-snapshot-0.5",
+      "proposed_cts_snapshot_id": "film-cts-v1-snapshot-0.5",
+      "selection_clause": "film",
+      "clauses": {
+        "film": [
+          "format-two",
+          "tagged-node-development-mapping",
+          "10-canonical-film",
+          "13-resource-limits"
+        ],
+        "events": [
+          "prose-values",
+          "10-optional-aeon-document-projection"
+        ],
+        "compatibility": [
+          "carrier-vocabulary"
+        ],
+        "nodes": [
+          "portable-records"
+        ]
+      },
+      "supporting_inputs": [
+        "types",
+        "references",
+        "cutover"
+      ],
+      "portable_node_mapping": "tagged"
+    },
+    "note": {
+      "spec_snapshot_id": "note-specs-v2-snapshot-0.1",
+      "proposed_cts_snapshot_id": "note-cts-v2-snapshot-0.1",
+      "selection_clause": "note",
+      "clauses": {
+        "note": [
+          "wire-version",
+          "document-equality",
+          "interchange"
+        ],
+        "note-wire": [
+          "1-envelope",
+          "2-positional-records",
+          "3-compact-payload",
+          "4-deterministic-profile-writers"
+        ],
+        "note-tree": [
+          "equivalence",
+          "record-roles",
+          "values-and-addresses"
+        ],
+        "note-conversion": [
+          "conversion-rules"
+        ],
+        "events": [
+          "5-4-nodes",
+          "document-example"
+        ],
+        "telex": [
+          "format-two"
+        ],
+        "film": [
+          "format-two"
+        ]
+      },
+      "supporting_inputs": [
+        "compatibility",
+        "compliance",
+        "structure",
+        "types",
+        "nodes",
+        "references"
+      ],
+      "portable_node_mapping": "indexed-heads"
+    },
+    "integrity": {
+      "spec_snapshot_id": "integrity-specs-v1-snapshot-0.1",
+      "proposed_cts_snapshot_id": "integrity-cts-v1-snapshot-0.1",
+      "selection_clause": "integrity",
+      "clauses": {
+        "gp-integrity": [
+          "coverage",
+          "envelope-exclusion-rule",
+          "canonical-hashing-input"
+        ],
+        "envelope": [
+          "envelope-placement",
+          "envelope-binding"
+        ],
+        "canonical": [
+          "validation-before-output",
+          "header",
+          "prose"
+        ],
+        "aes-integrity": [
+          "3-scope",
+          "4-provenance-policy",
+          "5-ordering-policies",
+          "6-covered-record-structure",
+          "7-deterministic-structural-byte-mapping",
+          "8-digest"
+        ],
+        "nodes": [
+          "portable-records",
+          "canonical-source"
+        ]
+      },
+      "supporting_inputs": [
+        "compliance",
+        "comments",
+        "references",
+        "structure",
+        "types",
+        "newlines",
+        "events",
+        "compatibility"
+      ],
+      "portable_node_mapping": "tagged"
+    },
+    "aeos": {
+      "spec_snapshot_id": "aeos-validator-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "aeos-validator-cts-v1-snapshot-0.3",
+      "selection_clause": "aeos",
+      "clauses": {
+        "aeos": [
+          "document-validation",
+          "constraint-semantics",
+          "validation-phases",
+          "diagnostics"
+        ],
+        "aeos-compliance": [
+          "authority-boundary",
+          "compliance-boundary"
+        ],
+        "compliance": [
+          "claim-verification"
+        ],
+        "nodes": [
+          "consumers"
+        ]
+      },
+      "supporting_inputs": [
+        "events",
+        "references",
+        "types",
+        "generic",
+        "structure"
+      ]
+    },
+    "poem": {
+      "spec_snapshot_id": "poem-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "poem-cts-v1-snapshot-0.3",
+      "selection_clause": "poem",
+      "clauses": {
+        "poem": [
+          "representation",
+          "binding-versions",
+          "ordered-envelope",
+          "interaction-settlement"
+        ],
+        "telex": [
+          "format-two"
+        ],
+        "events": [
+          "5-4-nodes",
+          "document-example"
+        ]
+      },
+      "supporting_inputs": [
+        "compatibility",
+        "types",
+        "references"
+      ],
+      "portable_node_mapping": "indexed-heads"
+    },
+    "value-semantics": {
+      "spec_snapshot_id": "value-semantics-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "value-semantics-cts-v1-snapshot-0.3",
+      "selection_clause": "value-semantics",
+      "clauses": {
+        "asl": [
+          "text-values",
+          "equality",
+          "minimum-v1-consumer-contract"
+        ],
+        "types": [
+          "prose-normalisation"
+        ],
+        "events": [
+          "prose-values"
+        ]
+      },
+      "supporting_inputs": [
+        "former-values",
+        "canonical",
+        "nodes"
+      ]
+    },
+    "aeonic-comparison": {
+      "spec_snapshot_id": "aeonic-operations-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "aeonic-operations-cts-v1-snapshot-0.3",
+      "selection_clause": "aeonic-comparison",
+      "clauses": {
+        "asl-03": [
+          "text-values",
+          "operations-comparison-v1",
+          "operations-comparison-11",
+          "operations-comparison-12"
+        ],
+        "comparison-schema-03": []
+      },
+      "supporting_inputs": [
+        "asl",
+        "comparison-schema",
+        "types",
+        "events"
+      ]
+    },
+    "aeonic-string": {
+      "spec_snapshot_id": "aeonic-string-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "aeonic-string-cts-v1-snapshot-0.3",
+      "selection_clause": "aeonic-string",
+      "clauses": {
+        "string-03": [
+          "string-interface",
+          "text-operands",
+          "string-functions",
+          "string-positions",
+          "string-resources",
+          "string-validation"
+        ],
+        "string-schema-03": [],
+        "string-defaults-03": []
+      },
+      "supporting_inputs": [
+        "string",
+        "string-schema",
+        "string-defaults",
+        "types",
+        "asl",
+        "rational-02",
+        "rational-schema"
+      ]
+    },
+    "aeonic-list": {
+      "spec_snapshot_id": "aeonic-list-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "aeonic-list-cts-v1-snapshot-0.3",
+      "selection_clause": "aeonic-list",
+      "clauses": {
+        "list-03": [
+          "list-interface",
+          "list-values",
+          "list-indices",
+          "list-limits",
+          "list-validation"
+        ],
+        "list-schema-03": [],
+        "list-defaults-03": [],
+        "string-01": [
+          "string-positions"
+        ],
+        "nodes": [
+          "declarations"
+        ]
+      },
+      "supporting_inputs": [
+        "list",
+        "list-schema",
+        "list-defaults",
+        "references",
+        "address-literals",
+        "structure",
+        "types",
+        "rational-02",
+        "rational-schema"
+      ]
+    },
+    "query": {
+      "spec_snapshot_id": "sansa-query-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "sansa-query-cts-v1-snapshot-0.3",
+      "selection_clause": "query",
+      "clauses": {
+        "query": [
+          "implementation-conformance-slice",
+          "clauses",
+          "expressions",
+          "query-evaluation-invariants",
+          "text-values",
+          "projection",
+          "security-and-policy",
+          "diagnostics"
+        ],
+        "addressing": [
+          "address-roots",
+          "canonical-addresses"
+        ],
+        "resolve": [
+          "binding-model",
+          "exact-resolution",
+          "ordering"
+        ],
+        "capabilities": [
+          "core-optional-and-experimental-surface",
+          "query-policy-restrictions"
+        ],
+        "nodes": [
+          "consumers"
+        ]
+      },
+      "supporting_inputs": [
+        "asl",
+        "events",
+        "types",
+        "references"
+      ]
+    },
+    "instruction": {
+      "spec_snapshot_id": "sansa-instruction-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "sansa-instruction-cts-v1-snapshot-0.3",
+      "selection_clause": "instruction",
+      "clauses": {
+        "instruction": [
+          "instruction-values",
+          "lossless-lowering",
+          "core-mutation-verbs",
+          "lowering-boundary",
+          "diagnostics"
+        ],
+        "mutate": [
+          "established-prose"
+        ]
+      },
+      "supporting_inputs": [
+        "types",
+        "addressing",
+        "references",
+        "nodes"
+      ]
+    },
+    "mutate": {
+      "spec_snapshot_id": "sansa-mutate-specs-v1-snapshot-0.2",
+      "proposed_cts_snapshot_id": "sansa-mutate-cts-v1-snapshot-0.2",
+      "selection_clause": "mutate",
+      "clauses": {
+        "mutate": [
+          "conservative-core-operations",
+          "exact-targets-and-cardinality",
+          "established-prose",
+          "apply-and-result-contract",
+          "diagnostics"
+        ],
+        "nodes": [
+          "structural-paths"
+        ]
+      },
+      "supporting_inputs": [
+        "types",
+        "addressing",
+        "references",
+        "asl",
+        "events"
+      ]
+    },
+    "finalize": {
+      "spec_snapshot_id": "finalize-json-specs-v1-snapshot-0.2",
+      "proposed_cts_snapshot_id": "finalize-json-cts-v1-snapshot-0.2",
+      "selection_clause": "finalize",
+      "clauses": {
+        "compliance": [
+          "standard-fields",
+          "typed-mode-requirements"
+        ],
+        "types": [
+          "prose-normalisation"
+        ],
+        "json-profile": [
+          "transformation-rules",
+          "excluded-features",
+          "error-model"
+        ],
+        "processing": [
+          "processing-phases"
+        ]
+      },
+      "supporting_inputs": [
+        "nodes",
+        "events",
+        "structure",
+        "references"
+      ]
+    },
+    "finalize-map": {
+      "spec_snapshot_id": "finalize-map-specs-v1-snapshot-0.2",
+      "proposed_cts_snapshot_id": "finalize-map-cts-v1-snapshot-0.2",
+      "selection_clause": "finalize-map",
+      "clauses": {
+        "compliance": [
+          "standard-fields",
+          "typed-mode-requirements"
+        ],
+        "references": [
+          "canonical-path-model",
+          "attribute-address-space"
+        ],
+        "processing": [
+          "processing-phases"
+        ]
+      },
+      "supporting_inputs": [
+        "nodes",
+        "events",
+        "structure",
+        "types"
+      ]
+    },
+    "inspect": {
+      "spec_snapshot_id": "inspect-json-specs-v1-snapshot-0.2",
+      "proposed_cts_snapshot_id": "inspect-json-cts-v1-snapshot-0.2",
+      "selection_clause": "inspect",
+      "clauses": {
+        "compliance": [
+          "typed-mode-requirements",
+          "claim-verification"
+        ],
+        "processing": [
+          "assignment-events"
+        ],
+        "events": [
+          "prose-values",
+          "10-optional-aeon-document-projection"
+        ],
+        "nodes": [
+          "portable-records"
+        ]
+      },
+      "supporting_inputs": [
+        "types",
+        "structure",
+        "references"
+      ],
+      "portable_node_mapping": "tagged"
+    },
+    "limits": {
+      "spec_snapshot_id": "core-limits-specs-v1-snapshot-0.2",
+      "proposed_cts_snapshot_id": "core-limits-cts-v1-snapshot-0.2",
+      "selection_clause": "limits",
+      "clauses": {
+        "compliance": [
+          "depth-policy-requirements",
+          "minimum-conformance-floors"
+        ],
+        "types": [
+          "string-2",
+          "prose-normalisation"
+        ]
+      },
+      "supporting_inputs": [
+        "newlines",
+        "structure"
+      ]
+    },
+    "profile": {
+      "spec_snapshot_id": "gp-profile-specs-v1-snapshot-0.1",
+      "proposed_cts_snapshot_id": "gp-profile-cts-v1-snapshot-0.1",
+      "selection_clause": "profile",
+      "clauses": {
+        "generic": [
+          "core-descriptors",
+          "gp-admission"
+        ],
+        "compliance": [
+          "standard-fields",
+          "mode-driven-datatype-acceptance"
+        ],
+        "gp": [],
+        "gp-schema": [],
+        "registry": []
+      },
+      "supporting_inputs": [
+        "generic-record",
+        "types",
+        "structure",
+        "nodes"
+      ]
+    }
+  }
+}
