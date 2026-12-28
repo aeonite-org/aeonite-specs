@@ -17,6 +17,11 @@ This changelog follows the release-governance sections used by the AEON v1 draft
 
 ## Unreleased
 
+- **Added** [23 header and prose specification snapshots](docs/header-prose-spec-snapshots.md)
+  with a shared input manifest, scoped selection rules, Aeonic Operations 0.3
+  resources and offline verification. AEON remains v1.0. The CTS names are
+  proposed alignments only. No existing snapshot or default changes.
+
 - **Breaking canonical, AES and integrity revision for AEON v1.0.**
   Validate the original document and its mode claim before canonical output.
   Expand only supplied headers, preserve datatype omissions and render

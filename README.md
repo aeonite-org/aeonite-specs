@@ -79,6 +79,14 @@ repository. The private `aeonite-website` publisher consumes a reviewed revision
 source tree and produces those artifacts for [`aeonite.org`](https://aeonite.org/). Published
 document pages provide downloadable Markdown, &ND, and original AEON-source projections.
 
+## Header and prose snapshots
+
+The [23 specification markers](docs/header-prose-spec-snapshots.md) pin
+the coordinated AEON v1.0 header and prose contracts, including the
+ordinary tagged-node selection and the complete SANSA Query scope.
+Use the [byte manifest](resources/snapshots/header-prose/1/manifest.json)
+for replay. Existing publication and implementation defaults remain in place.
+
 ## Coordinated implementation releases
 
 The [shared AEON 0.17.0 checklist](https://github.com/AltoPelago/roadmap/blob/main/aeon/work-in-progress/release-0.17.0-checklist.md)
