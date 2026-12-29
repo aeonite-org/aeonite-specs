@@ -396,6 +396,45 @@ body:prose = >`
   remains informative. This observation does not require a JSON profile
   for ordinary AEON processing.
 
+  Treat the requested paths as a set of source addresses. Select the complete
+  subtree at each explicit match, including its attributes. A selected parent
+  subsumes its descendants. Emit only the structure needed to reach those
+  matches. Omit unrelated values, attributes and node metadata. A selected
+  attribute alone does not select its owner's value. For a named node retain
+  the selected head attributes under [$ @] and selected children under
+  [$ $children]. Emit [$ $node] and the complete child array, including an
+  empty array, when the node itself is selected.
+
+  Compact lists, tuples and node children once in source order without
+  placeholders or duplicates. Keep selectors, diagnostics and reference
+  resolution in source coordinates. When links are supported, translate each
+  target to its materialized position. An omitted target cannot alias the
+  item now occupying its former position.
+
+  Project indexed attributes on the owning binding under [$ @]. Use
+  [$ @items] keyed by output index for emitted items and [$ @sourceItems]
+  keyed by original index for omitted items with selected attributes.
+  Apply this rule recursively at each indexed level. A materialized node
+  retains its receiver attributes inline. Omit empty metadata namespaces
+  and arrays introduced solely to carry attributes. These keys introduce
+  no new source path syntax.
+
+  Apply the JSON appendix's clone materialization and materialized weight
+  rules for this observation. Copy the target value, including contained
+  bindings and their attributes. Exclude the target binding's attributes.
+  Use the receiver's attributes, inline for a resulting node. This includes
+  attribute-only selection on a named clone of a node. Preserve reference
+  paths in the original source context.
+
+  When supplied, [$ max_materialized_weight] in the finalization options
+  is an inclusive consumer budget. Count selected expanded AES occurrences
+  once per destination, including materialized ancestors and recursively
+  copied attributes. Exclude omitted owners, unselected siblings and JSON
+  wrappers. Report [$ FINALIZE_REFERENCE_BUDGET_EXCEEDED] at the receiving
+  source path on exhaustion. A supplied input [$ max_attribute_depth]
+  configures source admission separately. These controls do not change
+  source validity rules or require any expansion during symbolic projection.
+
   ## Path map finalization [# finalize-map]
 
   Apply the same full-source validation before payload selection.
@@ -409,7 +448,10 @@ body:prose = >`
   from the effective mode. Use null for an absent declaration in this
   observation only. Emit ordered header then body events. Retain their
   separate address fields, literal kinds, logical values and descriptor
-  presence. A failed source produces a diagnostic and no successful
+  presence. For [$ RadixLiteral], remove the leading [$ %] and visual
+  underscores from the validated token. Preserve every other character.
+  Keep raw spelling separate where available. An underscore in an encoding
+  payload remains data. A failed source produces a diagnostic and no successful
   inspection result. This observation does not prescribe native recovery
   APIs or the representation of absent headers in source.
 

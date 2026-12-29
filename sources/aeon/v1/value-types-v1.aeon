@@ -684,7 +684,12 @@ body:prose = >`
 
   AES:
 
-  - [$ RadixLiteral].
+  - [$ RadixLiteral] carries the logical payload. Inspection and event
+    projection remove the initial [$ %] and visual underscores after lexical
+    validation. Preserve all other characters, including a leading plus and
+    trailing fractional zeroes. For example, [$ %+00_FF.0_0] and [$ %+00FF.00]
+    both yield [$ +00FF.00]. Raw source metadata retains the authored text.
+    This step performs no base conversion or numeric comparison.
 
   ## 3.8 Encoding [# encoding-2]
 

@@ -32,7 +32,7 @@
     },
     "values": {
       "path": "sources/aeon/v1/value-types-v1.aeon",
-      "sha256": "35113d6f31c45c22863f4291bbf16b3317493b06678b63bca3430191e15d3194",
+      "sha256": "b734cc02f5def76cf5b5c033fc923ad2a417031846a57061eb9db5ca8d8ecfe9",
       "document_id": "aeon-core-v1-value-types",
       "normativity": "normative",
       "lifecycle": "draft"
@@ -77,7 +77,7 @@
       "document_id": "aeon-core-v1-compliance",
       "normativity": "normative",
       "lifecycle": "draft",
-      "sha256": "d60185b458bd329deb94d1b2bc9274565ef845f85d9b13947b4571ddd22083ce"
+      "sha256": "f2343f3e903dba0f6cf1d18f2e9ad96ab742cfdb793f6a2fdb5c12a9ad23fd0e"
     },
     "nodes": {
       "path": "sources/aeon/v1/node-model-revision-candidate.aeon",

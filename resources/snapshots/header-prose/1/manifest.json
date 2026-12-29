@@ -15,12 +15,12 @@
     },
     "compliance": {
       "path": "sources/aeon/v1/AEON-v1-compliance.aeon",
-      "sha256": "d60185b458bd329deb94d1b2bc9274565ef845f85d9b13947b4571ddd22083ce",
+      "sha256": "f2343f3e903dba0f6cf1d18f2e9ad96ab742cfdb793f6a2fdb5c12a9ad23fd0e",
       "id": "aeon-core-v1-compliance",
       "lifecycle": "draft",
       "normativity": "normative",
       "publish": true,
-      "bytes": 49066,
+      "bytes": 49365,
       "base_sha256": "e6dc89f26db3bf2b0c9b4cfb703b959990c8bead3a25e04c853051ef41185079"
     },
     "comments": {
@@ -34,12 +34,12 @@
     },
     "types": {
       "path": "sources/aeon/v1/value-types-v1.aeon",
-      "sha256": "35113d6f31c45c22863f4291bbf16b3317493b06678b63bca3430191e15d3194",
+      "sha256": "b734cc02f5def76cf5b5c033fc923ad2a417031846a57061eb9db5ca8d8ecfe9",
       "id": "aeon-core-v1-value-types",
       "lifecycle": "draft",
       "normativity": "normative",
       "publish": true,
-      "bytes": 65017,
+      "bytes": 65439,
       "base_sha256": "d5422dc3613835ebf6b335c921d548122060c2c90e81e466bac21949eb85e44c"
     },
     "structure": {
@@ -387,7 +387,7 @@
     },
     "grammar": {
       "path": "resources/grammar/aeon/v1/0.8/manifest.json",
-      "sha256": "47203ae50596473ca100e6aaa7dfee3e9f2691dba2fe0f861563b7ca8f755b88",
+      "sha256": "8e8a850df6c0f172559522d5fffc20bd703b9813d84c7d0a90de30134349f9cf",
       "bytes": 38159,
       "base_sha256": "55c1be7d9c05053bae948500ebfa9f131bc25bc90ae16629197728edf342cca7"
     },
@@ -403,12 +403,13 @@
     },
     "json-profile": {
       "path": "sources/appendices/v1/appendix-json-profile.aeon",
-      "sha256": "7f44555aa6d12cc67f91e337ae0720e27903b2434068729975adf2f4fef37bb4",
+      "sha256": "9de1cc832ae061da2fcaae405fe1d935807eba0b8031d94324cfc622fefea615",
       "id": "appendix-json-profile-v1",
       "lifecycle": "published",
       "normativity": "informative",
       "publish": true,
-      "bytes": 10102
+      "bytes": 15703,
+      "base_sha256": "7f44555aa6d12cc67f91e337ae0720e27903b2434068729975adf2f4fef37bb4"
     },
     "annotations": {
       "path": "sources/appendices/v1/appendix-annotation-stream.aeon",
@@ -498,12 +499,12 @@
   "snapshot_inputs": {
     "selection": {
       "path": "resources/snapshots/header-prose/1/contracts.aeon",
-      "sha256": "d1882acab01b66a5835a1d9d762029cc141119d865d180ce80649ba6aa8d5623",
+      "sha256": "cec28bb053862940b1a67e519e29c0d4cf0b488bffda53ebce94f7744ee5d93b",
       "id": "aeon-header-prose-snapshot-contracts-1",
       "lifecycle": "proposal",
       "normativity": "normative",
       "publish": false,
-      "bytes": 23111
+      "bytes": 25717
     },
     "asl-03": {
       "path": "resources/aeonic-operations/v1/snapshots/0.3/aeonic-semantic-language-v1.aeon",
@@ -1151,7 +1152,8 @@
       "clauses": {
         "compliance": [
           "standard-fields",
-          "typed-mode-requirements"
+          "typed-mode-requirements",
+          "node-requirements"
         ],
         "types": [
           "prose-normalisation"
@@ -1159,7 +1161,10 @@
         "json-profile": [
           "transformation-rules",
           "excluded-features",
-          "error-model"
+          "error-model",
+          "projected-materialization",
+          "clone-materialization",
+          "materialized-weight"
         ],
         "processing": [
           "processing-phases"
@@ -1203,14 +1208,16 @@
       "clauses": {
         "compliance": [
           "typed-mode-requirements",
-          "claim-verification"
+          "claim-verification",
+          "radix-and-encoding-literal-requirements"
         ],
         "processing": [
           "assignment-events"
         ],
         "events": [
           "prose-values",
-          "10-optional-aeon-document-projection"
+          "10-optional-aeon-document-projection",
+          "4-2-value-kinds"
         ],
         "nodes": [
           "portable-records"
