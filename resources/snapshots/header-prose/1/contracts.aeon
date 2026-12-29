@@ -438,9 +438,36 @@ body:prose = >`
   ## Path map finalization [# finalize-map]
 
   Apply the same full-source validation before payload selection.
-  Return the selected payload entries with canonical paths. Do not
-  emit a wrapper or header path for a projected body selection.
-  Invalid source yields a diagnostic and no map.
+  Invalid source yields a diagnostic and no map. A payload projection
+  contains no header entries, synthetic document root or JSON wrappers.
+
+  In projected mode take the union of the complete subtrees rooted at the
+  requested canonical addresses. Include each matching occurrence and every
+  descendant once, in source order, with owners before attributes and
+  contained values. Match whole path segments. Traversing an ancestor does
+  not select it or its other children. A missing address contributes nothing.
+  An empty selection yields an empty map. Selecting [$ $] selects the entire
+  payload, as does unprojected payload finalization.
+
+  Keep canonical source coordinates, including original sequence and node
+  child indices. Attributes and their descendants have independent entries
+  in the [$ .@] address space. Selecting an attribute alone omits its owner.
+  For example, selecting [$ $.contact.address] includes that entry and
+  [$ $.contact.address.city] when present. Selecting just the city includes
+  neither [$ $.contact] nor [$ $.contact.address].
+
+  Each entry describes only its own occurrence. Preserve its kind, authored
+  datatype presence, identity and scalar or reference value where applicable.
+  Structural entries retain their own metadata, including a node's tag.
+  Represent attributes and children separately. Keep references symbolic
+  even if their targets are outside the result. Do not expand a target or
+  import it into the selection. Check path uniqueness after selection.
+  Overlapping selectors do not create duplicate occurrences.
+
+  A runtime MAY offer exact lookup by address and subtree lookup over the
+  resulting map. Neither operation changes projection membership. The CTS
+  path observation lists the resulting keys in order and does not prescribe
+  a native map representation or an interchange encoding.
 
   ## Inspection [# inspect]
 
