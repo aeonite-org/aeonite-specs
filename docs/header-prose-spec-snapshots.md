@@ -26,7 +26,7 @@ an informative appendix, revive superseded text or imply another conformance cla
 | film | `film-specs-v1-snapshot-0.5` | Format 2, tagged §6.1, kind bytes, lengths and canonical framing | `film-cts-v1-snapshot-0.5` |
 | note | `note-specs-v2-snapshot-0.1` | Edition 2.0, both storage profiles, equality and optional indexed-head interchange | `note-cts-v2-snapshot-0.1` |
 | integrity | `integrity-specs-v1-snapshot-0.1` | GP envelope exclusion and canonical AEON, separately scoped AES structural integrity | `integrity-cts-v1-snapshot-0.1` |
-| aeos | `aeos-validator-specs-v1-snapshot-0.3` | Document and schema-only validation, type constraints and claim checks | `aeos-validator-cts-v1-snapshot-0.3` |
+| aeos | `aeos-validator-specs-v1-snapshot-0.3` | Document and schema-only validation, type constraints, selector presence, match bounds and claim checks | `aeos-validator-cts-v1-snapshot-0.3` |
 | poem | `poem-specs-v1-snapshot-0.3` | Binding 2, Telex 2 with indexed heads, ordered envelope and delivery | `poem-cts-v1-snapshot-0.3` |
 | value-semantics | `value-semantics-specs-v1-snapshot-0.3` | ASL text domains, representation, construction and comparison | `value-semantics-cts-v1-snapshot-0.3` |
 | aeonic-comparison | `aeonic-operations-specs-v1-snapshot-0.3` | ASL §14, typed comparison, policy, diagnostics and capacity | `aeonic-operations-cts-v1-snapshot-0.3` |
@@ -68,14 +68,69 @@ an informative appendix, revive superseded text or imply another conformance cla
   under distinct frozen schema URNs. Use their snapshot links and defaults. Retain
   String 0.1 numerical positions for List and the rational 0.2 history rules where cited.
 
+## Generic depth
+
+Core, AES, Telex and Film count the first generic application at depth 1.
+Reference defaults increase from 1 to 2 to preserve the same default
+acceptance boundary. An explicit zero prohibits generics. When migrating
+a numeric limit, increase it by one to preserve the previous allowance.
+The minimum supported capability remains 8. The revised captures retain
+the original source digests in `base_sha256`.
+
+## AEOS selector presence
+
+The AEOS candidate selects the [0.19 presence and match bounds rules](../sources/aeos/v1/selector-presence-v1.aeon)
+for schema admission, matching and diagnostics. An exact path can require a field.
+A required selector checks an exact suffix for each eligible parent. Use
+`find_at_least: 1` to require at least one match across an entire selection,
+including a selector that names an exact attribute. Earlier snapshots retain
+their original selector semantics. This selection leaves package releases and
+the separate qualification target outside its scope.
+
+The updated presence capture retains its original digest in `base_sha256`.
+Selector expansion follows schema declaration order and the ordered binding sets
+defined by [SANSA.Resolve §10](../sources/sansa/v1/resolve-v1.aeon#L281).
+Keep the first visit to each distinct path per rule. Charge the expansion budget
+in that sequence and retain diagnostics already emitted when the budget runs out.
+
+The AEOS [phase precedence clause](../resources/snapshots/header-prose/1/contracts.aeon#aeos-phase-precedence)
+applies across all rules and matches. Overlapping selectors cannot restart
+the phase sequence. Keep the public diagnostic phase `schema_validation`
+and preserve the existing stopping rules for admission and resource errors.
+
+Within a phase, apply constraint families in the
+[specified order](../resources/snapshots/header-prose/1/contracts.aeon#aeos-independent-failures).
+Each family follows schema declaration order, then SANSA order within a selector.
+Deduplicate paths within a selection and keep failures from independent rules.
+
+The AEOS capture separates value kind, container kind and declared datatype.
+Its numeric predicates preserve the distinction between spelling and exact
+integrality. GP schema 1.2.0 uses the same constraints. The manifest retains
+the original digest for each revised input.
+
 ## Reproducing the inputs
 
 The [base revision](https://github.com/aeonite-org/aeonite-specs/tree/6ff3df3916ccb33beb8ad2a57982e69283674c77)
-identifies the 57 inherited files by Git path and SHA-256. They include the 40 inputs from
+identifies the 58 inherited files by Git path and SHA-256. They include the 40 inputs from
 the [development locks](https://github.com/aeonite-org/aeonite-cts/tree/5f76945c5929a312e8d2ee7d4a071c674c9d9132/docs/protocol/v2),
-seven additional planning inputs and ten dependencies covering annotation emission,
-SANSA, generic admission and operation resources. The carrier vocabulary and List rules
+seven additional planning inputs and eleven dependencies covering annotation emission,
+SANSA, AEOS selector presence, generic admission and operation resources. The carrier vocabulary and List rules
 also retain their [earlier pin](https://github.com/aeonite-org/aeonite-specs/tree/cb24ff6c8985b2b9a4d81411fb0cbb191bbbaaa3).
+Three inputs have an updated capture for contiguous addresses. The reference
+source, draft ABNF and grammar manifest retain the earlier digests in
+`base_sha256`. Verify those against the base tree and use the revised bytes
+identified by `sha256` in this selection. Only the gap after `~` or `~>` is
+outside the address. Quoted key content is preserved.
+
+The Error Model appendix also retains its base digest. Its revised capture
+classifies excessive attribute nesting and address traversal as structural
+errors and distinguishes their diagnostic paths and spans.
+
+The compliance and value-type captures retain their base digests as well.
+The revised selection applies caller-selected datatype policy in transport
+and permits declared custom toggle labels under `allow_custom` in strict mode.
+The Error Model and grammar source digests reflect those amendments.
+
 The manifest separately identifies nine new files by digest. All 23 records share one
 input set. Preserve the entire set together, including the manifest.
 

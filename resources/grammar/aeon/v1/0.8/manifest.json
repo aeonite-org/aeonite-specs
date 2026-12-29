@@ -14,32 +14,32 @@
   "entry_rule": "aeon",
   "spec_repository": "https://github.com/aeonite-org/aeonite-specs",
   "spec_revision": "c1431b2bdfbe3fcadaa291ac4f9c8c6ee1c8220b",
-  "grammar_sha256": "8deef63a937429eb67793670d8f17556cc3767485a4dd2920b4b681f1743306a",
+  "grammar_sha256": "bb8eb924567ce387fbb651a97e744c334e7f511663aeb3822982d6c6f13a3aa3",
   "sources": {
     "core": {
       "path": "sources/aeon/v1/AEON-spec-v1.aeon",
-      "sha256": "82141f83d29a53099d03bca160916d87ef49d0fa9c1e08aef843009f96af481e",
+      "sha256": "78de54425cedc294f83e925f44a519faabe5d098868016e6ac04b1f311b0f65d",
       "document_id": "aeon-core-v1",
       "normativity": "normative",
       "lifecycle": "draft"
     },
     "structure": {
       "path": "sources/aeon/v1/structure-syntax-v1.aeon",
-      "sha256": "a8ee4225d4f7df992c8f496b8b5f7f03ce9e7d2ead7eaa1d21e98b395fea48f4",
+      "sha256": "efeba70cb6b0669a878b8aa70b634b14403545d762abc0be61068c6875900f93",
       "document_id": "aeon-core-v1-structure-syntax",
       "normativity": "normative",
       "lifecycle": "published"
     },
     "values": {
       "path": "sources/aeon/v1/value-types-v1.aeon",
-      "sha256": "d5422dc3613835ebf6b335c921d548122060c2c90e81e466bac21949eb85e44c",
+      "sha256": "35113d6f31c45c22863f4291bbf16b3317493b06678b63bca3430191e15d3194",
       "document_id": "aeon-core-v1-value-types",
       "normativity": "normative",
       "lifecycle": "draft"
     },
     "references": {
       "path": "sources/aeon/v1/addressing-references-v1.aeon",
-      "sha256": "eaa5ccd8c5e974b63d91a258622f65fe17af03d0cac4e25a8c31cd0e8637b230",
+      "sha256": "f2fc4d367d5592d11ecac4ddd700540091d196703e29c358e2fe55b3224f9627",
       "document_id": "aeon-core-v1-addressing-references",
       "normativity": "normative",
       "lifecycle": "published"
@@ -77,14 +77,14 @@
       "document_id": "aeon-core-v1-compliance",
       "normativity": "normative",
       "lifecycle": "draft",
-      "sha256": "e6dc89f26db3bf2b0c9b4cfb703b959990c8bead3a25e04c853051ef41185079"
+      "sha256": "d60185b458bd329deb94d1b2bc9274565ef845f85d9b13947b4571ddd22083ce"
     },
     "nodes": {
       "path": "sources/aeon/v1/node-model-revision-candidate.aeon",
       "document_id": "aeon-v1-node-model-revision",
       "normativity": "normative",
       "lifecycle": "proposal",
-      "sha256": "e297a7a44b91579d9217c02c623c1ea73eb3a303e24786095178875dcdcd8f9a"
+      "sha256": "e22bba4c1e7dc018eedbecc9f8c17b77f838d20244509f6ba6113500af3f4dfc"
     },
     "newlines": {
       "path": "sources/aeon/v1/string-newline-convention.aeon",
@@ -631,7 +631,7 @@
         "references#key-segment-forms",
         "references#attribute-address-space"
       ],
-      "note": "Exact member/index/attribute subset; reference legality is C-reference. Legacy bracketed member traversal is unresolved G-reference-brackets.",
+      "note": "Contiguous member/index/attribute path after optional layout following the operator; reference legality is C-reference. Legacy bracketed member traversal is unresolved G-reference-brackets.",
       "constraints": [
         "C-keys",
         "C-limits",

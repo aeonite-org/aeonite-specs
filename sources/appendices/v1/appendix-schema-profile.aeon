@@ -132,7 +132,7 @@ body:prose = >`
   Rules:
 
   - [$ $.aeos] MUST be present.
-  - The binding at [$ $.aeos] MUST carry datatype/type annotation [$ schema].
+  - The binding at [$ $.aeos] MUST carry datatype annotation [$ schema].
   - [$ $.aeos.id] MUST be present and MUST be a string.
   - [$ $.aeos.version] MUST be present and MUST be a string.
   - [$ $.aeos.rules] MUST be present.
@@ -143,7 +143,7 @@ body:prose = >`
   Loader requirements:
 
   - A [$ .aeos] loader MUST parse the document as normal AEON.
-  - It MUST locate [$ $.aeos], confirm the [$ schema] type annotation, and materialize its object value.
+  - It MUST locate [$ $.aeos], confirm the [$ schema] datatype annotation, and materialize its object value.
   - It MUST validate the schema-document contract before projection.
   - It MUST project the materialized [$ $.aeos] object into a valid in-memory [$ SchemaV1].
 
@@ -164,7 +164,7 @@ body:prose = >`
     {
       path:sansa = $.user.email
       constraints = {
-        type = "StringLiteral"
+        kind = "StringLiteral"
         apply_pattern = "email"
       }
     }
@@ -172,7 +172,8 @@ body:prose = >`
     {
       selector:sansa = $.servers.*.port
       constraints = {
-        type = "IntegerLiteral"
+        kind = "NumberLiteral"
+        integral = true
       }
     }
   ]
@@ -225,13 +226,15 @@ body:prose = >`
   | <--                          | <--      | <--                                            |
   | [$ required]                 | NO       | Presence requirement                           |
   | [$ any_of]                   | NO       | List of alternative constraint objects         |
-  | [$ type]                     | NO       | Required literal kind                          |
+  | [$ kind]                     | NO       | Required value kind                            |
+  | [$ number_form]              | NO       | Integer, decimal or exponent form              |
+  | [$ integral]                 | NO       | Whether the exact number is integral           |
   | [$ reference]                | NO       | Reference allowance policy                     |
   | [$ reference_kind]           | NO       | Required reference kind                        |
   | [$ reference_target_path]    | NO       | Author-friendly reference target path selector |
   | [$ reference_target_pattern] | NO       | AEOS portable-pattern fallback for target path |
   | [$ follow_reference_form]    | NO       | Opt in to bounded followed-value checks        |
-  | [$ type_is]                  | NO       | Container kind requirement                     |
+  | [$ container_kind]           | NO       | Container kind requirement                     |
   | [$ length_exact]             | NO       | Exact tuple/list arity                         |
   | [$ sign]                     | NO       | Numeric sign policy                            |
   | [$ min_digits]               | NO       | Minimum integer digit count                    |
@@ -267,25 +270,27 @@ body:prose = >`
 
   ### Alternatives [# alternatives]
 
-  Project [$ any_of:list<object>] to [@ document:aeos-v1#text-alternatives | AEOS alternatives]. Keep common constraints outside and require a matching branch. To accept either textual family, place [$ type = "StringLiteral"] and [$ type = "ProseLiteral"] in separate branches, without a shared type filter. A declared label requirement applies only where specified.
+  Project [$ any_of:list<object>] to [@ document:aeos-v1#text-alternatives | AEOS alternatives]. Keep common constraints outside and require a matching branch. To accept either textual family, place [$ kind = "StringLiteral"] and [$ kind = "ProseLiteral"] in separate branches, without a shared kind filter. A declared label requirement applies only where specified.
 
-  ### 4.4 [$ type] constraint [# type-constraint]
+  ### 4.4 [$ kind] constraint [# kind-constraint]
 
   ~~~$ aeon
-  type = "StringLiteral"
+  kind = "StringLiteral"
   ~~~$
 
   Rules:
 
-  - [$ type] MUST be a literal-kind identifier.
-  - v1 supported kinds:
+  - [$ kind] MUST be a literal-kind identifier.
+  - Examples of supported kinds:
 
     - [$ StringLiteral]
     - [$ ProseLiteral]
-    - [$ IntegerLiteral]
-    - [$ FloatLiteral]
+    - [$ NumberLiteral]
+    - [$ InfinityLiteral]
+    - [$ NaNLiteral]
     - [$ BooleanLiteral]
-    - [$ Reference]
+    - [$ CloneReference]
+    - [$ PointerReference]
 
   Semantics:
 
@@ -294,7 +299,11 @@ body:prose = >`
 
   Failure:
 
-  - runtime [$ code = "type_mismatch"]
+  - runtime [$ code = "kind_mismatch"] for a wrong value kind
+  - runtime [$ code = "datatype_mismatch"] for a missing or different required label
+
+  For [$ NumberLiteral], apply [@ document:aeos-v1#numeric-form-constraints | AEOS numeric constraints].
+  For example, [$ 42.0] satisfies [$ integral = true] and [$ number_form = "decimal"].
 
 
   ### 4.5 [$ apply_pattern] [# applypattern]
@@ -314,7 +323,7 @@ body:prose = >`
 
   Semantics:
 
-  - The referenced pattern is applied [* after] type checking.
+  - The referenced pattern is applied [* after] kind checking.
   - The pattern MUST conform to [* Pattern Profile v1].
   - The pattern is applied to established string or prose text.
 
@@ -388,32 +397,18 @@ body:prose = >`
 
   ## 7. Validation order (critical) [# validation-order-critical]
 
-  AEOS MUST apply constraints in the following strict order [* per rule]:
+  Follow [@ document:aeos-v1#validation-phases | AEOS phase ordering].
+  Check presence before value constraints. A missing required path gives
+  [$ missing_required_field]. Never evaluate a pattern or value constraint
+  on an absent value.
 
-  1. [* Presence check]
-
-    - If a rule exists for a path and the path is missing in data:
-
-      - runtime [$ code = "missing_required_field"]
-      - (v1: all rules are implicitly required)
-
-  2. [* Type check]
-
-    - Validate literal kind against [$ type]
-    - On failure: STOP rule evaluation
-
-  3. [* Pattern check] (if present)
-
-    - Apply referenced pattern
-    - On failure: STOP rule evaluation
-
-  ~~~!
-  [* Normative clarification:]
-  Patterns are [* never evaluated] if the path is missing in data. A missing path fails at step 1 (presence check) before pattern evaluation is considered.
-  ~~~!
-
-  There is NO fallback, coercion, or continuation.
-
+  On a present value, skip checks whose prerequisites failed. Continue
+  independent checks in phase order. For example, [$ 1.5] subject to
+  [$ kind = "StringLiteral"] and [$ integral = true] gives both
+  [$ kind_mismatch] and [$ numeric_form_violation]. Its finite numeric
+  value remains available for the second check. A string failing a
+  [$ NumberLiteral] kind check gives no additional inapplicability error
+  for [$ integral]. Do not coerce values to satisfy a constraint.
 
   ## 8. Reference handling (hard boundary) [# reference-handling-hard-boundary]
 
@@ -421,7 +416,7 @@ body:prose = >`
 
   If the data value at a rule path is a [$ Reference]:
 
-  - Default type checking applies to the [* Reference literal itself]
+  - Default kind checking applies to the [* Reference literal itself]
   - Patterns MUST NOT be applied to the reference form
 
   Violation:
@@ -489,8 +484,8 @@ body:prose = >`
   - [ ] Require exactly one SANSA target, [$ path] or [$ selector], per rule
   - [ ] Reject non-exact selectors in [$ path]
   - [ ] Project [$ .aeos] documents into valid [$ SchemaV1] objects before validation
-  - [ ] Enforce literal-kind-only [$ type] checks
-  - [ ] Apply patterns only after successful type check
+  - [ ] Enforce literal-kind-only [$ kind] checks
+  - [ ] Apply patterns only to applicable, present values
   - [ ] Resolve patterns only within schema scope
   - [ ] Reject recursive pattern references
   - [ ] Never mutate data AES or schema AES
@@ -528,7 +523,7 @@ body:prose = >`
       {
         path:sansa = $.user.email
         constraints = {
-          type = "StringLiteral"
+          kind = "StringLiteral"
           apply_pattern = "email"
         }
       }

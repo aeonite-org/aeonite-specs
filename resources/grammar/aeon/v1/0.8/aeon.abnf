@@ -107,13 +107,13 @@ fraction = "." 1*ascii-digit
 offset = %s"Z" / sign 2ascii-digit ":" 2ascii-digit
 temporal-context = 1*(ascii-letter / ascii-digit / "/" / "_" / "-" / "+" / ".")
 
-; Reference paths are the exact AEON subset. gap is explicit between path
-; tokens to reflect the normative whitespace appendix, never inside a key.
-reference = "~" [">"] gap ref-start *(gap ref-segment)
-ref-start = "$" / key / "[" gap quoted-string gap "]"
-ref-segment = "." gap (key / "[" gap quoted-string gap "]")
-ref-segment =/ "[" gap index gap "]" / "." gap "@" gap "." gap attribute-key
-attribute-key = identifier / "[" gap quoted-string gap "]"
+; Layout may follow the operator. The exact address is contiguous.
+; Spaces inside a quoted key are data. Layout can follow a complete address.
+reference = "~" [">"] gap ref-start *ref-segment
+ref-start = "$" / key / "[" quoted-string "]"
+ref-segment = "." (key / "[" quoted-string "]")
+ref-segment =/ "[" index "]" / ".@." attribute-key
+attribute-key = identifier / "[" quoted-string "]"
 index = "0" / nonzero *ascii-digit
 
 ; SANSA carrier: translate the normative addressing vocabulary, but retain

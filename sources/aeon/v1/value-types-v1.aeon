@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-value-types"
 title:string = "AEON v1 Value Types Reference"
 description:string = "Reference for AEON value kinds, reserved datatype names, literal families, container forms, and reference-bearing values."
 created:date = 2026-03-25
-modified:date = 2026-12-25
+modified:date = 2026-12-29
 family:string = "aeon"
 group:string = "Core References"
 standing:string = "official"
@@ -609,7 +609,7 @@ body:prose = >`
 
   - lexical forms: [$ yes], [$ no], [$ on], [$ off];
   - untyped toggle literals are allowed in transport mode;
-  - in strict mode, untyped toggle literals must be annotated with [$ :toggle];
+  - in strict mode, toggle literals require an explicit declaration. Use [$ :toggle] under the default policy. A custom label is also permitted when the effective policy allows custom datatypes;
   - machine-readable surfaced [$ ToggleLiteral.value] remains lexical ([$ yes], [$ no], [$ on], [$ off]);
   - finalized JSON materializes toggle literals as booleans.
 
@@ -1009,7 +1009,7 @@ body:prose = >`
   - strict requires datatype presence, not generic args;
   - generic args are optional syntax and not enforced by core semantic typing rules.
   - Core v1 reserves generic arguments for [$ list<T>], [$ tuple<T...>], [$ object<T>], [$ node<T>], [$ null<T>], [$ nan<T>], and [$ infinity<T>].
-  - nested generic type annotations are valid surface syntax and count against [$ max_generic_depth].
+  - each generic application counts against [$ max_generic_depth], including the outermost application. The deepest branch determines the depth.
   - list elements may carry local anonymous datatype annotations with [$ :type = value].
 
   AES:
@@ -1056,8 +1056,7 @@ body:prose = >`
   - node forms are [$ <tag(...)>] for nodes with children and [$ <tag>] for empty nodes;
   - empty-node shorthand [$ <tag>] is exactly equivalent to [$ <tag()>];
   - child-bearing node forms require the closing [$ >]; [$ <tag(...)] is invalid;
-  - inline node-head datatypes are permitted syntactically, but strict mode reserves node heads for [$ :node];
-  - non-[$ node] inline node-head datatypes such as [$ <tag:pair("x", "y")>] are transport/custom forms, not strict forms;
+  - node-head datatypes are optional. With [$ allow_custom], [$ <tag:pair("x", "y")>] is admitted even in strict mode. The strict default [$ reserved_only] rejects the custom label;
   - [$ binding:node<T>] is a preserved profile/domain/materialization-target claim about the bound node value;
   - binding-side [$ node<T>] accepts [$ T = node] or a custom profile/domain/materialization target such as [$ html];
   - binding-side [$ node<string>], [$ node<number>], and other reserved non-[$ node] value datatype arguments are invalid because child-content claims belong on node heads;

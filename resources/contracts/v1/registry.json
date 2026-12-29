@@ -11,9 +11,9 @@
     {
       "id": "aeon.gp.schema.v1",
       "kind": "schema",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "path": "schemas/aeon.gp.schema.v1.aeon",
-      "sha256": "06205efed304179306f52b709968619b537d96eaa0cfd7765a30ce58099247f0",
+      "sha256": "05dd3c026a1149d2320a4d480edb7f7a4e4435dbb6813e931913267193080076",
       "status": "active"
     },
     {
@@ -43,25 +43,25 @@
     {
       "id": "aeon.test.temporal.leap-aware.schema.v1",
       "kind": "schema",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "path": "schemas/aeon.test.temporal.leap-aware.v1.aeon",
-      "sha256": "1a82d0827f5e5e16937c647549dacffd6bc85c2aa8f05e7c37f7e04c5daa9206",
+      "sha256": "060407b1b9657292602a2961a6107af01edd83a333022cb002103778410ae2ab",
       "status": "active"
     },
     {
       "id": "aeon.test.temporal.tz-transition.schema.v1",
       "kind": "schema",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "path": "schemas/aeon.test.temporal.tz-transition.v1.aeon",
-      "sha256": "d341811a2cd0b132cdd134a1b0cd9e3a57a3e4902deeccc2540b4fab3515357f",
+      "sha256": "e7cb1fa5e952a132410670b9b5982fbb9d8d4a33b839c741eb0f57747210bf15",
       "status": "active"
     },
     {
       "id": "aeon.test.temporal.calendar-precision.schema.v1",
       "kind": "schema",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "path": "schemas/aeon.test.temporal.calendar-precision.v1.aeon",
-      "sha256": "3dbd094a14d9a298a0d5d90d352ca214cd5d2c2896a85a00946867c8fbe3a296",
+      "sha256": "0601df7c18c4bc34fb2b081b9cbb1dd4ff6071dacbb25e0cfe4fc513cf27c39b",
       "status": "active"
     }
   ]

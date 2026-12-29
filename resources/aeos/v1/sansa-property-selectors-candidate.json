@@ -9,7 +9,7 @@
   },
   "input": "event-locally-valid portable AES body records or validated Telex",
   "field": "rules[].selector",
-  "properties": ["key", "tag", "headTag"],
+  "properties": ["key", "tag"],
   "property_limit": {"field": "max_property_inspections", "default": 10000, "maximum": 1000000, "minimum": 0},
   "state": "private per-validation snapshot; cache distinct selector strings; preserve in-Resolve multiplicity and charges",
   "legacy_native_event_properties": false,

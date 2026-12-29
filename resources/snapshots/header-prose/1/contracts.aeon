@@ -3,7 +3,7 @@ id:string = "aeon-header-prose-snapshot-contracts-1"
 title:string = "AEON v1.0 header and prose snapshot contracts"
 description:string = "Selection rules and observations for the coordinated specification markers."
 created:date = 2026-12-28
-modified:date = 2026-12-28
+modified:date = 2026-12-29
 family:string = "aeon"
 group:string = "Conformance"
 standing:string = "official"
@@ -58,8 +58,11 @@ body:prose = >`
   conflicting generic admission restrictions in Core Compliance §§7.1.1
   and 11, Structure Syntax §§5 and 6.4 and Value Types §§4.2 and 4.4.
   Keep descriptor syntax, legal attachment positions, depth limits,
-  effective datatype policy, outer literal compatibility and strict
-  node typing. A generic argument must itself be a type descriptor.
+  effective datatype policy and outer literal compatibility. The node
+  delimiter establishes the kind. In every mode, apply the effective
+  policy to optional node labels and their generic arguments. Strict
+  defaults to [$ reserved_only]. An explicit [$ allow_custom] admits
+  [$ <chapter:page>] and [$ <chapter:page<string>>] without GP. A generic argument must itself be a type descriptor.
   Preserve accepted arguments without conversion.
 
   In particular, Core has no closed list of outer names that may take
@@ -115,6 +118,10 @@ body:prose = >`
   descriptor preservation separately from trusted profile admission.
   Keep effective validation and independent declared-mode verification
   distinct. Use direct tagged paths for references, including empty keys.
+  Allow layout after a clone or pointer operator. Require the entire address
+  to be contiguous from its first token, including members, indices and
+  [$ .@.]. Preserve whitespace inside quoted keys. A comment cannot join
+  two parts of a path. Reject a split address before resolving it.
   Informative ABNF does not supersede the language clauses.
 
   ## Annotation stream [# annotations]
@@ -203,6 +210,87 @@ body:prose = >`
   events. Validate established prose before constraints and keep kind
   and datatype predicates independent. Use the selected header namespace
   and direct tagged paths. Apply schema selection under consumer authority.
+
+  Use [$ kind] for value kind, [$ container_kind] for list or tuple, and
+  [$ datatype] for the declared label. Preserve native AES [$ value.type].
+  For finite [$ NumberLiteral] use [$ number_form] for representation and
+  [$ integral] for exact mathematical integrality. Canonicalisation preserves
+  both properties. Follow AEOS §5.13 for applicability and failures.
+
+  For selector presence and match bounds, apply the eligible-parent rules
+  of [$ aeos-v1-selector-presence] in place of the inherited selector
+  interpretation of [$ required] and its missing-match diagnostics.
+  Keep exact [$ path] presence unchanged. On a selector, [$ required: true]
+  requires a non-exact step followed by a nonempty exact suffix ending at
+  a binding. Report [$ invalid_schema_policy] for an invalid suffix or
+  entirely exact required selector. Check that suffix for each eligible
+  parent and report [$ missing_required_field] at each missing concrete path.
+
+  Extend the outer selector constraints with [$ find_at_least] and
+  [$ find_at_most]. Apply their bounds to distinct existing matches.
+  Report [$ selector_cardinality_mismatch] at the selector for a count
+  outside the bounds. For example, [$ $.contact.status.@.role] with
+  [$ find_at_least: 1] requires an actual attribute match. With [$ path]
+  the same address accepts [$ required: true]. Both checks may constrain
+  the matched value's kind and datatype.
+
+  Apply the selector expansion order from [$ aeos-v1-selector-presence].
+  Process rules in declaration order and charge each rule's distinct
+  targets in SANSA.Resolve order, retaining the first occurrence. Preserve
+  AES sibling order and descendant preorder, including on budget failure.
+  Emit missing-field diagnostics as each obligation is checked.
+
+  ### AEOS validation phase precedence [# aeos-phase-precedence]
+
+  Apply the validation phases of AEOS section 6 across the entire
+  validation. Complete each applicable phase for all rules and matches
+  before advancing to the next phase. Preserve the resulting order
+  separately in [$ errors] and [$ warnings]. The public diagnostic
+  [$ phase] remains [$ schema_validation].
+
+  Preserve envelope, baseline and schema admission checks. Check datatype
+  allowlists during indexing. Enforce budgets where work is charged.
+  Complete selector expansion, including per-parent obligations and match
+  bounds, before exact-path presence checks. Then check kinds, datatypes and references,
+  container kinds and cardinalities, literal and numeric forms, and
+  string forms and patterns, in that order. Apply world policy after
+  these value checks. Emit guarantees only on success.
+
+  An overlapping selector and exact rule participate in the same phase
+  sequence even if evaluated in separate batches. A string-length failure
+  on an exact path therefore follows a kind failure on that path under a
+  selector. Fatal errors and exhausted budgets retain their existing
+  stopping rules. Skip dependent checks when their prerequisites fail.
+
+  ### Independent failures within a phase [# aeos-independent-failures]
+
+  Within each phase, complete a constraint family across all applicable
+  rules before advancing to the next family. For checks on rule targets
+  use the following precedence within their respective phases.
+
+  - Kind, datatype and reference checks process reference policy and form, reference
+    resolution, alternative selection, datatype and then literal kind.
+  - Container checks process kind before arity and child cardinality.
+  - Lexical checks precede numeric form. Numeric form checks process
+    [$ number_form], [$ integral], then sign, digit count, radix and bounds for the current target.
+  - String checks process length before pattern matching.
+
+  Within a family visit rules in schema list order. Visit the targets of
+  each selector in SANSA.Resolve order. An exact path contributes its
+  own target at the rule's declaration position. Within a selector keep
+  the first occurrence of each distinct path. Preserve the existing rule
+  admission and override rules. Distinct applicable rules may each
+  contribute a diagnostic for the same path, including identical errors.
+  Preserve their relative positions when exact and selector rules overlap.
+  For implicit datatype defaults without a rule position, use AES event
+  order after explicit rules.
+
+  The order of keys in a constraints object has no effect. For example,
+  if the rule for [$ $.zone] precedes the rule for [$ $.area] and both
+  fail length and pattern checks, emit both length diagnostics in that
+  rule order and then both pattern diagnostics in the same order.
+  A separate exact rule on [$ $.area] cannot move that binding behind
+  [$ $.zone] in a selector whose resolution visits [$ $.area] first.
 
   ## POEM [# poem]
 

@@ -211,8 +211,10 @@ body:prose = >`
 
   - [$ max_events]
 
-  Reference implementation defaults lock the depth-policy controls to [$ 1], while
-  conforming implementations must support a capability floor of at least [$ 8].
+  The default generic depth limit is [$ 2]. The first generic argument list
+  counts as level [$ 1]. Attribute and separator depth limits default to
+  [$ 1]. Implementations must support a capability floor of at least [$ 8]
+  for each control.
 
   When [$ max_events] is configured, implementations MUST fail closed if the emitted
   AES event count exceeds the configured value. This limit is a consumer-side

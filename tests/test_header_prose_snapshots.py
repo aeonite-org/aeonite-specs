@@ -35,12 +35,16 @@ class SnapshotReplay(unittest.TestCase):
             data = json.loads((output / MANIFEST).read_bytes())
             base = data["base_inputs"]
             new = data["snapshot_inputs"]
-            self.assertEqual((len(base), len(new)), (57, 9))
+            self.assertEqual((len(base), len(new)), (58, 9))
             self.assertEqual(
                 {p.relative_to(output) for p in output.rglob("*") if p.is_file()},
                 {MANIFEST} | {Path(item["path"]) for item in (base | new).values()},
             )
-            for name in (MANIFEST, base["events"]["path"], new["selection"]["path"],
+            clauses = data["targets"]["aeos"]["clauses"]
+            self.assertEqual(clauses["aeos-presence"], ["eligible-parents", "selector-expansion-order"])
+            self.assertEqual(clauses["resolve"], ["ordering"])
+            for name in (MANIFEST, base["events"]["path"], base["aeos-presence"]["path"],
+                         new["selection"]["path"],
                          new["list-schema-03"]["path"], new["string-defaults-03"]["path"]):
                 with self.subTest(name=name):
                     path = output / name

@@ -182,35 +182,24 @@ body:prose = >`
   and signatures over AES records bind the expanded logical structure, not an
   encoding-specific combined spelling.
 
-  AES v1 implementations guard recursive generic descriptors. Generic depth is
-  the number of nested generic arguments that themselves contain generics:
-  [$ list<int>] has depth [$ 0], [$ list<list<int>>] has depth [$ 1], and
-  [$ list<list<list<int>>>] has depth [$ 2]. The consumer selects the active
-  maximum as processing policy. Exceeding it rejects the record; it never
-  truncates the generic tree.
+  Generic depth is the maximum number of generic applications on a branch
+  of a datatype descriptor. A descriptor with no generic arguments has
+  depth [$ 0]. Otherwise its depth is one plus the maximum depth of its
+  arguments. Sibling arguments share a level. Clarifiers add no levels,
+  including on a leaf such as [$ custom\\[2\\]].
 
-  More precisely, assign nesting level [$ 0] to the outer descriptor and add
-  [$ 1] when entering a datatype argument. A descriptor contributes its level
-  to the generic-depth observation only when its own [$ generics] array is
-  nonempty. The observation is the maximum contribution over the tree, or
-  [$ 0] when there are none. A leaf descriptor does not contribute an extra
-  level merely because it is an argument. Sibling arguments take the maximum,
-  not a sum. Clarifier arrays do not add generic depth, including clarifiers
-  on a leaf argument such as [$ list<custom\\[2\\]>]. Their own count and
-  datatype-component limits still apply.
+  For example, [$ int] has depth [$ 0], [$ list<int>] has depth [$ 1],
+  [$ tuple<list<int>,list<int>>] has depth [$ 2] and
+  [$ list<list<list<int>>>] has depth [$ 3]. A maximum of [$ 0] prohibits
+  generic applications. A maximum of [$ 1] admits [$ list<int>] and
+  rejects [$ list<list<int>>].
 
-  This measurement is shared by logical record validation, Telex and Film;
-  it is not an encoding-specific recursion or byte-length counter. Thus a
-  consumer-selected maximum of [$ 0] permits [$ list<int>] but rejects
-  [$ list<list<int>>], and a maximum of [$ 1] permits [$ list<list<int>>]
-  but rejects [$ list<list<list<int>>>]. This does not make literal generic
-  arguments valid or change the consumer's selected maximum.
+  Logical record validation, Telex and Film use this event-local measure.
+  The consumer selects the maximum independently of the semantic profile.
+  Reference readers default to [$ 2]. Exceeding the limit rejects the
+  record without truncating the tree. Argument, clarifier and component
+  counts retain their own limits.
 
-  Generic depth is an event-local resource counter, not a completeness rule or
-  a semantic-profile setting. This contract defines how it is measured but does
-  not prescribe a numeric consumer limit. A profile mentioned by a limits file
-  is a claim or metadata association only; the consumer still selects both.
-  
   A datatype remains only on the event where it was declared. AES does not infer
   or propagate [$ int] from [$ list<int>] onto child events. Datatype interpretation,
   generic constraints, clarifier meaning, and inherited meaning are downstream

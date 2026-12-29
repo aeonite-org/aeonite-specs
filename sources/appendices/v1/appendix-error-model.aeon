@@ -3,7 +3,7 @@ id:string = "appendix-error-model-v1"
 title:string = "Appendix — Error Model"
 description:string = "Error code shape, failure classes, and deterministic diagnostic reporting conventions."
 created:date = 2026-03-25
-modified:date = 2026-12-25
+modified:date = 2026-12-29
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -36,7 +36,7 @@ body:prose = >`
 
   | Code                              | Category                  | Phase                    | Trigger                                                                                       |
   | <--                               | <--                       | <--                      | <--                                                                                           |
-  | [$ ATTRIBUTE_DEPTH_EXCEEDED]      | PolicyError               | policy enforcement       | address-expression attribute selector depth exceeds active [$ max_attribute_depth]            |
+  | [$ ATTRIBUTE_DEPTH_EXCEEDED]      | StructureError            | structure                | nested attribute heads or attribute selectors exceed the active [$ max_attribute_depth]       |
   | [$ SEPARATOR_DEPTH_EXCEEDED]      | PolicyError               | parse/policy enforcement | separator-spec depth exceeds active [$ max_separator_depth]                                   |
   | [$ GENERIC_DEPTH_EXCEEDED]        | PolicyError               | parse/policy enforcement | nested generic type depth exceeds active [$ max_generic_depth]                                |
   | [$ EVENT_COUNT_EXCEEDED]          | PolicyError               | core validation          | emitted AES event count exceeds active [$ max_events]                                         |
@@ -46,9 +46,17 @@ body:prose = >`
   | [$ INVALID_SYMBOLIC_LITERAL]      | SyntaxError               | lex/parse                | symbolic literal has an empty decoded payload                                                 |
   | [$ UNTERMINATED_SYMBOLIC_LITERAL] | SyntaxError               | lex                      | symbolic literal crosses a raw newline or EOF before closing [$ \\|]                          |
   | [$ FINALIZE_JSON_PROFILE_SYMBOL]  | FinalizationError/Warning | JSON materialization     | symbolic literal would lose its value-kind distinction in JSON                                |
-  | [$ UNTYPED_TOGGLE_LITERAL]        | ModeError                 | mode enforcement         | strict toggle literal not typed as [$ toggle]                                                 |
+  | [$ UNTYPED_TOGGLE_LITERAL]        | ModeError                 | mode enforcement         | strict toggle literal without a declaration                                                   |
+  | [$ CUSTOM_DATATYPE_NOT_ALLOWED]   | PolicyError               | policy                   | explicit custom label under [$ reserved_only] in any effective mode                           |
   | [$ UNTYPED_VALUE_IN_STRICT_MODE]  | ModeError                 | mode enforcement         | typed-mode assignment lacks required typing                                                   |
   |~ AEON Core policy and behavior diagnostics
+
+  ### Attribute depth [# attribute-depth]
+
+  Apply [$ max_attribute_depth] independently to nested attribute declarations and to attribute selectors in each clone or pointer address. Both violations report [$ ATTRIBUTE_DEPTH_EXCEEDED] at stage [$ structure]. A limit of zero permits neither an attribute head nor an attribute selector.
+
+  - For a declaration, report the first excess [$ @] token with a null path. At the default limit of one, [$ a@{b@{c=3}=2} = 1] fails at the second [$ @].
+  - For a reference, count the attribute selectors before resolving the target. Report the owning occurrence's native path and the entire reference span, including the operator. With [$ a@{b=2} = 1] followed by [$ v = ~a.@.b.@.c], the default limit of one fails at [$ $.v]. Raising the limit to two admits the address and exposes [$ MISSING_REFERENCE_TARGET] at stage [$ reference] because [$ c] is absent.
 
   ### Header and prose precedence [# header-diagnostics]
 
