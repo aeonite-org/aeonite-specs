@@ -403,12 +403,12 @@
     },
     "json-profile": {
       "path": "sources/appendices/v1/appendix-json-profile.aeon",
-      "sha256": "402ed64360205a3dc74f2ea4862e66991ebd2c2cf20448895780ea2517203d46",
+      "sha256": "7671c2ee2a7f8b43383b1cffeef8459677aef759474b79d4f1abb29617f05e4d",
       "id": "appendix-json-profile-v1",
       "lifecycle": "published",
       "normativity": "informative",
       "publish": true,
-      "bytes": 14937,
+      "bytes": 15354,
       "base_sha256": "7f44555aa6d12cc67f91e337ae0720e27903b2434068729975adf2f4fef37bb4"
     },
     "annotations": {

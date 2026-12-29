@@ -170,6 +170,12 @@ body:prose = >`
   [$ FINALIZE_REFERENCE_BUDGET_EXCEEDED] at its receiving source path and
   keep the symbolic clone token in diagnostic JSON. Do not spend the failed
   reservation. Pre-resolution must respect the same budget and selection.
+  When a binding contains a clone and its own attributes also require
+  expansion, reserve the clone before those independent attributes. Visit
+  sibling attributes in source order (record order for portable input).
+  These are budget decisions only. They do not change reference availability
+  in the source. At limit two, [$ a={x=1}, b@{q=~a}=~a] expands the value
+  of [$ b] and reports exhaustion at [$ $.b.@.q].
 
   ### Attributes → [$ @] Projection [# attributes-projection]
 
