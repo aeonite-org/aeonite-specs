@@ -118,12 +118,12 @@
     },
     "events": {
       "path": "sources/aes/v1/aes-events-v1.aeon",
-      "sha256": "d73201faa941a3e46ff5610081b409f1fcde51303f622d13ec417bbae1d1c37d",
+      "sha256": "03998a1abbd1594cfb04abd0474b09db48b2515264777611953dc7392791cdcb",
       "id": "aes-events-v1",
       "lifecycle": "published",
       "normativity": "normative",
       "publish": true,
-      "bytes": 58240,
+      "bytes": 59314,
       "base_sha256": "562a47dfaa1aeb38b431e9fa3e19b6799fbea08605e657538db85a5f3fe3cede"
     },
     "references": {

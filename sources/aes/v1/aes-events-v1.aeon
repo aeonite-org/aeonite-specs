@@ -98,6 +98,7 @@ body:prose = >`
   | [$ header]     | address-dependent             | canonical address in an explicitly selected header plane |
   | [$ path]       | address-dependent             | canonical SANSA data address of a body event             |
   | [$ kind]       | required                      | portable value-kind token                                |
+  | [$ tag]        | mapping-dependent             | node tag in the tagged mapping                           |
   | [$ datatype]   | optional                      | declared base datatype name                              |
   | [$ generics]   | datatype-dependent            | ordered generic-argument array                           |
   | [$ clarifiers] | datatype-dependent            | ordered tagged-clarifier array                           |
@@ -112,6 +113,14 @@ body:prose = >`
   neither or both is invalid. No additional assignment-event discriminator is
   required.
   
+  In the tagged mapping a [$ NodeLiteral] requires a [$ tag] string and
+  has no [$ value]. Its tag must equal the decoded terminal name at a member
+  or attribute address. An empty tag is valid at an empty name or an indexed
+  position. Apply [$ max_key_segment_codepoints] to the tag. No other kind
+  admits [$ tag]. The indexed mapping forbids [$ tag] on all records and
+  admits [$ NodeHead] with its tag in [$ value]. These field rules apply
+  in both profiles and both planes.
+
   [$ key] is not transported because it is derivable from the final segment of the
   selected address. Normalized selector paths and other cached navigation forms
   are also derived and are not transported.
@@ -242,10 +251,10 @@ body:prose = >`
   temporal meaning.
   
   Container records do not carry nested value trees. Every represented member or
-  item is a separate descendant record. A node head uses [$ value] for its tag. A
-  reference uses [$ value] for its target path. A null uses [$ value] for its
-  recognized sentinel or decoded custom reason. No kind introduces a
-  kind-specific field name.
+  item is a separate descendant record. Only the indexed mapping admits
+  [$ NodeHead]. For node tags apply §3.1. A reference uses [$ value] for
+  its target path. A null uses [$ value] for its recognized sentinel or
+  decoded custom reason.
   
   Quoted strings and ordinary backticks project to [$ StringLiteral]. Trimticks project to [$ ProseLiteral]. Preserve the established text of each, including significant whitespace. Numeric separators, leading sigils for hex, radix, encoding and separator values, symbol delimiters, prose framing and escape spellings are absent.
 
@@ -623,7 +632,11 @@ body:prose = >`
   A head owns its positional content. For either placement violation report
   [$ AES_INVALID_NODE_HEAD] once and omit [$ AES_INCOMPATIBLE_PARENT] for
   the same violation. This rule does not require a node to have any heads.
-  An indexed child whose required parent is absent yields [$ AES_MISSING_PARENT].
+  Resolve the parent before checking placement. If a required parent
+  record is absent, report [$ AES_MISSING_PARENT] and skip placement for
+  that child. The unrepresented root is known and cannot own heads.
+  A [$ NodeHead] at [$ $\\[0\\]] therefore violates both head placement
+  and the root member rule.
   
   A complete AEON document projection satisfies this profile.
   [$ aeon.gp.profile.v1] declares [$ aes.complete.v1] explicitly even though omission
@@ -910,6 +923,8 @@ body:prose = >`
   | [$ AES_DUPLICATE_IDENTITY]         | complete stream repeats an identity                                                      |
   | [$ AES_MISSING_PARENT]             | complete plane omits required ancestry                                                   |
   | [$ AES_INCOMPATIBLE_PARENT]        | child segment is incompatible with parent kind                                           |
+  | [$ AES_INVALID_TAG]                | missing node tag or mismatch with the terminal name in the tagged mapping                |
+  | [$ AES_UNEXPECTED_TAG]             | tag supplied on a kind or mapping that forbids it                                        |
   | [$ AES_INVALID_NODE_HEAD]          | indexed mapping only, misplaced NodeHead or non-head in a head position                  |
   |~ AES v1 table 7
   
