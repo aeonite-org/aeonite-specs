@@ -351,6 +351,9 @@ body:prose = >`
   3. accept optional radix leading sign [$ +] or [$ -] only at the start of the payload;
   4. accept at most one radix decimal point [$ .] and only between non-empty digit runs;
   5. treat [$ _] in radix literals as visual spacing valid only between radix digits;
+     Expose the logical radix payload without the leading [$ %] and visual
+     separators. Preserve the sign, digit case, point position and all zeroes.
+     A raw token, when exposed, retains the complete original spelling.
   6. reject radix payload characters [$ /] and [$ =];
   7. recognize [$ encoding]-family literals by the [$ &] prefix;
   8. capture [$ encoding]-family payloads without the leading [$ &];
@@ -460,6 +463,7 @@ body:prose = >`
   8. reject reserved attribute keys that collide with shipped metadata/projection namespaces, including:
     - [$ @]
     - [$ @items]
+    - [$ @sourceItems]
     - [$ __proto__]
     - [$ constructor]
     - [$ prototype]

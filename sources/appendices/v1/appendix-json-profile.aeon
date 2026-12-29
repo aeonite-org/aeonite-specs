@@ -180,9 +180,13 @@ body:prose = >`
 
   Profile notes:
 
-  - [$ @items] is reserved in finalized/materialized JSON projection for indexed child attributes;
-  - this is a projection/profile convention, not a core canonical-path syntax change;
-  - exact collisions on [$ @items] are profile errors.
+  - [$ @items] uses decimal output indices for materialized children.
+  - [$ @sourceItems] uses decimal source indices for selected attributes
+    whose owning items were omitted. Apply the distinction recursively.
+  - Both names are reserved in attribute blocks. Ordinary member names
+    remain legal. Exact metadata collisions are profile errors.
+  - A materialized node carries its own head attributes inline under [$ @].
+    Attribute-only selection on an omitted indexed node uses [$ @sourceItems].
 
   ### Transitive Host-Object Risk [# transitive-host-object-risk]
 
@@ -212,9 +216,41 @@ body:prose = >`
   Projected materialization rules:
 
   - the source AEON/AES may contain additional bindings;
-  - only the requested canonical paths are materialized into the JSON output;
-  - ancestors needed to reach the requested paths are preserved;
-  - this is a materialization policy, not a schema failure by itself.
+  - validate the complete source before filtering;
+  - each requested canonical source path selects its whole subtree, including
+    attributes. Repeated or overlapping paths contribute each item once;
+  - preserve only the ancestors needed to reach the selection. An attribute
+    alone does not select its owner's value. Selecting [$ $.pill.@.id] on a
+    named node gives [$ {"pill":{"@":{"id":"main"}}}] for an id of "main".
+    Selecting only children keeps [$ $children] and omits [$ $node];
+  - compact list items, tuple items and node children in source order,
+    regardless of request order. Never pad missing positions with nulls;
+  - retain source coordinates for selectors, diagnostics and reference
+    resolution. A linked projection maps selected targets to output positions
+    and reports an omitted target instead of retargeting the link;
+  - omit empty metadata and any array needed solely for unselected values.
+    An explicitly selected empty container retains its ordinary representation.
+
+  Given the following source, select the last item and just the stock
+  attribute of the second item.
+
+  ~~~$ aeon
+  sizes:list = ["S", @{stock:number=2}:string = "M", "L", @{stock:number=5}:string = "XL"]
+  ~~~$
+
+  The selection [$ $.sizes\\[3\\]] and [$ $.sizes\\[1\\].@.stock] yields
+
+  ~~~$ json
+  {
+    "sizes": ["XL"],
+    "@": {
+      "sizes": {
+        "@items": {"0": {"stock": 5}},
+        "@sourceItems": {"1": {"stock": 2}}
+      }
+    }
+  }
+  ~~~$
 
   Illustrative policy:
 
