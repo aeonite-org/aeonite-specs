@@ -36,7 +36,7 @@ an informative appendix, revive superseded text or imply another conformance cla
 | instruction | `sansa-instruction-specs-v1-snapshot-0.3` | Instruction parsing, value kinds, target preservation and lossless lowering | `sansa-instruction-cts-v1-snapshot-0.3` |
 | mutate | `sansa-mutate-specs-v1-snapshot-0.2` | Plan, exact targets, preconditions, validation and application | `sansa-mutate-cts-v1-snapshot-0.2` |
 | finalize | `finalize-json-specs-v1-snapshot-0.2` | Projected payload JSON and full input validation | `finalize-json-cts-v1-snapshot-0.2` |
-| finalize-map | `finalize-map-specs-v1-snapshot-0.2` | Selected payload entries and canonical paths | `finalize-map-cts-v1-snapshot-0.2` |
+| finalize-map | `finalize-map-specs-v1-snapshot-0.2` | Selected payload subtrees at canonical source paths, including independent attributes and no implicit ancestors | `finalize-map-cts-v1-snapshot-0.2` |
 | inspect | `inspect-json-specs-v1-snapshot-0.2` | Ordered semantic events and authored mode | `inspect-json-cts-v1-snapshot-0.2` |
 | limits | `core-limits-specs-v1-snapshot-0.2` | Compile-time scalar ceiling for strings and established prose | `core-limits-cts-v1-snapshot-0.2` |
 | profile | `gp-profile-specs-v1-snapshot-0.1` | Explicit GP selection, generic admission, schema and strict compatibility | `gp-profile-cts-v1-snapshot-0.1` |
