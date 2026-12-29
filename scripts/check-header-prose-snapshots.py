@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("resources/snapshots/header-prose/1/manifest.json")
-MANIFEST_SHA256 = "c58b19136726e88a2c6ef7b98a08e2e71c94c19074a953cdd2223197ed2c886a"
+MANIFEST_SHA256 = "0c324dab654f52957cad78d0784ec2c7b77346be652f106cfad3ddbee05abc19"
 MANIFEST_BYTES = 39503
 
 

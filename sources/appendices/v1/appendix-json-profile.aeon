@@ -138,7 +138,9 @@ body:prose = >`
 
   ### Materialized weight [# materialized-weight]
 
-  When applying the Aeonic Limits processing policy, count one unit per
+  For the header/prose snapshot, use the Aeonic Limits occurrence counter
+  [$ aes-occurrences-v1] independently of the version of the file supplying
+  the numeric threshold. Count one unit per
   portable AES occurrence actually produced by reference expansion at a
   destination. An implementation can compute this without emitting AES.
   Include the expanded root, empty containers, scalar values, retained
@@ -170,6 +172,9 @@ body:prose = >`
   [$ FINALIZE_REFERENCE_BUDGET_EXCEEDED] at its receiving source path and
   keep the symbolic clone token in diagnostic JSON. Do not spend the failed
   reservation. Pre-resolution must respect the same budget and selection.
+  If an inner hop exceeds the reference depth, its retained symbolic record
+  costs one unit in the enclosing copy. If that copy fits, report the depth
+  failure at the inner path. Otherwise reject the outer reservation first.
   When a binding contains a clone and its own attributes also require
   expansion, reserve the clone before those independent attributes. Visit
   sibling attributes in source order (record order for portable input).
