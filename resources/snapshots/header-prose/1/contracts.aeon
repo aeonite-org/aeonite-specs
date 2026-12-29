@@ -415,9 +415,25 @@ body:prose = >`
   [$ @items] keyed by output index for emitted items and [$ @sourceItems]
   keyed by original index for omitted items with selected attributes.
   Apply this rule recursively at each indexed level. A materialized node
-  retains its own head attributes inline. Omit empty metadata namespaces
+  retains its receiver attributes inline. Omit empty metadata namespaces
   and arrays introduced solely to carry attributes. These keys introduce
   no new source path syntax.
+
+  Apply the JSON appendix's clone materialization and materialized weight
+  rules for this observation. Copy the target value, including contained
+  bindings and their attributes. Exclude the target binding's attributes.
+  Use the receiver's attributes, inline for a resulting node. This includes
+  attribute-only selection on a named clone of a node. Preserve reference
+  paths in the original source context.
+
+  When supplied, [$ max_materialized_weight] in the finalization options
+  is an inclusive consumer budget. Count selected expanded AES occurrences
+  once per destination, including materialized ancestors and recursively
+  copied attributes. Exclude omitted owners, unselected siblings and JSON
+  wrappers. Report [$ FINALIZE_REFERENCE_BUDGET_EXCEEDED] at the receiving
+  source path on exhaustion. A supplied input [$ max_attribute_depth]
+  configures source admission separately. These controls do not change
+  source validity rules or require any expansion during symbolic projection.
 
   ## Path map finalization [# finalize-map]
 

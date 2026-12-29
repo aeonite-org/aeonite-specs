@@ -10,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("resources/snapshots/header-prose/1/manifest.json")
-MANIFEST_SHA256 = "5dbcf9b20bb28d2627d6f08bf67bc0729cff8ac5f832e97759fbecf651a1c895"
-MANIFEST_BYTES = 39435
+MANIFEST_SHA256 = "20c95f30c6b5241b121bf3496a85a49ab2671b48cf5bb4ed888c2f62528663f8"
+MANIFEST_BYTES = 39503
 
 
 def require(condition, message):

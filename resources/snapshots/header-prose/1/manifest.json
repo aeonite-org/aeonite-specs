@@ -403,12 +403,12 @@
     },
     "json-profile": {
       "path": "sources/appendices/v1/appendix-json-profile.aeon",
-      "sha256": "efacfa223f80f9581c40d7e45b13b7fe4cc4cfd13c3e1cfea6cb39364ec18ee9",
+      "sha256": "402ed64360205a3dc74f2ea4862e66991ebd2c2cf20448895780ea2517203d46",
       "id": "appendix-json-profile-v1",
       "lifecycle": "published",
       "normativity": "informative",
       "publish": true,
-      "bytes": 11629,
+      "bytes": 14937,
       "base_sha256": "7f44555aa6d12cc67f91e337ae0720e27903b2434068729975adf2f4fef37bb4"
     },
     "annotations": {
@@ -499,12 +499,12 @@
   "snapshot_inputs": {
     "selection": {
       "path": "resources/snapshots/header-prose/1/contracts.aeon",
-      "sha256": "6dea8cdce33b0315884e2f933d68f620b13ed92bcabe262c5ef752f93e7cd888",
+      "sha256": "cec28bb053862940b1a67e519e29c0d4cf0b488bffda53ebce94f7744ee5d93b",
       "id": "aeon-header-prose-snapshot-contracts-1",
       "lifecycle": "proposal",
       "normativity": "normative",
       "publish": false,
-      "bytes": 24716
+      "bytes": 25717
     },
     "asl-03": {
       "path": "resources/aeonic-operations/v1/snapshots/0.3/aeonic-semantic-language-v1.aeon",
@@ -1162,7 +1162,9 @@
           "transformation-rules",
           "excluded-features",
           "error-model",
-          "projected-materialization"
+          "projected-materialization",
+          "clone-materialization",
+          "materialized-weight"
         ],
         "processing": [
           "processing-phases"

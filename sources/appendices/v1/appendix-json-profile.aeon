@@ -115,6 +115,62 @@ body:prose = >`
   [* Note:] JSON cannot preserve clone/pointer identity semantics. Interoperability output may lose aliasing information.
   ~~~!
 
+  ### Clone materialization [# clone-materialization]
+
+  A clone copies the target value. The receiving binding keeps its own
+  attributes. Do not inherit or merge attributes of the target binding,
+  even for a node or an anonymous item. Copy bindings contained within the
+  value with their attributes. Do not duplicate structural identities or
+  rebase nested reference targets. The same rule applies at every hop.
+  A separate explicit consumer operation may duplicate a full occurrence.
+
+  For a tagged node the value comprises the intrinsic tag and ordered
+  children. Place receiver attributes according to the materialized kind.
+  For [$ <pill@{id="primary"}("Go")>] and
+  [$ copy@{id="secondary"} = ~pill], the JSON member at [$ copy] is
+  [$ {"$node":"pill","@":{"id":"secondary"},"$children":\\["Go"\\]}].
+  A selection of [$ $.copy.@.id] yields
+  [$ {"copy":{"@":{"id":"secondary"}}}]. Without a receiver id this
+  selection yields an empty document. Selecting an attribute never imports
+  a same-named target attribute. When an indexed clone produces a node,
+  keep its receiver attributes inline exactly once. Retain the ordinary
+  omitted-item convention if its value is absent.
+
+  ### Materialized weight [# materialized-weight]
+
+  When applying the Aeonic Limits processing policy, count one unit per
+  portable AES occurrence actually produced by reference expansion at a
+  destination. An implementation can compute this without emitting AES.
+  Include the expanded root, empty containers, scalar values, retained
+  symbolic pointers within copied values, and copied attributes. A tagged
+  node with its tag costs one unit before its children and attributes.
+  Count no additional units for the replaced clone token, descriptors,
+  identities, typed wrappers, attribute namespaces or JSON wrappers.
+  Unchanged source structure and receiver attributes incur no charge of
+  their own. Charge any expansion in a receiver attribute independently.
+
+  Apply the same rules recursively inside attributes. Count the final
+  occurrences once per destination, even across transitive clones or cache
+  hits. For [$ a=1, b=~a, c=~b] the total is two. A copied list containing
+  two cloned scalars costs three at that destination. Following a reference
+  chain still consumes its full logical depth. Check cycles separately.
+
+  For projected output charge only selected results and the materialized
+  ancestors inside the expansion. Count shared ancestors once and skip
+  unselected branches. An attribute-only selection costs the copied
+  attribute subtree plus any materialized ancestors. Omitted owners and
+  metadata-only shells cost zero. In particular, an omitted indexed item
+  does not become chargeable through [$ @sourceItems]. For
+  [$ product={weight@{unit="kg"}=3}, copy=~product], selecting
+  [$ $.copy.weight.@.unit] costs two (the copy object and unit).
+
+  A configured limit is cumulative and inclusive. Zero permits no positive
+  expansion weight. Use overflow-safe accounting. Reject before expanding
+  a clone that would exceed the remaining budget, report
+  [$ FINALIZE_REFERENCE_BUDGET_EXCEEDED] at its receiving source path and
+  keep the symbolic clone token in diagnostic JSON. Do not spend the failed
+  reservation. Pre-resolution must respect the same budget and selection.
+
   ### Attributes → [$ @] Projection [# attributes-projection]
 
   ~~~$ aeon
@@ -185,7 +241,7 @@ body:prose = >`
     whose owning items were omitted. Apply the distinction recursively.
   - Both names are reserved in attribute blocks. Ordinary member names
     remain legal. Exact metadata collisions are profile errors.
-  - A materialized node carries its own head attributes inline under [$ @].
+  - A materialized node carries its receiver attributes inline under [$ @].
     Attribute-only selection on an omitted indexed node uses [$ @sourceItems].
 
   ### Transitive Host-Object Risk [# transitive-host-object-risk]
