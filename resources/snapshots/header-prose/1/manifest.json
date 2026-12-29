@@ -118,12 +118,12 @@
     },
     "events": {
       "path": "sources/aes/v1/aes-events-v1.aeon",
-      "sha256": "25851b5bc283bb50f0fd20094f3eaddfa9d29bd6bfb849e658c2e531e1658a89",
+      "sha256": "03998a1abbd1594cfb04abd0474b09db48b2515264777611953dc7392791cdcb",
       "id": "aes-events-v1",
       "lifecycle": "published",
       "normativity": "normative",
       "publish": true,
-      "bytes": 57256,
+      "bytes": 59314,
       "base_sha256": "562a47dfaa1aeb38b431e9fa3e19b6799fbea08605e657538db85a5f3fe3cede"
     },
     "references": {
@@ -499,12 +499,12 @@
   "snapshot_inputs": {
     "selection": {
       "path": "resources/snapshots/header-prose/1/contracts.aeon",
-      "sha256": "73cd87233403f66b68224e9128cc92fb780bd3e1ab45035744c8c16b2338d2f3",
+      "sha256": "b9b9067d538439700424cb90b7fa032a49d95f1167b7ca7fe9a92153e9f9b070",
       "id": "aeon-header-prose-snapshot-contracts-1",
       "lifecycle": "proposal",
       "normativity": "normative",
       "publish": false,
-      "bytes": 27397
+      "bytes": 27661
     },
     "asl-03": {
       "path": "resources/aeonic-operations/v1/snapshots/0.3/aeonic-semantic-language-v1.aeon",

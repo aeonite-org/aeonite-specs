@@ -161,7 +161,11 @@ body:prose = >`
   [$ AES_INVALID_TAG]. Reject an unexpected tag on another recognised
   kind with [$ AES_UNEXPECTED_TAG]. Apply these checks to partial streams too.
   An explicitly required indexed-head exchange uses the inherited record
-  mapping instead. No generic event reader may infer lost source spelling.
+  mapping instead. In a complete indexed stream apply §9.1 of Portable
+  AES Events to both misplaced heads and non-heads in head positions.
+  Report [$ AES_INVALID_NODE_HEAD] in place of [$ AES_INCOMPATIBLE_PARENT]
+  for that violation. Preserve the partial body rules in §9.2.
+  No generic event reader may infer lost source spelling.
 
   ## Telex [# telex]
 
