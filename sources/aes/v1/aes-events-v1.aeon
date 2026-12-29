@@ -3,7 +3,7 @@ id:string = "aes-events-v1"
 title:string = "Portable AES Event Contract v1"
 description:string = "Transport-neutral v1 contract for portable AES records, paths, kinds, profiles, projections, ordering, provenance, fidelity, and diagnostics."
 created:date = 2026-09-05
-modified:date = 2026-12-25
+modified:date = 2026-12-29
 family:string = "aes"
 group:string = "AES v1"
 standing:string = "official"
@@ -380,9 +380,15 @@ body:prose = >`
   
   ### 5.4 Nodes [# 5-4-nodes]
   
-  A node is a value-less ordered [$ NodeLiteral] container. Its heads are indexed
-  [$ NodeHead] descendants that carry their tags and own their ordered content.
-  Current AEON produces exactly one head at index zero:
+  Revised AEON uses the tagged mapping. For [$ <item("Hello")>], the
+  [$ NodeLiteral] at [$ $.item] carries [$ tag=item]. Its first child is the
+  [$ StringLiteral] at [$ $.item\\[0\\]]. Each further child index descends
+  through an actual container. There is no synthetic [$ NodeHead] record.
+
+  The remainder of this section describes the separately selected indexed
+  mapping. A value-less [$ NodeLiteral] owns indexed [$ NodeHead] records
+  that carry their tags and own their ordered content. The single-head
+  projection places one head at index zero:
   
   ~~~$ text
   path=$.a
@@ -404,7 +410,7 @@ body:prose = >`
   written on the AEON node head belongs to the indexed [$ NodeHead] record. Their
   attributes are independently representable at [$ $.a.@.x] and [$ $.a\\[0\\].@.x].
   
-  Portable AES does not require exactly one node head. It can represent zero or
+  Indexed AES does not require exactly one node head. It can represent zero or
   multiple ordered heads so future source forms do not require a new event shape.
   AEON and other source profiles may impose their own cardinality.
   
@@ -412,7 +418,7 @@ body:prose = >`
   of that head is at [$ \\[h\\]\\[i\\]]. For example, a second head is [$ $.a\\[1\\]] and its
   first child is [$ $.a\\[1\\]\\[0\\]].
   
-  For [$ a = <tag(<tag>, <tag>)>], the inner node containers occur at
+  In the historical projection of [$ a = <tag(<tag>, <tag>)>], the inner node containers occur at
   [$ $.a\\[0\\]\\[0\\]] and [$ $.a\\[0\\]\\[1\\]]; their heads occur at [$ $.a\\[0\\]\\[0\\]\\[0\\]] and
   [$ $.a\\[0\\]\\[1\\]\\[0\\]].
   
@@ -439,7 +445,9 @@ body:prose = >`
   paths address records in the expanded flat structure. Translation is
   structure-aware, not a blind rewrite of index strings.
   
-  Let [$ S] be an AEON source path for a node and [$ E(S)] its AES event path:
+  Tagged mapping preserves direct child indices. The following translation
+  and its inverse apply only to the indexed mapping. Let [$ S] be an AEON
+  source path for a node and [$ E(S)] its AES event path:
   
   | Source occurrence          | AES event path            |
   | <--                        | <--                       |
@@ -449,7 +457,7 @@ body:prose = >`
   | NodeHead attribute         | beneath [$ E(S)\\[0\\].@] |
   |~ AES v1 table 4
   
-  This table is specific to current AEON, whose source paths expose the children
+  This table is specific to the single-head projection, which exposes the children
   of one implicit head. It is not a source-neutral meaning for [$ S\\[i\\]]. A future
   multi-head AEON syntax or another source language must version and define its
   own structure-aware mapping into the portable [$ \\[head-index\\]\\[child-index\\]]
@@ -473,13 +481,13 @@ body:prose = >`
   Reverse projection removes a head index only when structural context proves
   that the represented parent is a node and the following index addresses its
   content. A direct AES reference to a synthetic head such as [$ $.a\\[0\\]] has no
-  reference form in current AEON. An AEON serializer reports it as
+  reference form in AEON. An AEON serializer reports it as
   unrepresentable rather than reinterpreting it as [$ ~a\\[0\\]].
   
   A partial stream without sufficient ancestry needs external profile state for
-  translation. A legacy stream in which [$ $.a\\[0\\]] meant the first node child needs
-  an explicit versioned compatibility adapter and must not be silently read as
-  the revised node head.
+  translation. Never infer the mapping from a path. Under a node at [$ $.a],
+  [$ $.a\\[0\\]] identifies the first child in tagged records and the first
+  head in indexed records.
   
   ## 7. Provenance and spans [# 7-provenance-and-spans]
   
@@ -596,18 +604,26 @@ body:prose = >`
   
   Every non-root structural prefix has a material record and each parent kind is
   compatible with its child segment. Parents are never inferred. An attribute
-  requires its owner but no synthetic [$ .@] container. Node content requires both
-  its [$ NodeLiteral] and [$ NodeHead] ancestry. Addresses and structural identities
-  are unique.
+  requires its owner but no synthetic [$ .@] container. Tagged node content
+  descends directly from its [$ NodeLiteral]. Indexed node content requires
+  both [$ NodeLiteral] and [$ NodeHead] ancestry. Addresses and structural
+  identities are unique.
   
   Every [$ CloneReference] and [$ PointerReference] target identifies a body event in
   the stream. Target existence does not impose target-before-reference ordering.
   
   Only a member record may occur directly beneath the unrepresented [$ $] root.
   Named children require [$ ObjectNode] parents. Indexed children require
-  [$ ListNode], [$ TupleLiteral], or [$ NodeHead] parents. Every direct indexed child of
-  a [$ NodeLiteral] is a [$ NodeHead], and a [$ NodeHead] cannot be an ordinary list or
-  tuple item.
+  a [$ ListNode], [$ TupleLiteral] or [$ NodeLiteral] parent, or a [$ NodeHead]
+  parent in the indexed mapping. A tagged [$ NodeLiteral] owns its content
+  directly.
+
+  In the indexed mapping every direct indexed child of a [$ NodeLiteral]
+  must be a [$ NodeHead], and every [$ NodeHead] must occupy such a position.
+  A head owns its positional content. For either placement violation report
+  [$ AES_INVALID_NODE_HEAD] once and omit [$ AES_INCOMPATIBLE_PARENT] for
+  the same violation. This rule does not require a node to have any heads.
+  An indexed child whose required parent is absent yields [$ AES_MISSING_PARENT].
   
   A complete AEON document projection satisfies this profile.
   [$ aeon.gp.profile.v1] declares [$ aes.complete.v1] explicitly even though omission
@@ -894,7 +910,7 @@ body:prose = >`
   | [$ AES_DUPLICATE_IDENTITY]         | complete stream repeats an identity                                                      |
   | [$ AES_MISSING_PARENT]             | complete plane omits required ancestry                                                   |
   | [$ AES_INCOMPATIBLE_PARENT]        | child segment is incompatible with parent kind                                           |
-  | [$ AES_INVALID_NODE_HEAD]          | node head is not a direct indexed child of a node                                        |
+  | [$ AES_INVALID_NODE_HEAD]          | indexed mapping only, misplaced NodeHead or non-head in a head position                  |
   |~ AES v1 table 7
   
   ### 12.2 Source-backed audit diagnostics [# 12-2-source-backed-audit-diagnostics]
