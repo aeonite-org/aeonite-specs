@@ -1,0 +1,66 @@
+schemaVersion:string = "1"
+id:string = "aes-namespaces-v1"
+title:string = "Namespaces and convention namespaces"
+description:string = "How SANSA addresses bindings and how document and XML conventions give names meaning in AES."
+created:date = 2026-12-30
+modified:date = 2026-12-30
+family:string = "aes"
+group:string = "Overview"
+standing:string = "official"
+lifecycle:string = "published"
+normativity:string = "informative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aes/v1/namespaces"
+order:number = 5
+publish:boolean = true
+keywords:list<string> = ["AES", "SANSA", "structural namespace", "convention namespace", "XML", "ns"]
+related:list<string> = ["aes-v1-index", "aes-events-v1", "aeon-core-v1-addressing-references", "sansa-v1-addressing", "aeon-gp-document-v1", "appendix-glossary-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Namespaces and convention namespaces [# namespaces-and-convention-namespaces]
+
+  [* Where can I address this binding?] A namespace is the addressable structure a resolver exposes. In AEON, [* structural namespace] is a synonym for [* namespace]. For example, a present header exposes [$ $.<"aeon">.mode] when it contains a mode field. The body member [$ $.aeon.mode] has its own address.
+
+  [* Which convention interprets this name?] A convention namespace qualifies a name according to a document, format or application convention. That convention determines identity and scope. A consumer can read a declaration without interpreting it. Neither kind of namespace grants access.
+
+  ## Addressing a label [# addressing-a-label]
+
+  ~~~$ aeon
+  client @{ns=|altopelago|} = "Bob"
+  ~~~$
+
+  The [@ document:aeon-gp-document-v1#namespace-metadata | GP Document convention] gives the label its role. The [@ document:aes-events-v1 | AES event contract] preserves Bob as a string and the label as a symbol. The attribute cannot distinguish two otherwise duplicate client keys.
+
+  Suppose a host exposes a client record in its primary namespace or mounts it in a local space called [$ crm]. The host can do either with or without a label.
+
+  ~~~$ text
+  Location   Label     Client address      Label address
+  Primary    absent    $.client            —
+  Primary    present   $.client            $.client.@.ns
+  Local      absent    $.<"crm">.client    —
+  Local      present   $.<"crm">.client    $.<"crm">.client.@.ns
+  ~~~$
+
+  Changing the label leaves the client address intact. Mounting the same record elsewhere leaves the label intact. Even a label of [$ |crm|] cannot create a mount. [@ document:sansa-v1-addressing#local-address-space-boundaries | SANSA] requires explicit entry into a local space and provides no fallback to a body member.
+
+  ## XML conventions in AES [# xml-conventions-in-aes]
+
+  ~~~$ text
+  <ap:client xmlns:ap="https://altopelago.com">Bob</ap:client>
+  ~~~$
+
+  In XML the declaration binds a prefix to a namespace name. After import the adapter produces AES records. The following records under the XML wrapper preserve the qualified tag, declaration and text.
+
+  ~~~$ text
+  $.xml[0]                 NodeLiteral    tag=ap:client
+  $.xml[0].@.["xmlns:ap"]  StringLiteral  https://altopelago.com
+  $.xml[0][0]              StringLiteral  Bob
+  ~~~$
+
+  The XML namespace is a convention namespace in this representation. An XML-aware consumer uses the declaration in scope to interpret the prefix. The adapter preserves the URI as a string. It creates neither a GP label nor a local space named [$ ap].
+
+  A separate mapping could explicitly mount a view of XML names. That mapping would define how to expose the view. Preserving declarations alone requires no new AES event, datatype or SANSA selector. See [@ document:aeon-core-v1-addressing-references | Core addressing] and the [@ document:appendix-glossary-v1#namespace | glossary].
+`

@@ -3,7 +3,7 @@ id:string = "aes-v1-index"
 title:string = "AES v1"
 description:string = "Index and architecture for the portable Assignment Event Stream, its encodings, compatibility contract, and shared semantic language."
 created:date = 2026-09-05
-modified:date = 2026-12-25
+modified:date = 2026-12-30
 family:string = "aes"
 group:string = "Overview"
 standing:string = "official"
@@ -69,6 +69,7 @@ body:prose = >`
   interoperability review. The Aeonic Semantic Language remains a proposal,
   and Tape remains planned work.
 
+  - [@ document:aes-namespaces-v1 | Namespaces and convention namespaces] explains how to address a label and who interprets it.
   - [@ document:aes-events-v1 | Portable AES Event Contract] defines
     [$ aes.events.v1], including flat records, representation kinds, paths,
     profiles, projections, provenance, fidelity, and semantic diagnostics.

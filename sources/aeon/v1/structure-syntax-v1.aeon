@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-structure-syntax"
 title:string = "AEON v1 Structure Syntax Reference"
 description:string = "Reference for binding shape, keys, attributes, datatype clarifiers, newline rules, and structural grammar decisions in AEON Core v1."
 created:date = 2026-03-25
-modified:date = 2026-12-25
+modified:date = 2026-12-30
 family:string = "aeon"
 group:string = "Core References"
 standing:string = "official"
@@ -303,10 +303,10 @@ body:prose = >`
 
   - AEON Core v1 has no dedicated namespace syntax for ordinary keys;
   - [$ #] has no intrinsic namespace meaning in core key syntax;
-  - when a consumer or ecosystem convention needs namespace labeling, the recommended metadata convention is [$ @{ns="..."}] as defined by [$ aeon.gp.convention.v1]:
+  - the optional [$ ns] attribute in [@ document:aeon-gp-document-v1#namespace-metadata | GP Document] labels a convention namespace. Core leaves the key unreserved. The label leaves the binding at its original path:
 
   ~~~$ aeon
-  key@{ns="aeon"} = "value"
+  key@{ns=|aeon|} = "value"
   ~~~$
 
   Policy notes:

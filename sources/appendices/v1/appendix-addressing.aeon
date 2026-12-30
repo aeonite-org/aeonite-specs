@@ -3,7 +3,7 @@ id:string = "appendix-addressing-v1"
 title:string = "Appendix — Addressing"
 description:string = "Detailed path addressing examples and canonical segment traversal clarifications."
 created:date = 2026-03-25
-modified:date = 2026-12-25
+modified:date = 2026-12-30
 family:string = "appendices"
 group:string = "Core Semantics"
 standing:string = "official"
@@ -81,10 +81,10 @@ body:prose = >`
 
   ## 5. Namespace Neutrality [# namespace-neutrality]
 
-  - No dedicated namespace syntax exists in AEON core.
+  - Ordinary AEON keys have no dedicated namespace syntax.
   - [$ #] has no intrinsic namespace semantics in core addressing.
-  - [$ @ns] is not reserved.
-  - Recommended ecosystem convention: [$ @{ns="namespace.v1"}] metadata.
+  - The attribute key [$ ns] is unreserved.
+  - [@ document:aeon-gp-document-v1#namespace-metadata | GP Document] recommends [$ @{ns=|namespace.v1|}] for a convention namespace. See [@ document:aes-namespaces-v1 | Namespaces and convention namespaces].
 
   ## 6. Reference/Visibility Alignment [# reference-visibility-alignment]
 

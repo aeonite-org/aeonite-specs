@@ -3,7 +3,7 @@ id:string = "sansa-v1"
 title:string = "SANSA v1"
 description:string = "Overview of the SANSA v1 specification family and its capability lifecycle."
 created:date = 2026-07-14
-modified:date = 2026-09-07
+modified:date = 2026-12-30
 family:string = "sansa"
 group:string = "SANSA"
 standing:string = "official"
@@ -23,6 +23,10 @@ body:prose = >`
   # SANSA v1 [# sansa-v1]
 
   SANSA is the Semantic Address NameSpace Abstraction. It defines a common way for consumers to address, resolve, and query semantic information without depending on the physical implementation that stores or generates that information.
+
+  [* Semantic addressing does not imply semantic interpretation.] An address identifies a logical location in the namespace a resolver exposes. For example, [$ $.client.name] can select a name in an AEON document, a JSON object or a database view when each resolver exposes that structure. The shared address alone says nothing about whether the records describe the same person.
+
+  In [$ client @{ns=|altopelago|} = "Bob"], SANSA can resolve the binding at [$ $.client] and its label at [$ $.client.@.ns]. A consumer applies the convention to interpret [$ |altopelago|]. Reading the label neither applies that convention nor mounts a local address space. See [@ document:aes-namespaces-v1 | Namespaces and convention namespaces].
 
   SANSA is independent within the Aeonite ecosystem. AEON, AEOS, AES, runtime object graphs, databases, services, and other systems may implement SANSA, but none of those systems owns the abstraction.
 

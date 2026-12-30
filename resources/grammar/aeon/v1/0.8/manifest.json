@@ -25,7 +25,7 @@
     },
     "structure": {
       "path": "sources/aeon/v1/structure-syntax-v1.aeon",
-      "sha256": "efeba70cb6b0669a878b8aa70b634b14403545d762abc0be61068c6875900f93",
+      "sha256": "5e177ffce5866f2edf5205c02439af31b2a7ed890c0dc4437c581e3477e25b52",
       "document_id": "aeon-core-v1-structure-syntax",
       "normativity": "normative",
       "lifecycle": "published"
@@ -39,7 +39,7 @@
     },
     "references": {
       "path": "sources/aeon/v1/addressing-references-v1.aeon",
-      "sha256": "f2fc4d367d5592d11ecac4ddd700540091d196703e29c358e2fe55b3224f9627",
+      "sha256": "a2beff91103b9fc8aeac61dada74adc2c7f0342e9bcbab353be456e09f630192",
       "document_id": "aeon-core-v1-addressing-references",
       "normativity": "normative",
       "lifecycle": "published"
@@ -53,7 +53,7 @@
     },
     "sansa": {
       "path": "sources/sansa/v1/addressing-v1.aeon",
-      "sha256": "15806764934f57598ada6d7f8e0bf40ae5ea4cade34af3778991014c99ac472b",
+      "sha256": "382e782e88b888104bd5e1a26afb84b4f941a9f8eed195ae0fc52a4e11c663eb",
       "document_id": "sansa-v1-addressing",
       "normativity": "normative",
       "lifecycle": "draft"

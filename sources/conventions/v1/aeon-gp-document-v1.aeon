@@ -3,7 +3,7 @@ id:string = "aeon-gp-document-v1"
 title:string = "AEON GP Document v1"
 description:string = "Draft document metadata convention for identity, authorship, lifecycle, classification, namespaces, representation formats, and handling hints in the AEON header."
 created:date = 2026-05-27
-modified:date = 2026-12-25
+modified:date = 2026-12-30
 family:string = "conventions"
 group:string = "General-Purpose Conventions"
 standing:string = "official"
@@ -172,28 +172,29 @@ body:prose = >`
 
   ---
 
-  ## Namespace Metadata [# namespace-metadata]
+  ## Convention Namespace Metadata [# namespace-metadata]
 
-  The [$ ns] field declares a semantic namespace for document-level labels or document identity.
+  The optional [$ document.ns] header field labels a convention namespace for document identity or document-level labels. Its native path is [$ $.<"aeon">.document.ns]. The document projection carries it as [$ header=$.document.ns].
 
   ~~~$ aeon
   document = {
-    ns = "aeon"
+    ns = |aeon|
   }
   ~~~$
 
-  Namespaces qualify interpretation within a named semantic domain and reduce ambiguity between similar labels.
+  Prefer a symbol for new labels, using [$ ns:symbol = |altopelago|] where explicit typing is required. Apply the existing [@ document:aeon-core-v1-value-types#symbolic-literal | symbol rules]. An empty payload is invalid and whitespace is significant.
+
+  Existing string labels such as [$ ns="aeon"] remain valid in v1. Preserve the authored value kind through formatting and round trips. A string and a symbol with identical text are distinct values. Conversion requires an explicit choice by the author or consumer.
 
   When namespace labels are needed on individual values, the same key may be used as binding metadata:
 
   ~~~$ aeon
-  type@{ns="aeon"} = "document"
-  status@{ns="workflow"} = "approved"
-  kind@{ns="media"} = "image"
+  client @{ns=|altopelago|} = "Bob"
+  status@{ns=|workflow|} = "approved"
+  kind@{ns=|media|} = "image"
   ~~~$
 
-  The [$ ns] label is descriptive only.
-  It does not create a schema namespace, import mechanism, or lookup rule by itself.
+  The binding remains at [$ $.client] and its descriptive label at [$ $.client.@.ns]. This convention defines no inheritance from the header, import, lookup rule or structural mount. A body field named [$ ns] alone has no special meaning. See [@ document:aes-namespaces-v1 | Namespaces and convention namespaces].
 
   ---
 
@@ -425,7 +426,7 @@ body:prose = >`
       author = "Alice"
       contributors = ["Bob"]
 
-      ns = "aeon"
+      ns = |aeon|
 
       language = "en-AU"
 

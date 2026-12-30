@@ -3,7 +3,7 @@ id:string = "aeon-core-v1-addressing-references"
 title:string = "AEON v1 Addressing, SANSA Literals, and References Reference"
 description:string = "Reference for AEON canonical paths, SANSA address literal adoption, reference forms, and reference legality in AEON Core v1."
 created:date = 2026-03-25
-modified:date = 2026-12-28
+modified:date = 2026-12-30
 family:string = "aeon"
 group:string = "Core References"
 standing:string = "official"
@@ -140,7 +140,7 @@ body:prose = >`
 
   ## 3. Attribute Address Space [# attribute-address-space]
 
-  Attributes live in a distinct namespace from data members.
+  Attributes live in a distinct namespace from data members. A convention namespace label in an attribute leaves the member path unchanged. See [@ document:aes-namespaces-v1 | Namespaces and convention namespaces].
 
   AEON v1 uses the SANSA-derived [$ .@.] transition to enter the attribute address space:
 
