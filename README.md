@@ -79,6 +79,14 @@ repository. The private `aeonite-website` publisher consumes a reviewed revision
 source tree and produces those artifacts for [`aeonite.org`](https://aeonite.org/). Published
 document pages provide downloadable Markdown, &ND, and original AEON-source projections.
 
+## Provider conformance and scope selections
+
+The [successor registry](resources/conformance/v1/manifest.json) pairs all
+23 targets with their scoped CTS candidates. Read the [provider contract](resources/conformance/v1/contract.aeon)
+and [scope requirements](resources/conformance/v1/scopes.aeon) together with
+the inherited snapshots. See the [verification and export guide](docs/conformance-scopes.md).
+These proposal-stage markers authorise rehearsal only.
+
 ## Header and prose snapshots
 
 The [23 specification markers](docs/header-prose-spec-snapshots.md) pin

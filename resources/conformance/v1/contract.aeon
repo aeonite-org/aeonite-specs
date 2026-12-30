@@ -1,0 +1,441 @@
+schemaVersion:string = "1"
+id:string = "aeon-provider-conformance-v1"
+title:string = "Provider conformance declarations"
+description:string = "Requirements for assessing a scope, identifying its implementation and issuing a declaration."
+created:date = 2026-12-31
+modified:date = 2026-12-31
+family:string = "aeon"
+group:string = "Conformance"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aeon-v1-documentation/provider-conformance-v1"
+order:number = 1
+publish:boolean = false
+keywords:list<string> = ["conformance", "providers", "declarations", "CTS"]
+related:list<string> = ["aeon-core-v1-compliance", "aeos-v1-compliance", "appendix-error-model-v1", "appendix-spans-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Provider conformance [# provider-conformance]
+
+  ## Authority and selection [# selection]
+
+  These requirements apply only to specification snapshots that select this
+  contract. Preserve the inherited requirements except where amended here
+  or by the selected scope. Keep earlier snapshots, declarations, commands
+  and results under their original contracts. Conversion to another format
+  cannot create or widen a claim.
+
+  The owning specification defines the capability, its permitted scopes and
+  their obligations. The paired Conformance Test Suite (CTS) snapshot defines
+  the exact mandatory selection, reference execution protocol and comparison
+  rules. For these successors this replaces fixed protocol, runner and suite
+  requirements in Core Compliance §§2, 13 and 16, AEOS Compliance §2 and AEOS
+  §§11–12. Historical v1 snapshots retain their own protocols. Use only the
+  protocol identified by the selected CTS snapshot. A development target,
+  a lane name or an earlier matrix cannot supply missing authority.
+
+  A provider may issue a declaration only when the implementation satisfies
+  every normative requirement of each named scope and passes every applicable
+  mandatory case in its eligible pair. A known violation blocks the claim
+  even after a successful run. If requirements conflict, resolve the conflict
+  before issuance. Aeonite requires no registration, submission, approval,
+  audit, signature or evidence archive.
+
+  ## Subject and entries [# declaration]
+
+  One standalone declaration identifies one implementation and one exact
+  version or source revision. It must contain the following information.
+
+  - A permanent provider-assigned implementation UUID. Keep it on a rename,
+    release or repository move. An independently maintained fork needs a new
+    UUID. A display name is optional. If identifying a party, use its distinct
+    self-assigned party UUID across roles. An identifier alone conveys no trust.
+  - The exact native version string or an unambiguous repository and immutable
+    source revision. Reject ranges, floating branches and moving aliases.
+  - One or more entries. Each supplies the capability, scope, specification
+    snapshot ID and CTS snapshot ID together. Check the precise pair and
+    scope against the owning records and target manifest. Keep identifier
+    spelling exact. Version suffixes have no pairing semantics.
+
+  An optional discovery package uses decoded, normalised Package URL
+  components. Supply type, any applicable namespace, name, an independent
+  exact package version and all other identifying components, including
+  applicable qualifiers and subpath. A PURL string may be imported or
+  exported losslessly. Preserve one structured identity. Package coordinates
+  grant no build assurance and do not change the subject or scope.
+
+  Require complete satisfaction of each scope. Combine scopes only as the
+  specification permits, including additional checks such as round trips.
+  A prerequisite supplies obligations without granting a separate claim.
+  Optional features may have their own mandatory checks. Failure there
+  affects the base claim only if it exposes a base violation. Do not infer
+  capabilities from suite names, adapter operations, legacy surface names
+  or consumer policy.
+
+  ## Representation and distribution [# representation]
+
+  AEON and JSON are equal representations. Either may be the source. Use
+  objects, lists, strings and Booleans. Keep identifiers and versions as
+  strings. Reject duplicate decoded keys before conversion or overwriting.
+  In AEON accept compatible typed, untyped and mixed values subject to the
+  declared mode. Check literal kinds and datatype compatibility before
+  projection, including before Finalize JSON. Reject unsupported constructs
+  and lossy conversions. Distributed copies must agree on every logical
+  value. Source layout and compatible datatype annotations need no JSON
+  fields. Keep commands in separate trusted tooling or documentation.
+  Declaration readers must never execute document content. Structural
+  validation cannot establish that checks ran.
+
+  Providers may distribute documents privately, with packages, alongside a
+  release or at a documented location. Location has no claim semantics.
+  A discovery index may link declarations but cannot supply missing fields,
+  override entries or merge scopes. Several distributions may reference
+  the same declaration. A link grants no claim for a wrapper or dependency.
+
+  ### Equivalent examples [# examples]
+
+  These examples illustrate logical content and field spellings. They
+  describe a fictional implementation against a historical candidate.
+  They authorise no issuance.
+
+  ~~~$ aeon
+  implementation = {
+    id = "2461c99b-6a37-427a-9278-0169c90b0397"
+    version:string = "2.4.0"
+  }
+  conformance = [
+    {
+      capability = "SANSA.Query"
+      scope = "complete"
+      specification = "sansa-query-specs-v1-snapshot-0.3"
+      cts = "sansa-query-cts-v1-snapshot-0.3"
+    }
+  ]
+  ~~~$
+
+  ~~~$ json
+  {
+    "implementation": {
+      "id": "2461c99b-6a37-427a-9278-0169c90b0397",
+      "version": "2.4.0"
+    },
+    "conformance": [{
+      "capability": "SANSA.Query",
+      "scope": "complete",
+      "specification": "sansa-query-specs-v1-snapshot-0.3",
+      "cts": "sansa-query-cts-v1-snapshot-0.3"
+    }]
+  }
+  ~~~$
+
+  ## Eligibility [# eligibility]
+
+  Require a draft or published specification with complete normative scope
+  requirements. A proposal alone cannot support issuance. Draft denotes
+  experimental implementation and published denotes fitness for ecosystem
+  use. Track mutable or frozen version stability independently of lifecycle,
+  standing, normativity and publication visibility. Snapshots remain immutable
+  even on a mutable line.
+
+  Development checks can describe support. Candidate snapshots permit
+  rehearsal, including full assessment and document checking. Only released
+  or superseded CTS snapshots can support new declarations, subject to the
+  exact eligible specification pairing. Retired pairs permit historical
+  replay only. Preserve earlier declarations under the rules at issuance.
+
+  A status-only release keeps the snapshot ID. Reuse candidate results only
+  under the unchanged conditions below. Promotion never issues a declaration.
+  Changes to frozen requirements, inputs or selections require successor
+  identifiers for the changed snapshots and fresh assessment of the new pair.
+
+  Support advertisements may describe partial or complete coverage and
+  experimental or stable support separately from maintenance, availability
+  and default activation. Verification of particular bytes or runs and
+  consumer qualification are optional, independent activities. Consumers
+  choose which pairs, evidence and deployments they accept.
+
+  ## Execution and accountability [# execution]
+
+  Use the selected reference runner or an equivalent harness. The subprocess
+  interface is optional. Direct use of fixtures and automatic or manual
+  translation are permitted. The original fixture remains authoritative.
+  Exercise the actual implementation with identical inputs, settings, limits,
+  context, dependencies and isolation. Preserve every required observation,
+  comparison and failure rule. CTS may define its own internal conventions.
+  Only the operation under assessment imposes its selected conventions on
+  an implementation.
+
+  Identify each mandatory case by snapshot, suite and original case ID.
+  Count it once even if several native tests check it or one test exercises
+  many cases. Pass only when all required observations match, including
+  expected rejections. In a cycle use actual outputs as subsequent inputs.
+  Native test counts and optional successes cannot fill gaps. No particular
+  translation mechanism or submitted mapping is required.
+
+  Stop early or continue at the provider's discretion. Distinguish the
+  failed case from unexecuted cases. Any mismatch, execution error, skip,
+  interruption or omission leaves a mandatory pass outstanding. Incomplete
+  execution and harness failures cannot satisfy an expected rejection.
+
+  Results may span sessions or workers only for the unchanged implementation,
+  applicable configuration, scope, snapshot pair, selection, inputs and
+  expectations under equivalent execution conditions. Preserve the history
+  of interruptions. After an implementation change, including a fix, rerun
+  the full mandatory selection for every scope being declared for it.
+  Targeted reruns alone cannot qualify the changed implementation.
+
+  Packaging, compiler or architecture changes alone need not create a new
+  implementation. Recheck equivalence before reusing results. Disregard
+  metadata changes only if they cannot affect processing, configuration,
+  resource or dependency selection or required observations. Reassess
+  whenever equivalence cannot be established.
+
+  ## Distributions and bindings [# bindings]
+
+  Providers are responsible for every distribution and configuration
+  represented as conforming. Exclude known incompatible builds. A result
+  from one build gives no independent assurance for another. No particular
+  build matrix is prescribed.
+
+  Transparent bindings may reuse an implementation identity and expose
+  fewer capabilities. State accurately what each interface supports.
+  Independent parsing, normalisation or rendering requires its own identity
+  and full assessment for a claim about that work. Correct a binding defect
+  or narrow advertised support. Reassess affected claims for a shared defect.
+
+  Native interfaces may adapt errors and return reduced or derived results
+  if they preserve the promised distinctions. Distinguish successful empty
+  canonical bytes from failure. Make every required observation available
+  to assessment without prescribing a public API unless the selected
+  contract itself requires one.
+
+  ## AEON.Core [# core]
+
+  These scopes govern applicability of the inherited Core requirements,
+  including Core Compliance §§2.1 and 17. Both require complete validity
+  decisions for original input, grammar, both namespaces, descriptors,
+  structure, references, resource controls and prescribed processing
+  boundaries. Syntax recognition alone is insufficient.
+
+  - [$ validation] requires the selected acceptance and boundary checks.
+    It may omit diagnostics, semantic event emission and outputs unrelated
+    to validity.
+  - [$ complete] includes validation, the diagnostics below, the specified
+    AES projection requirements and all other selected Core obligations.
+    Check shared cases once. Canonical rendering, annotation stream output
+    and AEOS validation require their own claims.
+
+  Both scopes must support [$ transport], [$ strict] and [$ custom]. Check
+  the declaration even under an override. Resolve an external mode first,
+  otherwise the declared mode, otherwise transport. Reject an invalid
+  declaration without fallback. Preserve presence rules for named values,
+  value-bearing attributes, anonymous values including the typed-mode toggle
+  rule, and nodes. The namespace wrapper remains untyped. Standard shorthand
+  declares its intrinsic datatype.
+
+  This replaces conditional policy support in Core §8 and Core Compliance
+  §§7 and 7.2. Require independent external selection of [$ reserved_only]
+  and [$ allow_custom] in every mode. Strict defaults to [$ reserved_only].
+  Transport and custom default to [$ allow_custom]. Apply the selected
+  policy to custom labels, including those on nodes and in generic arguments.
+  Keep reserved descriptor compatibility, effective mode and declaration
+  presence unchanged. An interface or deployment may restrict the settings
+  exposed. An implementation limited to one mode or policy satisfies neither
+  scope.
+
+  Distinguish effective validity from independent verification of a declared
+  mode. Where the operation requires verification, first require effective
+  validity, then check the original document under its declared mode and
+  that mode's default policy. Skip that second check when the
+  declaration is absent. An identical check can be reused. Under external
+  transport, [$ :mode = |strict|, x = 1] passes effective validation but
+  fails claim verification. Apply verification before canonical emission
+  and by default before AEOS document schema evaluation.
+
+  ### Acceptance and boundary observations [# acceptance]
+
+  Exercise the actual validity path on each selected input with its original
+  carrier, settings and limits. Compare the validity decision, or one decision
+  per frame in order. For a selected claim gate include independent verification
+  before returning the decision. Ordinary validation compares effective validity
+  alone. A timeout or inability to complete must remain distinguishable from
+  both acceptance and rejection.
+
+  Diagnostics may be skipped, lazy or derived from shared failure detection.
+  Extra validity-only replay is optional for complete Core and cannot replace
+  diagnostic assessment. All supported paths must honour the same validity
+  and resource rules.
+
+  Both scopes require separate observations of prescribed processing stops.
+  For each boundary case observe the first refused limit and the first UTF-8
+  byte offset of the offending logical occurrence or token, absent for a
+  whole-input refusal. Use instrumentation or an equivalent observation of
+  actual execution to establish that processing stopped before the forbidden
+  step. A Boolean, a reconstructed expected location or a diagnostic alone
+  cannot establish this. Physical lexer read-ahead is independent of these
+  logical boundaries.
+
+  ## Core diagnostics [# diagnostics]
+
+  Complete Core must preserve the first required failure, its stage, stable
+  code, canonical native path and source span, including prescribed absences.
+  Wording, localisation and supplemental context are implementation choices.
+  These rules govern the inherited informative Error Model and Spans guidance.
+  The processing stops also apply when diagnostic output is omitted.
+  Preserve the prescribed absences even if more information is available.
+  Except where specified otherwise, a failure on an occurrence uses that
+  occurrence's path. An unaddressed failure has no path.
+
+  Report half-open zero-based offsets in original UTF-8 bytes, including BOM
+  and CRLF. Use the invalid host unit range for an unencodable text input.
+  Record-only errors lack source spans. Use null for an absent path or span
+  in the reference representation. Keep path and span independent.
+
+  1. Check input before parsing. A whole-input byte limit refusal reports
+     [$ INPUT_SIZE_EXCEEDED] at [$ input] with neither path nor span.
+     Malformed bytes and invalid host text report [$ INVALID_UTF8] and
+     [$ INVALID_UNICODE_SCALAR] respectively at the offending range,
+     without paths.
+  2. Follow Core input and structural processing order. At [$ syntax] omit
+     the path even inside a known binding. Span the offending token, the
+     faulty escape or the entire attempted literal as applicable. For
+     unterminated quoted strings and symbols stop before the first raw CR
+     or LF or at end of input. Use [$ UNTERMINATED_STRING] or
+     [$ UNTERMINATED_SYMBOLIC_LITERAL] as appropriate. Use [$ INVALID_ESCAPE]
+     for malformed escapes and [$ INVALID_SYMBOLIC_LITERAL] for an empty
+     symbol. For an internal reference gap span the
+     complete intervening layout and report [$ SYNTAX_ERROR].
+  3. At [$ structure] locate [$ HEADER_CONFLICT] at the second colon with
+     no path. Report [$ DUPLICATE_KEY] or [$ DUPLICATE_STRUCTURAL_IDENTITY]
+     at the repeated token with the offending occurrence's path. Apply the
+     resource precedence below while processing the structure.
+  4. Follow Core Compliance's validation decisions. Check the direct mode
+     descriptor, kind and symbol at [$ declaration] before [$ presence].
+     Report [$ INVALID_MODE] for an unknown mode. At required presence
+     failure span the untyped binding. Use [$ UNTYPED_TOGGLE_LITERAL] for
+     strict untyped toggles and [$ UNTYPED_VALUE_IN_STRICT_MODE] for other
+     missing keyed declarations in either typed mode. Report a custom denial
+     at [$ policy] with [$ CUSTOM_DATATYPE_NOT_ALLOWED] on the denied name,
+     including a nested generic name. For [$ DATATYPE_LITERAL_MISMATCH] at
+     declaration or [$ family], span the disallowed standard descriptor
+     or the incompatible literal. Check [$ value] before [$ capability].
+     Preserve the owning path and complete literal span for [$ INVALID_VERSION]
+     or [$ INVALID_PROFILE]. Distinguish [$ UNSUPPORTED_VERSION] on a valid
+     version. At [$ reference] report [$ SELF_REFERENCE], [$ FORWARD_REFERENCE]
+     or [$ MISSING_REFERENCE_TARGET] on the whole reference at its owning path.
+  5. For independent verification failure report [$ claim] with the original
+     underlying code, path and span.
+
+  ### Resource boundaries [# boundaries]
+
+  Limits are inclusive. Reserve each event in source order before processing
+  its key, metadata, path or value. Count an owner before its attributes and
+  children, even without emission. The header namespace wrapper consumes
+  no event. This specifies the counting point under Core §9 and replaces
+  the emitted-event interpretation in the Error Model.
+
+  The following refusals have stage [$ structure] and an absent path unless
+  expressly stated. A start position denotes an empty span at the first
+  byte following layout, comments and separators, including any leading
+  metadata, shorthand colon, quote or node opener.
+
+  1. At the first excess occurrence report [$ EVENT_COUNT_EXCEEDED] at its
+     start. Next check occurrence depth, reporting [$ MAX_PATH_DEPTH_EXCEEDED]
+     at that same start. The payload root has depth zero and the header
+     namespace has depth one. Each member, attribute entry or item adds one.
+     For [$ a = { b = 1 }] with both limits set to one the event limit wins
+     at byte six with equal start and end offsets. Never process the excess
+     key to construct a diagnostic.
+  2. Check list and tuple counts per container before processing the excess
+     item's metadata or value. Report [$ MAX_LIST_ITEMS_EXCEEDED] or
+     [$ MAX_TUPLE_ITEMS_EXCEEDED] at the item's start. Node children and
+     trailing commas consume no list or tuple slots. For decoded member or
+     attribute keys and node tags, report [$ MAX_KEY_SEGMENT_CODEPOINTS_EXCEEDED]
+     on the entire authored token including quotes.
+  3. Check rendered occurrence path length before processing the value.
+     Report [$ MAX_PATH_CHARACTERS_EXCEEDED] on the key or tag token for a
+     named occurrence and at the item's start for an indexed occurrence.
+     Count all rendered Unicode scalars, including escapes and punctuation.
+  4. For value depth report [$ NESTING_DEPTH_EXCEEDED] on the opening
+     delimiter with the occurrence path. For [$ ATTRIBUTE_DEPTH_EXCEEDED]
+     span the first excess attribute opener. For excess attribute selectors
+     in a reference instead span the whole reference at the owning path
+     before resolving the target.
+  5. For [$ GENERIC_DEPTH_EXCEEDED] span the first excess argument list
+     opener. For [$ GENERIC_ARGUMENTS_EXCEEDED] and [$ DATATYPE_COMPONENTS_EXCEEDED]
+     locate the first excess component. For [$ CLARIFIER_VALUES_EXCEEDED]
+     span the first excess valid value including delimiters before processing
+     later entries. A malformed entry still fails syntax.
+  6. Span the complete offending token for [$ MAX_STRING_CODEPOINTS_EXCEEDED],
+     [$ MAX_NUMERIC_LITERAL_CHARACTERS_EXCEEDED] and
+     [$ MAX_STRUCTURED_COMMENT_CHARACTERS_EXCEEDED]. Count decoded string
+     and symbol scalars, established prose scalars, original numeric spelling
+     and structured comment payload respectively. Count payload whitespace
+     and host directives. Exempt shebangs and ordinary comments. Apply
+     string and numeric checks to clarifiers including nested ones. Include
+     comment delimiters in the span and exclude a line comment's line ending.
+
+  ### First refusal examples [# first-refusal]
+
+  For the same source, observe how the selected limits change the first
+  failure. The reference diagnostic examples below correspond to complete
+  Core. The boundary observation in either scope must establish the actual
+  stop independently of this representation.
+
+  ~~~$ json
+  [
+    {
+      "source": "a = { b = 1 }",
+      "limits": {"max_events": 1, "max_path_depth": 1},
+      "error": {
+        "stage": "structure", "code": "EVENT_COUNT_EXCEEDED",
+        "path": null, "span": [6, 6]
+      }
+    },
+    {
+      "source": "a = { b = 1 }",
+      "limits": {"max_path_depth": 1},
+      "error": {
+        "stage": "structure", "code": "MAX_PATH_DEPTH_EXCEEDED",
+        "path": null, "span": [6, 6]
+      }
+    },
+    {
+      "source": "a = { b = 1 }",
+      "limits": {"max_input_bytes": 4},
+      "error": {
+        "stage": "input", "code": "INPUT_SIZE_EXCEEDED",
+        "path": null, "span": null
+      }
+    }
+  ]
+  ~~~$
+
+  ## AEOS.Validator [# aeos]
+
+  The [$ complete] scope requires validator inputs, result envelopes,
+  diagnostics, guarantees, ordering, limits and authority boundaries under
+  the selected AEOS contract. A Boolean summary cannot establish the result
+  envelope. Require Core success and the default claim gate for document
+  validation. Evaluation of supplied AES events alone cannot verify a
+  source claim. A Core failure precedes schema evaluation.
+
+  For this selection, the generator text in AEOS “Alternatives and text
+  kinds” and AEOS Compliance §2 is guidance to authors. Schema composition
+  belongs to independent applications and creates no AEOS conformance
+  requirement. Validate supplied rules as written. Apply common constraints
+  and require at least one matching alternative for a present value. A branch
+  cannot cancel an outer restriction.
+
+  For each prepared rule keep [$ required] common. One branch requires
+  [$ StringLiteral] and a declared [$ string]. The other requires
+  [$ NumberLiteral] in the first rule and [$ ProseLiteral] in the second.
+  For each rule accept the typed string and the corresponding alternative,
+  reject a missing value and reject an ordinary string without a declaration.
+  These eight outcomes exercise validation without generation.
+`
