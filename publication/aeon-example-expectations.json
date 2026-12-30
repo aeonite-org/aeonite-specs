@@ -151,6 +151,11 @@
       "aeon-gp-temporal-v1#calendar:1"
     ],
     "strict-json-incompatible": [
+      "aeon-core-v1-structure-syntax#attributes:5",
+      "aes-namespaces-v1#addressing-a-label:1",
+      "aeon-context-v1#example-document:2",
+      "aeon-gp-document-v1#namespace-metadata:1",
+      "aeon-gp-document-v1#namespace-metadata:2",
       "aeon-v1-value-semantics#hex-semantics:1",
       "aeon-core-v1-value-types#infinity-2:1",
       "aeon-core-v1-value-types#nan-2:1",

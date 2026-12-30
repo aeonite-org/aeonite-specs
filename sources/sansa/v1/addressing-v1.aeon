@@ -3,7 +3,7 @@ id:string = "sansa-v1-addressing"
 title:string = "SANSA v1 Addressing"
 description:string = "Draft-stage address model and selector vocabulary for SANSA."
 created:date = 2026-07-14
-modified:date = 2026-12-25
+modified:date = 2026-12-30
 family:string = "sansa"
 group:string = "SANSA"
 standing:string = "official"
@@ -542,7 +542,7 @@ body:prose = >`
 
   AEON permits such addresses as SANSA data. AEON [@ document:aeon-core-v1-addressing-references#reference-legality | clone and pointer references] have a narrower body-only grammar.
 
-  Local address spaces are isolated scopes.
+  Local address spaces are isolated scopes. Reading a convention namespace label through an attribute selector does not enter or expose a local space. See [@ document:aes-namespaces-v1 | Namespaces and convention namespaces].
 
   A local address space may only be entered through an explicit local address-space selector:
 

@@ -3,7 +3,7 @@ id:string = "aes-events-v1"
 title:string = "Portable AES Event Contract v1"
 description:string = "Transport-neutral v1 contract for portable AES records, paths, kinds, profiles, projections, ordering, provenance, fidelity, and diagnostics."
 created:date = 2026-09-05
-modified:date = 2026-12-29
+modified:date = 2026-12-30
 family:string = "aes"
 group:string = "AES v1"
 standing:string = "official"
@@ -25,6 +25,8 @@ body:prose = >`
   Scope: transport-neutral AES event records, paths, profiles, projections,
   ordering, provenance, fidelity, and validation.
   
+  Paths and planes locate records. A tag or attribute can preserve a convention namespace without creating a local address space. See [@ document:aes-namespaces-v1 | Namespaces and convention namespaces].
+
   Contract identifier: [$ aes.events.v1]
   
   Section 4.2 defines the event vocabulary for the header and prose revision of [$ aes-events-v1] dated 2026-12-25. It includes [$ ProseLiteral]. Pin the vocabulary separately from the plane-relative mapping in §10, node model and carrier support. A historical v1 identifier alone cannot establish these capabilities.

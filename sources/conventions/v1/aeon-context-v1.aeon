@@ -3,7 +3,7 @@ id:string = "aeon-context-v1"
 title:string = "AEON Context v1"
 description:string = "Draft soft context annotation convention for descriptive metadata such as domain, role, audience, intent, source, confidence, sensitivity, and advisory instruction comments."
 created:date = 2026-03-25
-modified:date = 2026-12-25
+modified:date = 2026-12-30
 family:string = "conventions"
 group:string = "General-Purpose Conventions"
 standing:string = "official"
@@ -89,7 +89,7 @@ body:prose = >`
   }
   ~~~$
 
-  This is the recommended form when document namespace labels, measurement labels, and contextual labels are used together.
+  This is the recommended form when [@ document:aeon-gp-document-v1#namespace-metadata | GP Document] convention namespace labels, measurement labels, and contextual labels are used together.
 
   ---
 
@@ -521,7 +521,7 @@ body:prose = >`
   The body follows in the same document.
 
   ~~~$ aeon
-  type@{ns="aeon"} = "document"
+  type@{ns=|aeon|} = "document"
 
   //@ context(role="headline", audience="executive", intent="inform")
   title = "Q1 Operations Summary"

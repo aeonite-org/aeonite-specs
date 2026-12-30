@@ -3,7 +3,7 @@ id:string = "appendix-glossary-v1"
 title:string = "Appendix — Glossary"
 description:string = "Terminology used across AEON Core, AEOS, and companion references."
 created:date = 2026-03-25
-modified:date = 2026-12-25
+modified:date = 2026-12-30
 family:string = "appendices"
 group:string = "Orientation"
 standing:string = "official"
@@ -128,6 +128,10 @@ body:prose = >`
   Examples include document metadata conventions, context conventions, temporal conventions, and security conventions.
 
 
+  ## Convention namespace [# convention-namespace]
+
+  A naming domain whose rules for identity and scope come from a document, format or application convention. Examples include a [@ document:aeon-gp-document-v1#namespace-metadata | GP Document] label and an XML namespace represented in AES. See [@ document:aes-namespaces-v1 | Namespaces and convention namespaces].
+
   ## Conformance Test Suite (CTS) [# conformance-test-suite-cts]
 
   The [* Conformance Test Suite (CTS)] is the published test surface used to verify claimed AEON conformance.
@@ -197,6 +201,10 @@ body:prose = >`
   ## Instruction Comment [# instruction-comment]
 
   An [* Instruction Comment] uses [$ //(] or [$ /( ... )/] to convey directions to a consumer. The consuming format defines their scope and may treat them as advisory or require them for that format. AEON Core preserves the channel and attachment without acting on the directions. Their presence grants no execution authority.
+
+  ## Namespace [# namespace]
+
+  An addressable structure exposed by a resolver. In AEON, unqualified [* namespace] refers to this structural role. [* Structural namespace] is a synonym used to distinguish it from a [@ document:appendix-glossary-v1#convention-namespace | convention namespace].
 
   ## Pattern Profile [# pattern-profile]
 
