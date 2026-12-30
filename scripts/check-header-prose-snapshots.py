@@ -12,6 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("resources/snapshots/header-prose/1/manifest.json")
 MANIFEST_SHA256 = "2f26e6437eaf04d4a78d779d0b695fe34b1c3d6daad1a6dca4ceffb0f1b901b2"
 MANIFEST_BYTES = 39503
+# The namespace terminology revision edits these live documents and their
+# grammar source hashes. Replay the original selection from its Git tree.
+SELECTION_REVISION = "871d3c12415a345681ea02673cd4c35046efc2a9"
+HISTORICAL_INPUTS = {"structure", "events", "references", "grammar"}
 
 
 def require(condition, message):
@@ -64,7 +68,10 @@ def verify(archive):
         path = item["path"]
         if not archive and "base_sha256" in item:
             checked(blob(manifest["base_specification_revision"], path), item["base_sha256"], path)
-        if archive or key in captures or "base_sha256" in item:
+        if not archive and key in HISTORICAL_INPUTS:
+            data = blob(SELECTION_REVISION, path)
+            require(len(data) == item["bytes"], f"{path}: inconsistent snapshot size")
+        elif archive or key in captures or "base_sha256" in item:
             data = read_input(root, path, item["bytes"])
         else:
             data = blob(manifest["base_specification_revision"], path)

@@ -145,6 +145,9 @@ python3 scripts/check-header-prose-snapshots.py --verify-export ./snapshot-input
 The [checker](../scripts/check-header-prose-snapshots.py) pins the manifest digest,
 reads inherited bytes directly from Git and verifies clause anchors, envelope status,
 schema shapes, defaults, grammar and the two selected GP registry entries.
+The structure, addressing, AES events and grammar manifest inputs come from
+`871d3c12415a345681ea02673cd4c35046efc2a9`, the selection before the namespace
+terminology edits. Their original manifest hashes still apply.
 The last command verifies the listed files offline without resolving any Git objects.
 Keep those files and their containing directories inside the capture, without links.
 The checker rejects non-regular files and incorrect sizes before loading their contents.
