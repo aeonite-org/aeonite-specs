@@ -13,8 +13,15 @@ require = BASE["require"]
 PIN = "24f39689eeb9273fcfad0dd51222428dbbeaee7055fb36e76db3e199625a4476"
 
 
+def unique_object(pairs):
+    result = dict(pairs)
+    require(len(result) == len(pairs), "duplicate key in conformance status")
+    return result
+
+
 def verify(archive=None):
-    files = BASE["verify"](archive)
+    # The parent export includes a native manifest path. Registry names always use '/'.
+    files = {Path(name).as_posix(): data for name, data in BASE["verify"](archive).items()}
     root = archive or ROOT
 
     def read(path):
@@ -22,7 +29,7 @@ def verify(archive=None):
         size = source.stat().st_size
         require(size <= 1024 * 1024, f"oversized {path}")
         data = BASE["read_input"](root, path, size)
-        files[str(path)] = data
+        files[path.as_posix()] = data
         return data
 
     def check(ref):
@@ -30,9 +37,11 @@ def verify(archive=None):
         require(sha256(data).hexdigest() == ref["sha256"], f"changed {ref['path']}")
         return data
 
-    status = json.loads(read(FOLDER / "status.json"))
+    status = json.loads(read(FOLDER / "status.json"), object_pairs_hook=unique_object)
+    require(isinstance(status, dict) and status.get("publish") is False,
+            "conformance status requires a false publish flag")
     require(status == {"lifecycle": "proposal", "stability": "frozen", "publish": False,
-                       "manifest": {"path": str(FOLDER / "manifest.json"), "sha256": PIN}},
+                       "manifest": {"path": (FOLDER / "manifest.json").as_posix(), "sha256": PIN}},
             "unexpected conformance status or manifest")
     read(FOLDER / "manifest.json")
     manifest = json.loads(check(status["manifest"]))
