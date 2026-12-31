@@ -79,6 +79,16 @@ repository. The private `aeonite-website` publisher consumes a reviewed revision
 source tree and produces those artifacts for [`aeonite.org`](https://aeonite.org/). Published
 document pages provide downloadable Markdown, &ND, and original AEON-source projections.
 
+## Conformance Declaration v1
+
+The [exchange proposal](sources/conformance/v1/conformance-declaration-v1.aeon)
+and [AEOS schema](resources/conformance-declaration/v1/declaration.aeos)
+describe standalone AEON and JSON declarations. The [0.1 marker](resources/conformance-declaration/v1/manifest.json)
+pins these inputs independently of the 23 capability pairs. Its proposal
+status permits rehearsal only. Apply the semantic checks in the proposal
+after schema validation. The original provider contract and examples below
+retain their frozen meaning.
+
 ## Provider conformance and scope selections
 
 The [successor registry](resources/conformance/v1/manifest.json) pairs all

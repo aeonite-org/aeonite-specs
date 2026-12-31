@@ -52,3 +52,7 @@ resources/grammar/aeon/v1/0.8/aeon.abnf -text
 sources/aeos/v1/aeos-compliance-v1.aeon -text
 sources/appendices/v1/appendix-json-profile.aeon -text
 sources/aeos/v1/selector-presence-v1.aeon -text
+
+# Conformance declaration exchange inputs have independent byte pins.
+sources/conformance/v1/conformance-declaration-v1.aeon text eol=lf
+resources/conformance-declaration/v1/* text eol=lf

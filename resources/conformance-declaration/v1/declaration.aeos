@@ -1,0 +1,121 @@
+// Structural constraints for the AEON document view. See the exchange
+// specification for header closure, conditional fields and semantic checks.
+aeos:schema = {
+  id = "aeonite.conformance.v1"
+  version = "1"
+  world = "closed"
+  rules:list<object> = [
+    {
+      path:sansa = $.<"aeon">.format
+      constraints = { required = true, kind = "StringLiteral", pattern = "^aeonite[.]conformance[.]v1$" }
+    }
+    {
+      path:sansa = $.implementation
+      constraints = { required = true, kind = "ObjectNode" }
+    }
+    {
+      path:sansa = $.implementation.id
+      constraints = { required = true, kind = "StringLiteral", pattern = "^[0-9a-f]{8}-[0-9a-f]{4}-[1345678][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" }
+    }
+    {
+      path:sansa = $.implementation.name
+      constraints = { kind = "StringLiteral" }
+    }
+    {
+      path:sansa = $.implementation.version
+      constraints = { kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      path:sansa = $.implementation.source
+      constraints = { kind = "ObjectNode", min_children = 4 }
+    }
+    {
+      path:sansa = $.implementation.source.vcs
+      constraints = { kind = "StringLiteral", pattern = "^git$" }
+    }
+    {
+      path:sansa = $.implementation.source.repository
+      constraints = { kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      path:sansa = $.implementation.source.revision_format
+      constraints = { kind = "StringLiteral", pattern = "^(sha1|sha256)$" }
+    }
+    {
+      path:sansa = $.implementation.source.revision
+      constraints = { kind = "StringLiteral", pattern = "^([a-f0-9]{40}|[a-f0-9]{64})$" }
+    }
+    {
+      path:sansa = $.implementation.source.subpath
+      constraints = { kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      path:sansa = $.provider
+      constraints = { kind = "ObjectNode", min_children = 1 }
+    }
+    {
+      path:sansa = $.provider.id
+      constraints = { kind = "StringLiteral", pattern = "^[0-9a-f]{8}-[0-9a-f]{4}-[1345678][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" }
+    }
+    {
+      path:sansa = $.provider.name
+      constraints = { kind = "StringLiteral" }
+    }
+    {
+      path:sansa = $.package
+      constraints = { kind = "ObjectNode", min_children = 3 }
+    }
+    {
+      path:sansa = $.package.type
+      constraints = { kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      path:sansa = $.package.namespace
+      constraints = { kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      path:sansa = $.package.name
+      constraints = { kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      path:sansa = $.package.version
+      constraints = { kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      path:sansa = $.package.qualifiers
+      constraints = { kind = "ObjectNode", min_children = 1 }
+    }
+    {
+      selector:sansa = $.package.qualifiers.*
+      constraints = { kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      path:sansa = $.package.subpath
+      constraints = { kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      path:sansa = $.conformance
+      constraints = { required = true, kind = "ListNode", min_children = 1 }
+    }
+    {
+      selector:sansa = $.conformance.*
+      constraints = { kind = "ObjectNode" }
+    }
+    {
+      selector:sansa = $.conformance.*.capability
+      constraints = { required = true, kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      selector:sansa = $.conformance.*.scope
+      constraints = { required = true, kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      selector:sansa = $.conformance.*.specification
+      constraints = { required = true, kind = "StringLiteral", min_length = 1 }
+    }
+    {
+      selector:sansa = $.conformance.*.cts
+      constraints = { required = true, kind = "StringLiteral", min_length = 1 }
+    }
+  ]
+}
