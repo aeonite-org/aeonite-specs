@@ -1,0 +1,549 @@
+{
+  "format": "aeonite.scopes.v1",
+  "language": "AEON 1.0",
+  "inherits": {
+    "path": "resources/snapshots/header-prose/1/manifest.json",
+    "sha256": "2f26e6437eaf04d4a78d779d0b695fe34b1c3d6daad1a6dca4ceffb0f1b901b2"
+  },
+  "contracts": [
+    {
+      "path": "resources/conformance/v1/contract.aeon",
+      "sha256": "fe919259ca17f2fbed34c7690f44e86a504e58eee459ee867b9e2fa92e2bb9a0"
+    },
+    {
+      "path": "resources/conformance/v1/scopes.aeon",
+      "sha256": "db072ae8b5d793eba127713ee6c9972d0067701cf462816bb83a7b1e9074e7fb"
+    }
+  ],
+  "targets": {
+    "core": {
+      "spec_snapshot_id": "core-specs-v1-snapshot-0.9",
+      "proposed_cts_snapshot_id": "core-cts-v1-snapshot-0.9",
+      "inherits": "core-specs-v1-snapshot-0.8",
+      "selection_clause": "core",
+      "scopes": {
+        "validation": {
+          "capability": "AEON.Core",
+          "role": "scope",
+          "requires": []
+        },
+        "complete": {
+          "capability": "AEON.Core",
+          "role": "scope",
+          "requires": []
+        }
+      },
+      "dependencies": [
+        "aes",
+        "limits"
+      ]
+    },
+    "annotations": {
+      "spec_snapshot_id": "annotation-stream-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "annotation-stream-cts-v1-snapshot-0.3",
+      "inherits": "annotation-stream-specs-v1-snapshot-0.2",
+      "selection_clause": "annotations",
+      "scopes": {
+        "complete": {
+          "capability": "AEON.Annotations",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "aes": {
+      "spec_snapshot_id": "aes-specs-v1-snapshot-0.9",
+      "proposed_cts_snapshot_id": "aes-cts-v1-snapshot-0.9",
+      "inherits": "aes-specs-v1-snapshot-0.8",
+      "selection_clause": "aes",
+      "scopes": {
+        "complete": {
+          "capability": "AES.Projection",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "canonical": {
+      "spec_snapshot_id": "canonical-specs-v1-snapshot-0.7",
+      "proposed_cts_snapshot_id": "canonical-cts-v1-snapshot-0.7",
+      "inherits": "canonical-specs-v1-snapshot-0.6",
+      "selection_clause": "canonical",
+      "scopes": {
+        "complete": {
+          "capability": "AEON.Canonical",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "events": {
+      "spec_snapshot_id": "aes-events-specs-v1-snapshot-0.4",
+      "proposed_cts_snapshot_id": "aes-events-cts-v1-snapshot-0.4",
+      "inherits": "aes-events-specs-v1-snapshot-0.3",
+      "selection_clause": "events",
+      "scopes": {
+        "reader": {
+          "capability": "AES.Events",
+          "role": "scope",
+          "requires": []
+        },
+        "writer": {
+          "capability": "AES.Events",
+          "role": "scope",
+          "requires": []
+        },
+        "combined": {
+          "capability": "AES.Events",
+          "role": "scope",
+          "requires": [
+            "reader",
+            "writer"
+          ]
+        }
+      },
+      "node_mappings": [
+        "tagged",
+        "indexed-heads"
+      ]
+    },
+    "telex": {
+      "spec_snapshot_id": "telex-specs-v1-snapshot-0.4",
+      "proposed_cts_snapshot_id": "telex-cts-v1-snapshot-0.4",
+      "inherits": "telex-specs-v1-snapshot-0.3",
+      "selection_clause": "telex",
+      "scopes": {
+        "reader": {
+          "capability": "Telex",
+          "role": "scope",
+          "requires": []
+        },
+        "writer": {
+          "capability": "Telex",
+          "role": "scope",
+          "requires": []
+        },
+        "combined": {
+          "capability": "Telex",
+          "role": "scope",
+          "requires": [
+            "reader",
+            "writer"
+          ]
+        }
+      },
+      "node_mappings": [
+        "tagged",
+        "indexed-heads"
+      ],
+      "dependencies": [
+        "events"
+      ]
+    },
+    "film": {
+      "spec_snapshot_id": "film-specs-v1-snapshot-0.6",
+      "proposed_cts_snapshot_id": "film-cts-v1-snapshot-0.6",
+      "inherits": "film-specs-v1-snapshot-0.5",
+      "selection_clause": "film",
+      "scopes": {
+        "reader": {
+          "capability": "Film",
+          "role": "scope",
+          "requires": []
+        },
+        "writer": {
+          "capability": "Film",
+          "role": "scope",
+          "requires": []
+        },
+        "combined": {
+          "capability": "Film",
+          "role": "scope",
+          "requires": [
+            "reader",
+            "writer"
+          ]
+        },
+        "transcode": {
+          "capability": "Film",
+          "role": "scope",
+          "requires": [
+            "combined"
+          ]
+        }
+      },
+      "node_mappings": [
+        "tagged",
+        "indexed-heads"
+      ]
+    },
+    "note": {
+      "spec_snapshot_id": "note-specs-v2-snapshot-0.2",
+      "proposed_cts_snapshot_id": "note-cts-v2-snapshot-0.2",
+      "inherits": "note-specs-v2-snapshot-0.1",
+      "selection_clause": "note",
+      "scopes": {
+        "storage.reader": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": []
+        },
+        "storage.writer": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": []
+        },
+        "storage.combined": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": [
+            "storage.reader",
+            "storage.writer"
+          ]
+        },
+        "aeon.import": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": []
+        },
+        "aeon.export": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": []
+        },
+        "aeon.combined": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": [
+            "aeon.import",
+            "aeon.export"
+          ]
+        },
+        "events.import": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": []
+        },
+        "events.export": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": []
+        },
+        "events.combined": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": [
+            "events.import",
+            "events.export"
+          ]
+        },
+        "telex.import": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": []
+        },
+        "telex.export": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": []
+        },
+        "telex.combined": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": [
+            "telex.import",
+            "telex.export"
+          ]
+        },
+        "film.import": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": []
+        },
+        "film.export": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": []
+        },
+        "film.combined": {
+          "capability": "Note",
+          "role": "scope",
+          "requires": [
+            "film.import",
+            "film.export"
+          ]
+        }
+      },
+      "node_mappings": [
+        "indexed-heads"
+      ]
+    },
+    "integrity": {
+      "spec_snapshot_id": "integrity-specs-v1-snapshot-0.2",
+      "proposed_cts_snapshot_id": "integrity-cts-v1-snapshot-0.2",
+      "inherits": "integrity-specs-v1-snapshot-0.1",
+      "selection_clause": "integrity",
+      "scopes": {
+        "gp-sha256": {
+          "capability": "aeon.gp.integrity.v1",
+          "role": "scope",
+          "requires": []
+        },
+        "aes-sha256-excluded": {
+          "capability": "aes.integrity.v1",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "aeos": {
+      "spec_snapshot_id": "aeos-validator-specs-v1-snapshot-0.4",
+      "proposed_cts_snapshot_id": "aeos-validator-cts-v1-snapshot-0.4",
+      "inherits": "aeos-validator-specs-v1-snapshot-0.3",
+      "selection_clause": "aeos",
+      "scopes": {
+        "complete": {
+          "capability": "AEOS.Validator",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "poem": {
+      "spec_snapshot_id": "poem-specs-v1-snapshot-0.4",
+      "proposed_cts_snapshot_id": "poem-cts-v1-snapshot-0.4",
+      "inherits": "poem-specs-v1-snapshot-0.3",
+      "selection_clause": "poem",
+      "scopes": {
+        "binding1.http.receive": {
+          "capability": "POEM.Initiation",
+          "role": "scope",
+          "requires": []
+        },
+        "binding1.websocket.receive": {
+          "capability": "POEM.Initiation",
+          "role": "scope",
+          "requires": []
+        },
+        "binding2.http.receive": {
+          "capability": "POEM.Initiation",
+          "role": "scope",
+          "requires": []
+        },
+        "binding2.websocket.receive": {
+          "capability": "POEM.Initiation",
+          "role": "scope",
+          "requires": []
+        },
+        "binding2.http.encode": {
+          "capability": "POEM.Initiation",
+          "role": "scope",
+          "requires": []
+        },
+        "binding2.http.combined": {
+          "capability": "POEM.Initiation",
+          "role": "scope",
+          "requires": [
+            "binding2.http.receive",
+            "binding2.http.encode"
+          ]
+        }
+      },
+      "node_mappings": [
+        "indexed-heads"
+      ]
+    },
+    "value-semantics": {
+      "spec_snapshot_id": "value-semantics-specs-v1-snapshot-0.4",
+      "proposed_cts_snapshot_id": "value-semantics-cts-v1-snapshot-0.4",
+      "inherits": "value-semantics-specs-v1-snapshot-0.3",
+      "selection_clause": "value-semantics",
+      "scopes": {
+        "default": {
+          "capability": "Aeonic.ValueSemantics",
+          "role": "scope",
+          "requires": []
+        },
+        "same-base": {
+          "capability": "Aeonic.ValueSemantics",
+          "role": "scope",
+          "requires": [
+            "default"
+          ]
+        },
+        "cross-base": {
+          "capability": "Aeonic.ValueSemantics",
+          "role": "scope",
+          "requires": [
+            "same-base"
+          ]
+        },
+        "natural-ascii": {
+          "capability": "Aeonic.ValueSemantics",
+          "role": "evidence",
+          "requires": []
+        }
+      }
+    },
+    "aeonic-comparison": {
+      "spec_snapshot_id": "aeonic-operations-specs-v1-snapshot-0.4",
+      "proposed_cts_snapshot_id": "aeonic-operations-cts-v1-snapshot-0.4",
+      "inherits": "aeonic-operations-specs-v1-snapshot-0.3",
+      "selection_clause": "aeonic-comparison",
+      "scopes": {
+        "baseline": {
+          "capability": "Aeonic.Comparison",
+          "role": "scope",
+          "requires": []
+        },
+        "declared-order": {
+          "capability": "Aeonic.Comparison",
+          "role": "scope",
+          "requires": [
+            "baseline"
+          ]
+        }
+      }
+    },
+    "aeonic-string": {
+      "spec_snapshot_id": "aeonic-string-specs-v1-snapshot-0.4",
+      "proposed_cts_snapshot_id": "aeonic-string-cts-v1-snapshot-0.4",
+      "inherits": "aeonic-string-specs-v1-snapshot-0.3",
+      "selection_clause": "aeonic-string",
+      "scopes": {
+        "complete": {
+          "capability": "StringOperations",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "aeonic-list": {
+      "spec_snapshot_id": "aeonic-list-specs-v1-snapshot-0.4",
+      "proposed_cts_snapshot_id": "aeonic-list-cts-v1-snapshot-0.4",
+      "inherits": "aeonic-list-specs-v1-snapshot-0.3",
+      "selection_clause": "aeonic-list",
+      "scopes": {
+        "complete": {
+          "capability": "ListOperations",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "query": {
+      "spec_snapshot_id": "sansa-query-specs-v1-snapshot-0.4",
+      "proposed_cts_snapshot_id": "sansa-query-cts-v1-snapshot-0.4",
+      "inherits": "sansa-query-specs-v1-snapshot-0.3",
+      "selection_clause": "query",
+      "scopes": {
+        "complete": {
+          "capability": "SANSA.Query",
+          "role": "scope",
+          "requires": []
+        },
+        "transform": {
+          "capability": "SANSA.Query",
+          "role": "evidence",
+          "requires": []
+        },
+        "validation-policy": {
+          "capability": "SANSA.Query",
+          "role": "evidence",
+          "requires": []
+        }
+      }
+    },
+    "instruction": {
+      "spec_snapshot_id": "sansa-instruction-specs-v1-snapshot-0.4",
+      "proposed_cts_snapshot_id": "sansa-instruction-cts-v1-snapshot-0.4",
+      "inherits": "sansa-instruction-specs-v1-snapshot-0.3",
+      "selection_clause": "instruction",
+      "scopes": {
+        "complete": {
+          "capability": "SANSA.Instruction",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "mutate": {
+      "spec_snapshot_id": "sansa-mutate-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "sansa-mutate-cts-v1-snapshot-0.3",
+      "inherits": "sansa-mutate-specs-v1-snapshot-0.2",
+      "selection_clause": "mutate",
+      "scopes": {
+        "complete": {
+          "capability": "SANSA.Mutate",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "finalize": {
+      "spec_snapshot_id": "finalize-json-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "finalize-json-cts-v1-snapshot-0.3",
+      "inherits": "finalize-json-specs-v1-snapshot-0.2",
+      "selection_clause": "finalize",
+      "scopes": {
+        "complete": {
+          "capability": "AEON.FinalizeJSON",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "finalize-map": {
+      "spec_snapshot_id": "finalize-map-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "finalize-map-cts-v1-snapshot-0.3",
+      "inherits": "finalize-map-specs-v1-snapshot-0.2",
+      "selection_clause": "finalize-map",
+      "scopes": {
+        "complete": {
+          "capability": "AEON.FinalizeMap",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "inspect": {
+      "spec_snapshot_id": "inspect-json-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "inspect-json-cts-v1-snapshot-0.3",
+      "inherits": "inspect-json-specs-v1-snapshot-0.2",
+      "selection_clause": "inspect",
+      "scopes": {
+        "complete": {
+          "capability": "AEON.Inspect",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    },
+    "limits": {
+      "spec_snapshot_id": "core-limits-specs-v1-snapshot-0.3",
+      "proposed_cts_snapshot_id": "core-limits-cts-v1-snapshot-0.3",
+      "inherits": "core-limits-specs-v1-snapshot-0.2",
+      "selection_clause": "limits",
+      "scopes": {
+        "compile": {
+          "capability": null,
+          "role": "support",
+          "requires": []
+        }
+      }
+    },
+    "profile": {
+      "spec_snapshot_id": "gp-profile-specs-v1-snapshot-0.2",
+      "proposed_cts_snapshot_id": "gp-profile-cts-v1-snapshot-0.2",
+      "inherits": "gp-profile-specs-v1-snapshot-0.1",
+      "selection_clause": "profile",
+      "scopes": {
+        "admission": {
+          "capability": "AEON.GP.Admission",
+          "role": "scope",
+          "requires": []
+        }
+      }
+    }
+  }
+}

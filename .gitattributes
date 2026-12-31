@@ -35,3 +35,20 @@ resources/aeonic-operations/v1/snapshots/0.1/*list* text eol=lf
 # Immutable header and prose snapshot inputs use exact repository bytes.
 resources/snapshots/header-prose/1/* -text
 resources/aeonic-operations/v1/snapshots/0.3/* -text
+
+# Successor conformance registry and inherited working-tree inputs are byte-pinned.
+resources/conformance/v1/* -text
+sources/aeon/v1/AEON-spec-v1.aeon -text
+sources/aeon/v1/AEON-v1-compliance.aeon -text
+sources/aeon/v1/value-types-v1.aeon -text
+sources/appendices/v1/appendix-error-model.aeon -text
+sources/aeon/v1/node-model-revision-candidate.aeon -text
+sources/aeos/v1/AEOS-spec-v1.aeon -text
+sources/aes/v1/film-aes-v1.aeon -text
+sources/aes/v1/telex-aes-v1.aeon -text
+resources/contracts/v1/registry.json -text
+resources/contracts/v1/schemas/aeon.gp.schema.v1.aeon -text
+resources/grammar/aeon/v1/0.8/aeon.abnf -text
+sources/aeos/v1/aeos-compliance-v1.aeon -text
+sources/appendices/v1/appendix-json-profile.aeon -text
+sources/aeos/v1/selector-presence-v1.aeon -text

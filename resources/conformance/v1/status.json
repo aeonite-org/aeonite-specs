@@ -1,0 +1,9 @@
+{
+  "lifecycle": "proposal",
+  "stability": "frozen",
+  "publish": false,
+  "manifest": {
+    "path": "resources/conformance/v1/manifest.json",
+    "sha256": "24f39689eeb9273fcfad0dd51222428dbbeaee7055fb36e76db3e199625a4476"
+  }
+}

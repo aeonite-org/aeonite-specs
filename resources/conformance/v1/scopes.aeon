@@ -1,0 +1,215 @@
+schemaVersion:string = "1"
+id:string = "header-prose-scope-selection-v1"
+title:string = "Header and prose conformance scopes"
+description:string = "Scope composition and observable behavior for the successor specification markers."
+created:date = 2026-12-29
+modified:date = 2026-12-29
+family:string = "aeon"
+group:string = "Conformance"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/aeon-v1-documentation/conformance/scopes"
+order:number = 3
+publish:boolean = false
+keywords:list<string> = ["AEON", "conformance", "capabilities"]
+related:list<string> = ["aeon-provider-conformance-v1"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Scope selection [# selection]
+
+  The accompanying manifest owns the exact capability and scope pairs for
+  the named successors. Apply the inherited specification marker, including
+  its clauses, dependencies and mappings, with the provider contract and
+  these replacements. These two contracts supersede conflicting inherited
+  eligibility, execution and selection rules within this family only.
+  Each marker selects its corresponding section here. Use the matching
+  CTS identifier and all mandatory observations for that scope. Neither
+  an earlier marker nor a matching version suffix establishes this pairing.
+
+  A scope includes the behavior of every listed prerequisite in addition
+  to its own obligations. Count identical checks once. This grants no
+  separate declaration. Evidence-only selections support testing and cannot
+  be declared. A target used solely for supporting checks has no capability
+  of its own. Optional scopes become mandatory in full when claimed.
+  Candidate selections permit rehearsal only.
+
+  ## Core [# core]
+
+  Use the validation and complete scopes in the provider contract.
+  Validate the source of both body and document projections. Validation
+  requires the decisions and prescribed processing boundaries, including
+  malformed byte inputs, framing and independent claim checks where
+  required. Complete Core also requires diagnostics, source observations
+  and both AES projections. Include the compile limits below in both.
+  The gate ends before schema evaluation. Separate annotation streams,
+  canonical rendering, integrity, AEOS and portable record processing each
+  require their own assessment.
+
+  ## Annotations [# annotations]
+
+  Require ordered annotation streams with all channels, forms, attachment
+  targets and requested spans. Ordinary comment processing alone is insufficient.
+
+  ## AES [# aes]
+
+  Require document and body projection, descriptor and source observations,
+  complete and partial record validation and established prose construction
+  and conversion. Projection alone supplies the Core dependency.
+
+  ## Canonical [# canonical]
+
+  Require both emission and reconstruction, independent mode verification,
+  exact bytes on success and no bytes on failure. Consumer sorting profiles
+  cannot change canonical order.
+
+  ## Events [# events]
+
+  In Events, Telex and Film exercise both the tagged and indexed-head
+  mappings under explicit selection. Use the mapping specified for each
+  exchange. The combined scope requires both directions and actual cycles
+  using the previous output as the next input. Each Events direction must
+  check shared validation and diagnostics, including partial streams.
+  Reader covers import and writer covers export.
+
+  ## Telex [# telex]
+
+  Require format 2. Reading covers parsing, canonicality detection, input
+  limits and diagnostics. Writing covers canonical encoding of supplied
+  streams. Both require applicable Events validation and diagnostic behavior
+  at the stream boundary. Combined adds canonical rewriting and cycles.
+  Directional checks can observe a validated stream without the opposite
+  codec. Standalone Events import and export remain independent.
+
+  ## Film [# film]
+
+  Require format 2. Reading covers decoded records, validation, locations
+  and input limits. A reader need not generate canonical bytes. Writing
+  covers encoding, output limits and canonical bytes. Combined additionally
+  observes canonical re-encoding and cycles. Telex transcoding has its own
+  selection and requires the combined Film behavior.
+
+  ## Note [# note]
+
+  Storage covers both 2.0 profiles. Both directions require tree validation.
+  Reading includes equality of decoded documents. Writing uses deterministic
+  base encoding. Combined storage adds wire cycles. Interchange is optional
+  and independent of storage. Each format offers import, export and their
+  combination. Require complete indexed heads for portable interchange.
+  Observe the actual output of an AEON exporter using an independent source
+  reader and check expanded header presence. Combined interchange requires
+  a real cycle for that format. Reconstructing from expected observations
+  cannot satisfy the cycle.
+
+  ## Integrity [# integrity]
+
+  GP integrity is an optional convention. Its covered digest scope requires
+  whole-source and claim validation, envelope recognition and exclusion and
+  hashing the exact remaining canonical bytes under SHA-256. AES structural
+  digest covers SHA-256 with provenance excluded, document and body scopes,
+  exact and canonical-semantic order, including intrinsic tags. Compare
+  input bytes and digest. These independent operations establish no other
+  provenance, signature, key or deployed verification behavior. Neither
+  operation is a prerequisite of ordinary Core, canonical, AES or GP admission
+  processing. CTS may choose its own conventions for fixtures, evidence
+  and artifact checks. Only a test of a specified convention imposes that
+  convention's requirements on its subject.
+
+  ## AEOS [# aeos]
+
+  Require document validation, schema-only evaluation, constraints and
+  guarantees under the provider contract. Evaluate prepared alternatives
+  including branch-local datatype constraints and shared required presence.
+  Schema production belongs to the authoring application.
+
+  ## POEM [# poem]
+
+  Keep historical binding 1 reception separate from binding 2. Apply the
+  original vocabulary and wire version for binding 1. For binding 2 require
+  Telex 2 and indexed heads. Scope one-way initiation by transport and
+  direction. Reject mismatched selections before decoding. Combined HTTP
+  includes a send-to-receive cycle. None establishes connection handling,
+  settlement, timeouts or WebSocket writing.
+
+  ## Value semantics [# value-semantics]
+
+  Require default Unicode scalar ordering for established text without
+  implicit normalization, case folding or locale selection. Keep default
+  radix representation equality, refusal of numeric ordering and scale
+  behavior in the baseline. The same-base numeric extension includes the
+  baseline. Cross-base also requires same-base rules. Allow consumers to
+  define and select additional ordering profiles explicitly, including
+  locale collation. An unavailable profile must fail explicitly. A portable
+  profile must define identity, version, collation data, options, equality
+  and tie behavior. Algorithm choice is local subject to observable rules.
+  The natural ASCII observation alone supplies supplementary evidence.
+
+  ## Comparison [# aeonic-comparison]
+
+  Require the full comparison baseline including capacities, invalid
+  declarations and unavailable-profile behavior. Declared symbol ordering
+  additionally requires the whole declared-order selection. A consumer's
+  private ordering policy does not extend the closed comparison schema.
+
+  ## String [# aeonic-string]
+
+  Require all six scalar operations, their position rules, limits and errors.
+
+  ## List [# aeonic-list]
+
+  Require all five operations and their metadata and reference rules.
+  Preserve the selected Core and string position dependencies. This grants
+  neither a StringOperations declaration nor a general sorting operation.
+
+  ## Query [# query]
+
+  Require complete syntax, rendering and evaluation. Exercise Addressing
+  and Resolve as used by Query, including missing, duplicate and cardinality
+  outcomes. No separate declaration or historical parser suite is required.
+  Transform and validation-policy observations are supplementary.
+
+  ## Instruction [# instruction]
+
+  Require syntax, lowering, planning, validation and controlled application
+  together. Keep experimental support separate from general host authority.
+
+  ## Mutate [# mutate]
+
+  Require planning and application including target selection, preconditions,
+  validation and failure behavior. Replacement alone is insufficient.
+
+  ## Finalize JSON [# finalize]
+
+  Require validated projected payload rendering under the selected JSON
+  materialisation, receiver placement, ordering and resource rules.
+
+  ## Finalize Map [# finalize-map]
+
+  Independently require ordered path membership and entry fidelity for
+  projected payloads. Observe kind, identity, tag, declared descriptor
+  presence, arguments, clarifiers and scalar or symbolic reference value
+  where applicable. Keep original coordinates and separate attribute and
+  descendant entries. The adapter may project records for comparison without
+  prescribing a runtime layout, path duplication or interchange format.
+
+  ## Inspect [# inspect]
+
+  Require both inspection and mode observations. Include declared and
+  effective modes and ordered event and descriptor fidelity.
+
+  ## Limits [# limits]
+
+  Attach decoded string and established prose scalar ceilings to Core.
+  Keep other reader and operation counters with their owners. No standalone
+  limits claim follows.
+
+  ## GP admission [# profile]
+
+  Require explicit registry selection and checks of the selected GP profile,
+  descriptors and Core mode compatibility. This admission scope establishes
+  neither general schema conformance nor an integrity convention.
+`

@@ -43,7 +43,11 @@ jobs:
         with:
           python-version: '3.14'
       - name: Verify header and prose snapshot inputs
-        run: python tests/test_header_prose_snapshots.py
+        run: |
+          python tests/test_header_prose_snapshots.py
+          python tests/test_conformance.py
+          python scripts/check-conformance.py --export "$RUNNER_TEMP/scope-specs"
+          python scripts/check-conformance.py --verify-export "$RUNNER_TEMP/scope-specs"
       - name: Install pinned recognition dependency
         run: python -m pip install -r scripts/requirements-abnf.txt
       - name: Check validation guards
