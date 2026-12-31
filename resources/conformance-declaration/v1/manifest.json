@@ -1,0 +1,12 @@
+{
+  "format": "aeonite.conformance.v1",
+  "spec_snapshot_id": "conformance-declaration-specs-v1-snapshot-0.1",
+  "inputs": {
+    "sources/conformance/v1/conformance-declaration-v1.aeon": "59e3bf7477c80af6e9e37bf97f5bf6ad0f5e33478538cd2bc29a518e6898660a",
+    "resources/conformance-declaration/v1/declaration.aeos": "53aec8340f813efde2ed29320676a5f031efc791ac0bbce361a3b036088d3ebf"
+  },
+  "purl": {
+    "standard": "ECMA-427, 2nd edition",
+    "definitions": "https://github.com/package-url/purl-spec/tree/08c6a3bbb36acdc284fda8270c805ba76e43f16a/types"
+  }
+}

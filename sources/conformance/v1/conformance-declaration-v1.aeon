@@ -1,0 +1,237 @@
+schemaVersion:string = "1"
+id:string = "conformance-declaration-v1"
+title:string = "Conformance Declaration v1"
+description:string = "Exchange of a provider's exact implementation and scope assertions in AEON and JSON."
+created:date = 2027-01-01
+modified:date = 2027-01-01
+family:string = "aeon"
+group:string = "Conformance"
+standing:string = "official"
+lifecycle:string = "proposal"
+normativity:string = "normative"
+license:string = "CC-BY-4.0"
+path:string = "specification/conformance/declaration-v1"
+order:number = 1
+publish:boolean = false
+keywords:list<string> = ["conformance", "declaration", "AEOS", "JSON", "CTS"]
+related:list<string> = ["aeon-core-v1-compliance", "aeos-v1", "aeos-v1-selector-presence"]
+bodyFormat:string = "and-v2"
+
+body:prose = >`
+  &ND v2
+
+  # Conformance Declaration v1 [# declaration]
+
+  ## Purpose and authority [# authority]
+
+  One standalone document asserts one or more complete scopes for one
+  implementation at one exact version or source revision. The provider
+  owns these assertions. This specification governs their exchange.
+  The applicable provider contract governs assessment, result reuse and
+  issuance. Each capability specification and its paired CTS determine
+  the scope obligations and mandatory observations.
+
+  The format identifier is [$ aeonite.conformance.v1]. The exchange
+  specification and its tests have independent snapshot identifiers.
+  Neither belongs in a capability entry merely because this format carries
+  it. Declaring a capability requires no implementation of this format.
+  Providers may author declarations directly or use separate tools.
+
+  ## Representations [# representations]
+
+  Accept standalone UTF-8 AEON or JSON. Validate before any operation
+  that can discard information, including duplicate-key overwrite and
+  Finalize JSON. Reject duplicate decoded keys at every level, even when
+  the values agree. Compare decoded Unicode scalar sequences exactly.
+  Do not trim, case-fold or normalise strings during comparison. Object
+  order and source layout have no significance.
+
+  - In AEON v1.0 require the direct header field [$ format] with the exact
+    identifier. Accept shorthand and expanded headers. Only [$ version]
+    and [$ mode] may accompany it. Apply Core language-version processing
+    and verify the declared mode on the original document. Unsupported
+    language versions require a separate support decision. Accept transport,
+    strict and custom under the external [$ reserved_only] datatype policy.
+    A profile or an extra header field fails exchange validation. A host
+    signal cannot supply or replace the field. No preprocessor is required.
+  - In JSON require an object with the same [$ format] string at its root.
+    Reject unpaired surrogates. The rest of the root is the AEON payload.
+    Never copy the AEON language version or mode into this object.
+  - Apply ordinary Core semantics. No comment channel carries declaration
+    semantics. A reader MUST NOT execute document content, install packages
+    or contact a repository to validate structure.
+
+  ## Closed logical document [# fields]
+
+  Require [$ implementation] and [$ conformance]. Permit one optional
+  [$ provider] and one optional [$ package]. Reject unknown members in
+  every object. The only dynamic member names are the keys of the package
+  qualifiers map. Omission of an optional field is distinct from supplying
+  it. Reject nulls. All scalar fields of this logical document are strings.
+
+  In AEON require [$ StringLiteral], [$ ObjectNode] and [$ ListNode]
+  for strings, objects and lists respectively. Accept all ordinary string
+  delimiters. Allow an omitted datatype wherever Core permits it. An
+  explicit descriptor MUST be exactly [$ string], [$ object] or [$ list]
+  respectively. Only the root [$ conformance] list also admits
+  [$ list<object>]. Reject all other generic arguments and all clarifiers,
+  including nested ones. Check the actual kind at each path before
+  conversion. A symbol, prose literal, separator or reference cannot
+  substitute for a string. Standard header version and mode follow their
+  own Core rules.
+
+  Use the [@ /artifacts/assets/conformance-declaration/v1/declaration.aeos | AEOS schema]
+  on the original document with separate header and body paths, or perform
+  equivalent checks. Its closed world covers payload bindings. Check header
+  membership separately. Enforce all rules here even after a schema pass,
+  including conditional presence, exact descriptors, identity, PURL rules
+  and entry uniqueness. Apply the same logical restrictions to JSON.
+  The schema is selected by the reader. The document cannot select a schema.
+
+  ## Implementation and provider [# identity]
+
+  The implementation object requires [$ id] and exactly one of [$ version]
+  and [$ source]. Allow an optional display [$ name]. The optional provider
+  object requires its own [$ id] and admits an optional display [$ name].
+  The provider ID identifies the same party across roles and MUST differ
+  from the implementation ID.
+
+  Both IDs are permanent UUID strings. Require lowercase hexadecimal
+  groups of 8, 4, 4, 4 and 12 digits joined by single hyphens. Require
+  version 1, 3, 4, 5, 6, 7 or 8 and the RFC variant (first digit of group
+  four is 8, 9, a or b). Reject Nil, Max and alternative spellings.
+  Prefer UUIDv4 for new assignments. Preserve the implementation ID across
+  renames, releases and moves. An independently maintained fork needs a
+  new ID. Syntax alone establishes neither ownership nor trust.
+
+  For a versioned subject compare the implementation ID and exact native
+  version. Require a nonempty string with no leading or trailing Unicode
+  White_Space and no control characters (category Cc). Preserve all digits
+  and punctuation. Providers MUST assign one immutable meaning to a
+  version. Moving aliases and ranges cannot identify a version. The
+  provider checks native version semantics. A generic reader cannot prove
+  permanence from the spelling alone.
+
+  ## Source [# source]
+
+  A source object requires [$ vcs], [$ repository], [$ revision_format]
+  and [$ revision]. Allow an optional [$ subpath]. Use the implementation
+  ID and all four required fields for exact subject comparison. Do not
+  equate version and source subjects without external evidence.
+
+  - Require [$ git] and an explicit format. For [$ sha1] require exactly
+    40 lowercase hexadecimal digits. For [$ sha256] require exactly 64.
+    Reject other pairs. Never infer the format. The provider MUST identify
+    an actual commit in the named repository. Archive digests, abbreviated
+    names, branches, tags and revision expressions cannot identify it.
+    Offline syntax checks cannot establish the object type or membership.
+  - Require one provider-designated absolute repository URI under RFC 3986
+    without embedded credentials or floating references. Preserve its
+    spelling. Do not follow redirects, strip a suffix or resolve aliases.
+  - A source subpath locates a component. Use a nonempty relative path
+    with slash separators and no empty, dot or double-dot segments.
+    Reject absolute paths. An unchanged subpath alone cannot establish
+    that the implementation or its dependencies are unchanged.
+
+  A different revision requires a separate declaration if claimed.
+  Preserve the original. Apply the provider contract to any reuse of
+  assessment results. No declaration needs to follow a moving branch.
+
+  ## Package discovery [# package]
+
+  Use decoded, normalised Package URL components. Require [$ type],
+  [$ name] and an exact [$ version] even when it equals the implementation
+  version. Include [$ namespace] as one string, [$ qualifiers] as an
+  object of string values and [$ subpath] as a decoded slash-separated
+  string when applicable. Omit empty optional components. The package
+  subpath describes package contents independently of the source locator.
+
+  Apply [@ https://ecma-international.org/publications-and-standards/standards/ecma-427/ | ECMA-427, second edition]
+  with the [@ https://github.com/package-url/purl-spec/tree/08c6a3bbb36acdc284fda8270c805ba76e43f16a/types | pinned PURL type definitions].
+  Use the JSON definition for the named type. Check required and prohibited
+  components, normalisation and qualifier keys. Reject unrecognised types
+  under this pin. A missing local ruleset is an incomplete check. Require
+  canonical decoded components in the document. Do not decode them again.
+  Optional PURL string import and export must preserve all identifying
+  components. Reject a lossy conversion or a missing package version.
+  Package metadata affects copy equivalence but grants no claim and
+  changes neither subject nor assessment results.
+
+  ## Entries and equivalence [# entries]
+
+  Require a nonempty list of objects. Each entry requires exactly four
+  nonempty strings, [$ capability], [$ scope], [$ specification] and
+  [$ cts]. The last two identify the exact capability specification
+  snapshot and CTS snapshot. Reject repeated four-tuples before comparison.
+  Permit distinct pairs for the same capability and scope if assessed
+  independently.
+
+  Compare validated copies as logical documents. Compare entries as an
+  unordered collection of unique four-tuples. Require every other member,
+  including optional metadata, to agree in presence and value. Compatible
+  AEON datatype declarations have no JSON counterpart. This comparison
+  leaves canonical AEON and declared datatype information intact.
+
+  ## Lookup and issuance [# lookup]
+
+  1. Validate each representation offline. An invalid copy cannot be
+     equivalent to another. Distinguish malformed documents from unequal
+     valid copies.
+  2. Resolve each entry against trusted metadata for its exact pair.
+     Match all four strings. Only a named claimable scope qualifies.
+     Prerequisites, supplementary evidence, support rows and runner
+     operations confer no independent claim. Never infer pairing from
+     suffixes. An unavailable registry leaves lookup incomplete.
+  3. Evaluate eligibility at issuance. Require a draft or published
+     specification with complete normative requirements and a released
+     or superseded paired CTS. Development, candidate and retired CTS and
+     proposal-stage specifications block new issuance. Candidate pairs
+     permit rehearsal. Check every entry independently.
+  4. The provider must satisfy every obligation and pass every applicable
+     mandatory case under the governing contract. A reader can check
+     eligibility but cannot establish execution from the document.
+     Keep commands, logs, qualification and build evidence separate.
+
+  A format may carry an eligible claim only when it preserves the complete
+  subject and assertions under the applicable contract. Conversion alone
+  cannot issue, extend or invalidate a claim and requires no capability
+  reassessment. Preserve historical documents under their original rules.
+
+  ## Example [# example]
+
+  These equivalent copies use a fictional implementation and a candidate
+  pair for rehearsal only.
+
+  ~~~$ aeon
+  :format = "aeonite.conformance.v1"
+
+  implementation = {
+    id = "2461c99b-6a37-427a-9278-0169c90b0397"
+    version = "2.4.0"
+  }
+  conformance:list<object> = [
+    {
+      capability = "SANSA.Query"
+      scope = "complete"
+      specification = "sansa-query-specs-v1-snapshot-0.4"
+      cts = "sansa-query-cts-v1-snapshot-0.4"
+    }
+  ]
+  ~~~$
+
+  ~~~$ json
+  {
+    "format": "aeonite.conformance.v1",
+    "implementation": {
+      "id": "2461c99b-6a37-427a-9278-0169c90b0397",
+      "version": "2.4.0"
+    },
+    "conformance": [{
+      "capability": "SANSA.Query",
+      "scope": "complete",
+      "specification": "sansa-query-specs-v1-snapshot-0.4",
+      "cts": "sansa-query-cts-v1-snapshot-0.4"
+    }]
+  }
+  ~~~$
+`
